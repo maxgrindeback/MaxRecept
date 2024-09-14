@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using MaxRecept.Domain.Entities;
+using MaxRecept.Infrastructure.SeedData;
 
 namespace MaxRecept.Infrastructure.Persistence;
 
@@ -68,6 +69,6 @@ public class AppDbContext : DbContext
 
 
         // Seed database with recipe data
-        //SeedRecipes.Seed(modelBuilder);
+        SeedRecipes.Seed(modelBuilder);
     }
 }
