@@ -14,6 +14,7 @@ public class GetRecipeByIdHandler : IRequestHandler<GetRecipeById, Domain.Models
 
     public async Task<Domain.Models.Recipe?> Handle(GetRecipeById request, CancellationToken cancellationToken)
     {
-        return await _recipeRepository.GetRecipeById(request.RecipeId);
+        var test = await _recipeRepository.GetRecipeById(request.RecipeId);
+        return test;
     }
 }

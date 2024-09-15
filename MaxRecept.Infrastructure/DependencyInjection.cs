@@ -1,6 +1,8 @@
-﻿using MaxRecept.Domain.Repositories;
+﻿using MaxRecept.Application.Services;
+using MaxRecept.Domain.Repositories;
 using MaxRecept.Infrastructure.Persistence;
 using MaxRecept.Infrastructure.Persistence.Repositories;
+using MaxRecept.Infrastructure.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -14,6 +16,7 @@ public static class DependencyInjection
         services.AddDbContext<AppDbContext>(options => options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
 
         services.AddTransient<IRecipeRepository, RecipeRepository>();
+        services.AddTransient<IRecipeService, RecipeService>();
 
         return services;
     }
