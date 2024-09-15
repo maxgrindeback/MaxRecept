@@ -1,12 +1,10 @@
-﻿using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
+﻿using System.ComponentModel.DataAnnotations.Schema;
 
-namespace MaxRecept.Domain.Entities;
+namespace MaxRecept.Infrastructure.Persistence.Entities;
 
 [Table("RecipeAsIngredients")]
 public class RecipeAsIngredient : RecipeIngredient
 {
-    [Required]
     public int UsedRecipeId { get; set; }
 
     [ForeignKey("UsedRecipeId")]

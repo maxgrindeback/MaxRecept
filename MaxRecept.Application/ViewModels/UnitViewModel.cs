@@ -1,15 +1,9 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using MaxRecept.Domain.Enums;
+using System.ComponentModel.DataAnnotations;
 
-namespace MaxRecept.Domain.Entities;
+namespace MaxRecept.Application.ViewModels;
 
-public enum UnitType
-{
-    Mass,
-    Volume,
-    Other
-}
-
-public class Unit
+public class UnitViewModel
 {
     public int Id { get; set; }
 

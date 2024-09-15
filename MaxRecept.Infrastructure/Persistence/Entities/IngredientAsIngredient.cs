@@ -1,9 +1,7 @@
-﻿using static System.Net.Mime.MediaTypeNames;
-using System.ComponentModel.DataAnnotations;
-using System.Text.Json.Serialization;
+﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace MaxRecept.Domain.Entities;
+namespace MaxRecept.Infrastructure.Persistence.Entities;
 
 [Table("IngredientAsIngredients")]
 public class IngredientAsIngredient : RecipeIngredient

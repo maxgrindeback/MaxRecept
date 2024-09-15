@@ -1,6 +1,8 @@
-﻿namespace MaxRecept.Application.Services;
+﻿using MaxRecept.Application.ViewModels;
+
+namespace MaxRecept.Application.Services;
 
 public interface IRecipeService
 {
-    Task<Recipe> GetRecipeByIdAsync(int id);
+    Task<RecipeViewModel> GetRecipeByIdAsync(int id);
 }

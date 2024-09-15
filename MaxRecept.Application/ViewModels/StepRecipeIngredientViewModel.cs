@@ -1,18 +1,16 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace MaxRecept.WebUI.Models;
+namespace MaxRecept.Application.ViewModels;
 
-public class Step
+public class StepViewModel
 {
     public int Id { get; set; }
-
-    public int InstructionId { get; set; }
 
     [Required(ErrorMessage = "Step number is required")]
     public int StepNumber { get; set; }
 
     [Required(ErrorMessage = "Step instructions are required")]
-    public string Text { get; set; } = string.Empty;
+    public string? Text { get; set; }
 
     public InstructionViewModel? Instruction { get; set; }
 
