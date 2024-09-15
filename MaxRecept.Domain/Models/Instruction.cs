@@ -1,6 +1,4 @@
-﻿using MaxRecept.WebUI.Models;
-
-namespace MaxRecept.Domain.Models;
+﻿namespace MaxRecept.Domain.Models;
 
 public class Instruction
 {

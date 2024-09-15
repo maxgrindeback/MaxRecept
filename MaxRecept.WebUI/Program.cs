@@ -2,6 +2,7 @@ using MaxRecept.WebUI.Components;
 using MaxRecept.Application;
 using MaxRecept.Infrastructure;
 using Serilog;
+using Mapster;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,6 +11,7 @@ builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddMapster();
 
 builder.Host.UseSerilog((context, configuration) =>
     configuration.ReadFrom.Configuration(context.Configuration));

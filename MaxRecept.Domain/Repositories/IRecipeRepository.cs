@@ -1,8 +1,8 @@
-﻿using MaxRecept.Domain.Entities;
+﻿using MaxRecept.Domain.Models;
 
 namespace MaxRecept.Domain.Repositories;
 
 public interface IRecipeRepository
 {
-    Task<Recipe> GetRecipeById(int id);
+    Task<Recipe?> GetRecipeById(int id);
 }

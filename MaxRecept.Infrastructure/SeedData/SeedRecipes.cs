@@ -1,4 +1,5 @@
-﻿using MaxRecept.Domain.Entities;
+﻿using MaxRecept.Domain.Enums;
+using MaxRecept.Infrastructure.Persistence.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace MaxRecept.Infrastructure.SeedData;

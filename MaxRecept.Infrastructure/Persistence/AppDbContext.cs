@@ -1,5 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using MaxRecept.Domain.Entities;
+using MaxRecept.Infrastructure.Persistence.Entities;
 using MaxRecept.Infrastructure.SeedData;
 
 namespace MaxRecept.Infrastructure.Persistence;
