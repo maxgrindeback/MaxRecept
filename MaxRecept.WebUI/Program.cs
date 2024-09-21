@@ -18,6 +18,9 @@ builder.Host.UseSerilog((context, configuration) =>
 
 var app = builder.Build();
 
+// Handle circular references
+TypeAdapterConfig.GlobalSettings.Default.PreserveReference(true);
+
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {

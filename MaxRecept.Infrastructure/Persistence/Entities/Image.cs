@@ -7,5 +7,5 @@ public class Image
     public byte[]? Content { get; set; }
     public DateTime UploadDate { get; set; }
     public int RecipeId { get; set; }
-    public virtual Recipe? Recipe { get; set; }
+    public Recipe Recipe { get; set; } = null!;
 }

@@ -1,7 +1,11 @@
-﻿namespace MaxRecept.Infrastructure.Persistence.Entities;
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace MaxRecept.Infrastructure.Persistence.Entities;
 
 public class Ingredient
 {
     public int Id { get; set; }
-    public string? Name { get; set; }
+
+    [MaxLength(100)]
+    public string Name { get; set; } = string.Empty;
 }

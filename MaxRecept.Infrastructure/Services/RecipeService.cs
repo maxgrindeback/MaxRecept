@@ -1,4 +1,5 @@
-﻿using MapsterMapper;
+﻿using Mapster;
+using MapsterMapper;
 using MaxRecept.Application.CQRS.Recipe.Queries;
 using MaxRecept.Application.Services;
 using MaxRecept.Application.ViewModels;
@@ -20,6 +21,6 @@ public class RecipeService : IRecipeService
     public async Task<RecipeViewModel> GetRecipeByIdAsync(int id)
     {
         var model = await _mediator.Send(new GetRecipeById(id));
-        return _mapper.Map<RecipeViewModel>(model);
+        return model.Adapt<RecipeViewModel>();
     }
 }

@@ -1,6 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
-using MaxRecept.Infrastructure.Persistence.Entities;
+﻿using MaxRecept.Infrastructure.Persistence.Entities;
 using MaxRecept.Infrastructure.SeedData;
+using Microsoft.EntityFrameworkCore;
 
 namespace MaxRecept.Infrastructure.Persistence;
 
@@ -21,41 +21,40 @@ public class AppDbContext : DbContext
     {
         base.OnModelCreating(modelBuilder);
 
+        //modelBuilder.Entity<RecipeAsIngredient>()
+        //    .HasOne(rai => rai.UsedRecipe)
+        //    .WithMany()
+        //    //.HasForeignKey(rai => rai.UsedRecipeId)
+        //    .OnDelete(DeleteBehavior.NoAction);
+
+
+
         // Add cascade on delete behaviour
-        modelBuilder.Entity<Recipe>()
-            .HasOne(r => r.Instruction)
-            .WithOne(i => i.Recipe)
-            .OnDelete(DeleteBehavior.NoAction);
+        //modelBuilder.Entity<Recipe>()
+        //    .HasOne(r => r.Instruction)
+        //    .WithOne(i => i.Recipe)
+        //    .OnDelete(DeleteBehavior.NoAction);
 
-        modelBuilder.Entity<Recipe>()
-            .HasMany(r => r.Ingredients)
-            .WithOne(i => i.Recipe)
-            .OnDelete(DeleteBehavior.NoAction);
+        //modelBuilder.Entity<Recipe>()
+        //    .HasMany(r => r.Ingredients)
+        //    .WithOne(i => i.Recipe)
+        //    .OnDelete(DeleteBehavior.NoAction);
 
-        modelBuilder.Entity<Recipe>()
-            .HasMany(r => r.Images)
-            .WithOne(i => i.Recipe)
-            .OnDelete(DeleteBehavior.NoAction);
+        //modelBuilder.Entity<Recipe>()
+        //    .HasMany(r => r.Images)
+        //    .WithOne(i => i.Recipe)
+        //    .OnDelete(DeleteBehavior.NoAction);
 
-        modelBuilder.Entity<Instruction>()
-            .HasMany(i => i.Steps)
-            .WithOne(s => s.Instruction)
-            .OnDelete(DeleteBehavior.NoAction);
+        //modelBuilder.Entity<Instruction>()
+        //    .HasMany(i => i.Steps)
+        //    .WithOne(s => s.Instruction)
+        //    .OnDelete(DeleteBehavior.NoAction);
 
-        modelBuilder.Entity<RecipeIngredient>()
-            .HasOne(ri => ri.Recipe)
-            .WithMany(r => r.Ingredients)
-            .OnDelete(DeleteBehavior.NoAction);
+        //modelBuilder.Entity<RecipeIngredient>()
+        //    .HasOne(ri => ri.Recipe)
+        //    .WithMany(r => r.Ingredients)
+        //    .OnDelete(DeleteBehavior.NoAction);
 
-        modelBuilder.Entity<StepRecipeIngredient>()
-            .HasOne(sri => sri.Step)
-            .WithMany(r => r.StepRecipeIngredients)
-            .HasForeignKey(sri => sri.StepId);
-
-        modelBuilder.Entity<StepRecipeIngredient>()
-            .HasOne(sri => sri.RecipeIngredient)
-            .WithMany(r => r.StepRecipeIngredients)
-            .HasForeignKey(sri => sri.RecipeIngredientId);
 
         modelBuilder.Entity<IngredientAsIngredient>()
         .HasOne(iai => iai.Ingredient)
@@ -65,8 +64,20 @@ public class AppDbContext : DbContext
         modelBuilder.Entity<RecipeAsIngredient>()
             .HasOne(rai => rai.UsedRecipe)
             .WithMany()
+            .HasForeignKey(rai => rai.UsedRecipeId)//////??
             .OnDelete(DeleteBehavior.NoAction);
 
+
+        //Lägg tillbaks om seeddata inte används:
+
+        //modelBuilder.Entity<Step>()
+        //.HasMany(t => t.RecipeIngredients)
+        //.WithMany(s => s.Steps)
+        //.UsingEntity<Dictionary<string, object>>(
+        //    "RecipeIngredientStep",
+        //    x => x.HasOne<RecipeIngredient>().WithMany().OnDelete(DeleteBehavior.Cascade),
+        //    x => x.HasOne<Step>().WithMany().OnDelete(DeleteBehavior.ClientCascade)
+        //);
 
         // Seed database with recipe data
         SeedRecipes.Seed(modelBuilder);
