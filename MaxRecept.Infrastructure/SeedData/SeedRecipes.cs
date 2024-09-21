@@ -277,7 +277,7 @@ public static class SeedRecipes
                             new { StepId = scrambledEggsStep3.Id, RecipeIngredientId = scrambledButter.Id },
                             new { StepId = scrambledEggsStep5.Id, RecipeIngredientId = scrambledSalt.Id },
                             new { StepId = scrambledEggsStep5.Id, RecipeIngredientId = scrambledPepper.Id },
-                            
+
                             new { StepId = carbonaraStep1.Id, RecipeIngredientId = carbonaraPasta.Id },
                             new { StepId = carbonaraStep2.Id, RecipeIngredientId = carbonaraEgg.Id },
                             new { StepId = carbonaraStep2.Id, RecipeIngredientId = carbonaraCheese.Id },
@@ -291,7 +291,7 @@ public static class SeedRecipes
                             new { StepId = tomatoSauceStep3.Id, RecipeIngredientId = tomatoSauceSugar.Id },
                             new { StepId = tomatoSauceStep3.Id, RecipeIngredientId = tomatoSauceDriedBasil.Id },
                             new { StepId = tomatoSauceStep3.Id, RecipeIngredientId = tomatoSauceDriedOregano.Id },
-                            
+
                             new { StepId = pizzaDoughStep1.Id, RecipeIngredientId = pizzaDoughWater.Id },
                             new { StepId = pizzaDoughStep1.Id, RecipeIngredientId = pizzaDoughYeast.Id },
                             new { StepId = pizzaDoughStep1.Id, RecipeIngredientId = pizzaDoughSugar.Id },
@@ -303,7 +303,8 @@ public static class SeedRecipes
                             new { StepId = pizzaStep3.Id, RecipeIngredientId = pizzaTomatoSauce.Id },
                             new { StepId = pizzaStep4.Id, RecipeIngredientId = pizzaCheese.Id }
                         );
-                    });
+                    })
+                .Navigation(t => t.RecipeIngredients).AutoInclude();
     }
 
     private static byte[] GetImageContent(string fileName)

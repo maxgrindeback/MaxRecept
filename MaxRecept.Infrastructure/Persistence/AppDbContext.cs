@@ -21,41 +21,6 @@ public class AppDbContext : DbContext
     {
         base.OnModelCreating(modelBuilder);
 
-        //modelBuilder.Entity<RecipeAsIngredient>()
-        //    .HasOne(rai => rai.UsedRecipe)
-        //    .WithMany()
-        //    //.HasForeignKey(rai => rai.UsedRecipeId)
-        //    .OnDelete(DeleteBehavior.NoAction);
-
-
-
-        // Add cascade on delete behaviour
-        //modelBuilder.Entity<Recipe>()
-        //    .HasOne(r => r.Instruction)
-        //    .WithOne(i => i.Recipe)
-        //    .OnDelete(DeleteBehavior.NoAction);
-
-        //modelBuilder.Entity<Recipe>()
-        //    .HasMany(r => r.Ingredients)
-        //    .WithOne(i => i.Recipe)
-        //    .OnDelete(DeleteBehavior.NoAction);
-
-        //modelBuilder.Entity<Recipe>()
-        //    .HasMany(r => r.Images)
-        //    .WithOne(i => i.Recipe)
-        //    .OnDelete(DeleteBehavior.NoAction);
-
-        //modelBuilder.Entity<Instruction>()
-        //    .HasMany(i => i.Steps)
-        //    .WithOne(s => s.Instruction)
-        //    .OnDelete(DeleteBehavior.NoAction);
-
-        //modelBuilder.Entity<RecipeIngredient>()
-        //    .HasOne(ri => ri.Recipe)
-        //    .WithMany(r => r.Ingredients)
-        //    .OnDelete(DeleteBehavior.NoAction);
-
-
         modelBuilder.Entity<IngredientAsIngredient>()
         .HasOne(iai => iai.Ingredient)
         .WithMany()
@@ -64,7 +29,7 @@ public class AppDbContext : DbContext
         modelBuilder.Entity<RecipeAsIngredient>()
             .HasOne(rai => rai.UsedRecipe)
             .WithMany()
-            .HasForeignKey(rai => rai.UsedRecipeId)//////??
+            //.HasForeignKey(rai => rai.UsedRecipeId)//////??
             .OnDelete(DeleteBehavior.NoAction);
 
 
