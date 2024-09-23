@@ -20,15 +20,14 @@ public class RecipeRepository : IRecipeRepository
     public async Task<Domain.Models.Recipe?> GetRecipeById(int id)
     {
         var entity = await _context.Recipes.Where(t => t.Id == id)
-            //.Include(t => t.Ingredients)
-            ////    .ThenInclude(t => t.Unit)
-            .Include(t => t.Instruction) // funkar med bara denna, kanske för jag la till jsonignore?
-                .ThenInclude(t => t.Steps.OrderBy(t => t.StepNumber)) // men inte om man har denna också
-            ////.Include(t => t.Images)
+            .Include(t => t.Ingredients)
+                .ThenInclude(t => t.Unit)
+            .Include(t => t.Instruction)
+                .ThenInclude(t => t.Steps.OrderBy(t => t.StepNumber))
+                    .ThenInclude(t => t.StepRecipeIngredients)
+            .Include(t => t.Images)
             .FirstOrDefaultAsync();
-
-        //context.People.Include(person => (person as Student).School).ToList()
-        var test = entity == null ? null : _mapper.Map<Recipe>(entity);
+        var test = entity == null ? null : _mapper.Map<Recipe>(entity); // TODO se till att det mappas med mapperly, automapper, eller mapster
         //return test;
         return null;
     }

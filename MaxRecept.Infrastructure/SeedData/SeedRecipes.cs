@@ -67,10 +67,10 @@ public static class SeedRecipes
         var scrambledEggsStep4 = new Step { Id = -4, Text = "Pour the eggs into the pan and cook, stirring gently.", InstructionId = scrambledEggsInstructions.Id, StepNumber = 4 };
         var scrambledEggsStep5 = new Step { Id = -5, Text = "Season with salt and pepper to taste.", InstructionId = scrambledEggsInstructions.Id, StepNumber = 5 };
 
-        //var scrambledEggsStepIngredient1 = new List { Id = -1, RecipeIngredientId = scrambledEgg.Id, StepId = scrambledEggsStep1.Id };
-        //var scrambledEggsStepIngredient2 = new StepRecipeIngredient { Id = -2, RecipeIngredientId = scrambledButter.Id, StepId = scrambledEggsStep3.Id };
-        //var scrambledEggsStepIngredient3 = new StepRecipeIngredient { Id = -3, RecipeIngredientId = scrambledSalt.Id, StepId = scrambledEggsStep5.Id };
-        //var scrambledEggsStepIngredient4 = new StepRecipeIngredient { Id = -4, RecipeIngredientId = scrambledPepper.Id, StepId = scrambledEggsStep5.Id };
+        var scrambledEggsStepIngredient1 = new StepRecipeIngredient { Id = -1, RecipeIngredientId = scrambledEgg.Id, StepId = scrambledEggsStep1.Id };
+        var scrambledEggsStepIngredient2 = new StepRecipeIngredient { Id = -2, RecipeIngredientId = scrambledButter.Id, StepId = scrambledEggsStep3.Id };
+        var scrambledEggsStepIngredient3 = new StepRecipeIngredient { Id = -3, RecipeIngredientId = scrambledSalt.Id, StepId = scrambledEggsStep5.Id };
+        var scrambledEggsStepIngredient4 = new StepRecipeIngredient { Id = -4, RecipeIngredientId = scrambledPepper.Id, StepId = scrambledEggsStep5.Id };
 
         // Create Pasta Carbonara Recipe
         var pastaCarbonara = new Recipe
@@ -104,11 +104,11 @@ public static class SeedRecipes
         var carbonaraStep3 = new Step { Id = -8, Text = "Cook bacon in a pan until crispy.", InstructionId = carbonaraInstructions.Id, StepNumber = 3 };
         var carbonaraStep4 = new Step { Id = -9, Text = "Mix cooked pasta with the egg mixture, adding bacon and black pepper.", InstructionId = carbonaraInstructions.Id, StepNumber = 4 };
 
-        //var carbonaraStepIngredient1 = new StepRecipeIngredient { Id = -5, RecipeIngredientId = carbonaraPasta.Id, StepId = carbonaraStep1.Id };
-        //var carbonaraStepIngredient2 = new StepRecipeIngredient { Id = -6, RecipeIngredientId = carbonaraEgg.Id, StepId = carbonaraStep2.Id };
-        //var carbonaraStepIngredient3 = new StepRecipeIngredient { Id = -7, RecipeIngredientId = carbonaraCheese.Id, StepId = carbonaraStep2.Id };
-        //var carbonaraStepIngredient4 = new StepRecipeIngredient { Id = -8, RecipeIngredientId = carbonaraBacon.Id, StepId = carbonaraStep3.Id };
-        //var carbonaraStepIngredient5 = new StepRecipeIngredient { Id = -9, RecipeIngredientId = carbonaraPepper.Id, StepId = carbonaraStep4.Id };
+        var carbonaraStepIngredient1 = new StepRecipeIngredient { Id = -5, RecipeIngredientId = carbonaraPasta.Id, StepId = carbonaraStep1.Id };
+        var carbonaraStepIngredient2 = new StepRecipeIngredient { Id = -6, RecipeIngredientId = carbonaraEgg.Id, StepId = carbonaraStep2.Id };
+        var carbonaraStepIngredient3 = new StepRecipeIngredient { Id = -7, RecipeIngredientId = carbonaraCheese.Id, StepId = carbonaraStep2.Id };
+        var carbonaraStepIngredient4 = new StepRecipeIngredient { Id = -8, RecipeIngredientId = carbonaraBacon.Id, StepId = carbonaraStep3.Id };
+        var carbonaraStepIngredient5 = new StepRecipeIngredient { Id = -9, RecipeIngredientId = carbonaraPepper.Id, StepId = carbonaraStep4.Id };
 
 
         // Create Tomato Sauce Recipe
@@ -144,13 +144,13 @@ public static class SeedRecipes
         var tomatoSauceStep3 = new Step { Id = -12, Text = "Add tomatoes, salt, sugar, dried basil, and dried oregano.", InstructionId = tomatoSauceInstructions.Id, StepNumber = 3 };
         var tomatoSauceStep4 = new Step { Id = -13, Text = "Simmer for 30-45 minutes, stirring occasionally.", InstructionId = tomatoSauceInstructions.Id, StepNumber = 4 };
 
-        //var tomatoSauceStepIngredient1 = new StepRecipeIngredient { Id = -10, RecipeIngredientId = tomatoSauceOliveOil.Id, StepId = tomatoSauceStep1.Id };
-        //var tomatoSauceStepIngredient2 = new StepRecipeIngredient { Id = -11, RecipeIngredientId = tomatoSauceGarlic.Id, StepId = tomatoSauceStep2.Id };
-        //var tomatoSauceStepIngredient3 = new StepRecipeIngredient { Id = -12, RecipeIngredientId = tomatoSauceTomatoes.Id, StepId = tomatoSauceStep3.Id };
-        //var tomatoSauceStepIngredient4 = new StepRecipeIngredient { Id = -13, RecipeIngredientId = tomatoSauceSalt.Id, StepId = tomatoSauceStep3.Id };
-        //var tomatoSauceStepIngredient5 = new StepRecipeIngredient { Id = -14, RecipeIngredientId = tomatoSauceSugar.Id, StepId = tomatoSauceStep3.Id };
-        //var tomatoSauceStepIngredient6 = new StepRecipeIngredient { Id = -15, RecipeIngredientId = tomatoSauceDriedBasil.Id, StepId = tomatoSauceStep3.Id };
-        //var tomatoSauceStepIngredient7 = new StepRecipeIngredient { Id = -16, RecipeIngredientId = tomatoSauceDriedOregano.Id, StepId = tomatoSauceStep3.Id };
+        var tomatoSauceStepIngredient1 = new StepRecipeIngredient { Id = -10, RecipeIngredientId = tomatoSauceOliveOil.Id, StepId = tomatoSauceStep1.Id };
+        var tomatoSauceStepIngredient2 = new StepRecipeIngredient { Id = -11, RecipeIngredientId = tomatoSauceGarlic.Id, StepId = tomatoSauceStep2.Id };
+        var tomatoSauceStepIngredient3 = new StepRecipeIngredient { Id = -12, RecipeIngredientId = tomatoSauceTomatoes.Id, StepId = tomatoSauceStep3.Id };
+        var tomatoSauceStepIngredient4 = new StepRecipeIngredient { Id = -13, RecipeIngredientId = tomatoSauceSalt.Id, StepId = tomatoSauceStep3.Id };
+        var tomatoSauceStepIngredient5 = new StepRecipeIngredient { Id = -14, RecipeIngredientId = tomatoSauceSugar.Id, StepId = tomatoSauceStep3.Id };
+        var tomatoSauceStepIngredient6 = new StepRecipeIngredient { Id = -15, RecipeIngredientId = tomatoSauceDriedBasil.Id, StepId = tomatoSauceStep3.Id };
+        var tomatoSauceStepIngredient7 = new StepRecipeIngredient { Id = -16, RecipeIngredientId = tomatoSauceDriedOregano.Id, StepId = tomatoSauceStep3.Id };
 
         // Create Pizza dough recipe
         var pizzaDough = new Recipe
@@ -184,12 +184,12 @@ public static class SeedRecipes
         var pizzaDoughStep3 = new Step { Id = -16, Text = "Mix until the dough comes together. Knead the dough on a floured surface until smooth.", InstructionId = pizzaDoughInstructions.Id, StepNumber = 3 };
         var pizzaDoughStep4 = new Step { Id = -17, Text = "Place the dough in a lightly oiled bowl, cover with a damp cloth, and let it rise for about 1 hour or until doubled in size.", InstructionId = pizzaDoughInstructions.Id, StepNumber = 4 };
 
-        //var pizzaDoughStepIngredient1 = new StepRecipeIngredient { Id = -17, RecipeIngredientId = pizzaDoughWater.Id, StepId = pizzaDoughStep1.Id };
-        //var pizzaDoughStepIngredient2 = new StepRecipeIngredient { Id = -18, RecipeIngredientId = pizzaDoughYeast.Id, StepId = pizzaDoughStep1.Id };
-        //var pizzaDoughStepIngredient3 = new StepRecipeIngredient { Id = -19, RecipeIngredientId = pizzaDoughSugar.Id, StepId = pizzaDoughStep1.Id };
-        //var pizzaDoughStepIngredient4 = new StepRecipeIngredient { Id = -20, RecipeIngredientId = pizzaDoughFlour.Id, StepId = pizzaDoughStep2.Id };
-        //var pizzaDoughStepIngredient5 = new StepRecipeIngredient { Id = -21, RecipeIngredientId = pizzaDoughSalt.Id, StepId = pizzaDoughStep2.Id };
-        //var pizzaDoughStepIngredient6 = new StepRecipeIngredient { Id = -22, RecipeIngredientId = pizzaDoughOliveOil.Id, StepId = pizzaDoughStep2.Id };
+        var pizzaDoughStepIngredient1 = new StepRecipeIngredient { Id = -17, RecipeIngredientId = pizzaDoughWater.Id, StepId = pizzaDoughStep1.Id };
+        var pizzaDoughStepIngredient2 = new StepRecipeIngredient { Id = -18, RecipeIngredientId = pizzaDoughYeast.Id, StepId = pizzaDoughStep1.Id };
+        var pizzaDoughStepIngredient3 = new StepRecipeIngredient { Id = -19, RecipeIngredientId = pizzaDoughSugar.Id, StepId = pizzaDoughStep1.Id };
+        var pizzaDoughStepIngredient4 = new StepRecipeIngredient { Id = -20, RecipeIngredientId = pizzaDoughFlour.Id, StepId = pizzaDoughStep2.Id };
+        var pizzaDoughStepIngredient5 = new StepRecipeIngredient { Id = -21, RecipeIngredientId = pizzaDoughSalt.Id, StepId = pizzaDoughStep2.Id };
+        var pizzaDoughStepIngredient6 = new StepRecipeIngredient { Id = -22, RecipeIngredientId = pizzaDoughOliveOil.Id, StepId = pizzaDoughStep2.Id };
 
         // Create Pizza recipe
         var pizza = new Recipe
@@ -220,9 +220,9 @@ public static class SeedRecipes
         var pizzaStep4 = new Step { Id = -21, Text = "Sprinkle cheese over the sauce.", InstructionId = pizzaInstructions.Id, StepNumber = 4 };
         var pizzaStep5 = new Step { Id = -22, Text = "Bake in the preheated oven for 15-20 minutes or until crust is golden and cheese is melted.", InstructionId = pizzaInstructions.Id, StepNumber = 5 };
 
-        //var pizzaStepIngredient1 = new StepRecipeIngredient { Id = -23, RecipeIngredientId = pizzaPizzaDough.Id, StepId = pizzaStep2.Id };
-        //var pizzaStepIngredient2 = new StepRecipeIngredient { Id = -24, RecipeIngredientId = pizzaTomatoSauce.Id, StepId = pizzaStep3.Id };
-        //var pizzaStepIngredient3 = new StepRecipeIngredient { Id = -25, RecipeIngredientId = pizzaCheese.Id, StepId = pizzaStep4.Id };
+        var pizzaStepIngredient1 = new StepRecipeIngredient { Id = -23, RecipeIngredientId = pizzaPizzaDough.Id, StepId = pizzaStep2.Id };
+        var pizzaStepIngredient2 = new StepRecipeIngredient { Id = -24, RecipeIngredientId = pizzaTomatoSauce.Id, StepId = pizzaStep3.Id };
+        var pizzaStepIngredient3 = new StepRecipeIngredient { Id = -25, RecipeIngredientId = pizzaCheese.Id, StepId = pizzaStep4.Id };
 
         // Add to DbContext
         modelBuilder.Entity<Unit>().HasData(cup, tablespoon, teaspoon, slice, pinch, pcs);
@@ -254,57 +254,57 @@ public static class SeedRecipes
         );
         modelBuilder.Entity<Recipe>().HasData(scrambledEggs, pastaCarbonara, tomatoSauce, pizzaDough, pizza);
 
-        //modelBuilder.Entity<StepRecipeIngredient>().HasData(
-        //    scrambledEggsStepIngredient1, scrambledEggsStepIngredient2, scrambledEggsStepIngredient3, scrambledEggsStepIngredient4,
-        //    carbonaraStepIngredient1, carbonaraStepIngredient2, carbonaraStepIngredient3, carbonaraStepIngredient4, carbonaraStepIngredient5,
-        //    tomatoSauceStepIngredient1, tomatoSauceStepIngredient2, tomatoSauceStepIngredient3, tomatoSauceStepIngredient4, tomatoSauceStepIngredient5, tomatoSauceStepIngredient6, tomatoSauceStepIngredient7,
-        //    pizzaDoughStepIngredient1, pizzaDoughStepIngredient2, pizzaDoughStepIngredient3, pizzaDoughStepIngredient4, pizzaDoughStepIngredient5, pizzaDoughStepIngredient6,
-        //    pizzaStepIngredient1, pizzaStepIngredient2, pizzaStepIngredient3
-        //);
+        modelBuilder.Entity<StepRecipeIngredient>().HasData(
+            scrambledEggsStepIngredient1, scrambledEggsStepIngredient2, scrambledEggsStepIngredient3, scrambledEggsStepIngredient4,
+            carbonaraStepIngredient1, carbonaraStepIngredient2, carbonaraStepIngredient3, carbonaraStepIngredient4, carbonaraStepIngredient5,
+            tomatoSauceStepIngredient1, tomatoSauceStepIngredient2, tomatoSauceStepIngredient3, tomatoSauceStepIngredient4, tomatoSauceStepIngredient5, tomatoSauceStepIngredient6, tomatoSauceStepIngredient7,
+            pizzaDoughStepIngredient1, pizzaDoughStepIngredient2, pizzaDoughStepIngredient3, pizzaDoughStepIngredient4, pizzaDoughStepIngredient5, pizzaDoughStepIngredient6,
+            pizzaStepIngredient1, pizzaStepIngredient2, pizzaStepIngredient3
+        );
 
-        modelBuilder.Entity<Step>()
-                .HasMany(p => p.RecipeIngredients)
-                .WithMany(t => t.Steps)
-                .UsingEntity<Dictionary<string, object>>(
-                    "RecipeIngredientStep",
-                    r => r.HasOne<RecipeIngredient>().WithMany().HasForeignKey("RecipeIngredientId").OnDelete(DeleteBehavior.Cascade),
-                    l => l.HasOne<Step>().WithMany().HasForeignKey("StepId").OnDelete(DeleteBehavior.ClientCascade),
-                    je =>
-                    {
-                        je.HasKey("StepId", "RecipeIngredientId");
-                        je.HasData(
-                            new { StepId = scrambledEggsStep1.Id, RecipeIngredientId = scrambledEggsStep1.Id },
-                            new { StepId = scrambledEggsStep3.Id, RecipeIngredientId = scrambledButter.Id },
-                            new { StepId = scrambledEggsStep5.Id, RecipeIngredientId = scrambledSalt.Id },
-                            new { StepId = scrambledEggsStep5.Id, RecipeIngredientId = scrambledPepper.Id },
+        //modelBuilder.Entity<Step>()
+        //        .HasMany(p => p.RecipeIngredients)
+        //        .WithMany(t => t.Steps)
+        //        .UsingEntity<Dictionary<string, object>>(
+        //            "RecipeIngredientStep",
+        //            r => r.HasOne<RecipeIngredient>().WithMany().HasForeignKey("RecipeIngredientId").OnDelete(DeleteBehavior.Cascade),
+        //            l => l.HasOne<Step>().WithMany().HasForeignKey("StepId").OnDelete(DeleteBehavior.ClientCascade),
+        //            je =>
+        //            {
+        //                je.HasKey("StepId", "RecipeIngredientId");
+        //                je.HasData(
+        //                    new { StepId = scrambledEggsStep1.Id, RecipeIngredientId = scrambledEggsStep1.Id },
+        //                    new { StepId = scrambledEggsStep3.Id, RecipeIngredientId = scrambledButter.Id },
+        //                    new { StepId = scrambledEggsStep5.Id, RecipeIngredientId = scrambledSalt.Id },
+        //                    new { StepId = scrambledEggsStep5.Id, RecipeIngredientId = scrambledPepper.Id },
 
-                            new { StepId = carbonaraStep1.Id, RecipeIngredientId = carbonaraPasta.Id },
-                            new { StepId = carbonaraStep2.Id, RecipeIngredientId = carbonaraEgg.Id },
-                            new { StepId = carbonaraStep2.Id, RecipeIngredientId = carbonaraCheese.Id },
-                            new { StepId = carbonaraStep3.Id, RecipeIngredientId = carbonaraBacon.Id },
-                            new { StepId = carbonaraStep4.Id, RecipeIngredientId = carbonaraPepper.Id },
+        //                    new { StepId = carbonaraStep1.Id, RecipeIngredientId = carbonaraPasta.Id },
+        //                    new { StepId = carbonaraStep2.Id, RecipeIngredientId = carbonaraEgg.Id },
+        //                    new { StepId = carbonaraStep2.Id, RecipeIngredientId = carbonaraCheese.Id },
+        //                    new { StepId = carbonaraStep3.Id, RecipeIngredientId = carbonaraBacon.Id },
+        //                    new { StepId = carbonaraStep4.Id, RecipeIngredientId = carbonaraPepper.Id },
 
-                            new { StepId = tomatoSauceStep1.Id, RecipeIngredientId = tomatoSauceOliveOil.Id },
-                            new { StepId = tomatoSauceStep2.Id, RecipeIngredientId = tomatoSauceGarlic.Id },
-                            new { StepId = tomatoSauceStep3.Id, RecipeIngredientId = tomatoSauceTomatoes.Id },
-                            new { StepId = tomatoSauceStep3.Id, RecipeIngredientId = tomatoSauceSalt.Id },
-                            new { StepId = tomatoSauceStep3.Id, RecipeIngredientId = tomatoSauceSugar.Id },
-                            new { StepId = tomatoSauceStep3.Id, RecipeIngredientId = tomatoSauceDriedBasil.Id },
-                            new { StepId = tomatoSauceStep3.Id, RecipeIngredientId = tomatoSauceDriedOregano.Id },
+        //                    new { StepId = tomatoSauceStep1.Id, RecipeIngredientId = tomatoSauceOliveOil.Id },
+        //                    new { StepId = tomatoSauceStep2.Id, RecipeIngredientId = tomatoSauceGarlic.Id },
+        //                    new { StepId = tomatoSauceStep3.Id, RecipeIngredientId = tomatoSauceTomatoes.Id },
+        //                    new { StepId = tomatoSauceStep3.Id, RecipeIngredientId = tomatoSauceSalt.Id },
+        //                    new { StepId = tomatoSauceStep3.Id, RecipeIngredientId = tomatoSauceSugar.Id },
+        //                    new { StepId = tomatoSauceStep3.Id, RecipeIngredientId = tomatoSauceDriedBasil.Id },
+        //                    new { StepId = tomatoSauceStep3.Id, RecipeIngredientId = tomatoSauceDriedOregano.Id },
 
-                            new { StepId = pizzaDoughStep1.Id, RecipeIngredientId = pizzaDoughWater.Id },
-                            new { StepId = pizzaDoughStep1.Id, RecipeIngredientId = pizzaDoughYeast.Id },
-                            new { StepId = pizzaDoughStep1.Id, RecipeIngredientId = pizzaDoughSugar.Id },
-                            new { StepId = pizzaDoughStep2.Id, RecipeIngredientId = pizzaDoughFlour.Id },
-                            new { StepId = pizzaDoughStep2.Id, RecipeIngredientId = pizzaDoughSalt.Id },
-                            new { StepId = pizzaDoughStep2.Id, RecipeIngredientId = pizzaDoughOliveOil.Id },
+        //                    new { StepId = pizzaDoughStep1.Id, RecipeIngredientId = pizzaDoughWater.Id },
+        //                    new { StepId = pizzaDoughStep1.Id, RecipeIngredientId = pizzaDoughYeast.Id },
+        //                    new { StepId = pizzaDoughStep1.Id, RecipeIngredientId = pizzaDoughSugar.Id },
+        //                    new { StepId = pizzaDoughStep2.Id, RecipeIngredientId = pizzaDoughFlour.Id },
+        //                    new { StepId = pizzaDoughStep2.Id, RecipeIngredientId = pizzaDoughSalt.Id },
+        //                    new { StepId = pizzaDoughStep2.Id, RecipeIngredientId = pizzaDoughOliveOil.Id },
 
-                            new { StepId = pizzaStep2.Id, RecipeIngredientId = pizzaPizzaDough.Id },
-                            new { StepId = pizzaStep3.Id, RecipeIngredientId = pizzaTomatoSauce.Id },
-                            new { StepId = pizzaStep4.Id, RecipeIngredientId = pizzaCheese.Id }
-                        );
-                    })
-                .Navigation(t => t.RecipeIngredients).AutoInclude();
+        //                    new { StepId = pizzaStep2.Id, RecipeIngredientId = pizzaPizzaDough.Id },
+        //                    new { StepId = pizzaStep3.Id, RecipeIngredientId = pizzaTomatoSauce.Id },
+        //                    new { StepId = pizzaStep4.Id, RecipeIngredientId = pizzaCheese.Id }
+        //                );
+        //            })
+        //        .Navigation(t => t.RecipeIngredients).AutoInclude();
     }
 
     private static byte[] GetImageContent(string fileName)

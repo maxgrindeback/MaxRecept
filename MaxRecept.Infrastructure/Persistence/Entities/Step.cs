@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 
 namespace MaxRecept.Infrastructure.Persistence.Entities;
 
@@ -11,6 +12,5 @@ public class Step
     public string Text { get; set; } = string.Empty;
     public int InstructionId { get; set; }
     public Instruction Instruction { get; set; } = null!;
-    public IEnumerable<RecipeIngredient> RecipeIngredients { get; } = [];
-    //public IEnumerable<int> RecipeIngredientIds { get; set; } = [];
+    public IEnumerable<StepRecipeIngredient> StepRecipeIngredients { get; set; } = new List<StepRecipeIngredient>();
 }

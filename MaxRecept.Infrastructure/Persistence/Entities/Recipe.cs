@@ -11,9 +11,9 @@ public class Recipe
 
     [MaxLength(500)]
     public string Description { get; set; } = string.Empty;
-    public IEnumerable<RecipeIngredient> Ingredients { get; set; } = [];
+    public IEnumerable<RecipeIngredient> Ingredients { get; set; } = new List<RecipeIngredient>();
     public Instruction? Instruction { get; set; }
-    public IEnumerable<Image> Images { get; set; } = [];
+    public IEnumerable<Image> Images { get; set; } = new List<Image>();
     public DateTime CreatedDate { get; set; } = DateTime.Now;
     public DateTime ModifiedDate { get; set; } = DateTime.Now;
 }
