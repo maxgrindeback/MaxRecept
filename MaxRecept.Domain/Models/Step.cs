@@ -3,9 +3,7 @@
 public class Step
 {
     public int Id { get; set; }
-    public int InstructionId { get; set; }
     public int StepNumber { get; set; }
-    public string? Text { get; set; }
-    public Instruction? Instruction { get; set; }
-    public IEnumerable<StepRecipeIngredient>? StepRecipeIngredients { get; set; }
+    public string Text { get; set; } = string.Empty; 
+    public IEnumerable<int> StepRecipeIngredientIds { get; set; } = new List<int>();
 }

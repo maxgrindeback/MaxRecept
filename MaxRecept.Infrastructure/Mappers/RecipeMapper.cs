@@ -1,19 +1,21 @@
-﻿using Riok.Mapperly.Abstractions;
+﻿using Mapster;
 
 namespace MaxRecept.Application.Mappers;
-[Mapper]
-public partial class RecipeMapper
+
+
+public class RecipeMapper
 {
-    //public partial Domain.Models.Image ImageEntityToRecipe(Infrastructure.Persistence.Entities.Image recipe);
-    //public partial Domain.Models.Ingredient IngredientEntityToRecipe(Infrastructure.Persistence.Entities.Ingredient recipe);
-    //public partial Domain.Models.IngredientAsIngredient IngredientAsIngredientEntityToRecipe(Infrastructure.Persistence.Entities.IngredientAsIngredient recipe);
-    //public partial Domain.Models.Instruction InstructionEntityToRecipe(Infrastructure.Persistence.Entities.Instruction recipe);
-    ////public partial Domain.Models.Recipe RecipeEntityToRecipe(Infrastructure.Persistence.Entities.Recipe recipe);
-    //public partial Domain.Models.RecipeAsIngredient RecipeAsIngredientEntityToRecipe(Infrastructure.Persistence.Entities.RecipeAsIngredient recipe);
-    ////public partial Domain.Models.RecipeIngredient RecipeIngredientEntityToRecipe(Infrastructure.Persistence.Entities.RecipeIngredient recipe);
-    //public partial Domain.Models.Step StepEntityToRecipe(Infrastructure.Persistence.Entities.Step recipe);
-    //[MapperIgnoreTarget(nameof(Domain.Models.StepRecipeIngredient.Step))]
-    //[MapperIgnoreTarget(nameof(Domain.Models.StepRecipeIngredient.RecipeIngredient))]
-    //public partial Domain.Models.StepRecipeIngredient StepRecipeIngredientEntityToRecipe(Infrastructure.Persistence.Entities.StepRecipeIngredient recipe);
-    //public partial Domain.Models.Unit UnitEntityToRecipe(Infrastructure.Persistence.Entities.Unit recipe);
+    public static void ConfigureMappings()
+    {
+        // Convert join table ids to list
+        TypeAdapterConfig<Infrastructure.Persistence.Entities.Step, Domain.Models.Step>
+            .NewConfig()
+            .Map(dest => dest.StepRecipeIngredientIds,
+                 src => src.StepRecipeIngredients.Select(sri => sri.RecipeIngredientId));
+
+        // Map inherited ingredients
+        TypeAdapterConfig<Infrastructure.Persistence.Entities.RecipeIngredient, Domain.Models.RecipeIngredient>.NewConfig()
+                .Include<Infrastructure.Persistence.Entities.RecipeAsIngredient, Domain.Models.RecipeAsIngredient>()
+                .Include<Infrastructure.Persistence.Entities.IngredientAsIngredient, Domain.Models.IngredientAsIngredient>();
+    }
 }

@@ -3,6 +3,7 @@ using MaxRecept.Application;
 using MaxRecept.Infrastructure;
 using Serilog;
 using Mapster;
+using MaxRecept.Application.Mappers;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,14 +13,15 @@ builder.Services.AddRazorComponents()
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddMapster();
-
 builder.Host.UseSerilog((context, configuration) =>
     configuration.ReadFrom.Configuration(context.Configuration));
 
 var app = builder.Build();
 
+RecipeMapper.ConfigureMappings();
+
 // Handle circular references
-TypeAdapterConfig.GlobalSettings.Default.PreserveReference(true);
+TypeAdapterConfig.GlobalSettings.Default.PreserveReference(true); // behövs detta?
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

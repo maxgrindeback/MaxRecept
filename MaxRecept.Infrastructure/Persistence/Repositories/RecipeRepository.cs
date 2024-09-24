@@ -1,7 +1,5 @@
 ﻿using Mapster;
-using MapsterMapper;
 using MaxRecept.Domain.Repositories;
-using MaxRecept.Infrastructure.Persistence.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace MaxRecept.Infrastructure.Persistence.Repositories;
@@ -9,12 +7,10 @@ namespace MaxRecept.Infrastructure.Persistence.Repositories;
 public class RecipeRepository : IRecipeRepository
 {
     private readonly AppDbContext _context;
-    private readonly IMapper _mapper;
 
-    public RecipeRepository(AppDbContext context, IMapper mapper)
+    public RecipeRepository(AppDbContext context)
     {
         _context = context;
-        _mapper = mapper;
     }
 
     public async Task<Domain.Models.Recipe?> GetRecipeById(int id)
@@ -27,8 +23,7 @@ public class RecipeRepository : IRecipeRepository
                     .ThenInclude(t => t.StepRecipeIngredients)
             .Include(t => t.Images)
             .FirstOrDefaultAsync();
-        var test = entity == null ? null : _mapper.Map<Recipe>(entity); // TODO se till att det mappas med mapperly, automapper, eller mapster
-        //return test;
-        return null;
+        var test = entity == null ? null : entity.Adapt<Domain.Models.Recipe>();
+        return test;
     }
 }

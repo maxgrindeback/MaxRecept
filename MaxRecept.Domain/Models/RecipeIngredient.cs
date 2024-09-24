@@ -3,14 +3,7 @@
 public abstract class RecipeIngredient
 {
     public int Id { get; set; }
-
-    public int RecipeId { get; set; }
-
+    public double Quantity { get; set; }
     public int UnitId { get; set; }
-
-    public float? Quantity { get; set; }
-
     public Unit? Unit { get; set; }
-
-    public IEnumerable<StepRecipeIngredient>? StepRecipeIngredients { get; set; }
 }
