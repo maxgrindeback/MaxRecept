@@ -32,7 +32,6 @@ public class AppDbContext : DbContext
             //.HasForeignKey(rai => rai.UsedRecipeId)//////??
             .OnDelete(DeleteBehavior.NoAction);
 
-
         //Lägg tillbaks om seeddata inte används:
 
         //modelBuilder.Entity<Step>()

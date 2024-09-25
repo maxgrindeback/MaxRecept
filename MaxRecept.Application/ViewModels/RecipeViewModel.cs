@@ -6,23 +6,20 @@ public class RecipeViewModel
 {
     public int Id { get; set; }
 
-    [Required(ErrorMessage = "Name is required.")]
+    [Required(ErrorMessage = "Name är ett krav")]
     [StringLength(100)]
-    public string? Name { get; set; }
+    public string Name { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Description is required.")]
-    [StringLength(1000)]
-    public string? Description { get; set; }
+    [Required(ErrorMessage = "Beskrivning är ett krav")]
+    [StringLength(500)]
+    public string Description { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Ingredients are required.")]
-    [MaxLength(100)]
-    public IEnumerable<RecipeIngredientViewModel>? Ingredients { get; set; }
+    [Required(ErrorMessage = "Ingredienser är ett krav")]
+    public IEnumerable<RecipeIngredientViewModel> Ingredients { get; set; } = new List<RecipeIngredientViewModel>();
 
-    [Required(ErrorMessage = "Instructions are required.")]
+    [Required(ErrorMessage = "Instruktioner är ett krav")]
     public InstructionViewModel? Instruction { get; set; }
-
-    public IEnumerable<ImageViewModel>? Images { get; set; }
-
+    public IEnumerable<ImageViewModel> Images { get; set; } = new List<ImageViewModel>();
     public DateTime CreatedDate { get; set; }
     public DateTime ModifiedDate { get; set; }
 }

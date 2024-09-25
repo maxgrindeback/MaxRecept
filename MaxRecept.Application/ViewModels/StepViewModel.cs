@@ -1,12 +1,9 @@
 ﻿namespace MaxRecept.Application.ViewModels;
 
-public class StepRecipeIngredientViewModel
+public class StepViewModel
 {
     public int Id { get; set; }
-
-    public int StepId { get; set; }
-    public StepViewModel? Step { get; set; }
-
-    public int RecipeIngredientId { get; set; }
-    public RecipeIngredientViewModel? RecipeIngredient { get; set; }
+    public int StepNumber { get; set; }
+    public string Text { get; set; } = string.Empty;
+    public IEnumerable<int> StepRecipeIngredientIds { get; set; } = new List<int>();
 }

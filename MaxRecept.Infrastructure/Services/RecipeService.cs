@@ -21,6 +21,7 @@ public class RecipeService : IRecipeService
     public async Task<RecipeViewModel> GetRecipeByIdAsync(int id)
     {
         var model = await _mediator.Send(new GetRecipeById(id));
-        return model.Adapt<RecipeViewModel>();
+        var test = model.Adapt<RecipeViewModel>();
+        return test;
     }
 }

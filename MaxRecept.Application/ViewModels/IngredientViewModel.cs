@@ -6,7 +6,7 @@ public class IngredientViewModel
 {
     public int Id { get; set; }
 
-    [Required(ErrorMessage = "Ingredient name is required.")]
-    [StringLength(50, ErrorMessage = "Ingredient name cannot exceed 50 characters.")]
-    public string? Name { get; set; }
+    [Required(ErrorMessage = "Ingrediensnamn är ett krav")]
+    [StringLength(100, ErrorMessage = "Ingrediensnamn får inte vara längre än 100 tecken")]
+    public string Name { get; set; } = string.Empty;
 }

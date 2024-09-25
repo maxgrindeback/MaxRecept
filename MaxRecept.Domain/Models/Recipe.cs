@@ -1,6 +1,4 @@
-﻿using static System.Net.Mime.MediaTypeNames;
-
-namespace MaxRecept.Domain.Models;
+﻿namespace MaxRecept.Domain.Models;
 
 public class Recipe
 {

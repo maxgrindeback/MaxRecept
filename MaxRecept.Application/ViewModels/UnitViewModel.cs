@@ -7,12 +7,12 @@ public class UnitViewModel
 {
     public int Id { get; set; }
 
-    [Required(ErrorMessage = "Unit name is required.")]
-    [StringLength(20)]
-    public string? Name { get; set; }
+    [Required(ErrorMessage = "Enhetsnamn är ett krav")]
+    [StringLength(100, MinimumLength = 2)]
+    public string Name { get; set; } = string.Empty;
 
     public double ConversionFactor { get; set; }
 
-    [Required]
+    [Required(ErrorMessage = "Enhetstyp är ett krav")]
     public UnitType Type { get; set; }
 }

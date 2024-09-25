@@ -18,6 +18,10 @@ public class RecipeRepository : IRecipeRepository
         var entity = await _context.Recipes.Where(t => t.Id == id)
             .Include(t => t.Ingredients)
                 .ThenInclude(t => t.Unit)
+            .Include(t => t.Ingredients)
+                .ThenInclude((Entities.IngredientAsIngredient t) => ((Entities.IngredientAsIngredient)t).Ingredient) // få det att funka sen  kolla att det mappas ner till viewmodel
+            .Include(t => t.Ingredients)
+                .ThenInclude(t => (t as Entities.RecipeAsIngredient).UsedRecipe)
             .Include(t => t.Instruction)
                 .ThenInclude(t => t.Steps.OrderBy(t => t.StepNumber))
                     .ThenInclude(t => t.StepRecipeIngredients)
