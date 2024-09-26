@@ -38,7 +38,7 @@ public class RecipeRepository : IRecipeRepository
             _context.Entry(entity)
                 .Collection(t => t.RecipeIngredients)
                 .Query()
-                .OfType<Entities.RecipeAsIngredient>()
+                .OfType<Entities.RecipeAsIngredient>() // TODO usedrecipe är null när man hämtar från db
                 .Include(t => t.Recipe)
                 .Load();
         }
