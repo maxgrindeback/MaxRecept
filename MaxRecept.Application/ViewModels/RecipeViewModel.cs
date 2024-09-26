@@ -15,7 +15,7 @@ public class RecipeViewModel
     public string Description { get; set; } = string.Empty;
 
     [Required(ErrorMessage = "Ingredienser är ett krav")]
-    public IEnumerable<RecipeIngredientViewModel> Ingredients { get; set; } = new List<RecipeIngredientViewModel>();
+    public IEnumerable<RecipeIngredientViewModel> RecipeIngredients { get; set; } = new List<RecipeIngredientViewModel>();
 
     [Required(ErrorMessage = "Instruktioner är ett krav")]
     public InstructionViewModel? Instruction { get; set; }

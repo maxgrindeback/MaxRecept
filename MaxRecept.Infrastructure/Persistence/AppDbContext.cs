@@ -43,6 +43,11 @@ public class AppDbContext : DbContext
         //    x => x.HasOne<Step>().WithMany().OnDelete(DeleteBehavior.ClientCascade)
         //);
 
+        modelBuilder.Entity<RecipeIngredient>()
+            .HasDiscriminator<string>("RecipeIngredientType")
+            .HasValue<IngredientAsIngredient>("IngredientAsIngredient")
+            .HasValue<RecipeAsIngredient>("RecipeAsIngredient");
+
         // Seed database with recipe data
         SeedRecipes.Seed(modelBuilder);
     }

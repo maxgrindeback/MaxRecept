@@ -16,18 +16,34 @@ public class RecipeRepository : IRecipeRepository
     public async Task<Domain.Models.Recipe?> GetRecipeById(int id)
     {
         var entity = await _context.Recipes.Where(t => t.Id == id)
-            .Include(t => t.Ingredients)
+            .Include(t => t.RecipeIngredients)
                 .ThenInclude(t => t.Unit)
-            .Include(t => t.Ingredients)
-                .ThenInclude((Entities.IngredientAsIngredient t) => ((Entities.IngredientAsIngredient)t).Ingredient) // få det att funka sen  kolla att det mappas ner till viewmodel
-            .Include(t => t.Ingredients)
-                .ThenInclude(t => (t as Entities.RecipeAsIngredient).UsedRecipe)
             .Include(t => t.Instruction)
                 .ThenInclude(t => t.Steps.OrderBy(t => t.StepNumber))
                     .ThenInclude(t => t.StepRecipeIngredients)
             .Include(t => t.Images)
+            .AsSplitQuery()
             .FirstOrDefaultAsync();
-        var test = entity == null ? null : entity.Adapt<Domain.Models.Recipe>();
+
+        // Loading derived entities
+        if (entity != null)
+        {
+            _context.Entry(entity)
+                .Collection(t => t.RecipeIngredients)
+                .Query()
+                .OfType<Entities.IngredientAsIngredient>()
+                .Include(t => t.Ingredient)
+                .Load();
+
+            _context.Entry(entity)
+                .Collection(t => t.RecipeIngredients)
+                .Query()
+                .OfType<Entities.RecipeAsIngredient>()
+                .Include(t => t.Recipe)
+                .Load();
+        }
+
+        var test = entity == null ? null : entity.Adapt<Domain.Models.Recipe>(); ///
         return test;
     }
 }
