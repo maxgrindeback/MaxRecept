@@ -19,4 +19,16 @@ public partial class Recipe : ComponentBase
 	{
 		Model = await RecipeService.GetRecipeByIdAsync(Id);
 	}
+	int SelectedValue = 0;
+	int? HoverValue = null;
+
+	private string LabelText => (HoverValue ?? SelectedValue) switch
+	{
+		1 => "Very bad",
+		2 => "Bad",
+		3 => "Sufficient",
+		4 => "Good",
+		5 => "Awesome!",
+		_ => "Rate our product!"
+	};
 }

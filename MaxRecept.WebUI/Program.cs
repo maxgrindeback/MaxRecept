@@ -4,6 +4,7 @@ using MaxRecept.Infrastructure;
 using Serilog;
 using Mapster;
 using MaxRecept.Application.Mappers;
+using Microsoft.FluentUI.AspNetCore.Components;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,6 +16,8 @@ builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddMapster();
 builder.Host.UseSerilog((context, configuration) =>
     configuration.ReadFrom.Configuration(context.Configuration));
+builder.Services.AddHttpClient();
+builder.Services.AddFluentUIComponents();
 
 var app = builder.Build();
 
