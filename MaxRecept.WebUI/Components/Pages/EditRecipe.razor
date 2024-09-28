@@ -1,0 +1,145 @@
+﻿@page "/EditRecipe/{id:int}"
+@using MaxRecept.Application.ViewModels
+@using MaxRecept.Application.DTOs
+@rendermode InteractiveServer
+@inject AccentBaseColor AccentBaseColor
+@attribute [StreamRendering]
+
+<PageTitle>Recipe</PageTitle>
+
+
+@if (Model == null)
+{
+	<FluentProgressRing>Laddar recept</FluentProgressRing>
+}
+else
+{
+	<FluentTextField @bind-Value=Model.Name Label="Rubrik" Autofocus="@(Id < 0)"></FluentTextField>
+	<FluentTextArea @bind-Value=Model.Description Label="Beskrivning" Resize="TextAreaResize.Both" />
+
+	@* <FluentAutoComplete @bind-SelectedOptions="@SelectedItems" Suggestions="ingredientsSuggestions" Placeholder="Sök efter ingrediens" /> *@
+@* 	<FluentAutocomplete TOption="AutocompleteOption"
+						AutoComplete="off"
+						Autofocus="true"
+						Label="Select a country"
+						Width="250px"
+						Placeholder="Select countries"
+						OnOptionsSearch="@OnSearchAsync"
+						SelectedOptionsChanged="@OnSelectAsync"
+						MaximumSelectedOptions="1"
+						OptionText="@(item => item.Label.ToString())"
+						@bind-SelectedOptions="@SelectedItems" /> *@
+
+@* 	<div class="autocomplete w-25">
+		<input @bind=selectedCustomerName @oninput=HandleInput class="form-control filter" />
+		@if (customers is not null)
+		{
+			<ul class="options">
+				@if (customers.Any())
+				{
+					@foreach (var customer in customers)
+					{
+						<li class="option" @onclick=@(_ => SelectCustomer(customer.Id))>
+							<span class="option-text">@customer.Label</span>
+						</li>
+					}
+				}
+				else
+				{
+					<li class="disabled option">No results</li>
+				}
+			</ul>
+		}
+	</div> *@
+@* 	<FluentCombobox Items="availableIngredients"
+                    @bind-Value="@selectedIngredientId"
+                    Label="Välj ingrediens"
+                    Placeholder="Sök efter ingrediens"
+                    @* SelectedOptionChanged="OnSelectAsync"  /> *@
+
+	<FluentCombobox Items=@stringOptions
+					Id="testar"
+					OptionText="@(i => i.Text)"
+					OptionValue="@(i => i.Value)"
+					OptionSelected="@(i => i.Selected)"
+					@oninput="OnSearchAsync"
+					@bind-SelectedOption="@selectedStringOption"
+					@bind="@teststring"
+					@bind-value:event="oninput"
+					/>
+
+    <!-- Button to add the selected ingredient -->
+    <FluentButton OnClick="AddIngredient">Lägg till ingrediens</FluentButton>
+
+    <!-- Display the added ingredients -->
+@*     <ul>
+        @foreach (var ingredient in Model.RecipeIngredients)
+        {
+            <li>@ingredient.Quantity @ingredient.Unit?.Name @ingredient.Ingredient?.Name</li>
+        }
+    </ul> *@
+
+	<FluentLabel Typo="Typography.PaneHeader">Ingredienser</FluentLabel>
+	<FluentLabel Typo="Typography.PaneHeader">@test</FluentLabel>
+	<ul>
+		@foreach (var ingredient in Model?.RecipeIngredients!)
+		{
+			string ingredientInfo;
+			if (ingredient is RecipeAsIngredientViewModel recipeIngredient)
+			{
+				ingredientInfo = $"{recipeIngredient.Quantity} {recipeIngredient.Unit?.Name} {recipeIngredient.UsedRecipe?.Name} (recept)";
+			}
+			else if (ingredient is IngredientAsIngredientViewModel standardIngredient)
+			{
+				ingredientInfo = $"{standardIngredient.Quantity} {standardIngredient.Unit?.Name} {standardIngredient.Ingredient?.Name}";
+			}
+			else
+			{
+				ingredientInfo = "Error";
+			}
+
+			<li><FluentLabel>@ingredientInfo</FluentLabel></li>
+		}
+	</ul>
+
+	<FluentLabel Typo="Typography.PaneHeader">Instruktioner</FluentLabel>
+
+	@if (Model.Instruction != null && Model.Instruction.Steps != null) // TODO ska alltid finnas?
+	{
+		foreach (var step in Model.Instruction.Steps.OrderBy(s => s.StepNumber))
+		{
+			<FluentCard Style="width: 100%; padding: 16px; margin: 10px;">
+				<FluentLabel Typo="Typography.H2">@step.StepNumber</FluentLabel>
+				<FluentLabel>@step.Text</FluentLabel>
+
+				@if (step.StepRecipeIngredientIds.Any())
+				{
+					var matchingIngredients = Model.RecipeIngredients
+					.Where(ingredient => step.StepRecipeIngredientIds.Contains(ingredient.Id))
+					.ToList();
+
+					@foreach (var ingredient in matchingIngredients)
+					{
+						string ingredientInfo;
+						if (ingredient is RecipeAsIngredientViewModel recipeIngredient)
+						{
+							ingredientInfo = $"{recipeIngredient.Quantity} {recipeIngredient.Unit?.Name} {recipeIngredient.UsedRecipe?.Name} (recept)";
+						}
+						else if (ingredient is IngredientAsIngredientViewModel standardIngredient)
+						{
+							ingredientInfo = $"{standardIngredient.Quantity} {standardIngredient.Unit?.Name} {standardIngredient.Ingredient?.Name}";
+						}
+						else
+						{
+							ingredientInfo = "Okänd ingrediens";
+						}
+
+						<li>
+							<FluentLabel>@ingredientInfo</FluentLabel>
+						</li>
+					}
+				}
+			</FluentCard>
+		}
+	}
+}

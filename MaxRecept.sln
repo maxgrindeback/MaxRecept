@@ -11,7 +11,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MaxRecept.Application", "Ma
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MaxRecept.Infrastructure", "MaxRecept.Infrastructure\MaxRecept.Infrastructure.csproj", "{E9989584-D70B-4FBC-8A2E-25EAE724FCE9}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MaxRecept.WebUI", "MaxRecept.WebUI\MaxRecept.WebUI.csproj", "{DE2EE23F-3F35-4339-8200-10877A7D9115}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MaxRecept.WebUI", "MaxRecept.WebUI\MaxRecept.WebUI.csproj", "{DE2EE23F-3F35-4339-8200-10877A7D9115}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

@@ -1,37 +1,38 @@
-﻿@* @page "/counter" *@
-@page "/recipe/{id:int}"
+﻿@page "/Recipe/{id:int}"
 @using MaxRecept.Application.ViewModels
-@rendermode InteractiveServer
+@rendermode InteractiveServer //Bara ha om man ska hantera UI events eller har data binding?
+@inject AccentBaseColor AccentBaseColor //För att ha darkmode?
+@attribute [StreamRendering]
 
 <PageTitle>Recipe</PageTitle>
 
 
 @if (Model == null)
 {
-	@* Behövs detta? *@
-    <p>Loading recipe...</p>
+	<FluentProgressRing>Laddar recept</FluentProgressRing> //TODO ta bort för det laddar för snabbt
+	//Kanske visa det som går innan allt har laddat
 }
 else
 {
+	<FluentAnchor Href=@($"EditRecipe/{Id}") title="Redigera recept">Redigera</FluentAnchor>
 	<FluentLabel Typo="Typography.PageTitle">@Model?.Name</FluentLabel>
-	<h1>@Model?.Name</h1>
-	<p>@Model?.Description</p>
+	<FluentLabel Typo="Typography.Body">@Model?.Description</FluentLabel>
+
 	<FluentStack VerticalAlignment="VerticalAlignment.Center">
 		<FluentRating Max="5"
 					  @bind-Value="@SelectedValue"
 					  OnHoverValueChanged="@(i => HoverValue = i)" />
 		<FluentLabel>@LabelText</FluentLabel>
 	</FluentStack>
-	<FluentLabel Typo="Typography.PaneHeader">Ingredienser</FluentLabel>
 
-    <h3>Ingredienser:</h3>
+	<FluentLabel Typo="Typography.PaneHeader">Ingredienser</FluentLabel>
     <ul>
-		@foreach (var ingredient in Model.RecipeIngredients)
+		@foreach (var ingredient in Model?.RecipeIngredients!)
         {
 			string ingredientInfo;
 			if (ingredient is RecipeAsIngredientViewModel recipeIngredient)
 			{
-				ingredientInfo = $"{recipeIngredient.Quantity} {recipeIngredient.Unit?.Name} {recipeIngredient.UsedRecipe?.Name} (recipe)";
+				ingredientInfo = $"{recipeIngredient.Quantity} {recipeIngredient.Unit?.Name} {recipeIngredient.UsedRecipe?.Name} (recept)";
 			}
 			else if (ingredient is IngredientAsIngredientViewModel standardIngredient)
 			{
@@ -39,51 +40,51 @@ else
 			}
 			else
 			{
-				ingredientInfo = "Unknown Ingredient";
+				ingredientInfo = "Error";
 			}
 
-			<li>@ingredientInfo</li>
+			<li><FluentLabel>@ingredientInfo</FluentLabel></li>
         }
     </ul>
 
-	<h3>Instruktioner</h3>
-	@if (Model.Instruction != null && Model.Instruction.Steps != null)
+	<FluentLabel Typo="Typography.PaneHeader">Instruktioner</FluentLabel>
+
+	@if (Model.Instruction != null && Model.Instruction.Steps != null) // TODO ska alltid finnas?
 	{
 		foreach (var step in Model.Instruction.Steps.OrderBy(s => s.StepNumber))
 		{
 			<FluentCard Style="width: 100%; padding: 16px; margin: 10px;">
-				@* <div class="border border-secondary-subtle mt-3 p-3"> *@
-					<h5>Step @step.StepNumber</h5>
-					<p>@step.Text</p>
-					@if (step.StepRecipeIngredientIds.Any())
+				<FluentLabel Typo="Typography.H2">@step.StepNumber</FluentLabel>
+				<FluentLabel>@step.Text</FluentLabel>
+
+				@if (step.StepRecipeIngredientIds.Any())
+				{
+					var matchingIngredients = Model.RecipeIngredients
+					.Where(ingredient => step.StepRecipeIngredientIds.Contains(ingredient.Id))
+					.ToList();
+
+					@foreach (var ingredient in matchingIngredients)
 					{
-						var matchingIngredients = Model.RecipeIngredients
-						.Where(ingredient => step.StepRecipeIngredientIds.Contains(ingredient.Id))
-						.ToList();
-
-						@foreach (var ingredient in matchingIngredients)
+						string ingredientInfo;
+						if (ingredient is RecipeAsIngredientViewModel recipeIngredient)
 						{
-							string ingredientInfo;
-							if (ingredient is RecipeAsIngredientViewModel recipeIngredient)
-							{
-								ingredientInfo = $"{recipeIngredient.Quantity} {recipeIngredient.Unit?.Name} {recipeIngredient.UsedRecipe?.Name} (recipe)";
-							}
-							else if (ingredient is IngredientAsIngredientViewModel standardIngredient)
-							{
-								ingredientInfo = $"{standardIngredient.Quantity} {standardIngredient.Unit?.Name} {standardIngredient.Ingredient?.Name}";
-							}
-							else
-							{
-								ingredientInfo = "Okänd ingrediens";
-							}
-
-							<li>@ingredientInfo</li>
+							ingredientInfo = $"{recipeIngredient.Quantity} {recipeIngredient.Unit?.Name} {recipeIngredient.UsedRecipe?.Name} (recept)";
 						}
+						else if (ingredient is IngredientAsIngredientViewModel standardIngredient)
+						{
+							ingredientInfo = $"{standardIngredient.Quantity} {standardIngredient.Unit?.Name} {standardIngredient.Ingredient?.Name}";
+						}
+						else
+						{
+							ingredientInfo = "Okänd ingrediens";
+						}
+
+						<li>
+							<FluentLabel>@ingredientInfo</FluentLabel>
+						</li>
 					}
-				@* </div> *@
+				}
 			</FluentCard>
 		}
 	}
 }
-
-@* <button class="btn btn-primary" @onclick="IncrementCount">Click me</button> *@
