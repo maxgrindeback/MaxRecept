@@ -1,8 +1,10 @@
-﻿using MaxRecept.Domain.Models;
+﻿using MaxRecept.Domain.DTOs;
+using MaxRecept.Domain.Models;
 
 namespace MaxRecept.Domain.Repositories;
 
 public interface IRecipeRepository
 {
     Task<Recipe?> GetRecipeById(int id);
+    Task<IEnumerable<AutocompleteOption>> IngredientAutocomplete(string term);
 }

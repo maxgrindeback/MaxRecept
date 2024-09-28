@@ -1,4 +1,4 @@
-﻿namespace MaxRecept.Application.DTOs;
+﻿namespace MaxRecept.Domain.DTOs;
 public class AutocompleteOption
 {
 	public string Id { get; set; }

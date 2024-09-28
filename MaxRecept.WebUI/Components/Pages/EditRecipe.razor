@@ -1,6 +1,6 @@
 ﻿@page "/EditRecipe/{id:int}"
 @using MaxRecept.Application.ViewModels
-@using MaxRecept.Application.DTOs
+@using MaxRecept.Domain.DTOs
 @rendermode InteractiveServer
 @inject AccentBaseColor AccentBaseColor
 @attribute [StreamRendering]
@@ -14,73 +14,49 @@
 }
 else
 {
-	<FluentTextField @bind-Value=Model.Name Label="Rubrik" Autofocus="@(Id < 0)"></FluentTextField>
-	<FluentTextArea @bind-Value=Model.Description Label="Beskrivning" Resize="TextAreaResize.Both" />
+	<FluentTextField @bind-Value=Model.Name Label="Rubrik" Autofocus="@(Id < 0)" style="width: 50%;"></FluentTextField>
+	<FluentTextArea @bind-Value=Model.Description Label="Beskrivning" Resize="TextAreaResize.Both" style="width: 50%;" />
 
-	@* <FluentAutoComplete @bind-SelectedOptions="@SelectedItems" Suggestions="ingredientsSuggestions" Placeholder="Sök efter ingrediens" /> *@
-@* 	<FluentAutocomplete TOption="AutocompleteOption"
-						AutoComplete="off"
-						Autofocus="true"
-						Label="Select a country"
-						Width="250px"
-						Placeholder="Select countries"
-						OnOptionsSearch="@OnSearchAsync"
-						SelectedOptionsChanged="@OnSelectAsync"
-						MaximumSelectedOptions="1"
-						OptionText="@(item => item.Label.ToString())"
-						@bind-SelectedOptions="@SelectedItems" /> *@
+	<FluentButton IconStart="@(new Icons.Regular.Size16.Add())"
+				  OnClick="@AddRow">
+		Lägg till rad
+	</FluentButton>
+	
+	<FluentDataGrid id="defaultGrid" Items=Model.RecipeIngredients.AsQueryable() GridTemplateColumns="1fr 1fr" TGridItem=RecipeIngredientViewModel>
+		<TemplateColumn Context="test" Title="Name">
+			@* <FluentTextField @bind-Value="@((test as IngredientAsIngredientViewModel).Ingredient.Name)" /> *@
+			<CustomAutocomplete />
+		</TemplateColumn>
+	</FluentDataGrid>
 
-@* 	<div class="autocomplete w-25">
-		<input @bind=selectedCustomerName @oninput=HandleInput class="form-control filter" />
-		@if (customers is not null)
-		{
-			<ul class="options">
-				@if (customers.Any())
-				{
-					@foreach (var customer in customers)
+
+			@* <FluentAutocomplete TOption="AutocompleteOption"
+								AutoComplete="off"
+								Autofocus="true"
+								Label="Ingrediens"
+								Width="250px"
+								Placeholder="Ingrediens"
+								OnOptionsSearch="@OnSearchAsync"
+								MaximumSelectedOptions="1"
+								OptionText="@(item => item.Label.ToString())"
+								@bind-SelectedOptions="@SelectedItems">
+
+				<SelectedOptionTemplate>
+					<FluentLabel>@context.Label</FluentLabel>
+				</SelectedOptionTemplate>
+
+				<FooterContent>
+					@if (!context.Any())
 					{
-						<li class="option" @onclick=@(_ => SelectCustomer(customer.Id))>
-							<span class="option-text">@customer.Label</span>
-						</li>
+						//TODO visa inte om man har 0 tecken
+						<FluentLabel Style="font-size: 11px; text-align: center; width: 200px;">
+							No results found 
+						</FluentLabel>
 					}
-				}
-				else
-				{
-					<li class="disabled option">No results</li>
-				}
-			</ul>
-		}
-	</div> *@
-@* 	<FluentCombobox Items="availableIngredients"
-                    @bind-Value="@selectedIngredientId"
-                    Label="Välj ingrediens"
-                    Placeholder="Sök efter ingrediens"
-                    @* SelectedOptionChanged="OnSelectAsync"  /> *@
-
-	<FluentCombobox Items=@stringOptions
-					Id="testar"
-					OptionText="@(i => i.Text)"
-					OptionValue="@(i => i.Value)"
-					OptionSelected="@(i => i.Selected)"
-					@oninput="OnSearchAsync"
-					@bind-SelectedOption="@selectedStringOption"
-					@bind="@teststring"
-					@bind-value:event="oninput"
-					/>
-
-    <!-- Button to add the selected ingredient -->
-    <FluentButton OnClick="AddIngredient">Lägg till ingrediens</FluentButton>
-
-    <!-- Display the added ingredients -->
-@*     <ul>
-        @foreach (var ingredient in Model.RecipeIngredients)
-        {
-            <li>@ingredient.Quantity @ingredient.Unit?.Name @ingredient.Ingredient?.Name</li>
-        }
-    </ul> *@
+				</FooterContent>
+			</FluentAutocomplete> *@
 
 	<FluentLabel Typo="Typography.PaneHeader">Ingredienser</FluentLabel>
-	<FluentLabel Typo="Typography.PaneHeader">@test</FluentLabel>
 	<ul>
 		@foreach (var ingredient in Model?.RecipeIngredients!)
 		{

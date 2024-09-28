@@ -1,0 +1,30 @@
+﻿<FluentDataGrid id="defaultGrid" Items=Model.RecipeIngredients.AsQueryable() GridTemplateColumns="1fr 1fr" TGridItem=RecipeIngredientViewModel>
+	<TemplateColumn Context="test" Title="Name">
+		@* <FluentTextField @bind-Value="@((test as IngredientAsIngredientViewModel).Ingredient.Name)" /> *@
+		<FluentAutocomplete TOption="AutocompleteOption"
+							AutoComplete="off"
+							Autofocus="true"
+							Label="Ingrediens"
+							Width="250px"
+							Placeholder="Ingrediens"
+							OnOptionsSearch="@OnSearchAsync"
+							MaximumSelectedOptions="1"
+							OptionText="@(item => item.Label.ToString())"
+							@bind-SelectedOptions="@SelectedItems">
+
+			<SelectedOptionTemplate>
+				<FluentLabel>@context.Label</FluentLabel>
+			</SelectedOptionTemplate>
+
+			<FooterContent>
+				@if (!context.Any())
+				{
+					//TODO visa inte om man har 0 tecken
+					<FluentLabel Style="font-size: 11px; text-align: center; width: 200px;">
+						No results found
+					</FluentLabel>
+				}
+			</FooterContent>
+		</FluentAutocomplete>
+	</TemplateColumn>
+</FluentDataGrid>

@@ -1,6 +1,8 @@
 ﻿using Mapster;
+using MaxRecept.Domain.DTOs;
 using MaxRecept.Domain.Repositories;
 using Microsoft.EntityFrameworkCore;
+using System.Text.Json.Nodes;
 
 namespace MaxRecept.Infrastructure.Persistence.Repositories;
 
@@ -46,4 +48,14 @@ public class RecipeRepository : IRecipeRepository
         var test = entity == null ? null : entity.Adapt<Domain.Models.Recipe>(); ///
         return test;
     }
+
+	public async Task<IEnumerable<AutocompleteOption>> IngredientAutocomplete(string term)
+	{
+		var options = await _context.Ingredients
+			.Where(t => t.Name.ToLower().Contains(term.ToLower()))
+			.Select(t => new AutocompleteOption(t.Id.ToString(), t.Name))
+			.ToListAsync();
+
+		return options;
+	}
 }

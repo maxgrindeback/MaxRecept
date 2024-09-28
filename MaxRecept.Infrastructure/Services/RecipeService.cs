@@ -3,7 +3,7 @@ using MapsterMapper;
 using MaxRecept.Application.CQRS.Recipe.Queries;
 using MaxRecept.Application.Services;
 using MaxRecept.Application.ViewModels;
-using MaxRecept.Domain.Repositories;
+using MaxRecept.Domain.DTOs;
 using MediatR;
 
 namespace MaxRecept.Infrastructure.Services;
@@ -23,5 +23,10 @@ public class RecipeService : IRecipeService
         var model = await _mediator.Send(new GetRecipeById(id));
         var test = model.Adapt<RecipeViewModel>();
         return test;
+    }
+    
+    public async Task<IEnumerable<AutocompleteOption>> IngredientAutocomplete(string term)
+    {
+        return await _mediator.Send(new GetIngredientsAutocomplete(term));
     }
 }
