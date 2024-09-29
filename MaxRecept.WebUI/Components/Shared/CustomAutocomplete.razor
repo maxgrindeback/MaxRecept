@@ -1,0 +1,30 @@
+﻿@using MaxRecept.Application.ViewModels
+@using MaxRecept.Domain.DTOs
+@using MaxRecept.WebUI.Components.Shared
+@rendermode InteractiveServer
+
+
+<FluentAutocomplete TOption="AutocompleteOption"
+					AutoComplete="off"
+					Autofocus="true"
+					Width="250px"
+					Placeholder="@GetPlaceholder()"
+					OnOptionsSearch="@(async e => await OnOptionsSearch.Invoke(e))"
+					MaximumSelectedOptions="1"
+					OptionText="@(item => item.Label.ToString())"
+					@bind-SelectedOptions="@SelectedItems">
+
+	<SelectedOptionTemplate>
+		<FluentLabel>@context.Label</FluentLabel>
+	</SelectedOptionTemplate>
+
+	<FooterContent>
+		@if (!context.Any())
+		{
+			//TODO visa inte om man har 0 tecken
+			<FluentLabel Style="font-size: 11px; text-align: center; width: 200px;">
+				Inga resultat
+			</FluentLabel>
+		}
+	</FooterContent>
+</FluentAutocomplete>

@@ -23,7 +23,6 @@ public partial class EditRecipe : ComponentBase
 	{
 		Model = await RecipeService.GetRecipeByIdAsync(Id);
 	}
-
 	private void AddIngredient()
 	{
 		if (!string.IsNullOrEmpty(selectedIngredientName))
@@ -67,7 +66,7 @@ public partial class EditRecipe : ComponentBase
 		};
 		Model.RecipeIngredients.Add(newIngredientAsIngredient);
 	}
-	private async Task OnSearchAsync(OptionsSearchEventArgs<AutocompleteOption> e)
+	private async Task OnIngredientSearchAsync(OptionsSearchEventArgs<AutocompleteOption> e)
 	{
 		if(e.Text.Length < 1)
 		{
@@ -76,6 +75,10 @@ public partial class EditRecipe : ComponentBase
 		}
 		e.Items = await RecipeService.IngredientAutocomplete(e.Text);
 
+	}
+	private async Task OnUnitSearchAsync(OptionsSearchEventArgs<AutocompleteOption> e)
+	{
+		e.Items = await RecipeService.UnitAutocomplete(e.Text);
 	}
 	private async Task OnSelectAsync(AutocompleteOption e)
 	{

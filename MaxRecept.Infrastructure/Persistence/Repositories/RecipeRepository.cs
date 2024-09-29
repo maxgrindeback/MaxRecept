@@ -58,4 +58,14 @@ public class RecipeRepository : IRecipeRepository
 
 		return options;
 	}
+    
+    public async Task<IEnumerable<AutocompleteOption>> UnitAutocomplete(string term)
+	{
+		var options = await _context.Units
+			.Where(t => t.Name.ToLower().Contains(term.ToLower()))
+			.Select(t => new AutocompleteOption(t.Id.ToString(), t.Name))
+			.ToListAsync();
+
+		return options;
+	}
 }

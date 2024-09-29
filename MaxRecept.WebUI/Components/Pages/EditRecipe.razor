@@ -1,6 +1,7 @@
 ﻿@page "/EditRecipe/{id:int}"
 @using MaxRecept.Application.ViewModels
 @using MaxRecept.Domain.DTOs
+@using MaxRecept.WebUI.Components.Shared
 @rendermode InteractiveServer
 @inject AccentBaseColor AccentBaseColor
 @attribute [StreamRendering]
@@ -23,38 +24,22 @@ else
 	</FluentButton>
 	
 	<FluentDataGrid id="defaultGrid" Items=Model.RecipeIngredients.AsQueryable() GridTemplateColumns="1fr 1fr" TGridItem=RecipeIngredientViewModel>
-		<TemplateColumn Context="test" Title="Name">
-			@* <FluentTextField @bind-Value="@((test as IngredientAsIngredientViewModel).Ingredient.Name)" /> *@
-			<CustomAutocomplete />
+		<TemplateColumn Context="ingredientCol" Title="Ingrediens">
+				<CustomAutocomplete OnOptionsSearch=@OnIngredientSearchAsync
+									Placeholders=@(new List<string> { "Havregryn", "Socker", "Mjöl", "Potatis", "Bacon" } )
+									InitialSelectedLabel=@((ingredientCol as IngredientAsIngredientViewModel)?.Ingredient?.Name)
+									InitialSelectedId=@((ingredientCol as IngredientAsIngredientViewModel)?.Ingredient?.Id) />
 		</TemplateColumn>
+		<TemplateColumn Context="unitCol" Title="Enhet">
+				<CustomAutocomplete OnOptionsSearch=@OnUnitSearchAsync
+									Placeholders=@(new List<string> { "kg", "dl", "msk", "st", "paket" } )
+									InitialSelectedLabel=@((unitCol as IngredientAsIngredientViewModel)?.Unit?.Name)
+									InitialSelectedId=@((unitCol as IngredientAsIngredientViewModel)?.Unit?.Id) />
+		</TemplateColumn>
+@* 		<TemplateColumn Context="quantityCol" Title="Mängd">
+			<FluentNumberField>@((quantityCol as IngredientAsIngredientViewModel)?.Quantity)</FluentNumberField>
+		</TemplateColumn> *@
 	</FluentDataGrid>
-
-
-			@* <FluentAutocomplete TOption="AutocompleteOption"
-								AutoComplete="off"
-								Autofocus="true"
-								Label="Ingrediens"
-								Width="250px"
-								Placeholder="Ingrediens"
-								OnOptionsSearch="@OnSearchAsync"
-								MaximumSelectedOptions="1"
-								OptionText="@(item => item.Label.ToString())"
-								@bind-SelectedOptions="@SelectedItems">
-
-				<SelectedOptionTemplate>
-					<FluentLabel>@context.Label</FluentLabel>
-				</SelectedOptionTemplate>
-
-				<FooterContent>
-					@if (!context.Any())
-					{
-						//TODO visa inte om man har 0 tecken
-						<FluentLabel Style="font-size: 11px; text-align: center; width: 200px;">
-							No results found 
-						</FluentLabel>
-					}
-				</FooterContent>
-			</FluentAutocomplete> *@
 
 	<FluentLabel Typo="Typography.PaneHeader">Ingredienser</FluentLabel>
 	<ul>

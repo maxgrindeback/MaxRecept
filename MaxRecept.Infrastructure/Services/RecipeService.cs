@@ -29,4 +29,9 @@ public class RecipeService : IRecipeService
     {
         return await _mediator.Send(new GetIngredientsAutocomplete(term));
     }
+    
+    public async Task<IEnumerable<AutocompleteOption>> UnitAutocomplete(string term)
+    {
+        return await _mediator.Send(new GetUnitsAutocomplete(term));
+    }
 }
