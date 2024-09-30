@@ -22,19 +22,25 @@ else
 				  OnClick="@AddRow">
 		Lägg till rad
 	</FluentButton>
-	
-	<FluentDataGrid id="defaultGrid" Items=Model.RecipeIngredients.AsQueryable() GridTemplateColumns="1fr 1fr" TGridItem=RecipeIngredientViewModel>
+	<FluentButton IconStart="@(new Icons.Regular.Size16.Add())"
+				  OnClick="@UpdateIngredients">
+		Uppdatera
+	</FluentButton>
+
+	<FluentDataGrid id="defaultGrid" @ref="ingredientGrid" Items=Model.RecipeIngredients.AsQueryable() GridTemplateColumns="1fr 1fr" TGridItem=RecipeIngredientViewModel>
 		<TemplateColumn Context="ingredientCol" Title="Ingrediens">
-				<CustomAutocomplete OnOptionsSearch=@OnIngredientSearchAsync
+			<CustomAutocomplete @ref="ingredientAutocompleteRefs[ingredientCol.Id]" 
+								OnOptionsSearch=@OnIngredientSearchAsync
 									Placeholders=@(new List<string> { "Havregryn", "Socker", "Mjöl", "Potatis", "Bacon" } )
 									InitialSelectedLabel=@((ingredientCol as IngredientAsIngredientViewModel)?.Ingredient?.Name)
 									InitialSelectedId=@((ingredientCol as IngredientAsIngredientViewModel)?.Ingredient?.Id) />
 		</TemplateColumn>
 		<TemplateColumn Context="unitCol" Title="Enhet">
-				<CustomAutocomplete OnOptionsSearch=@OnUnitSearchAsync
-									Placeholders=@(new List<string> { "kg", "dl", "msk", "st", "paket" } )
-									InitialSelectedLabel=@((unitCol as IngredientAsIngredientViewModel)?.Unit?.Name)
-									InitialSelectedId=@((unitCol as IngredientAsIngredientViewModel)?.Unit?.Id) />
+			<CustomAutocomplete @ref="unitAutocompleteRefs[unitCol.Id]"
+								OnOptionsSearch=@OnUnitSearchAsync
+								Placeholders=@(new List<string> { "kg", "dl", "msk", "st", "paket" } )
+								InitialSelectedLabel=@((unitCol as IngredientAsIngredientViewModel)?.Unit?.Name)
+								InitialSelectedId=@((unitCol as IngredientAsIngredientViewModel)?.Unit?.Id) />
 		</TemplateColumn>
 @* 		<TemplateColumn Context="quantityCol" Title="Mängd">
 			<FluentNumberField>@((quantityCol as IngredientAsIngredientViewModel)?.Quantity)</FluentNumberField>

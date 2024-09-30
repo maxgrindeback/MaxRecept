@@ -6,7 +6,8 @@ namespace MaxRecept.WebUI.Components.Shared;
 
 public partial class CustomAutocomplete : ComponentBase
 {
-	IEnumerable<AutocompleteOption> SelectedItems = Array.Empty<AutocompleteOption>();
+	public IEnumerable<AutocompleteOption> SelectedItems { get; private set; } = Array.Empty<AutocompleteOption>();
+	private Random _random = new Random();
 
 	[Parameter]
 	public Func<OptionsSearchEventArgs<AutocompleteOption>, Task> OnOptionsSearch { get; set; }
@@ -18,9 +19,6 @@ public partial class CustomAutocomplete : ComponentBase
 
 	[Parameter]
 	public int? InitialSelectedId { get; set; }
-
-
-	private Random _random = new Random();
 
 	private string GetPlaceholder()
 	{

@@ -15,7 +15,7 @@ public class GetUnitsAutocompleteHandler : IRequestHandler<GetUnitsAutocomplete,
 
 	public async Task<IEnumerable<AutocompleteOption>> Handle(GetUnitsAutocomplete request, CancellationToken cancellationToken)
 	{
-		var test = await _recipeRepository.IngredientAutocomplete(request.Term);
+		var test = await _recipeRepository.UnitAutocomplete(request.Term);
 		return test;
 	}
 }

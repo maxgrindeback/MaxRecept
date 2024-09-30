@@ -1,6 +1,7 @@
 ﻿using MaxRecept.Application.Services;
 using MaxRecept.Application.ViewModels;
 using MaxRecept.Domain.DTOs;
+using MaxRecept.WebUI.Components.Shared;
 using Microsoft.AspNetCore.Components;
 using Microsoft.FluentUI.AspNetCore.Components;
 
@@ -19,6 +20,10 @@ public partial class EditRecipe : ComponentBase
 	IEnumerable<AutocompleteOption> SelectedItems = Array.Empty<AutocompleteOption>();
 	public RecipeViewModel? Model { get; set; }
 
+	FluentDataGrid<RecipeIngredientViewModel> ingredientGrid;
+	private Dictionary<int, CustomAutocomplete> ingredientAutocompleteRefs = new();
+	private Dictionary<int, CustomAutocomplete> unitAutocompleteRefs = new();
+
 	protected override async Task OnInitializedAsync()
 	{
 		Model = await RecipeService.GetRecipeByIdAsync(Id);
@@ -27,24 +32,41 @@ public partial class EditRecipe : ComponentBase
 	{
 		if (!string.IsNullOrEmpty(selectedIngredientName))
 		{
-			// Create a new RecipeIngredientViewModel based on the selected item
 			var selectedIngredient = new IngredientAsIngredientViewModel
 			{
 				Ingredient = new IngredientViewModel { Name = selectedIngredientName },
-				Quantity = 1, // Default value; can be changed by the user
-				Unit = new UnitViewModel { Name = "st" } // Default unit; this can be dynamically chosen or set by the user
+				Quantity = 1,
+				Unit = new UnitViewModel { Name = "st" }
 			};
 
-			// Add it to the list
 			var updatedIngredients = Model.RecipeIngredients.ToList();
 			updatedIngredients.Add(selectedIngredient);
 			Model.RecipeIngredients = updatedIngredients;
-
-			// Clear the selected ingredient name after adding it to the list
 			selectedIngredientName = string.Empty;
 		}
 	}
 
+	private void UpdateIngredients()
+	{
+		foreach (var recipeIngredient in Model.RecipeIngredients)
+		{
+			// Retrieve selected ingredient options
+			if (ingredientAutocompleteRefs.TryGetValue(recipeIngredient.Id, out var ingredientAutocomplete))
+			{
+				var selectedIngredient = ingredientAutocomplete?.SelectedItems.FirstOrDefault();
+				(recipeIngredient as IngredientAsIngredientViewModel).Ingredient.Id = int.Parse(selectedIngredient?.Id);
+				(recipeIngredient as IngredientAsIngredientViewModel).Ingredient.Name = selectedIngredient?.Label;
+			}
+
+			// Retrieve selected unit options
+			if (unitAutocompleteRefs.TryGetValue(recipeIngredient.Id, out var unitAutocomplete))
+			{
+				var selectedUnit = unitAutocomplete?.SelectedItems.FirstOrDefault();
+				(recipeIngredient as IngredientAsIngredientViewModel).Unit.Id = int.Parse(selectedUnit?.Id);
+				(recipeIngredient as IngredientAsIngredientViewModel).Unit.Name = selectedUnit?.Label;
+			}
+		}
+	}
 	private void AddRow()
 	{
 		var newIngredient = new IngredientViewModel
@@ -65,6 +87,7 @@ public partial class EditRecipe : ComponentBase
 			Ingredient = newIngredient
 		};
 		Model.RecipeIngredients.Add(newIngredientAsIngredient);
+		ingredientGrid.RefreshDataAsync();
 	}
 	private async Task OnIngredientSearchAsync(OptionsSearchEventArgs<AutocompleteOption> e)
 	{
@@ -79,28 +102,5 @@ public partial class EditRecipe : ComponentBase
 	private async Task OnUnitSearchAsync(OptionsSearchEventArgs<AutocompleteOption> e)
 	{
 		e.Items = await RecipeService.UnitAutocomplete(e.Text);
-	}
-	private async Task OnSelectAsync(AutocompleteOption e)
-	{
-		var newIngredient = new IngredientViewModel
-		{
-			Id = int.Parse(e.Id),
-			Name = e.Label
-		};
-		var newUnit = new UnitViewModel
-		{
-			Id = -1,
-			Name = "test",
-			ConversionFactor = 2,
-			Type = Domain.Enums.UnitType.Mass
-		};
-		var newIngredientAsIngredient = new IngredientAsIngredientViewModel
-		{
-			Id = -1,
-			Quantity = 2,
-			Unit = newUnit,
-			Ingredient = newIngredient
-		};
-		Model.RecipeIngredients.Add(newIngredientAsIngredient);
 	}
 }
