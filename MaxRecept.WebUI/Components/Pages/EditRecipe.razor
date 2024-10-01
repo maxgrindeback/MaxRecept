@@ -29,18 +29,26 @@ else
 
 	<FluentDataGrid id="defaultGrid" @ref="ingredientGrid" Items=Model.RecipeIngredients.AsQueryable() GridTemplateColumns="1fr 1fr" TGridItem=RecipeIngredientViewModel>
 		<TemplateColumn Context="ingredientCol" Title="Ingrediens">
-			<CustomAutocomplete @ref="ingredientAutocompleteRefs[ingredientCol.Id]" 
-								OnOptionsSearch=@OnIngredientSearchAsync
-									Placeholders=@(new List<string> { "Havregryn", "Socker", "Mjöl", "Potatis", "Bacon" } )
-									InitialSelectedLabel=@((ingredientCol as IngredientAsIngredientViewModel)?.Ingredient?.Name)
-									InitialSelectedId=@((ingredientCol as IngredientAsIngredientViewModel)?.Ingredient?.Id) />
+			<CustomAutocomplete @ref="ingredientAutocompleteRefs[ingredientCol.Id]"
+								OnOptionsSearch=@GetIngredientSearchMethod(ingredientCol)
+								Placeholders=@(new List<string> { "Havregryn", "Socker", "Mjöl", "Potatis", "Bacon" } )
+								InitialSelectedLabel=@((ingredientCol is RecipeAsIngredientViewModel recipeAsIngredientLabel) 
+														? recipeAsIngredientLabel?.UsedRecipe?.Name 
+														: (ingredientCol is IngredientAsIngredientViewModel ingredientAsIngredientLabel)
+														? ingredientAsIngredientLabel?.Ingredient?.Name
+														: "Error")
+								InitialSelectedId=@((ingredientCol is RecipeAsIngredientViewModel recipeAsIngredientId) 
+														? recipeAsIngredientId?.UsedRecipe?.Id 
+														: (ingredientCol is IngredientAsIngredientViewModel ingredientAsIngredientId)
+														? ingredientAsIngredientId?.Ingredient?.Id
+														: 0) />
 		</TemplateColumn>
 		<TemplateColumn Context="unitCol" Title="Enhet">
 			<CustomAutocomplete @ref="unitAutocompleteRefs[unitCol.Id]"
 								OnOptionsSearch=@OnUnitSearchAsync
 								Placeholders=@(new List<string> { "kg", "dl", "msk", "st", "paket" } )
-								InitialSelectedLabel=@((unitCol as IngredientAsIngredientViewModel)?.Unit?.Name)
-								InitialSelectedId=@((unitCol as IngredientAsIngredientViewModel)?.Unit?.Id) />
+								InitialSelectedLabel=@(unitCol?.Unit?.Name)
+								InitialSelectedId=@(unitCol?.Unit?.Id) />
 		</TemplateColumn>
 @* 		<TemplateColumn Context="quantityCol" Title="Mängd">
 			<FluentNumberField>@((quantityCol as IngredientAsIngredientViewModel)?.Quantity)</FluentNumberField>

@@ -15,12 +15,8 @@ public partial class EditRecipe : ComponentBase
 	[Parameter]
 	public int Id { get; set; }
 
-	public int selectedIngredientId;
-	public string selectedIngredientName = string.Empty;
-	IEnumerable<AutocompleteOption> SelectedItems = Array.Empty<AutocompleteOption>();
 	public RecipeViewModel? Model { get; set; }
-
-	FluentDataGrid<RecipeIngredientViewModel> ingredientGrid;
+	FluentDataGrid<RecipeIngredientViewModel> ingredientGrid; // ta bort?
 	private Dictionary<int, CustomAutocomplete> ingredientAutocompleteRefs = new();
 	private Dictionary<int, CustomAutocomplete> unitAutocompleteRefs = new();
 
@@ -28,42 +24,40 @@ public partial class EditRecipe : ComponentBase
 	{
 		Model = await RecipeService.GetRecipeByIdAsync(Id);
 	}
-	private void AddIngredient()
-	{
-		if (!string.IsNullOrEmpty(selectedIngredientName))
-		{
-			var selectedIngredient = new IngredientAsIngredientViewModel
-			{
-				Ingredient = new IngredientViewModel { Name = selectedIngredientName },
-				Quantity = 1,
-				Unit = new UnitViewModel { Name = "st" }
-			};
-
-			var updatedIngredients = Model.RecipeIngredients.ToList();
-			updatedIngredients.Add(selectedIngredient);
-			Model.RecipeIngredients = updatedIngredients;
-			selectedIngredientName = string.Empty;
-		}
-	}
 
 	private void UpdateIngredients()
 	{
-		foreach (var recipeIngredient in Model.RecipeIngredients)
+		foreach (var recipeIngredient in Model!.RecipeIngredients)
 		{
-			// Retrieve selected ingredient options
 			if (ingredientAutocompleteRefs.TryGetValue(recipeIngredient.Id, out var ingredientAutocomplete))
 			{
 				var selectedIngredient = ingredientAutocomplete?.SelectedItems.FirstOrDefault();
-				(recipeIngredient as IngredientAsIngredientViewModel).Ingredient.Id = int.Parse(selectedIngredient?.Id);
-				(recipeIngredient as IngredientAsIngredientViewModel).Ingredient.Name = selectedIngredient?.Label;
+
+				if(selectedIngredient != null)
+				{
+					if (recipeIngredient is RecipeAsIngredientViewModel recipeAsIngredient)
+					{
+						recipeAsIngredient.UsedRecipe!.Id = int.Parse(selectedIngredient.Id);
+						recipeAsIngredient.UsedRecipe!.Name = selectedIngredient.Label;
+					}
+					else if(recipeIngredient is IngredientAsIngredientViewModel IngredientAsIngredient)
+					{
+						IngredientAsIngredient.Ingredient!.Id = int.Parse(selectedIngredient.Id);
+						IngredientAsIngredient.Ingredient!.Name = selectedIngredient.Label;
+					}
+				}
+
 			}
 
-			// Retrieve selected unit options
 			if (unitAutocompleteRefs.TryGetValue(recipeIngredient.Id, out var unitAutocomplete))
 			{
 				var selectedUnit = unitAutocomplete?.SelectedItems.FirstOrDefault();
-				(recipeIngredient as IngredientAsIngredientViewModel).Unit.Id = int.Parse(selectedUnit?.Id);
-				(recipeIngredient as IngredientAsIngredientViewModel).Unit.Name = selectedUnit?.Label;
+
+				if (selectedUnit != null)
+				{
+					recipeIngredient.Unit!.Id = int.Parse(selectedUnit.Id);
+					recipeIngredient.Unit!.Name = selectedUnit.Label;
+				}
 			}
 		}
 	}
@@ -86,8 +80,7 @@ public partial class EditRecipe : ComponentBase
 			Unit = newUnit,
 			Ingredient = newIngredient
 		};
-		Model.RecipeIngredients.Add(newIngredientAsIngredient);
-		ingredientGrid.RefreshDataAsync();
+		Model!.RecipeIngredients.Add(newIngredientAsIngredient);
 	}
 	private async Task OnIngredientSearchAsync(OptionsSearchEventArgs<AutocompleteOption> e)
 	{
@@ -99,8 +92,33 @@ public partial class EditRecipe : ComponentBase
 		e.Items = await RecipeService.IngredientAutocomplete(e.Text);
 
 	}
+	private async Task OnRecipeSearchAsync(OptionsSearchEventArgs<AutocompleteOption> e)
+	{
+		if(e.Text.Length < 1)
+		{
+			e.Items = null;
+			return;
+		}
+		e.Items = await RecipeService.IngredientAutocomplete(e.Text); //TODO sök recept
+
+	}
 	private async Task OnUnitSearchAsync(OptionsSearchEventArgs<AutocompleteOption> e)
 	{
 		e.Items = await RecipeService.UnitAutocomplete(e.Text);
+	}
+	private OptionsSearchEventArgs<AutocompleteOption> GetIngredientSearchMethod(object ingredientCol)
+	{
+		if (ingredientCol is RecipeAsIngredientViewModel)
+		{
+			return OnRecipeSearchAsync;
+		}
+		else if (ingredientCol is IngredientAsIngredientViewModel)
+		{
+			return OnIngredientSearchAsync;
+		}
+		else
+		{
+			return ThirdMethod;
+		}
 	}
 }
