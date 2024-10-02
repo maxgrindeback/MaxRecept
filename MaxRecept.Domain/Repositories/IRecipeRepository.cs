@@ -7,5 +7,6 @@ public interface IRecipeRepository
 {
     Task<Recipe?> GetRecipeById(int id);
     Task<IEnumerable<AutocompleteOption>> IngredientAutocomplete(string term);
+    Task<IEnumerable<AutocompleteOption>> RecipeAutocomplete(string term);
     Task<IEnumerable<AutocompleteOption>> UnitAutocomplete(string term);
 }

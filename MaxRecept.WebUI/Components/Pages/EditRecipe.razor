@@ -47,13 +47,12 @@ else
 			<CustomAutocomplete @ref="unitAutocompleteRefs[unitCol.Id]"
 								OnOptionsSearch=@OnUnitSearchAsync
 								Placeholders=@(new List<string> { "kg", "dl", "msk", "st", "paket" } )
-								InitialSelectedLabel=@(unitCol?.Unit?.Name)
-								InitialSelectedId=@(unitCol?.Unit?.Id) />
+								@bind-SelectedItem="unitCol.Unit.SelectedOption" />
 		</TemplateColumn>
-@* 		<TemplateColumn Context="quantityCol" Title="Mängd">
-			<FluentNumberField>@((quantityCol as IngredientAsIngredientViewModel)?.Quantity)</FluentNumberField>
-		</TemplateColumn> *@
+
 	</FluentDataGrid>
+
+
 
 	<FluentLabel Typo="Typography.PaneHeader">Ingredienser</FluentLabel>
 	<ul>

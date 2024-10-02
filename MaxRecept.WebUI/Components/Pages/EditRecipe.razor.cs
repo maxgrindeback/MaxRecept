@@ -99,14 +99,14 @@ public partial class EditRecipe : ComponentBase
 			e.Items = null;
 			return;
 		}
-		e.Items = await RecipeService.IngredientAutocomplete(e.Text); //TODO sök recept
+		e.Items = await RecipeService.RecipeAutocomplete(e.Text);
 
 	}
 	private async Task OnUnitSearchAsync(OptionsSearchEventArgs<AutocompleteOption> e)
 	{
 		e.Items = await RecipeService.UnitAutocomplete(e.Text);
 	}
-	private OptionsSearchEventArgs<AutocompleteOption> GetIngredientSearchMethod(object ingredientCol)
+	private Func<OptionsSearchEventArgs<AutocompleteOption>, Task> GetIngredientSearchMethod(object ingredientCol)
 	{
 		if (ingredientCol is RecipeAsIngredientViewModel)
 		{
@@ -116,9 +116,6 @@ public partial class EditRecipe : ComponentBase
 		{
 			return OnIngredientSearchAsync;
 		}
-		else
-		{
-			return ThirdMethod;
-		}
+		else return null;
 	}
 }

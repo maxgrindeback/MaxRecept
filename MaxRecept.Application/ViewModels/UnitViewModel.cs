@@ -1,4 +1,5 @@
-﻿using MaxRecept.Domain.Enums;
+﻿using MaxRecept.Domain.DTOs;
+using MaxRecept.Domain.Enums;
 using System.ComponentModel.DataAnnotations;
 
 namespace MaxRecept.Application.ViewModels;
@@ -15,4 +16,17 @@ public class UnitViewModel
 
     [Required(ErrorMessage = "Enhetstyp är ett krav")]
     public UnitType Type { get; set; }
+
+	public AutocompleteOption SelectedOption
+	{
+		get => new AutocompleteOption(Id.ToString(), Name);
+		set
+		{
+			if (value != null)
+			{
+				Id = int.Parse(value.Id);
+				Name = value.Label;
+			}
+		}
+	}
 }
