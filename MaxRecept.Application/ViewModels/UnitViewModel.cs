@@ -17,16 +17,19 @@ public class UnitViewModel
     [Required(ErrorMessage = "Enhetstyp är ett krav")]
     public UnitType Type { get; set; }
 
-	public AutocompleteOption SelectedOption
-	{
-		get => new AutocompleteOption(Id.ToString(), Name);
-		set
-		{
-			if (value != null)
-			{
-				Id = int.Parse(value.Id);
-				Name = value.Label;
-			}
-		}
-	}
+    private AutocompleteOption _selectedOption;
+
+    public AutocompleteOption SelectedOption
+    {
+        get => _selectedOption ??= new AutocompleteOption(Id.ToString(), Name);
+        set
+        {
+            if (value != null)
+            {
+                Id = int.Parse(value.Id);
+                Name = value.Label;
+                _selectedOption = value;
+            }
+        }
+    }
 }
