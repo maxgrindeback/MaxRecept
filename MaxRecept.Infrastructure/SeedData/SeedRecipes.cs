@@ -43,9 +43,9 @@ public static class SeedRecipes
         };
 
         // Images
-        var scrambledEggsImage1 = new Image { Id = -1, FileName = "scrambledeggsyummy.jpg", Content = GetImageContent("scrambledeggsyummy.jpg"), UploadDate = DateTime.Now, RecipeId = scrambledEggs.Id };
-        var scrambledEggsImage2 = new Image { Id = -2, FileName = "scrambledeggs.jpg", Content = GetImageContent("scrambledeggs.jpg"), UploadDate = DateTime.Now, RecipeId = scrambledEggs.Id };
-        var scrambledEggsImage3 = new Image { Id = -3, FileName = "egssbread.jpeg", Content = GetImageContent("egssbread.jpeg"), UploadDate = DateTime.Now, RecipeId = scrambledEggs.Id };
+        var scrambledEggsImage1 = new Image { Id = -1, Url = "scrambledeggsyummy.jpg", RecipeId = scrambledEggs.Id };
+        var scrambledEggsImage2 = new Image { Id = -2, Url = "scrambledeggs.jpg", RecipeId = scrambledEggs.Id };
+        var scrambledEggsImage3 = new Image { Id = -3, Url = "egssbread.jpeg", RecipeId = scrambledEggs.Id };
 
         // Create Scrambled Eggs ingredients
         var scrambledEgg = new IngredientAsIngredient { Id = -1, Quantity = 4, UnitId = pcs.Id, IngredientId = egg.Id, RecipeId = scrambledEggs.Id };
@@ -81,8 +81,8 @@ public static class SeedRecipes
         };
 
         // Images
-        var carbonaraImage1 = new Image { Id = -4, FileName = "carb.png", Content = GetImageContent("carb.png"), UploadDate = DateTime.Now, RecipeId = pastaCarbonara.Id };
-        var carbonaraImage2 = new Image { Id = -5, FileName = "carbonara.jfif", Content = GetImageContent("carbonara.jfif"), UploadDate = DateTime.Now, RecipeId = pastaCarbonara.Id };
+        var carbonaraImage1 = new Image { Id = -4, Url = "carb.png",  RecipeId = pastaCarbonara.Id };
+        var carbonaraImage2 = new Image { Id = -5, Url = "carbonara.jfif", RecipeId = pastaCarbonara.Id };
 
         // Create Pasta Carbonara ingredients
         var carbonaraPasta = new IngredientAsIngredient { Id = -5, Quantity = 2, UnitId = cup.Id, IngredientId = pasta.Id, RecipeId = pastaCarbonara.Id };
@@ -120,7 +120,7 @@ public static class SeedRecipes
         };
 
         // Images
-        var tomatoSauceImage1 = new Image { Id = -6, FileName = "tomatosauce.jpg", Content = GetImageContent("tomatosauce.jpg"), UploadDate = DateTime.Now, RecipeId = tomatoSauce.Id };
+        var tomatoSauceImage1 = new Image { Id = -6, Url = "tomatosauce.jpg", RecipeId = tomatoSauce.Id };
 
         // Create Tomato Sauce ingredients
         var tomatoSauceTomatoes = new IngredientAsIngredient { Id = -10, Quantity = 2, UnitId = cup.Id, IngredientId = tomatoes.Id, RecipeId = tomatoSauce.Id };
@@ -161,7 +161,7 @@ public static class SeedRecipes
         };
 
         // Images
-        var pizzaDoughImage1 = new Image { Id = -7, FileName = "pizzaadoucg.jpg", Content = GetImageContent("pizzaadoucg.jpg"), UploadDate = DateTime.Now, RecipeId = pizzaDough.Id };
+        var pizzaDoughImage1 = new Image { Id = -7, Url = "pizzaadoucg.jpg", RecipeId = pizzaDough.Id };
 
         // Create Pizza Dough ingredients
         var pizzaDoughFlour = new IngredientAsIngredient { Id = -17, Quantity = 2, UnitId = cup.Id, IngredientId = flour.Id, RecipeId = pizzaDough.Id };
@@ -200,7 +200,7 @@ public static class SeedRecipes
         };
 
         // Images
-        var pizzaImage1 = new Image { Id = -8, FileName = "pizza.jfif", Content = GetImageContent("pizza.jfif"), UploadDate = DateTime.Now, RecipeId = pizza.Id };
+        var pizzaImage1 = new Image { Id = -8, Url = "pizza.jfif", RecipeId = pizza.Id };
 
         // Create Pizza ingredients
         var pizzaCheese = new IngredientAsIngredient { Id = -23, Quantity = 2, UnitId = cup.Id, IngredientId = cheese.Id, RecipeId = pizza.Id };
@@ -261,56 +261,5 @@ public static class SeedRecipes
             pizzaDoughStepIngredient1, pizzaDoughStepIngredient2, pizzaDoughStepIngredient3, pizzaDoughStepIngredient4, pizzaDoughStepIngredient5, pizzaDoughStepIngredient6,
             pizzaStepIngredient1, pizzaStepIngredient2, pizzaStepIngredient3
         );
-
-        //modelBuilder.Entity<Step>()
-        //        .HasMany(p => p.RecipeIngredients)
-        //        .WithMany(t => t.Steps)
-        //        .UsingEntity<Dictionary<string, object>>(
-        //            "RecipeIngredientStep",
-        //            r => r.HasOne<RecipeIngredient>().WithMany().HasForeignKey("RecipeIngredientId").OnDelete(DeleteBehavior.Cascade),
-        //            l => l.HasOne<Step>().WithMany().HasForeignKey("StepId").OnDelete(DeleteBehavior.ClientCascade),
-        //            je =>
-        //            {
-        //                je.HasKey("StepId", "RecipeIngredientId");
-        //                je.HasData(
-        //                    new { StepId = scrambledEggsStep1.Id, RecipeIngredientId = scrambledEggsStep1.Id },
-        //                    new { StepId = scrambledEggsStep3.Id, RecipeIngredientId = scrambledButter.Id },
-        //                    new { StepId = scrambledEggsStep5.Id, RecipeIngredientId = scrambledSalt.Id },
-        //                    new { StepId = scrambledEggsStep5.Id, RecipeIngredientId = scrambledPepper.Id },
-
-        //                    new { StepId = carbonaraStep1.Id, RecipeIngredientId = carbonaraPasta.Id },
-        //                    new { StepId = carbonaraStep2.Id, RecipeIngredientId = carbonaraEgg.Id },
-        //                    new { StepId = carbonaraStep2.Id, RecipeIngredientId = carbonaraCheese.Id },
-        //                    new { StepId = carbonaraStep3.Id, RecipeIngredientId = carbonaraBacon.Id },
-        //                    new { StepId = carbonaraStep4.Id, RecipeIngredientId = carbonaraPepper.Id },
-
-        //                    new { StepId = tomatoSauceStep1.Id, RecipeIngredientId = tomatoSauceOliveOil.Id },
-        //                    new { StepId = tomatoSauceStep2.Id, RecipeIngredientId = tomatoSauceGarlic.Id },
-        //                    new { StepId = tomatoSauceStep3.Id, RecipeIngredientId = tomatoSauceTomatoes.Id },
-        //                    new { StepId = tomatoSauceStep3.Id, RecipeIngredientId = tomatoSauceSalt.Id },
-        //                    new { StepId = tomatoSauceStep3.Id, RecipeIngredientId = tomatoSauceSugar.Id },
-        //                    new { StepId = tomatoSauceStep3.Id, RecipeIngredientId = tomatoSauceDriedBasil.Id },
-        //                    new { StepId = tomatoSauceStep3.Id, RecipeIngredientId = tomatoSauceDriedOregano.Id },
-
-        //                    new { StepId = pizzaDoughStep1.Id, RecipeIngredientId = pizzaDoughWater.Id },
-        //                    new { StepId = pizzaDoughStep1.Id, RecipeIngredientId = pizzaDoughYeast.Id },
-        //                    new { StepId = pizzaDoughStep1.Id, RecipeIngredientId = pizzaDoughSugar.Id },
-        //                    new { StepId = pizzaDoughStep2.Id, RecipeIngredientId = pizzaDoughFlour.Id },
-        //                    new { StepId = pizzaDoughStep2.Id, RecipeIngredientId = pizzaDoughSalt.Id },
-        //                    new { StepId = pizzaDoughStep2.Id, RecipeIngredientId = pizzaDoughOliveOil.Id },
-
-        //                    new { StepId = pizzaStep2.Id, RecipeIngredientId = pizzaPizzaDough.Id },
-        //                    new { StepId = pizzaStep3.Id, RecipeIngredientId = pizzaTomatoSauce.Id },
-        //                    new { StepId = pizzaStep4.Id, RecipeIngredientId = pizzaCheese.Id }
-        //                );
-        //            })
-        //        .Navigation(t => t.RecipeIngredients).AutoInclude();
-    }
-
-    private static byte[] GetImageContent(string fileName)
-    {
-        // Read image file and convert to byte array
-        var imagePath = Path.Combine(@"C:\Users\Max\source\repos\Recipe-Manager\Recipe-Manager\Images", fileName);
-        return File.ReadAllBytes(imagePath);
     }
 }
