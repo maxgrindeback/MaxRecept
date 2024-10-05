@@ -264,6 +264,9 @@ namespace MaxRecept.Infrastructure.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
+                    b.Property<int>("Servings")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.ToTable("Recipes");
@@ -272,42 +275,47 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = -1,
-                            CreatedDate = new DateTime(2024, 10, 5, 15, 11, 8, 941, DateTimeKind.Local).AddTicks(878),
+                            CreatedDate = new DateTime(2024, 10, 5, 21, 32, 26, 650, DateTimeKind.Local).AddTicks(8121),
                             Description = "Quick and easy scrambled eggs for breakfast.",
-                            ModifiedDate = new DateTime(2024, 10, 5, 15, 11, 8, 941, DateTimeKind.Local).AddTicks(925),
-                            Name = "Scrambled Eggs"
+                            ModifiedDate = new DateTime(2024, 10, 5, 21, 32, 26, 650, DateTimeKind.Local).AddTicks(8175),
+                            Name = "Scrambled Eggs",
+                            Servings = 2
                         },
                         new
                         {
                             Id = -2,
-                            CreatedDate = new DateTime(2024, 10, 5, 15, 11, 8, 941, DateTimeKind.Local).AddTicks(951),
+                            CreatedDate = new DateTime(2024, 10, 5, 21, 32, 26, 650, DateTimeKind.Local).AddTicks(8203),
                             Description = "A classic Italian pasta dish with creamy sauce.",
-                            ModifiedDate = new DateTime(2024, 10, 5, 15, 11, 8, 941, DateTimeKind.Local).AddTicks(952),
-                            Name = "Pasta Carbonara"
+                            ModifiedDate = new DateTime(2024, 10, 5, 21, 32, 26, 650, DateTimeKind.Local).AddTicks(8204),
+                            Name = "Pasta Carbonara",
+                            Servings = 1
                         },
                         new
                         {
                             Id = -3,
-                            CreatedDate = new DateTime(2024, 10, 5, 15, 11, 8, 941, DateTimeKind.Local).AddTicks(1031),
+                            CreatedDate = new DateTime(2024, 10, 5, 21, 32, 26, 650, DateTimeKind.Local).AddTicks(8259),
                             Description = "Classic tomato sauce for pizza and pasta.",
-                            ModifiedDate = new DateTime(2024, 10, 5, 15, 11, 8, 941, DateTimeKind.Local).AddTicks(1033),
-                            Name = "Tomato Sauce"
+                            ModifiedDate = new DateTime(2024, 10, 5, 21, 32, 26, 650, DateTimeKind.Local).AddTicks(8261),
+                            Name = "Tomato Sauce",
+                            Servings = 2
                         },
                         new
                         {
                             Id = -4,
-                            CreatedDate = new DateTime(2024, 10, 5, 15, 11, 8, 941, DateTimeKind.Local).AddTicks(1051),
+                            CreatedDate = new DateTime(2024, 10, 5, 21, 32, 26, 650, DateTimeKind.Local).AddTicks(8278),
                             Description = "Homemade pizza dough.",
-                            ModifiedDate = new DateTime(2024, 10, 5, 15, 11, 8, 941, DateTimeKind.Local).AddTicks(1052),
-                            Name = "Pizza Dough"
+                            ModifiedDate = new DateTime(2024, 10, 5, 21, 32, 26, 650, DateTimeKind.Local).AddTicks(8279),
+                            Name = "Pizza Dough",
+                            Servings = 2
                         },
                         new
                         {
                             Id = -5,
-                            CreatedDate = new DateTime(2024, 10, 5, 15, 11, 8, 941, DateTimeKind.Local).AddTicks(1067),
+                            CreatedDate = new DateTime(2024, 10, 5, 21, 32, 26, 650, DateTimeKind.Local).AddTicks(8296),
                             Description = "Homemade pizza with tomato sauce and cheese topping.",
-                            ModifiedDate = new DateTime(2024, 10, 5, 15, 11, 8, 941, DateTimeKind.Local).AddTicks(1068),
-                            Name = "Pizza"
+                            ModifiedDate = new DateTime(2024, 10, 5, 21, 32, 26, 650, DateTimeKind.Local).AddTicks(8297),
+                            Name = "Pizza",
+                            Servings = 2
                         });
                 });
 

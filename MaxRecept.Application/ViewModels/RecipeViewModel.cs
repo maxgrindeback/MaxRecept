@@ -22,4 +22,16 @@ public class RecipeViewModel
     public IEnumerable<ImageViewModel> Images { get; set; } = new List<ImageViewModel>();
     public DateTime CreatedDate { get; set; }
     public DateTime ModifiedDate { get; set; }
+
+	private int _servings;
+	public int Servings
+	{
+		get => _servings;
+		set
+		{
+			_servings = value;
+			SelectedServings = _servings.ToString();
+		}
+	}
+	public string SelectedServings { get; set; }
 }

@@ -40,6 +40,7 @@ public static class SeedRecipes
             Id = -1,
             Name = "Scrambled Eggs",
             Description = "Quick and easy scrambled eggs for breakfast.",
+            Servings = 2
         };
 
         // Images
@@ -77,7 +78,8 @@ public static class SeedRecipes
         {
             Id = -2,
             Name = "Pasta Carbonara",
-            Description = "A classic Italian pasta dish with creamy sauce."
+            Description = "A classic Italian pasta dish with creamy sauce.",
+            Servings = 1
         };
 
         // Images
@@ -116,7 +118,8 @@ public static class SeedRecipes
         {
             Id = -3,
             Name = "Tomato Sauce",
-            Description = "Classic tomato sauce for pizza and pasta."
+            Description = "Classic tomato sauce for pizza and pasta.",
+            Servings = 2
         };
 
         // Images
@@ -158,6 +161,7 @@ public static class SeedRecipes
             Id = -4,
             Name = "Pizza Dough",
             Description = "Homemade pizza dough.",
+            Servings = 2
         };
 
         // Images
@@ -197,6 +201,7 @@ public static class SeedRecipes
             Id = -5,
             Name = "Pizza",
             Description = "Homemade pizza with tomato sauce and cheese topping.",
+            Servings = 2
         };
 
         // Images

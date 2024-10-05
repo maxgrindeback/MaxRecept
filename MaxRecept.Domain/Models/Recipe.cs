@@ -10,4 +10,5 @@ public class Recipe
     public IEnumerable<Image> Images { get; set; } = new List<Image>();
     public DateTime CreatedDate { get; set; }
     public DateTime ModifiedDate { get; set; }
+    public int Servings { get; set; }
 }
