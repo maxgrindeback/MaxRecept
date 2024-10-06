@@ -2,20 +2,18 @@
     position: relative;
     display: flex;
     flex-direction: column;
+    background-color: #f7f6f2;
+    min-height: 100vh;
 }
 
 main {
     flex: 1;
 }
 
-.content-container {
+.content {
     max-width: 55%;
     margin: 0 auto;
     padding: 20px;
-}
-
-.content {
-    padding: 10px;
 }
 
 @media (min-width: 641px) {

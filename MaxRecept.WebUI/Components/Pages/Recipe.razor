@@ -37,80 +37,84 @@ else
 		<FluentLabel>@LabelText</FluentLabel>
 	</FluentStack>
 
+
 	<FluentSelect Items="@Enumerable.Range(1, 10).ToArray()"
 				  TOption="int"
 				  OptionText="@(i => i.ToString())"
 				  OptionValue="@(i => i.ToString())"
 				  @bind-Value="@Model.SelectedServings" />
 
-	<FluentCard Style="width: 100%; padding: 16px; margin: 10px;">
-		<FluentLabel Typo="Typography.PaneHeader">Ingredienser</FluentLabel>
-		<ul>
-			@foreach (var ingredient in Model?.RecipeIngredients!)
-			{
-				var calculatedQuantity = ((double)ingredient.Quantity / Model.Servings) * double.Parse(Model.SelectedServings);
-				<li>
-					@if (ingredient is RecipeAsIngredientViewModel recipeIngredient)
-					{
-						<a href="/Recipe/@recipeIngredient.UsedRecipe?.Id" target="_blank">
-							@($"{calculatedQuantity} {recipeIngredient.Unit?.Name} {recipeIngredient.UsedRecipe?.Name}")
-						</a>
-					}
-					else if (ingredient is IngredientAsIngredientViewModel standardIngredient)
-					{
-						<FluentLabel>
-							@($"{calculatedQuantity} {standardIngredient.Unit?.Name} {standardIngredient.Ingredient?.Name}")
-						</FluentLabel>
-					}
-					else
-					{
-						<FluentLabel>Error</FluentLabel>
-					}
-				</li>
-			}
-		</ul>
-	</FluentCard>
-	<FluentCard Style="width: 100%; padding: 16px; margin: 10px;">
-		<FluentLabel Typo="Typography.PaneHeader">Instruktioner</FluentLabel>
-
-		@if (Model.Instruction != null && Model.Instruction.Steps != null) // TODO ska alltid finnas?
-		{
-			foreach (var step in Model.Instruction.Steps.OrderBy(s => s.StepNumber))
-			{
-
-				<FluentLabel Typo="Typography.H2">@step.StepNumber</FluentLabel>
-				<FluentLabel>@step.Text</FluentLabel>
-				<FluentDivider Style="width: 100%;" Role="DividerRole.Presentation"></FluentDivider>
-
-				@if (step.StepRecipeIngredientIds.Any())
+	<FluentStack VerticalAlignment="VerticalAlignment.Top">
+		<FluentCard Style="width: 100%; padding: 16px; margin: 10px;">
+			<FluentLabel Typo="Typography.PaneHeader">Ingredienser</FluentLabel>
+			<ul>
+				@foreach (var ingredient in Model?.RecipeIngredients!)
 				{
-					var matchingIngredients = Model.RecipeIngredients
-					.Where(ingredient => step.StepRecipeIngredientIds.Contains(ingredient.Id))
-					.ToList();
+					var calculatedQuantity = ((double)ingredient.Quantity / Model.Servings) * double.Parse(Model.SelectedServings);
+					<li>
+						@if (ingredient is RecipeAsIngredientViewModel recipeIngredient)
+						{
+							<a href="/Recipe/@recipeIngredient.UsedRecipe?.Id" target="_blank">
+								@($"{calculatedQuantity} {recipeIngredient.Unit?.Name} {recipeIngredient.UsedRecipe?.Name}")
+							</a>
+						}
+						else if (ingredient is IngredientAsIngredientViewModel standardIngredient)
+						{
+							<FluentLabel>
+								@($"{calculatedQuantity} {standardIngredient.Unit?.Name} {standardIngredient.Ingredient?.Name}")
+							</FluentLabel>
+						}
+						else
+						{
+							<FluentLabel>Error</FluentLabel>
+						}
+					</li>
+				}
+			</ul>
+		</FluentCard>
+		<FluentCard Style="width: 100%; padding: 16px; margin: 10px;">
+			<FluentLabel Typo="Typography.PaneHeader">Instruktioner</FluentLabel>
 
-					@foreach (var ingredient in matchingIngredients)
+			@if (Model.Instruction != null && Model.Instruction.Steps != null) // TODO ska alltid finnas?
+			{
+				foreach (var step in Model.Instruction.Steps.OrderBy(s => s.StepNumber))
+				{
+
+					<FluentLabel Typo="Typography.H2">@step.StepNumber</FluentLabel>
+					<FluentLabel>@step.Text</FluentLabel>
+					<FluentDivider Style="width: 100%;" Role="DividerRole.Presentation"></FluentDivider>
+
+					@if (step.StepRecipeIngredientIds.Any())
 					{
-						var calculatedQuantity = ((double)ingredient.Quantity / Model.Servings) * double.Parse(Model.SelectedServings);
-						<li>
-							@if (ingredient is RecipeAsIngredientViewModel recipeIngredient)
-							{
-								<a href="/Recipe/@recipeIngredient.UsedRecipe?.Id" target="_blank">
-									@($"{calculatedQuantity} {recipeIngredient.Unit?.Name} {recipeIngredient.UsedRecipe?.Name}")
-								</a>							}
-							else if (ingredient is IngredientAsIngredientViewModel standardIngredient)
-							{
-								<FluentLabel>
-									@($"{calculatedQuantity} {standardIngredient.Unit?.Name} {standardIngredient.Ingredient?.Name}")
-								</FluentLabel>
-							}
-							else
-							{
-								<FluentLabel>Error</FluentLabel>
-							}
-						</li>
+						var matchingIngredients = Model.RecipeIngredients
+						.Where(ingredient => step.StepRecipeIngredientIds.Contains(ingredient.Id))
+						.ToList();
+
+						@foreach (var ingredient in matchingIngredients)
+						{
+							var calculatedQuantity = ((double)ingredient.Quantity / Model.Servings) * double.Parse(Model.SelectedServings);
+							<li>
+								@if (ingredient is RecipeAsIngredientViewModel recipeIngredient)
+								{
+									<a href="/Recipe/@recipeIngredient.UsedRecipe?.Id" target="_blank">
+										@($"{calculatedQuantity} {recipeIngredient.Unit?.Name} {recipeIngredient.UsedRecipe?.Name}")
+									</a>							}
+								else if (ingredient is IngredientAsIngredientViewModel standardIngredient)
+								{
+									<FluentLabel>
+										@($"{calculatedQuantity} {standardIngredient.Unit?.Name} {standardIngredient.Ingredient?.Name}")
+									</FluentLabel>
+								}
+								else
+								{
+									<FluentLabel>Error</FluentLabel>
+								}
+							</li>
+						}
 					}
 				}
 			}
-		}
-	</FluentCard>
+		</FluentCard>
+	</FluentStack>
+
 }
