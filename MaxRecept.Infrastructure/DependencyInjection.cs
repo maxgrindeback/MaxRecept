@@ -24,8 +24,7 @@ public static class DependencyInjection
 		return services;
     }
 
-	private static IServiceCollection AddDatabase(this IServiceCollection services,
-	IConfiguration configuration)
+	private static IServiceCollection AddDatabase(this IServiceCollection services, IConfiguration configuration)
 	{
 		services.AddDbContext<AppDbContext>(options => options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
 		return services;
@@ -38,12 +37,9 @@ public static class DependencyInjection
 		return services;
 	}
 
-		private static IServiceCollection AddAuthentication(this IServiceCollection services,
-		IConfiguration configuration)
+	private static IServiceCollection AddAuthentication(this IServiceCollection services, IConfiguration configuration)
 	{
 		services.AddCascadingAuthenticationState();
-		//services.AddScoped<IdentityUserAccessor>();
-		//services.AddScoped<IdentityRedirectManager>();
 		services.AddScoped<AuthenticationStateProvider, IdentityRevalidatingAuthenticationStateProvider>();
 
 		services.AddAuthentication(options =>

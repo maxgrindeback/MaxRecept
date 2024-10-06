@@ -1,7 +1,11 @@
 ﻿@page "/Recipe/{id:int}"
+
 @using MaxRecept.Application.ViewModels
+
 @rendermode InteractiveServer //Bara ha om man ska hantera UI events eller har data binding?
+
 @inject AccentBaseColor AccentBaseColor //För att ha darkmode?
+
 @attribute [StreamRendering]
 
 <PageTitle>Recipe</PageTitle>
@@ -9,12 +13,17 @@
 
 @if (Model == null)
 {
-	<FluentProgressRing>Laddar recept</FluentProgressRing> //TODO ta bort för det laddar för snabbt
+	<FluentProgressRing>Laddar recept</FluentProgressRing>
+	//TODO ta bort för det laddar för snabbt
 	//Kanske visa det som går innan allt har laddat
 }
 else
 {
-	<FluentAnchor Href=@($"EditRecipe/{Id}") title="Redigera recept">Redigera</FluentAnchor>
+	@if (isSignedIn)
+	{
+		//TODO: ska kolla om det är ens eget recept
+		<FluentAnchor Href=@($"EditRecipe/{Id}") title="Redigera recept">Redigera</FluentAnchor>
+	}
 	<FluentLabel Typo="Typography.PageTitle">@Model?.Name</FluentLabel>
 	<FluentLabel Typo="Typography.Body">@Model?.Description</FluentLabel>
 

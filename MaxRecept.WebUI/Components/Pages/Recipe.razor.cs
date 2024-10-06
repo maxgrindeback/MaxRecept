@@ -1,7 +1,6 @@
 ﻿using MaxRecept.Application.Services;
 using MaxRecept.Application.ViewModels;
 using Microsoft.AspNetCore.Components;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
 
 namespace MaxRecept.WebUI.Components.Pages;
 
@@ -15,10 +14,13 @@ public partial class Recipe : ComponentBase
 
 	public RecipeViewModel? Model { get; set; }
 
-	protected override async Task OnInitializedAsync()
+    private bool isSignedIn;
+
+    protected override async Task OnInitializedAsync()
 	{
 		Model = await RecipeService.GetRecipeByIdAsync(Id);
-	}
+        isSignedIn = await IsSignedIn();
+    }
 	int SelectedValue = 0;
 	int? HoverValue = null;
 
@@ -31,4 +33,10 @@ public partial class Recipe : ComponentBase
 		5 => "Awesome!",
 		_ => "Rate our product!"
 	};
+
+    private async Task<bool> IsSignedIn()
+    {
+        var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+        return authState.User.Identity != null && authState.User.Identity.IsAuthenticated;
+    }
 }
