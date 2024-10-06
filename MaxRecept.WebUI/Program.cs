@@ -1,10 +1,11 @@
-using MaxRecept.WebUI.Components;
-using MaxRecept.Application;
-using MaxRecept.Infrastructure;
-using Serilog;
 using Mapster;
+using MaxRecept.Application;
 using MaxRecept.Application.Mappers;
+using MaxRecept.Infrastructure;
+using MaxRecept.WebUI;
+using MaxRecept.WebUI.Components;
 using Microsoft.FluentUI.AspNetCore.Components;
+using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,6 +14,7 @@ builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddWebUI();
 builder.Services.AddMapster();
 builder.Host.UseSerilog((context, configuration) =>
     configuration.ReadFrom.Configuration(context.Configuration));
@@ -43,5 +45,8 @@ app.UseAntiforgery();
 
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
+
+// Add additional endpoints required by the Identity /Account Razor components.
+app.MapAdditionalIdentityEndpoints();
 
 app.Run();

@@ -1,10 +1,12 @@
 ﻿using MaxRecept.Infrastructure.Persistence.Entities;
+using MaxRecept.Infrastructure.Persistence.Entities.Identity;
 using MaxRecept.Infrastructure.SeedData;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace MaxRecept.Infrastructure.Persistence;
 
-public class AppDbContext : DbContext
+public class AppDbContext : IdentityDbContext<ApplicationUser>
 {
     public AppDbContext(DbContextOptions<AppDbContext> options) : base(options){ }
 
