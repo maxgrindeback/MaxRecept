@@ -1,7 +1,6 @@
 ﻿using MaxRecept.Application.Services;
 using MaxRecept.Application.ViewModels;
 using Microsoft.AspNetCore.Components;
-using Microsoft.AspNetCore.Components.Authorization;
 
 namespace MaxRecept.WebUI.Components.Pages;
 
@@ -11,7 +10,7 @@ public partial class Recipe : ComponentBase
     public required IRecipeService RecipeService{ get; set; }
 
     [Inject]
-    public required AuthenticationStateProvider AuthenticationStateProvider { get; set; }
+    public required IIdentityService IdentityService { get; set; }
 
     [Parameter]
 	public int Id { get; set; }
@@ -23,9 +22,9 @@ public partial class Recipe : ComponentBase
     protected override async Task OnInitializedAsync()
 	{
 		Model = await RecipeService.GetRecipeByIdAsync(Id);
-        isSignedIn = await IsSignedIn();
+        isSignedIn = await IdentityService.IsSignedInAsync();
     }
-	int SelectedValue = 0;
+    int SelectedValue = 0;
 	int? HoverValue = null;
 
 	private string LabelText => (HoverValue ?? SelectedValue) switch
@@ -37,10 +36,4 @@ public partial class Recipe : ComponentBase
 		5 => "Awesome!",
 		_ => "Rate our product!"
 	};
-
-    private async Task<bool> IsSignedIn()
-    {
-        var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
-        return authState.User.Identity != null && authState.User.Identity.IsAuthenticated;
-    }
 }

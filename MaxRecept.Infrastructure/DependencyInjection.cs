@@ -4,6 +4,7 @@ using MaxRecept.Infrastructure.Components.Account;
 using MaxRecept.Infrastructure.Persistence;
 using MaxRecept.Infrastructure.Persistence.Entities.Identity;
 using MaxRecept.Infrastructure.Persistence.Repositories;
+using MaxRecept.Infrastructure.Services;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -33,7 +34,8 @@ public static class DependencyInjection
 	{
 		services.AddTransient<IRecipeRepository, RecipeRepository>();
 		services.AddTransient<IRecipeService, RecipeService>();
-		return services;
+		services.AddTransient<IIdentityService, IdentityService>();
+        return services;
 	}
 
 	private static IServiceCollection AddAuthentication(this IServiceCollection services)
