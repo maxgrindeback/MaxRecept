@@ -17,8 +17,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="CQRS\Recipe\Commands\" />
-    <Folder Include="CQRS\Recipe\CommandHandlers\" />
     <Folder Include="Mappers\" />
   </ItemGroup>
 

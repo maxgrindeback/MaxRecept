@@ -1,6 +1,7 @@
 ﻿using MaxRecept.Application.Services;
 using MaxRecept.Application.ViewModels;
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Authorization;
 
 namespace MaxRecept.WebUI.Components.Pages;
 
@@ -9,7 +10,10 @@ public partial class Recipe : ComponentBase
     [Inject]
     public required IRecipeService RecipeService{ get; set; }
 
-	[Parameter]
+    [Inject]
+    public required AuthenticationStateProvider AuthenticationStateProvider { get; set; }
+
+    [Parameter]
 	public int Id { get; set; }
 
 	public RecipeViewModel? Model { get; set; }

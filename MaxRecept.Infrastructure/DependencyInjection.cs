@@ -4,7 +4,6 @@ using MaxRecept.Infrastructure.Components.Account;
 using MaxRecept.Infrastructure.Persistence;
 using MaxRecept.Infrastructure.Persistence.Entities.Identity;
 using MaxRecept.Infrastructure.Persistence.Repositories;
-using MaxRecept.Infrastructure.Services;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -19,14 +18,14 @@ public static class DependencyInjection
     {
 		services.AddDatabase(configuration);
 		services.AddServices();
-		services.AddAuthentication(configuration);
+		services.AddAuthentication();
 
 		return services;
     }
 
 	private static IServiceCollection AddDatabase(this IServiceCollection services, IConfiguration configuration)
 	{
-		services.AddDbContext<AppDbContext>(options => options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
+		services.AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
 		return services;
 	}
 
@@ -37,7 +36,7 @@ public static class DependencyInjection
 		return services;
 	}
 
-	private static IServiceCollection AddAuthentication(this IServiceCollection services, IConfiguration configuration)
+	private static IServiceCollection AddAuthentication(this IServiceCollection services)
 	{
 		services.AddCascadingAuthenticationState();
 		services.AddScoped<AuthenticationStateProvider, IdentityRevalidatingAuthenticationStateProvider>();
@@ -50,7 +49,7 @@ public static class DependencyInjection
 		.AddIdentityCookies();
 
 		services.AddIdentityCore<ApplicationUser>()
-			.AddEntityFrameworkStores<AppDbContext>()
+			.AddEntityFrameworkStores<ApplicationDbContext>()
 			.AddSignInManager()
 			.AddDefaultTokenProviders();
 

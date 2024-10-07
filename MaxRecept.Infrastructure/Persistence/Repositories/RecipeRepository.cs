@@ -8,9 +8,9 @@ namespace MaxRecept.Infrastructure.Persistence.Repositories;
 
 public class RecipeRepository : IRecipeRepository
 {
-    private readonly AppDbContext _context;
+    private readonly ApplicationDbContext _context;
 
-    public RecipeRepository(AppDbContext context)
+    public RecipeRepository(ApplicationDbContext context)
     {
         _context = context;
     }
