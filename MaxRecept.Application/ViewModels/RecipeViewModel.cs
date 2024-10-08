@@ -19,7 +19,7 @@ public class RecipeViewModel
 
     [Required(ErrorMessage = "Instruktioner är ett krav")]
     public InstructionViewModel? Instruction { get; set; }
-    public IEnumerable<ImageViewModel> Images { get; set; } = new List<ImageViewModel>();
+    public List<ImageViewModel> Images { get; set; } = new List<ImageViewModel>();
     public DateTime CreatedDate { get; set; }
     public DateTime ModifiedDate { get; set; }
 
