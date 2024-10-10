@@ -62,6 +62,18 @@ else
 						  OnHoverValueChanged="@(i => HoverValue = i)" />
 			<FluentLabel>@LabelText</FluentLabel>
 		</FluentStack>
+
+		<FluentButton @onmouseover="OnMouseOver" @onmouseout="OnMouseOut">
+			@if (mouseOverLike @* || Model.UseHasLiked eller annat värde som hämtas separat på oninitialized *@)
+			{
+				<FluentIcon Value="@(new Icons.Filled.Size32.Heart())" Color="Color.Error" Slot="start" />
+			}
+			else
+			{
+				<FluentIcon Value="@(new Icons.Regular.Size32.Heart())" Color="Color.Error" Slot="start" />
+			}
+			Gilla
+		</FluentButton>
 	</FluentCard>
 
 

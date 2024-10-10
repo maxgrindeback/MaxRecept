@@ -27,6 +27,18 @@ public partial class Recipe : ComponentBase
     int SelectedValue = 0;
 	int? HoverValue = null;
 
+
+	private bool mouseOverLike = false;
+
+	private void OnMouseOver()
+	{
+		mouseOverLike = true;
+	}
+
+	private void OnMouseOut()
+	{
+		mouseOverLike = false;
+	}
 	private string LabelText => (HoverValue ?? SelectedValue) switch
 	{
 		1 => "Very bad",
