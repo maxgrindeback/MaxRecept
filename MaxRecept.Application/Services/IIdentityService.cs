@@ -4,4 +4,5 @@ public interface IIdentityService
 {
     Task<bool> IsSignedInAsync();
     Task<string?> GetUserNameAsync();
+    Task<string?> GetUserIdAsync();
 }

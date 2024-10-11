@@ -1,5 +1,6 @@
 ﻿using MaxRecept.Application.Services;
 using Microsoft.AspNetCore.Components.Authorization;
+using System.Security.Claims;
 
 namespace MaxRecept.Infrastructure.Services;
 public class IdentityService : IIdentityService
@@ -22,4 +23,11 @@ public class IdentityService : IIdentityService
         var authState = await _authenticationStateProvider.GetAuthenticationStateAsync();
         return authState.User.Identity?.Name;
     }
+
+	public async Task<string?> GetUserIdAsync()
+	{
+		var authState = await _authenticationStateProvider.GetAuthenticationStateAsync();
+		var user = authState.User;
+		return user.FindFirstValue(ClaimTypes.NameIdentifier);
+	}
 }

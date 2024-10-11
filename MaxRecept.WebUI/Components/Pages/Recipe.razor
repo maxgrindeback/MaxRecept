@@ -20,7 +20,7 @@
 }
 else
 {
-	@if (isSignedIn)
+	@if (userId != null)
 	{
 		//TODO: ska kolla om det är ens eget recept
 		<FluentAnchor Href=@($"EditRecipe/{Id}") title="Redigera recept">Redigera</FluentAnchor>
@@ -58,22 +58,19 @@ else
 		}
 		<FluentStack VerticalAlignment="VerticalAlignment.Center">
 			<FluentRating Max="5"
-						  @bind-Value="@SelectedValue"
-						  OnHoverValueChanged="@(i => HoverValue = i)" />
-			<FluentLabel>@LabelText</FluentLabel>
+						  @bind-Value="@selectedValue" />
 		</FluentStack>
 
-		<FluentButton @onmouseover="OnMouseOver" @onmouseout="OnMouseOut">
-			@if (mouseOverLike @* || Model.UseHasLiked eller annat värde som hämtas separat på oninitialized *@)
+		<div @onmouseover="OnMouseOverLike" @onmouseout="OnMouseLeavingLike">
+			@if (mouseOverLike || hasLikedRecipe)
 			{
-				<FluentIcon Value="@(new Icons.Filled.Size32.Heart())" Color="Color.Error" Slot="start" />
+				<FluentIcon Value="@(new Icons.Filled.Size32.Heart())" Color="Color.Error" OnClick="ToggleLike" />
 			}
 			else
 			{
-				<FluentIcon Value="@(new Icons.Regular.Size32.Heart())" Color="Color.Error" Slot="start" />
+				<FluentIcon Value="@(new Icons.Regular.Size32.Heart())" Color="Color.Error"/>
 			}
-			Gilla
-		</FluentButton>
+		</div>
 	</FluentCard>
 
 

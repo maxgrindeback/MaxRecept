@@ -1,0 +1,8 @@
+﻿/*.heart {
+    transition: transform 0.2s ease;
+}
+
+    .heart.animated {
+        transform: scale(1.2);
+    }
+*/

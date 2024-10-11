@@ -19,6 +19,7 @@ public static class DependencyInjection
     {
 		services.AddDatabase(configuration);
 		services.AddServices();
+		services.AddRepositories();
 		services.AddAuthentication();
 
 		return services;
@@ -32,10 +33,17 @@ public static class DependencyInjection
 
 	private static IServiceCollection AddServices(this IServiceCollection services)
 	{
-		services.AddTransient<IRecipeRepository, RecipeRepository>();
 		services.AddTransient<IRecipeService, RecipeService>();
 		services.AddTransient<IIdentityService, IdentityService>();
+		services.AddTransient<IUserRecipeRelationService, UserRecipeRelationService>();
         return services;
+	}
+
+	private static IServiceCollection AddRepositories(this IServiceCollection services)
+	{
+		services.AddTransient<IRecipeRepository, RecipeRepository>();
+		services.AddTransient<IUserRecipeRelationRepository, UserRecipeRelationRepository>();
+		return services;
 	}
 
 	private static IServiceCollection AddAuthentication(this IServiceCollection services)

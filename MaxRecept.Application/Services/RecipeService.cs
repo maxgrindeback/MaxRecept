@@ -1,5 +1,4 @@
 ﻿using Mapster;
-using MapsterMapper;
 using MaxRecept.Application.ViewModels;
 using MaxRecept.Domain.DTOs;
 using MaxRecept.Domain.Repositories;
@@ -33,4 +32,11 @@ public class RecipeService(IRecipeRepository recipeRepository) : IRecipeService
         var dto = await _recipeRepository.UnitAutocomplete(term);
         return dto;
     }
+
+	public void LikeRecipe(int recipeId)
+	{
+        //var dto = await _recipeRepository.UnitAutocomplete(term);
+        //return dto;
+        return;
+	}
 }

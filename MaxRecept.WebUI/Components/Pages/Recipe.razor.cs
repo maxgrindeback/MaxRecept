@@ -6,46 +6,53 @@ namespace MaxRecept.WebUI.Components.Pages;
 
 public partial class Recipe : ComponentBase
 {
-    [Inject]
-    public required IRecipeService RecipeService{ get; set; }
 
-    [Inject]
-    public required IIdentityService IdentityService { get; set; }
+	[Inject] public required IRecipeService RecipeService{ get; set; }
+	[Inject] public required IIdentityService IdentityService { get; set; }
+	[Inject] public required IUserRecipeRelationService UserRecipeRelationService { get; set; }
 
-    [Parameter]
-	public int Id { get; set; }
+    [Parameter] public int Id { get; set; }
 
 	public RecipeViewModel? Model { get; set; }
 
-    private bool isSignedIn;
+	private bool hasLikedRecipe;
+	private bool mouseOverLike;
+    private int selectedValue = 0;
+	string? userId;
 
-    protected override async Task OnInitializedAsync()
+	protected override async Task OnInitializedAsync()
 	{
 		Model = await RecipeService.GetRecipeByIdAsync(Id);
-        isSignedIn = await IdentityService.IsSignedInAsync();
-    }
-    int SelectedValue = 0;
-	int? HoverValue = null;
+		userId = await IdentityService.GetUserIdAsync();
+		if (userId != null)
+		{
+			hasLikedRecipe = await UserRecipeRelationService.HasLikedRecipe(Id, userId);
+		}
+	}
 
-
-	private bool mouseOverLike = false;
-
-	private void OnMouseOver()
+	private void OnMouseOverLike()
 	{
 		mouseOverLike = true;
 	}
 
-	private void OnMouseOut()
+	private void OnMouseLeavingLike()
 	{
 		mouseOverLike = false;
 	}
-	private string LabelText => (HoverValue ?? SelectedValue) switch
+	private async void ToggleLike()
 	{
-		1 => "Very bad",
-		2 => "Bad",
-		3 => "Sufficient",
-		4 => "Good",
-		5 => "Awesome!",
-		_ => "Rate our product!"
-	};
+		if(userId != null)
+		{
+			if (hasLikedRecipe)
+			{
+				UserRecipeRelationService.RemoveLikeFromRecipe(Id, userId);
+				hasLikedRecipe = false;
+			}
+			else
+			{
+				UserRecipeRelationService.LikeRecipe(Id, userId);
+				hasLikedRecipe = true;
+			}
+		}
+	}
 }

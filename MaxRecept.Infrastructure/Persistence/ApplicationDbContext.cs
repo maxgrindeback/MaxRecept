@@ -16,6 +16,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     public DbSet<RecipeIngredient> RecipeIngredients { get; set; }
     public DbSet<RecipeAsIngredient> RecipeAsIngredients { get; set; }
     public DbSet<IngredientAsIngredient> IngredientAsIngredients { get; set; }
+    public DbSet<UserRecipeRelation> UserRecipeRelations { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -29,19 +30,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
         modelBuilder.Entity<RecipeAsIngredient>()
             .HasOne(rai => rai.UsedRecipe)
             .WithMany()
-            //.HasForeignKey(rai => rai.UsedRecipeId)//////??
             .OnDelete(DeleteBehavior.NoAction);
-
-        //Lägg tillbaks om seeddata inte används:
-
-        //modelBuilder.Entity<Step>()
-        //.HasMany(t => t.RecipeIngredients)
-        //.WithMany(s => s.Steps)
-        //.UsingEntity<Dictionary<string, object>>(
-        //    "RecipeIngredientStep",
-        //    x => x.HasOne<RecipeIngredient>().WithMany().OnDelete(DeleteBehavior.Cascade),
-        //    x => x.HasOne<Step>().WithMany().OnDelete(DeleteBehavior.ClientCascade)
-        //);
 
         modelBuilder.Entity<RecipeIngredient>()
             .HasDiscriminator<string>("RecipeIngredientType")

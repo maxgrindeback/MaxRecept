@@ -340,45 +340,45 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = -1,
-                            CreatedDate = new DateTime(2024, 10, 6, 14, 5, 2, 12, DateTimeKind.Local).AddTicks(3756),
+                            CreatedDate = new DateTime(2024, 10, 11, 22, 37, 47, 157, DateTimeKind.Local).AddTicks(8069),
                             Description = "Quick and easy scrambled eggs for breakfast.",
-                            ModifiedDate = new DateTime(2024, 10, 6, 14, 5, 2, 12, DateTimeKind.Local).AddTicks(3797),
+                            ModifiedDate = new DateTime(2024, 10, 11, 22, 37, 47, 157, DateTimeKind.Local).AddTicks(8128),
                             Name = "Scrambled Eggs",
                             Servings = 2
                         },
                         new
                         {
                             Id = -2,
-                            CreatedDate = new DateTime(2024, 10, 6, 14, 5, 2, 12, DateTimeKind.Local).AddTicks(3820),
+                            CreatedDate = new DateTime(2024, 10, 11, 22, 37, 47, 157, DateTimeKind.Local).AddTicks(8162),
                             Description = "A classic Italian pasta dish with creamy sauce.",
-                            ModifiedDate = new DateTime(2024, 10, 6, 14, 5, 2, 12, DateTimeKind.Local).AddTicks(3822),
+                            ModifiedDate = new DateTime(2024, 10, 11, 22, 37, 47, 157, DateTimeKind.Local).AddTicks(8164),
                             Name = "Pasta Carbonara",
                             Servings = 1
                         },
                         new
                         {
                             Id = -3,
-                            CreatedDate = new DateTime(2024, 10, 6, 14, 5, 2, 12, DateTimeKind.Local).AddTicks(3838),
+                            CreatedDate = new DateTime(2024, 10, 11, 22, 37, 47, 157, DateTimeKind.Local).AddTicks(8186),
                             Description = "Classic tomato sauce for pizza and pasta.",
-                            ModifiedDate = new DateTime(2024, 10, 6, 14, 5, 2, 12, DateTimeKind.Local).AddTicks(3839),
+                            ModifiedDate = new DateTime(2024, 10, 11, 22, 37, 47, 157, DateTimeKind.Local).AddTicks(8188),
                             Name = "Tomato Sauce",
                             Servings = 2
                         },
                         new
                         {
                             Id = -4,
-                            CreatedDate = new DateTime(2024, 10, 6, 14, 5, 2, 12, DateTimeKind.Local).AddTicks(3856),
+                            CreatedDate = new DateTime(2024, 10, 11, 22, 37, 47, 157, DateTimeKind.Local).AddTicks(8278),
                             Description = "Homemade pizza dough.",
-                            ModifiedDate = new DateTime(2024, 10, 6, 14, 5, 2, 12, DateTimeKind.Local).AddTicks(3857),
+                            ModifiedDate = new DateTime(2024, 10, 11, 22, 37, 47, 157, DateTimeKind.Local).AddTicks(8281),
                             Name = "Pizza Dough",
                             Servings = 2
                         },
                         new
                         {
                             Id = -5,
-                            CreatedDate = new DateTime(2024, 10, 6, 14, 5, 2, 12, DateTimeKind.Local).AddTicks(3872),
+                            CreatedDate = new DateTime(2024, 10, 11, 22, 37, 47, 157, DateTimeKind.Local).AddTicks(8301),
                             Description = "Homemade pizza with tomato sauce and cheese topping.",
-                            ModifiedDate = new DateTime(2024, 10, 6, 14, 5, 2, 12, DateTimeKind.Local).AddTicks(3873),
+                            ModifiedDate = new DateTime(2024, 10, 11, 22, 37, 47, 157, DateTimeKind.Local).AddTicks(8303),
                             Name = "Pizza",
                             Servings = 2
                         });
@@ -842,6 +842,30 @@ namespace MaxRecept.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.UserRecipeRelation", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("RecipeId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RecipeId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("UserRecipeRelations");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
                 {
                     b.Property<string>("Id")
@@ -1264,6 +1288,25 @@ namespace MaxRecept.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("Step");
+                });
+
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.UserRecipeRelation", b =>
+                {
+                    b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Recipe", "Recipe")
+                        .WithMany()
+                        .HasForeignKey("RecipeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Identity.ApplicationUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Recipe");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
