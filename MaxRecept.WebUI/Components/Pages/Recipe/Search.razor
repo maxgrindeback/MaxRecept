@@ -1,0 +1,21 @@
+﻿@page "/Search/{Query}"
+@using MaxRecept.Application.ViewModels
+@using MaxRecept.Domain.DTOs
+@using MaxRecept.WebUI.Components.Shared
+@using MaxRecept.WebUI.Components.Pages.Recipe.Shared
+@rendermode InteractiveServer
+@inject AccentBaseColor AccentBaseColor
+@attribute [StreamRendering]
+
+<PageTitle>Recipe</PageTitle>
+
+<FluentSearch @bind-Value="@Query"
+              @bind-Value:after=HandleSearchInput
+              Placeholder="Sök efter recept"
+              AutoComplete="off"
+              Maxlength="100" />
+
+@foreach(var recipe in searchResults)
+{
+    <RecipeSearchResult Recipe=@recipe></RecipeSearchResult>
+}

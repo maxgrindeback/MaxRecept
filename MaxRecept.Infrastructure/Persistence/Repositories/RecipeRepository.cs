@@ -18,14 +18,14 @@ public class RecipeRepository : IRecipeRepository
     public async Task<Domain.Models.Recipe?> GetRecipeById(int id)
     {
         var entity = await _context.Recipes.Where(t => t.Id == id)
-            .Include(t => t.RecipeIngredients)
-                .ThenInclude(t => t.Unit)
-            .Include(t => t.Instruction)
-                .ThenInclude(t => t.Steps.OrderBy(t => t.StepNumber))
-                    .ThenInclude(t => t.StepRecipeIngredients)
-            .Include(t => t.Images)
-            .AsSplitQuery()
-            .FirstOrDefaultAsync();
+			.Include(t => t.RecipeIngredients)
+				.ThenInclude(t => t.Unit)
+			.Include(t => t.Instruction)
+				.ThenInclude(t => t.Steps.OrderBy(t => t.StepNumber))
+					.ThenInclude(t => t.StepRecipeIngredients)
+			.Include(t => t.Images)
+			.AsSplitQuery()
+			.FirstOrDefaultAsync();
 
         // Loading derived entities
         if (entity != null)
@@ -40,13 +40,13 @@ public class RecipeRepository : IRecipeRepository
             _context.Entry(entity)
                 .Collection(t => t.RecipeIngredients)
                 .Query()
-                .OfType<RecipeAsIngredient>() // TODO usedrecipe är null när man hämtar från db
+                .OfType<RecipeAsIngredient>()
                 .Include(t => t.UsedRecipe)
                 .Load();
         }
 
-        var test = entity == null ? null : entity.Adapt<Domain.Models.Recipe>(); ///
-        return test;
+        var model = entity == null ? null : entity.Adapt<Domain.Models.Recipe>();
+        return model;
     }
 
 	public async Task<IEnumerable<AutocompleteOption>> IngredientAutocomplete(string term)
@@ -112,9 +112,26 @@ public class RecipeRepository : IRecipeRepository
 		}
 	}
 
+	/// <summary>
+	/// Checks if a user has liked a recipe.
+	/// </summary>
+	/// <param name="recipeId">Id of the recipe.</param>
+	/// <param name="userId">Id of the user.</param>
+	/// <returns>true if user has liked the recipe.</returns>
 	public Task<bool> HasLikedRecipe(int recipeId, string userId)
 	{
 		return _context.UserRecipes.Where(t => t.RecipeId == recipeId && t.UserId == userId)
-										   .AnyAsync();
+			.AnyAsync();
 	}
+
+	public async Task<IEnumerable<Domain.Models.Recipe>> SearchRecipes(string q)
+	{
+		var recipes = await _context.Recipes
+			.Where(t => t.Name.ToLower().Contains(q.ToLower()))
+			.Include(t => t.Images)
+			.ToListAsync();
+
+		return recipes.Adapt<IEnumerable<Domain.Models.Recipe>>();
+	}
+
 }

@@ -1,5 +1,4 @@
-﻿using MaxRecept.Application.ViewModels;
-using MaxRecept.Domain.DTOs;
+﻿using MaxRecept.Domain.DTOs;
 using Microsoft.AspNetCore.Components;
 using Microsoft.FluentUI.AspNetCore.Components;
 

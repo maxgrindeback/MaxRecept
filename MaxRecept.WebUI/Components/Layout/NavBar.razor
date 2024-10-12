@@ -1,6 +1,9 @@
 ﻿@using Microsoft.AspNetCore.Components.Routing
 @using Microsoft.AspNetCore.Components.Web
 
+@rendermode InteractiveServer
+
+
 <div class="navbar navbar-expand-lg navbar-dark">
     <div class="container-fluid">
         <a class="navbar-brand ms-auto" href="">Maxrecept</a>
@@ -23,26 +26,35 @@
                 </li>
             </ul>
         </div>
-        @if (isSignedIn)
-        {
-            <NavLink class="nav-link me-auto" href="Account/Manage">
-                <FluentIcon Value=@(new Icons.Regular.Size24.Person())
-                            Color=@Color.Lightweight
-                            Title="Mitt konto" /> @* TODO: but till persona med profilbild eller initialer om man ska kunna ha namn. Lägg till dropdown med logga ut, min profil, etc. kanske ProfileMenu istället för persona *@
-            </NavLink>
-        }
-        else
-        {
-            <NavLink class="nav-link me-auto" href="Account/Login">
-                <FluentPersona Image="@(new Icons.Regular.Size48.Person().ToDataUri(size: "30px", color: "white"))"
-                               ImageSize="40px"
-                               @ref="fluentPersona">
-                </FluentPersona>
-@*                 <FluentIcon Value=@(new Icons.Regular.Size24.Person())
-                            Color=@Color.Lightweight
-                            Title="Logga in" /> *@
-            </NavLink>
-        }
+        <div class="me-auto">
+            <div class="d-flex flex-row align-items-center">
+                <FluentSearch @bind-Value="@query"
+                              @bind-Value:after=HandleSearchInput
+                              Placeholder="Sök efter recept"
+                              AutoComplete="off"
+                              Maxlength="100" />
+                @if (isSignedIn)
+                {
+                    <NavLink class="nav-link" href="Account/Manage">
+                        <FluentIcon Value=@(new Icons.Regular.Size24.Person())
+                                    Color=@Color.Lightweight
+                                    Title="Mitt konto" /> @* TODO: but till persona med profilbild eller initialer om man ska kunna ha namn. Lägg till dropdown med logga ut, min profil, etc. kanske ProfileMenu istället för persona *@
+                    </NavLink>
+                }
+                else
+                {
+                    <NavLink class="nav-link" href="Account/Login">
+                        <FluentPersona Image="@(new Icons.Regular.Size48.Person().ToDataUri(size: "30px", color: "white"))"
+                                       ImageSize="40px"
+                                       @ref="fluentPersona">
+                        </FluentPersona>
+        @*                 <FluentIcon Value=@(new Icons.Regular.Size24.Person())
+                                    Color=@Color.Lightweight
+                                    Title="Logga in" /> *@
+                    </NavLink>
+                }
+            </div>
+        </div>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>

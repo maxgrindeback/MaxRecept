@@ -2,23 +2,42 @@
 
 using MaxRecept.Application.Services;
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Routing;
 using Microsoft.FluentUI.AspNetCore.Components;
 //using Microsoft.FluentUI.AspNetCore.Components.DesignTokens;
 
-public partial class NavBar : ComponentBase
+public partial class NavBar : ComponentBase, IDisposable
 {
-    [Inject]
-    public required IIdentityService IdentityService { get; set; }
+    [Inject] public required IIdentityService IdentityService { get; set; }
+
+    [Inject] public required NavigationManager NavigationManager { get; set; }
 
     //[Inject]
     //private AccentStrokeControlActive AccentStrokeControlActive { get; set; } = default!;
 
+    private string query = string.Empty;
     private bool isSignedIn;
     private FluentPersona? fluentPersona;
 
     protected override async Task OnInitializedAsync()
     {
         isSignedIn = await IdentityService.IsSignedInAsync();
+        NavigationManager.LocationChanged += OnLocationChanged;
+    }
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e)
+    {
+        // Make sure query is cleared after search
+        if(query.Length > 0)
+        {
+            query = string.Empty;
+            StateHasChanged();
+        }
+    }
+
+    public void Dispose()
+    {
+        NavigationManager.LocationChanged -= OnLocationChanged;
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -31,6 +50,15 @@ public partial class NavBar : ComponentBase
         //}
 
         //TODO se om man kan sätta bakgrundsfärg på persona, ovan verkar inte fungera
+    }
+
+
+    private void HandleSearchInput()
+    {
+        if (query.Length > 0)
+        {
+            NavigationManager.NavigateTo($"/Search/{query}");
+        }
     }
 }
 
