@@ -4,12 +4,13 @@ using MaxRecept.Application.Services;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Routing;
 using Microsoft.FluentUI.AspNetCore.Components;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
+
 //using Microsoft.FluentUI.AspNetCore.Components.DesignTokens;
 
 public partial class NavBar : ComponentBase, IDisposable
 {
     [Inject] public required IIdentityService IdentityService { get; set; }
-
     [Inject] public required NavigationManager NavigationManager { get; set; }
 
     //[Inject]
@@ -57,7 +58,7 @@ public partial class NavBar : ComponentBase, IDisposable
     {
         if (query.Length > 0)
         {
-            NavigationManager.NavigateTo($"/Search/{query}");
+            NavigationManager.NavigateTo($"/Search?q={query}");
         }
     }
 }

@@ -1,5 +1,6 @@
 ﻿using MaxRecept.Application.Services;
 using MaxRecept.Application.ViewModels;
+using MaxRecept.Domain.DTOs;
 using Microsoft.AspNetCore.Components;
 
 namespace MaxRecept.WebUI.Components.Pages.Recipe;
@@ -14,22 +15,30 @@ public partial class Search : ComponentBase
     [Parameter]
 	public string Query { get; set; } = string.Empty;
 
+    private bool OnlyLiked { get; set; } = false;
+
 	private IEnumerable<RecipeViewModel> searchResults = [];
 
 	protected override async Task OnInitializedAsync()
 	{
-		if (Query.Length > 0)
-		{
-			searchResults = await RecipeService.SearchRecipes(Query);
-		}
+        var uri = new Uri(NavigationManager.Uri);
+        var query = System.Web.HttpUtility.ParseQueryString(uri.Query);
+
+        string q = query["q"] ?? string.Empty;
+        bool liked = query["onlyLiked"] != null && bool.TryParse(query["onlyLiked"], out bool result) ? result : false;
+
+        RecipeFilterParams filters = new RecipeFilterParams
+        {
+            Query = q,
+            OnlyLiked = liked
+        };
+
+	    searchResults = await RecipeService.FilterRecipes(filters);
 	}
 
     private void HandleSearchInput()
     {
-        if (Query.Length > 0)
-        {
-            NavigationManager.NavigateTo($"/Search/{Query}");
-        }
+        NavigationManager.NavigateTo($"/Search?q={Query}&onlyLiked={OnlyLiked}", true);
     }
 
 }

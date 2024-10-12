@@ -1,3 +1,17 @@
 ﻿
-
-<FluentCard Width="400px" Height="400px">@Recipe.Name</FluentCard>
+<a href="/Recipe/@Recipe.Id" style="text-decoration: none; color: inherit;">
+	<FluentCard Height="300px" style="padding-left: 0; padding-right: 0; padding-top: 0;">
+		@if (@Recipe.Images.Any())
+		{
+			<img src="/Images/@Recipe.Images.FirstOrDefault()!.Url" alt="Recipe Image" style="width: 100%; height: 220px; object-fit: cover;" />
+		}
+		<div class="mt-2" style="padding-left: 20px; padding-right: 20px;">
+			<FluentLabel Typo="Typography.Header">@Recipe.Name</FluentLabel>
+			<FluentRating Max="5"
+						  Value="3"
+						  IconWidth="20px"
+						  ReadOnly="true"
+						  IconColor="Color.Accent" />
+		</div>
+	</FluentCard>
+</a>

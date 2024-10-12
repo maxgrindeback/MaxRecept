@@ -1,4 +1,4 @@
-﻿@page "/Search/{Query}"
+﻿@page "/Search"
 @using MaxRecept.Application.ViewModels
 @using MaxRecept.Domain.DTOs
 @using MaxRecept.WebUI.Components.Shared
@@ -15,7 +15,13 @@
               AutoComplete="off"
               Maxlength="100" />
 
-@foreach(var recipe in searchResults)
-{
-    <RecipeSearchResult Recipe=@recipe></RecipeSearchResult>
-}
+<FluentCheckbox @bind-Value="@OnlyLiked" Label="Gillade" />
+
+<div class="row">
+    @foreach (var recipe in searchResults)
+    {
+        <div class="col-sm-6 col-md-4 col-lg-3 mb-4">
+            <RecipeSearchResult Recipe=@recipe></RecipeSearchResult>
+        </div>
+    }
+</div>

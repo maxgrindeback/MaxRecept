@@ -2,22 +2,17 @@
 using MaxRecept.Domain.DTOs;
 using MaxRecept.Domain.Repositories;
 using MaxRecept.Infrastructure.Persistence.Entities.Recipe;
+using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
 
 namespace MaxRecept.Infrastructure.Persistence.Repositories;
 
-public class RecipeRepository : IRecipeRepository
+public class RecipeRepository(ApplicationDbContext context, AuthenticationStateProvider authenticationStateProvider) : IRecipeRepository
 {
-    private readonly ApplicationDbContext _context;
-
-    public RecipeRepository(ApplicationDbContext context)
-    {
-        _context = context;
-    }
-
     public async Task<Domain.Models.Recipe?> GetRecipeById(int id)
     {
-        var entity = await _context.Recipes.Where(t => t.Id == id)
+        var entity = await context.Recipes.Where(t => t.Id == id)
 			.Include(t => t.RecipeIngredients)
 				.ThenInclude(t => t.Unit)
 			.Include(t => t.Instruction)
@@ -30,14 +25,14 @@ public class RecipeRepository : IRecipeRepository
         // Loading derived entities
         if (entity != null)
         {
-            _context.Entry(entity)
+            context.Entry(entity)
                 .Collection(t => t.RecipeIngredients)
                 .Query()
                 .OfType<IngredientAsIngredient>()
                 .Include(t => t.Ingredient)
                 .Load();
 
-            _context.Entry(entity)
+            context.Entry(entity)
                 .Collection(t => t.RecipeIngredients)
                 .Query()
                 .OfType<RecipeAsIngredient>()
@@ -51,7 +46,7 @@ public class RecipeRepository : IRecipeRepository
 
 	public async Task<IEnumerable<AutocompleteOption>> IngredientAutocomplete(string term)
 	{
-		var options = await _context.Ingredients
+		var options = await context.Ingredients
 			.Where(t => t.Name.ToLower().Contains(term.ToLower()))
 			.Select(t => new AutocompleteOption(t.Id.ToString(), t.Name))
 			.ToListAsync();
@@ -61,7 +56,7 @@ public class RecipeRepository : IRecipeRepository
     
     public async Task<IEnumerable<AutocompleteOption>> RecipeAutocomplete(string term)
 	{
-		var options = await _context.Recipes
+		var options = await context.Recipes
 			.Where(t => t.Name.ToLower().Contains(term.ToLower()))
 			.Select(t => new AutocompleteOption(t.Id.ToString(), t.Name))
 			.ToListAsync();
@@ -71,7 +66,7 @@ public class RecipeRepository : IRecipeRepository
     
     public async Task<IEnumerable<AutocompleteOption>> UnitAutocomplete(string term)
 	{
-		var options = await _context.Units
+		var options = await context.Units
 			.Where(t => t.Name.ToLower().Contains(term.ToLower()))
 			.Select(t => new AutocompleteOption(t.Id.ToString(), t.Name))
 			.ToListAsync();
@@ -92,8 +87,8 @@ public class RecipeRepository : IRecipeRepository
 			UserId = userId
 		};
 
-		_context.UserRecipes.Add(entity);
-		_context.SaveChanges();
+		context.UserRecipes.Add(entity);
+		context.SaveChanges();
 	}
 
 	/// <summary>
@@ -103,12 +98,12 @@ public class RecipeRepository : IRecipeRepository
 	/// <param name="userId">Id of the user.</param>
 	public void RemoveLikeFromRecipe(int recipeId, string userId)
 	{
-		var entity = _context.UserRecipes.FirstOrDefault(t => t.RecipeId == recipeId && t.UserId == userId);
+		var entity = context.UserRecipes.FirstOrDefault(t => t.RecipeId == recipeId && t.UserId == userId);
 
 		if (entity != null)
 		{
-			_context.UserRecipes.Remove(entity);
-			_context.SaveChanges();
+			context.UserRecipes.Remove(entity);
+			context.SaveChanges();
 		}
 	}
 
@@ -120,14 +115,19 @@ public class RecipeRepository : IRecipeRepository
 	/// <returns>true if user has liked the recipe.</returns>
 	public Task<bool> HasLikedRecipe(int recipeId, string userId)
 	{
-		return _context.UserRecipes.Where(t => t.RecipeId == recipeId && t.UserId == userId)
+		return context.UserRecipes.Where(t => t.RecipeId == recipeId && t.UserId == userId)
 			.AnyAsync();
 	}
 
-	public async Task<IEnumerable<Domain.Models.Recipe>> SearchRecipes(string q)
+	public async Task<IEnumerable<Domain.Models.Recipe>> FilterRecipes(RecipeFilterParams recipeFilterParams)
 	{
-		var recipes = await _context.Recipes
-			.Where(t => t.Name.ToLower().Contains(q.ToLower()))
+        var authState = await authenticationStateProvider.GetAuthenticationStateAsync();
+		var userId = authState.User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+        var recipes = await context.Recipes
+			.Where(r =>
+				(string.IsNullOrWhiteSpace(recipeFilterParams.Query) || r.Name.ToLower().Contains(recipeFilterParams.Query.ToLower())) &&
+                (!recipeFilterParams.OnlyLiked || context.UserRecipes.Any(ur => ur.UserId == userId && ur.RecipeId == r.Id)))
 			.Include(t => t.Images)
 			.ToListAsync();
 

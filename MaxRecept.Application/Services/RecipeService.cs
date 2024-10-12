@@ -1,7 +1,6 @@
 ﻿using Mapster;
 using MaxRecept.Application.ViewModels;
 using MaxRecept.Domain.DTOs;
-using MaxRecept.Domain.Models;
 using MaxRecept.Domain.Repositories;
 
 namespace MaxRecept.Application.Services;
@@ -48,9 +47,9 @@ public class RecipeService(IRecipeRepository recipeRepository) : IRecipeService
 	{
 		return await _recipeRepository.HasLikedRecipe(recipeId, userId);
 	}
-	public async Task<IEnumerable<RecipeViewModel>> SearchRecipes(string q)
+	public async Task<IEnumerable<RecipeViewModel>> FilterRecipes(RecipeFilterParams recipeFilterParams)
 	{
-		var models = await _recipeRepository.SearchRecipes(q);
+		var models = await _recipeRepository.FilterRecipes(recipeFilterParams);
 		var viewModels = models.Adapt<IEnumerable<RecipeViewModel>>();
 		return viewModels;
 	}
