@@ -1,5 +1,5 @@
-﻿using MaxRecept.Infrastructure.Persistence.Entities;
-using MaxRecept.Infrastructure.Persistence.Entities.Identity;
+﻿using MaxRecept.Infrastructure.Persistence.Entities.Identity;
+using MaxRecept.Infrastructure.Persistence.Entities.Recipe;
 using MaxRecept.Infrastructure.SeedData;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
@@ -16,7 +16,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     public DbSet<RecipeIngredient> RecipeIngredients { get; set; }
     public DbSet<RecipeAsIngredient> RecipeAsIngredients { get; set; }
     public DbSet<IngredientAsIngredient> IngredientAsIngredients { get; set; }
-    public DbSet<UserRecipeRelation> UserRecipeRelations { get; set; }
+    public DbSet<UserRecipe> UserRecipes { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

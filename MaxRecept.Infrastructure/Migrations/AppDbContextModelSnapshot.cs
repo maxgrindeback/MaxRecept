@@ -87,7 +87,7 @@ namespace MaxRecept.Infrastructure.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
-            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Image", b =>
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Image", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -159,7 +159,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         });
                 });
 
-            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Ingredient", b =>
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Ingredient", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -259,7 +259,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         });
                 });
 
-            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Instruction", b =>
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Instruction", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -305,7 +305,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         });
                 });
 
-            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe", b =>
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Recipe", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -340,51 +340,51 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = -1,
-                            CreatedDate = new DateTime(2024, 10, 11, 22, 37, 47, 157, DateTimeKind.Local).AddTicks(8069),
+                            CreatedDate = new DateTime(2024, 10, 12, 10, 1, 42, 688, DateTimeKind.Local).AddTicks(2381),
                             Description = "Quick and easy scrambled eggs for breakfast.",
-                            ModifiedDate = new DateTime(2024, 10, 11, 22, 37, 47, 157, DateTimeKind.Local).AddTicks(8128),
+                            ModifiedDate = new DateTime(2024, 10, 12, 10, 1, 42, 688, DateTimeKind.Local).AddTicks(2420),
                             Name = "Scrambled Eggs",
                             Servings = 2
                         },
                         new
                         {
                             Id = -2,
-                            CreatedDate = new DateTime(2024, 10, 11, 22, 37, 47, 157, DateTimeKind.Local).AddTicks(8162),
+                            CreatedDate = new DateTime(2024, 10, 12, 10, 1, 42, 688, DateTimeKind.Local).AddTicks(2452),
                             Description = "A classic Italian pasta dish with creamy sauce.",
-                            ModifiedDate = new DateTime(2024, 10, 11, 22, 37, 47, 157, DateTimeKind.Local).AddTicks(8164),
+                            ModifiedDate = new DateTime(2024, 10, 12, 10, 1, 42, 688, DateTimeKind.Local).AddTicks(2453),
                             Name = "Pasta Carbonara",
                             Servings = 1
                         },
                         new
                         {
                             Id = -3,
-                            CreatedDate = new DateTime(2024, 10, 11, 22, 37, 47, 157, DateTimeKind.Local).AddTicks(8186),
+                            CreatedDate = new DateTime(2024, 10, 12, 10, 1, 42, 688, DateTimeKind.Local).AddTicks(2468),
                             Description = "Classic tomato sauce for pizza and pasta.",
-                            ModifiedDate = new DateTime(2024, 10, 11, 22, 37, 47, 157, DateTimeKind.Local).AddTicks(8188),
+                            ModifiedDate = new DateTime(2024, 10, 12, 10, 1, 42, 688, DateTimeKind.Local).AddTicks(2469),
                             Name = "Tomato Sauce",
                             Servings = 2
                         },
                         new
                         {
                             Id = -4,
-                            CreatedDate = new DateTime(2024, 10, 11, 22, 37, 47, 157, DateTimeKind.Local).AddTicks(8278),
+                            CreatedDate = new DateTime(2024, 10, 12, 10, 1, 42, 688, DateTimeKind.Local).AddTicks(2555),
                             Description = "Homemade pizza dough.",
-                            ModifiedDate = new DateTime(2024, 10, 11, 22, 37, 47, 157, DateTimeKind.Local).AddTicks(8281),
+                            ModifiedDate = new DateTime(2024, 10, 12, 10, 1, 42, 688, DateTimeKind.Local).AddTicks(2557),
                             Name = "Pizza Dough",
                             Servings = 2
                         },
                         new
                         {
                             Id = -5,
-                            CreatedDate = new DateTime(2024, 10, 11, 22, 37, 47, 157, DateTimeKind.Local).AddTicks(8301),
+                            CreatedDate = new DateTime(2024, 10, 12, 10, 1, 42, 688, DateTimeKind.Local).AddTicks(2573),
                             Description = "Homemade pizza with tomato sauce and cheese topping.",
-                            ModifiedDate = new DateTime(2024, 10, 11, 22, 37, 47, 157, DateTimeKind.Local).AddTicks(8303),
+                            ModifiedDate = new DateTime(2024, 10, 12, 10, 1, 42, 688, DateTimeKind.Local).AddTicks(2574),
                             Name = "Pizza",
                             Servings = 2
                         });
                 });
 
-            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.RecipeIngredient", b =>
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.RecipeIngredient", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -419,7 +419,7 @@ namespace MaxRecept.Infrastructure.Migrations
                     b.UseTphMappingStrategy();
                 });
 
-            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Step", b =>
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Step", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -601,7 +601,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         });
                 });
 
-            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.StepRecipeIngredient", b =>
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.StepRecipeIngredient", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -774,7 +774,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         });
                 });
 
-            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Unit", b =>
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Unit", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -842,7 +842,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         });
                 });
 
-            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.UserRecipeRelation", b =>
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.UserRecipe", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -863,7 +863,7 @@ namespace MaxRecept.Infrastructure.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("UserRecipeRelations");
+                    b.ToTable("UserRecipes");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -999,9 +999,9 @@ namespace MaxRecept.Infrastructure.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.IngredientAsIngredient", b =>
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.IngredientAsIngredient", b =>
                 {
-                    b.HasBaseType("MaxRecept.Infrastructure.Persistence.Entities.RecipeIngredient");
+                    b.HasBaseType("MaxRecept.Infrastructure.Persistence.Entities.Recipe.RecipeIngredient");
 
                     b.Property<int>("IngredientId")
                         .HasColumnType("int");
@@ -1197,9 +1197,9 @@ namespace MaxRecept.Infrastructure.Migrations
                         });
                 });
 
-            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.RecipeAsIngredient", b =>
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.RecipeAsIngredient", b =>
                 {
-                    b.HasBaseType("MaxRecept.Infrastructure.Persistence.Entities.RecipeIngredient");
+                    b.HasBaseType("MaxRecept.Infrastructure.Persistence.Entities.Recipe.RecipeIngredient");
 
                     b.Property<int>("UsedRecipeId")
                         .HasColumnType("int");
@@ -1227,9 +1227,9 @@ namespace MaxRecept.Infrastructure.Migrations
                         });
                 });
 
-            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Image", b =>
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Image", b =>
                 {
-                    b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Recipe", "Recipe")
+                    b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Recipe", "Recipe")
                         .WithMany("Images")
                         .HasForeignKey("RecipeId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1238,26 +1238,26 @@ namespace MaxRecept.Infrastructure.Migrations
                     b.Navigation("Recipe");
                 });
 
-            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Instruction", b =>
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Instruction", b =>
                 {
-                    b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Recipe", "Recipe")
+                    b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Recipe", "Recipe")
                         .WithOne("Instruction")
-                        .HasForeignKey("MaxRecept.Infrastructure.Persistence.Entities.Instruction", "RecipeId")
+                        .HasForeignKey("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Instruction", "RecipeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Recipe");
                 });
 
-            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.RecipeIngredient", b =>
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.RecipeIngredient", b =>
                 {
-                    b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Recipe", "Recipe")
+                    b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Recipe", "Recipe")
                         .WithMany("RecipeIngredients")
                         .HasForeignKey("RecipeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Unit", "Unit")
+                    b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Unit", "Unit")
                         .WithMany()
                         .HasForeignKey("UnitId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1268,9 +1268,9 @@ namespace MaxRecept.Infrastructure.Migrations
                     b.Navigation("Unit");
                 });
 
-            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Step", b =>
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Step", b =>
                 {
-                    b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Instruction", "Instruction")
+                    b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Instruction", "Instruction")
                         .WithMany("Steps")
                         .HasForeignKey("InstructionId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1279,9 +1279,9 @@ namespace MaxRecept.Infrastructure.Migrations
                     b.Navigation("Instruction");
                 });
 
-            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.StepRecipeIngredient", b =>
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.StepRecipeIngredient", b =>
                 {
-                    b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Step", "Step")
+                    b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Step", "Step")
                         .WithMany("StepRecipeIngredients")
                         .HasForeignKey("StepId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1290,9 +1290,9 @@ namespace MaxRecept.Infrastructure.Migrations
                     b.Navigation("Step");
                 });
 
-            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.UserRecipeRelation", b =>
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.UserRecipe", b =>
                 {
-                    b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Recipe", "Recipe")
+                    b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Recipe", "Recipe")
                         .WithMany()
                         .HasForeignKey("RecipeId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1360,9 +1360,9 @@ namespace MaxRecept.Infrastructure.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.IngredientAsIngredient", b =>
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.IngredientAsIngredient", b =>
                 {
-                    b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Ingredient", "Ingredient")
+                    b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Ingredient", "Ingredient")
                         .WithMany()
                         .HasForeignKey("IngredientId")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -1371,9 +1371,9 @@ namespace MaxRecept.Infrastructure.Migrations
                     b.Navigation("Ingredient");
                 });
 
-            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.RecipeAsIngredient", b =>
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.RecipeAsIngredient", b =>
                 {
-                    b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Recipe", "UsedRecipe")
+                    b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Recipe", "UsedRecipe")
                         .WithMany()
                         .HasForeignKey("UsedRecipeId")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -1382,12 +1382,12 @@ namespace MaxRecept.Infrastructure.Migrations
                     b.Navigation("UsedRecipe");
                 });
 
-            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Instruction", b =>
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Instruction", b =>
                 {
                     b.Navigation("Steps");
                 });
 
-            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe", b =>
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Recipe", b =>
                 {
                     b.Navigation("Images");
 
@@ -1396,7 +1396,7 @@ namespace MaxRecept.Infrastructure.Migrations
                     b.Navigation("RecipeIngredients");
                 });
 
-            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Step", b =>
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Step", b =>
                 {
                     b.Navigation("StepRecipeIngredients");
                 });

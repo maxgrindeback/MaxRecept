@@ -1,5 +1,4 @@
-﻿namespace MaxRecept.Infrastructure.Persistence.Entities;
-
+﻿namespace MaxRecept.Infrastructure.Persistence.Entities.Recipe;
 public abstract class RecipeIngredient
 {
     public int Id { get; set; }

@@ -1,8 +1,7 @@
 ﻿using MaxRecept.Domain.Enums;
 using System.ComponentModel.DataAnnotations;
 
-namespace MaxRecept.Infrastructure.Persistence.Entities;
-
+namespace MaxRecept.Infrastructure.Persistence.Entities.Recipe;
 public class Unit
 {
     public int Id { get; set; }

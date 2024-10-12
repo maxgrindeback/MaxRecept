@@ -35,14 +35,12 @@ public static class DependencyInjection
 	{
 		services.AddTransient<IRecipeService, RecipeService>();
 		services.AddTransient<IIdentityService, IdentityService>();
-		services.AddTransient<IUserRecipeRelationService, UserRecipeRelationService>();
         return services;
 	}
 
 	private static IServiceCollection AddRepositories(this IServiceCollection services)
 	{
 		services.AddTransient<IRecipeRepository, RecipeRepository>();
-		services.AddTransient<IUserRecipeRelationRepository, UserRecipeRelationRepository>();
 		return services;
 	}
 

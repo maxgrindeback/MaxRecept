@@ -1,7 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
 
-namespace MaxRecept.Infrastructure.Persistence.Entities;
-
+namespace MaxRecept.Infrastructure.Persistence.Entities.Recipe;
 public class RecipeAsIngredient : RecipeIngredient
 {
     public int UsedRecipeId { get; set; }

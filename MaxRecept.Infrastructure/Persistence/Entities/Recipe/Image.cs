@@ -1,5 +1,4 @@
-﻿namespace MaxRecept.Infrastructure.Persistence.Entities;
-
+﻿namespace MaxRecept.Infrastructure.Persistence.Entities.Recipe;
 public class Image
 {
     public int Id { get; set; }

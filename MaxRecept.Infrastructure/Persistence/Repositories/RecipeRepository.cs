@@ -1,8 +1,8 @@
 ﻿using Mapster;
 using MaxRecept.Domain.DTOs;
 using MaxRecept.Domain.Repositories;
+using MaxRecept.Infrastructure.Persistence.Entities.Recipe;
 using Microsoft.EntityFrameworkCore;
-using System.Text.Json.Nodes;
 
 namespace MaxRecept.Infrastructure.Persistence.Repositories;
 
@@ -33,14 +33,14 @@ public class RecipeRepository : IRecipeRepository
             _context.Entry(entity)
                 .Collection(t => t.RecipeIngredients)
                 .Query()
-                .OfType<Entities.IngredientAsIngredient>()
+                .OfType<IngredientAsIngredient>()
                 .Include(t => t.Ingredient)
                 .Load();
 
             _context.Entry(entity)
                 .Collection(t => t.RecipeIngredients)
                 .Query()
-                .OfType<Entities.RecipeAsIngredient>() // TODO usedrecipe är null när man hämtar från db
+                .OfType<RecipeAsIngredient>() // TODO usedrecipe är null när man hämtar från db
                 .Include(t => t.UsedRecipe)
                 .Load();
         }
@@ -77,5 +77,44 @@ public class RecipeRepository : IRecipeRepository
 			.ToListAsync();
 
 		return options;
+	}
+
+	/// <summary>
+	/// Adds a relation between a user and a recipe, indicating that the user liked the recipe.
+	/// </summary>
+	/// <param name="recipeId">Id of the recipe.</param>
+	/// <param name="userId">Id of the user.</param>
+	public void LikeRecipe(int recipeId, string userId)
+	{
+		var entity = new UserRecipe
+		{
+			RecipeId = recipeId,
+			UserId = userId
+		};
+
+		_context.UserRecipes.Add(entity);
+		_context.SaveChanges();
+	}
+
+	/// <summary>
+	/// Removes a relation between a user and a recipe, indicating that the user no longer likes the recipe.
+	/// </summary>
+	/// <param name="recipeId">Id of the recipe.</param>
+	/// <param name="userId">Id of the user.</param>
+	public void RemoveLikeFromRecipe(int recipeId, string userId)
+	{
+		var entity = _context.UserRecipes.FirstOrDefault(t => t.RecipeId == recipeId && t.UserId == userId);
+
+		if (entity != null)
+		{
+			_context.UserRecipes.Remove(entity);
+			_context.SaveChanges();
+		}
+	}
+
+	public Task<bool> HasLikedRecipe(int recipeId, string userId)
+	{
+		return _context.UserRecipes.Where(t => t.RecipeId == recipeId && t.UserId == userId)
+										   .AnyAsync();
 	}
 }

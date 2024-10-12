@@ -1,7 +1,4 @@
-﻿using System.Text.Json.Serialization;
-
-namespace MaxRecept.Infrastructure.Persistence.Entities;
-
+﻿namespace MaxRecept.Infrastructure.Persistence.Entities.Recipe;
 public class Instruction
 {
     public int Id { get; set; }

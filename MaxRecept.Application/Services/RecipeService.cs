@@ -33,10 +33,18 @@ public class RecipeService(IRecipeRepository recipeRepository) : IRecipeService
         return dto;
     }
 
-	public void LikeRecipe(int recipeId)
+	public void LikeRecipe(int recipeId, string userId)
 	{
-        //var dto = await _recipeRepository.UnitAutocomplete(term);
-        //return dto;
-        return;
+		_recipeRepository.LikeRecipe(recipeId, userId);
+		return;
+	}
+	public void RemoveLikeFromRecipe(int recipeId, string userId)
+	{
+		_recipeRepository.RemoveLikeFromRecipe(recipeId, userId);
+		return;
+	}
+	public async Task<bool> HasLikedRecipe(int recipeId, string userId)
+	{
+		return await _recipeRepository.HasLikedRecipe(recipeId, userId);
 	}
 }

@@ -1,8 +1,7 @@
 ﻿using MaxRecept.Infrastructure.Persistence.Entities.Identity;
 
-namespace MaxRecept.Infrastructure.Persistence.Entities;
-
-public class UserRecipeRelation
+namespace MaxRecept.Infrastructure.Persistence.Entities.Recipe;
+public class UserRecipe
 {
     public int Id { get; set; }
     public int RecipeId { get; set; }

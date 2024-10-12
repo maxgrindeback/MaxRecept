@@ -9,7 +9,6 @@ public partial class Recipe : ComponentBase
 
 	[Inject] public required IRecipeService RecipeService{ get; set; }
 	[Inject] public required IIdentityService IdentityService { get; set; }
-	[Inject] public required IUserRecipeRelationService UserRecipeRelationService { get; set; }
 
     [Parameter] public int Id { get; set; }
 
@@ -26,7 +25,7 @@ public partial class Recipe : ComponentBase
 		userId = await IdentityService.GetUserIdAsync();
 		if (userId != null)
 		{
-			hasLikedRecipe = await UserRecipeRelationService.HasLikedRecipe(Id, userId);
+			hasLikedRecipe = await RecipeService.HasLikedRecipe(Id, userId);
 		}
 	}
 
@@ -45,12 +44,12 @@ public partial class Recipe : ComponentBase
 		{
 			if (hasLikedRecipe)
 			{
-				UserRecipeRelationService.RemoveLikeFromRecipe(Id, userId);
+				RecipeService.RemoveLikeFromRecipe(Id, userId);
 				hasLikedRecipe = false;
 			}
 			else
 			{
-				UserRecipeRelationService.LikeRecipe(Id, userId);
+				RecipeService.LikeRecipe(Id, userId);
 				hasLikedRecipe = true;
 			}
 		}
