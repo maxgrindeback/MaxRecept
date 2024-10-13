@@ -1,6 +1,7 @@
 ﻿using MaxRecept.Application.Services;
 using MaxRecept.Application.ViewModels;
 using MaxRecept.Domain.DTOs;
+using MaxRecept.WebUI.Utilities;
 using Microsoft.AspNetCore.Components;
 
 namespace MaxRecept.WebUI.Components.Pages.Recipe;
@@ -12,33 +13,29 @@ public partial class Search : ComponentBase
     [Inject] public required NavigationManager NavigationManager { get; set; }
 
 
-    [Parameter]
-	public string Query { get; set; } = string.Empty;
+    [Parameter, SupplyParameterFromQuery(Name = "q")]
+    public string Query { get; set; } = string.Empty;
 
-    private bool OnlyLiked { get; set; } = false;
+    [Parameter, SupplyParameterFromQuery]
+    public bool OnlyLiked { get; set; } = false;
 
 	private IEnumerable<RecipeViewModel> searchResults = [];
 
 	protected override async Task OnInitializedAsync()
 	{
-        var uri = new Uri(NavigationManager.Uri);
-        var query = System.Web.HttpUtility.ParseQueryString(uri.Query);
-
-        string q = query["q"] ?? string.Empty;
-        bool liked = query["onlyLiked"] != null && bool.TryParse(query["onlyLiked"], out bool result) ? result : false;
-
         RecipeFilterParams filters = new RecipeFilterParams
         {
-            Query = q,
-            OnlyLiked = liked
+            Query = Query,
+            OnlyLiked = OnlyLiked
         };
 
 	    searchResults = await RecipeService.FilterRecipes(filters);
 	}
 
-    private void HandleSearchInput()
+    private void GetRecipes()
     {
-        NavigationManager.NavigateTo($"/Search?q={Query}&onlyLiked={OnlyLiked}", true);
+        var searchUrl = UrlBuilder.BuildSearchUrl("/Search", Query, OnlyLiked);
+        NavigationManager.NavigateTo(searchUrl, true);
     }
 
 }

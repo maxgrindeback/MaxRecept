@@ -10,12 +10,14 @@
 <PageTitle>Recipe</PageTitle>
 
 <FluentSearch @bind-Value="@Query"
-              @bind-Value:after=HandleSearchInput
+              @bind-Value:after=GetRecipes
               Placeholder="Sök efter recept"
               AutoComplete="off"
               Maxlength="100" />
 
 <FluentCheckbox @bind-Value="@OnlyLiked" Label="Gillade" />
+
+<FluentButton OnClick="GetRecipes">Sök</FluentButton>
 
 <div class="row">
     @foreach (var recipe in searchResults)
