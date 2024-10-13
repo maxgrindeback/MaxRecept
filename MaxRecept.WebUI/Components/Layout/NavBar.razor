@@ -3,65 +3,59 @@
 
 @rendermode InteractiveServer
 
-
-<div class="navbar navbar-expand-lg navbar-dark">
+<div class="navbar navbar-expand-lg">
     <div class="container-fluid">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
         <a class="navbar-brand ms-auto" href="">Maxrecept</a>
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav mx-auto">
                 <li class="nav-item">
-                    <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
-                        <span class="bi bi-house-door-fill"></span> Home
-                    </NavLink>
+                    <a class="nav-link" href="">Home</a>
                 </li>
                 <li class="nav-item">
-                    <NavLink class="nav-link" href="Recipe/-1">
-                        <span class="bi bi-plus-square-fill"></span> Recept -1
-                    </NavLink>
+                    <a class="nav-link" href="Recipe/-1">Recept -1</a>
                 </li>
                 <li class="nav-item">
-                    <NavLink class="nav-link" href="EditRecipe/-1">
-                        <span class="bi bi-plus-square-fill"></span> Redigera Recept -1
-                    </NavLink>
+                    <a class="nav-link" href="EditRecipe/-1">Redigera Recept -1</a>
                 </li>
                 <li class="nav-item">
-                    <NavLink class="nav-link" href="Search">
-                        <span class="bi bi-plus-square-fill"></span> Alla recept
-                    </NavLink>
+                    <a class="nav-link" href="Search">Alla recept</a>
                 </li>
             </ul>
-        </div>
-        <div class="me-auto">
-            <div class="d-flex flex-row align-items-center">
-                <FluentSearch @bind-Value="@query"
-                              @bind-Value:after=HandleSearchInput
-                              Placeholder="Sök efter recept"
-                              AutoComplete="off"
-                              Maxlength="100" />
-                @if (isSignedIn)
-                {
-                    <NavLink class="nav-link" href="Account/Manage">
-                        <FluentIcon Value=@(new Icons.Regular.Size24.Person())
-                                    Color=@Color.Lightweight
-                                    Title="Mitt konto" /> @* TODO: but till persona med profilbild eller initialer om man ska kunna ha namn. Lägg till dropdown med logga ut, min profil, etc. kanske ProfileMenu istället för persona *@
-                    </NavLink>
-                }
-                else
-                {
-                    <NavLink class="nav-link" href="Account/Login">
-                        <FluentPersona Image="@(new Icons.Regular.Size48.Person().ToDataUri(size: "30px", color: "white"))"
-                                       ImageSize="40px"
-                                       @ref="fluentPersona">
-                        </FluentPersona>
-        @*                 <FluentIcon Value=@(new Icons.Regular.Size24.Person())
-                                    Color=@Color.Lightweight
-                                    Title="Logga in" /> *@
-                    </NavLink>
-                }
+
+            <div class="me-auto">
+                <div class="d-flex flex-row align-items-center">
+                    <FluentSearch @bind-Value="@query"
+                                  @bind-Value:after=HandleSearchInput
+                                  Placeholder="Sök efter recept"
+                                  AutoComplete="off"
+                                  Maxlength="100" />
+                    @if (isSignedIn)
+                    {
+                        <NavLink class="nav-link" href="Account/Manage">
+                            <FluentIcon Value=@(new Icons.Regular.Size24.Person())
+                                        Color=@Color.Lightweight
+                                        Title="Mitt konto" /> @* TODO: but till persona med profilbild eller initialer om man ska kunna ha namn. Lägg till dropdown med logga ut, min profil, etc. kanske ProfileMenu istället för persona *@
+                        </NavLink>
+                    }
+                    else
+                    {
+                        @* <NavLink class="nav-link" href="Account/Login"> *@
+                        <a class="nav-link" href="Account/Login">
+                            <FluentPersona Image="@(new Icons.Regular.Size48.Person().ToDataUri(size: "30px", color: "white"))"
+                                           ImageSize="40px"
+                                           @ref="fluentPersona">
+                            </FluentPersona>
+                            @*                 <FluentIcon Value=@(new Icons.Regular.Size24.Person())
+                        Color=@Color.Lightweight
+                        Title="Logga in" /> *@
+                        </a>
+                        @* </NavLink> *@
+                    }
+                </div>
             </div>
         </div>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
     </div>
 </div>

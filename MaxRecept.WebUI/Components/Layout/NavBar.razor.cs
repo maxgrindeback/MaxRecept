@@ -4,7 +4,6 @@ using MaxRecept.Application.Services;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Routing;
 using Microsoft.FluentUI.AspNetCore.Components;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 //using Microsoft.FluentUI.AspNetCore.Components.DesignTokens;
 
