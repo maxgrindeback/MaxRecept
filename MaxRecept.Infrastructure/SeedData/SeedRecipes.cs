@@ -62,11 +62,11 @@ public static class SeedRecipes
         };
 
         // Create individual steps for Scrambled Eggs instructions
-        var scrambledEggsStep1 = new Step { Id = -1, Text = "Crack the eggs into a bowl.", InstructionId = scrambledEggsInstructions.Id, StepNumber = 1 };
-        var scrambledEggsStep2 = new Step { Id = -2, Text = "Whisk the eggs until well combined.", InstructionId = scrambledEggsInstructions.Id, StepNumber = 2 };
-        var scrambledEggsStep3 = new Step { Id = -3, Text = "Heat a pan over medium heat and melt butter.", InstructionId = scrambledEggsInstructions.Id, StepNumber = 3 };
-        var scrambledEggsStep4 = new Step { Id = -4, Text = "Pour the eggs into the pan and cook, stirring gently.", InstructionId = scrambledEggsInstructions.Id, StepNumber = 4 };
-        var scrambledEggsStep5 = new Step { Id = -5, Text = "Season with salt and pepper to taste.", InstructionId = scrambledEggsInstructions.Id, StepNumber = 5 };
+        var scrambledEggsStep1 = new Step { Id = -1, Text = "Crack the eggs into a bowl.", InstructionId = scrambledEggsInstructions.Id, StepNumber = 1, ImageUrl = "pizza.jfif" };
+        var scrambledEggsStep2 = new Step { Id = -2, Text = "Whisk the eggs until well combined.", InstructionId = scrambledEggsInstructions.Id, StepNumber = 2, ImageUrl = "carbonara.jfif" };
+        var scrambledEggsStep3 = new Step { Id = -3, Text = "Heat a pan over medium heat and melt butter.", InstructionId = scrambledEggsInstructions.Id, StepNumber = 3, ImageUrl = "tomatosauce.jpg" };
+        var scrambledEggsStep4 = new Step { Id = -4, Text = "Pour the eggs into the pan and cook, stirring gently.", InstructionId = scrambledEggsInstructions.Id, StepNumber = 4, ImageUrl = "pizzaadoucg.jpg" };
+        var scrambledEggsStep5 = new Step { Id = -5, Text = "Season with salt and pepper to taste.", InstructionId = scrambledEggsInstructions.Id, StepNumber = 5, ImageUrl = "carb.png" };
 
         var scrambledEggsStepIngredient1 = new StepRecipeIngredient { Id = -1, RecipeIngredientId = scrambledEgg.Id, StepId = scrambledEggsStep1.Id };
         var scrambledEggsStepIngredient2 = new StepRecipeIngredient { Id = -2, RecipeIngredientId = scrambledButter.Id, StepId = scrambledEggsStep3.Id };
@@ -101,9 +101,9 @@ public static class SeedRecipes
         };
 
         // Create individual steps for Pasta Carbonara instructions
-        var carbonaraStep1 = new Step { Id = -6, Text = "Cook the pasta according to package instructions.", InstructionId = carbonaraInstructions.Id, StepNumber = 1 };
+        var carbonaraStep1 = new Step { Id = -6, Text = "Cook the pasta according to package instructions.", InstructionId = carbonaraInstructions.Id, StepNumber = 1, ImageUrl = "carbonara.jfif" };
         var carbonaraStep2 = new Step { Id = -7, Text = "In a bowl, whisk eggs and grated cheese together.", InstructionId = carbonaraInstructions.Id, StepNumber = 2 };
-        var carbonaraStep3 = new Step { Id = -8, Text = "Cook bacon in a pan until crispy.", InstructionId = carbonaraInstructions.Id, StepNumber = 3 };
+        var carbonaraStep3 = new Step { Id = -8, Text = "Cook bacon in a pan until crispy.", InstructionId = carbonaraInstructions.Id, StepNumber = 3, ImageUrl = "pizzaadoucg.jpg" };
         var carbonaraStep4 = new Step { Id = -9, Text = "Mix cooked pasta with the egg mixture, adding bacon and black pepper.", InstructionId = carbonaraInstructions.Id, StepNumber = 4 };
 
         var carbonaraStepIngredient1 = new StepRecipeIngredient { Id = -5, RecipeIngredientId = carbonaraPasta.Id, StepId = carbonaraStep1.Id };

@@ -340,45 +340,45 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = -1,
-                            CreatedDate = new DateTime(2024, 10, 12, 10, 1, 42, 688, DateTimeKind.Local).AddTicks(2381),
+                            CreatedDate = new DateTime(2024, 10, 14, 19, 36, 11, 801, DateTimeKind.Local).AddTicks(5494),
                             Description = "Quick and easy scrambled eggs for breakfast.",
-                            ModifiedDate = new DateTime(2024, 10, 12, 10, 1, 42, 688, DateTimeKind.Local).AddTicks(2420),
+                            ModifiedDate = new DateTime(2024, 10, 14, 19, 36, 11, 801, DateTimeKind.Local).AddTicks(5539),
                             Name = "Scrambled Eggs",
                             Servings = 2
                         },
                         new
                         {
                             Id = -2,
-                            CreatedDate = new DateTime(2024, 10, 12, 10, 1, 42, 688, DateTimeKind.Local).AddTicks(2452),
+                            CreatedDate = new DateTime(2024, 10, 14, 19, 36, 11, 801, DateTimeKind.Local).AddTicks(5594),
                             Description = "A classic Italian pasta dish with creamy sauce.",
-                            ModifiedDate = new DateTime(2024, 10, 12, 10, 1, 42, 688, DateTimeKind.Local).AddTicks(2453),
+                            ModifiedDate = new DateTime(2024, 10, 14, 19, 36, 11, 801, DateTimeKind.Local).AddTicks(5596),
                             Name = "Pasta Carbonara",
                             Servings = 1
                         },
                         new
                         {
                             Id = -3,
-                            CreatedDate = new DateTime(2024, 10, 12, 10, 1, 42, 688, DateTimeKind.Local).AddTicks(2468),
+                            CreatedDate = new DateTime(2024, 10, 14, 19, 36, 11, 801, DateTimeKind.Local).AddTicks(5610),
                             Description = "Classic tomato sauce for pizza and pasta.",
-                            ModifiedDate = new DateTime(2024, 10, 12, 10, 1, 42, 688, DateTimeKind.Local).AddTicks(2469),
+                            ModifiedDate = new DateTime(2024, 10, 14, 19, 36, 11, 801, DateTimeKind.Local).AddTicks(5612),
                             Name = "Tomato Sauce",
                             Servings = 2
                         },
                         new
                         {
                             Id = -4,
-                            CreatedDate = new DateTime(2024, 10, 12, 10, 1, 42, 688, DateTimeKind.Local).AddTicks(2555),
+                            CreatedDate = new DateTime(2024, 10, 14, 19, 36, 11, 801, DateTimeKind.Local).AddTicks(5629),
                             Description = "Homemade pizza dough.",
-                            ModifiedDate = new DateTime(2024, 10, 12, 10, 1, 42, 688, DateTimeKind.Local).AddTicks(2557),
+                            ModifiedDate = new DateTime(2024, 10, 14, 19, 36, 11, 801, DateTimeKind.Local).AddTicks(5630),
                             Name = "Pizza Dough",
                             Servings = 2
                         },
                         new
                         {
                             Id = -5,
-                            CreatedDate = new DateTime(2024, 10, 12, 10, 1, 42, 688, DateTimeKind.Local).AddTicks(2573),
+                            CreatedDate = new DateTime(2024, 10, 14, 19, 36, 11, 801, DateTimeKind.Local).AddTicks(5645),
                             Description = "Homemade pizza with tomato sauce and cheese topping.",
-                            ModifiedDate = new DateTime(2024, 10, 12, 10, 1, 42, 688, DateTimeKind.Local).AddTicks(2574),
+                            ModifiedDate = new DateTime(2024, 10, 14, 19, 36, 11, 801, DateTimeKind.Local).AddTicks(5646),
                             Name = "Pizza",
                             Servings = 2
                         });
@@ -427,6 +427,11 @@ namespace MaxRecept.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("ImageUrl")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
                     b.Property<int>("InstructionId")
                         .HasColumnType("int");
 
@@ -448,6 +453,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = -1,
+                            ImageUrl = "pizza.jfif",
                             InstructionId = -1,
                             StepNumber = 1,
                             Text = "Crack the eggs into a bowl."
@@ -455,6 +461,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = -2,
+                            ImageUrl = "carbonara.jfif",
                             InstructionId = -1,
                             StepNumber = 2,
                             Text = "Whisk the eggs until well combined."
@@ -462,6 +469,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = -3,
+                            ImageUrl = "tomatosauce.jpg",
                             InstructionId = -1,
                             StepNumber = 3,
                             Text = "Heat a pan over medium heat and melt butter."
@@ -469,6 +477,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = -4,
+                            ImageUrl = "pizzaadoucg.jpg",
                             InstructionId = -1,
                             StepNumber = 4,
                             Text = "Pour the eggs into the pan and cook, stirring gently."
@@ -476,6 +485,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = -5,
+                            ImageUrl = "carb.png",
                             InstructionId = -1,
                             StepNumber = 5,
                             Text = "Season with salt and pepper to taste."
@@ -483,6 +493,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = -6,
+                            ImageUrl = "carbonara.jfif",
                             InstructionId = -2,
                             StepNumber = 1,
                             Text = "Cook the pasta according to package instructions."
@@ -490,6 +501,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = -7,
+                            ImageUrl = "",
                             InstructionId = -2,
                             StepNumber = 2,
                             Text = "In a bowl, whisk eggs and grated cheese together."
@@ -497,6 +509,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = -8,
+                            ImageUrl = "pizzaadoucg.jpg",
                             InstructionId = -2,
                             StepNumber = 3,
                             Text = "Cook bacon in a pan until crispy."
@@ -504,6 +517,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = -9,
+                            ImageUrl = "",
                             InstructionId = -2,
                             StepNumber = 4,
                             Text = "Mix cooked pasta with the egg mixture, adding bacon and black pepper."
@@ -511,6 +525,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = -10,
+                            ImageUrl = "",
                             InstructionId = -3,
                             StepNumber = 1,
                             Text = "Heat olive oil in a saucepan over medium heat."
@@ -518,6 +533,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = -11,
+                            ImageUrl = "",
                             InstructionId = -3,
                             StepNumber = 2,
                             Text = "Add garlic and sauté until fragrant."
@@ -525,6 +541,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = -12,
+                            ImageUrl = "",
                             InstructionId = -3,
                             StepNumber = 3,
                             Text = "Add tomatoes, salt, sugar, dried basil, and dried oregano."
@@ -532,6 +549,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = -13,
+                            ImageUrl = "",
                             InstructionId = -3,
                             StepNumber = 4,
                             Text = "Simmer for 30-45 minutes, stirring occasionally."
@@ -539,6 +557,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = -14,
+                            ImageUrl = "",
                             InstructionId = -4,
                             StepNumber = 1,
                             Text = "In a bowl, combine warm water, yeast, and sugar. Let it sit for 5-10 minutes until frothy."
@@ -546,6 +565,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = -15,
+                            ImageUrl = "",
                             InstructionId = -4,
                             StepNumber = 2,
                             Text = "In a large bowl, mix flour and salt. Make a well in the center and pour in the yeast mixture and olive oil."
@@ -553,6 +573,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = -16,
+                            ImageUrl = "",
                             InstructionId = -4,
                             StepNumber = 3,
                             Text = "Mix until the dough comes together. Knead the dough on a floured surface until smooth."
@@ -560,6 +581,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = -17,
+                            ImageUrl = "",
                             InstructionId = -4,
                             StepNumber = 4,
                             Text = "Place the dough in a lightly oiled bowl, cover with a damp cloth, and let it rise for about 1 hour or until doubled in size."
@@ -567,6 +589,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = -18,
+                            ImageUrl = "",
                             InstructionId = -5,
                             StepNumber = 1,
                             Text = "Preheat the oven to 450°F."
@@ -574,6 +597,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = -19,
+                            ImageUrl = "",
                             InstructionId = -5,
                             StepNumber = 2,
                             Text = "Roll out the pizza dough into a round shape."
@@ -581,6 +605,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = -20,
+                            ImageUrl = "",
                             InstructionId = -5,
                             StepNumber = 3,
                             Text = "Spread the tomato sauce evenly over the dough."
@@ -588,6 +613,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = -21,
+                            ImageUrl = "",
                             InstructionId = -5,
                             StepNumber = 4,
                             Text = "Sprinkle cheese over the sauce."
@@ -595,6 +621,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = -22,
+                            ImageUrl = "",
                             InstructionId = -5,
                             StepNumber = 5,
                             Text = "Bake in the preheated oven for 15-20 minutes or until crust is golden and cheese is melted."

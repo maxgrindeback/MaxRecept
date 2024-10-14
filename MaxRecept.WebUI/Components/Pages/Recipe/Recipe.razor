@@ -17,7 +17,7 @@
 	//TODO ta bort för det laddar för snabbt
 	//Kanske visa det som går innan allt har laddat
 }
-else
+else 
 {
 	@if (userId != null)
 	{
@@ -145,6 +145,10 @@ else
 								}
 							</li>
 						}
+					}
+					@if(step.ImageUrl.Length > 0)
+					{
+						<img src="/Images/@step.ImageUrl" style="width: 350px; height: auto; object-fit: cover;" />
 					}
 				}
 			}
