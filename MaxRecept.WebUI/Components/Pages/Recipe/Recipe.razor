@@ -86,6 +86,12 @@ else
 				{
 					var calculatedQuantity = ((double)ingredient.Quantity / Model.Servings) * double.Parse(Model.SelectedServings);
 					<li>
+						<FluentSelect Items="GetUnitsWithUnitType(ingredient.Unit!.Type)"
+									  TOption="Option<string>"
+									  OptionText=@(i => i.Text)
+									  OptionValue=@(i => i.Value)
+									  OptionSelected=@(i => i.Selected)
+									  @bind-Value="@Model.TODO" /> //TODO flytta till ny komponent så varje rad har en egen code-behind
 						@if (ingredient is RecipeAsIngredientViewModel recipeIngredient)
 						{
 							<a href="/Recipe/@recipeIngredient.UsedRecipe?.Id" target="_blank">

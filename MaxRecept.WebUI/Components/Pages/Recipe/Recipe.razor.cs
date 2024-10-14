@@ -1,5 +1,6 @@
 ﻿using MaxRecept.Application.Services;
 using MaxRecept.Application.ViewModels;
+using MaxRecept.Domain.Enums;
 using Microsoft.AspNetCore.Components;
 using Microsoft.FluentUI.AspNetCore.Components;
 
@@ -63,5 +64,9 @@ public partial class Recipe : ComponentBase
                 4000
             );
         }
+    }
+    private List<Option<string>> GetUnitsWithUnitType(UnitType type)
+    {
+
     }
 }
