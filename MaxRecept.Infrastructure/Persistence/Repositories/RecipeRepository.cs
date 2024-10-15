@@ -1,5 +1,6 @@
 ﻿using Mapster;
 using MaxRecept.Domain.DTOs;
+using MaxRecept.Domain.Enums;
 using MaxRecept.Domain.Repositories;
 using MaxRecept.Infrastructure.Persistence.Entities.Recipe;
 using Microsoft.AspNetCore.Components.Authorization;
@@ -133,5 +134,11 @@ public class RecipeRepository(ApplicationDbContext context, AuthenticationStateP
 
 		return recipes.Adapt<IEnumerable<Domain.Models.Recipe>>();
 	}
+	public async Task<IEnumerable<Domain.Models.Unit>> GetUnitsWithUnitType(UnitType unitType)
+	{
+		var entities = await context.Units.Where(t => t.Type == unitType)
+			.ToListAsync();
 
+		return entities.Adapt<IEnumerable<Domain.Models.Unit>>();
+	}
 }

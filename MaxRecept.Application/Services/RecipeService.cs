@@ -1,6 +1,7 @@
 ﻿using Mapster;
 using MaxRecept.Application.ViewModels;
 using MaxRecept.Domain.DTOs;
+using MaxRecept.Domain.Enums;
 using MaxRecept.Domain.Repositories;
 
 namespace MaxRecept.Application.Services;
@@ -53,4 +54,11 @@ public class RecipeService(IRecipeRepository recipeRepository) : IRecipeService
 		var viewModels = models.Adapt<IEnumerable<RecipeViewModel>>();
 		return viewModels;
 	}
+	public async Task<IEnumerable<UnitViewModel>> GetUnitsWithUnitType(UnitType unitType)
+    {
+		var models = await _recipeRepository.GetUnitsWithUnitType(unitType);
+		var viewModels = models.Adapt<IEnumerable<UnitViewModel>>();
+		return viewModels;
+	}
+
 }

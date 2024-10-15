@@ -33,5 +33,5 @@ public class RecipeViewModel
 			SelectedServings = _servings.ToString();
 		}
 	}
-	public string SelectedServings { get; set; }
+    public string SelectedServings { get; set; } = string.Empty;
 }

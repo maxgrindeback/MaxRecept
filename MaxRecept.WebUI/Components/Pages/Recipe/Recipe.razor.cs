@@ -1,4 +1,5 @@
-﻿using MaxRecept.Application.Services;
+﻿using Mapster;
+using MaxRecept.Application.Services;
 using MaxRecept.Application.ViewModels;
 using MaxRecept.Domain.Enums;
 using Microsoft.AspNetCore.Components;
@@ -65,8 +66,8 @@ public partial class Recipe : ComponentBase
             );
         }
     }
-    private List<Option<string>> GetUnitsWithUnitType(UnitType type)
-    {
-
-    }
+	public void RefreshState()
+	{
+		StateHasChanged();
+	}
 }

@@ -74,40 +74,22 @@ else
 
 
 	<FluentStack VerticalAlignment="VerticalAlignment.Top">
-		<FluentCard AreaRestricted="false" Style="width: 70%; padding: 16px; margin: 10px;">
+		<FluentCard AreaRestricted="false"
+					Style="width: 70%; padding: 16px; margin: 10px;">
 			<FluentSelect Items="@Enumerable.Range(1, 10).ToArray()"
 						  TOption="int"
 						  OptionText="@(i => i.ToString())"
 						  OptionValue="@(i => i.ToString())"
-						  @bind-Value="@Model.SelectedServings" />
+						  @bind-Value="@Model.SelectedServings" /> // TODO måste uppdatera quantity, görs inte när jag bytte till OnUnitChanged i ingredientrow
 			<FluentLabel Typo="Typography.PaneHeader">Ingredienser</FluentLabel>
 			<ul>
 				@foreach (var ingredient in Model?.RecipeIngredients!)
 				{
-					var calculatedQuantity = ((double)ingredient.Quantity / Model.Servings) * double.Parse(Model.SelectedServings);
 					<li>
-						<FluentSelect Items="GetUnitsWithUnitType(ingredient.Unit!.Type)"
-									  TOption="Option<string>"
-									  OptionText=@(i => i.Text)
-									  OptionValue=@(i => i.Value)
-									  OptionSelected=@(i => i.Selected)
-									  @bind-Value="@Model.TODO" /> //TODO flytta till ny komponent så varje rad har en egen code-behind
-						@if (ingredient is RecipeAsIngredientViewModel recipeIngredient)
-						{
-							<a href="/Recipe/@recipeIngredient.UsedRecipe?.Id" target="_blank">
-								@($"{calculatedQuantity} {recipeIngredient.Unit?.Name} {recipeIngredient.UsedRecipe?.Name}")
-							</a>
-						}
-						else if (ingredient is IngredientAsIngredientViewModel standardIngredient)
-						{
-							<FluentLabel>
-								@($"{calculatedQuantity} {standardIngredient.Unit?.Name} {standardIngredient.Ingredient?.Name}")
-							</FluentLabel>
-						}
-						else
-						{
-							<FluentLabel>Error</FluentLabel>
-						}
+						<IngredientRow Ingredient="ingredient"
+									   Servings="@Model.Servings"
+									   SelectedServings="@Model.SelectedServings"
+									   RefreshParentState="RefreshState"/>
 					</li>
 				}
 			</ul>
@@ -132,17 +114,16 @@ else
 
 						@foreach (var ingredient in matchingIngredients)
 						{
-							var calculatedQuantity = ((double)ingredient.Quantity / Model.Servings) * double.Parse(Model.SelectedServings);
 							<li>
 								@if (ingredient is RecipeAsIngredientViewModel recipeIngredient)
 								{
 									<a href="/Recipe/@recipeIngredient.UsedRecipe?.Id" target="_blank">
-										@($"{calculatedQuantity} {recipeIngredient.Unit?.Name} {recipeIngredient.UsedRecipe?.Name}")
+										@($"{ingredient.SelectedQuantity} {recipeIngredient.SelectedUnit?.Name} {recipeIngredient.UsedRecipe?.Name}")
 									</a>							}
 								else if (ingredient is IngredientAsIngredientViewModel standardIngredient)
 								{
 									<FluentLabel>
-										@($"{calculatedQuantity} {standardIngredient.Unit?.Name} {standardIngredient.Ingredient?.Name}")
+										@($"{ingredient.SelectedQuantity} {standardIngredient.SelectedUnit?.Name} {standardIngredient.Ingredient?.Name}")
 									</FluentLabel>
 								}
 								else

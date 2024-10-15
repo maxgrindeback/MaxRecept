@@ -1,5 +1,6 @@
 ﻿using MaxRecept.Application.ViewModels;
 using MaxRecept.Domain.DTOs;
+using MaxRecept.Domain.Enums;
 
 namespace MaxRecept.Application.Services;
 
@@ -13,4 +14,5 @@ public interface IRecipeService
 	void RemoveLikeFromRecipe(int recipeId, string userId);
 	Task<bool> HasLikedRecipe(int recipeId, string userId);
 	Task<IEnumerable<RecipeViewModel>> FilterRecipes(RecipeFilterParams recipeFilterParams);
+	Task<IEnumerable<UnitViewModel>> GetUnitsWithUnitType(UnitType unitType);
 }

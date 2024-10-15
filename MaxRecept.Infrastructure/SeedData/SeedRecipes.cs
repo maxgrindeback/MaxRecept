@@ -27,7 +27,7 @@ public static class SeedRecipes
         var sugar = new Ingredient { Id = -16, Name = "sugar" };
 
         // Create Units
-        var cup = new Unit { Id = -1, Name = "cup", Type = UnitType.Volume };
+        var cup = new Unit { Id = -1, Name = "cup", ConversionFactor = 240.0 / 1000.0, Type = UnitType.Volume };
         var tablespoon = new Unit { Id = -2, Name = "tablespoon", ConversionFactor = 15.0 / 1000.0, Type = UnitType.Volume };
         var teaspoon = new Unit { Id = -3, Name = "teaspoon", ConversionFactor = 5.0 / 1000.0, Type = UnitType.Volume };
         var slice = new Unit { Id = -4, Name = "slice", Type = UnitType.Other };

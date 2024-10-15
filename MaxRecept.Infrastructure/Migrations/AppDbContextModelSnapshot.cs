@@ -340,45 +340,45 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = -1,
-                            CreatedDate = new DateTime(2024, 10, 14, 19, 36, 11, 801, DateTimeKind.Local).AddTicks(5494),
+                            CreatedDate = new DateTime(2024, 10, 15, 22, 2, 11, 386, DateTimeKind.Local).AddTicks(1304),
                             Description = "Quick and easy scrambled eggs for breakfast.",
-                            ModifiedDate = new DateTime(2024, 10, 14, 19, 36, 11, 801, DateTimeKind.Local).AddTicks(5539),
+                            ModifiedDate = new DateTime(2024, 10, 15, 22, 2, 11, 386, DateTimeKind.Local).AddTicks(1344),
                             Name = "Scrambled Eggs",
                             Servings = 2
                         },
                         new
                         {
                             Id = -2,
-                            CreatedDate = new DateTime(2024, 10, 14, 19, 36, 11, 801, DateTimeKind.Local).AddTicks(5594),
+                            CreatedDate = new DateTime(2024, 10, 15, 22, 2, 11, 386, DateTimeKind.Local).AddTicks(1370),
                             Description = "A classic Italian pasta dish with creamy sauce.",
-                            ModifiedDate = new DateTime(2024, 10, 14, 19, 36, 11, 801, DateTimeKind.Local).AddTicks(5596),
+                            ModifiedDate = new DateTime(2024, 10, 15, 22, 2, 11, 386, DateTimeKind.Local).AddTicks(1371),
                             Name = "Pasta Carbonara",
                             Servings = 1
                         },
                         new
                         {
                             Id = -3,
-                            CreatedDate = new DateTime(2024, 10, 14, 19, 36, 11, 801, DateTimeKind.Local).AddTicks(5610),
+                            CreatedDate = new DateTime(2024, 10, 15, 22, 2, 11, 386, DateTimeKind.Local).AddTicks(1386),
                             Description = "Classic tomato sauce for pizza and pasta.",
-                            ModifiedDate = new DateTime(2024, 10, 14, 19, 36, 11, 801, DateTimeKind.Local).AddTicks(5612),
+                            ModifiedDate = new DateTime(2024, 10, 15, 22, 2, 11, 386, DateTimeKind.Local).AddTicks(1422),
                             Name = "Tomato Sauce",
                             Servings = 2
                         },
                         new
                         {
                             Id = -4,
-                            CreatedDate = new DateTime(2024, 10, 14, 19, 36, 11, 801, DateTimeKind.Local).AddTicks(5629),
+                            CreatedDate = new DateTime(2024, 10, 15, 22, 2, 11, 386, DateTimeKind.Local).AddTicks(1442),
                             Description = "Homemade pizza dough.",
-                            ModifiedDate = new DateTime(2024, 10, 14, 19, 36, 11, 801, DateTimeKind.Local).AddTicks(5630),
+                            ModifiedDate = new DateTime(2024, 10, 15, 22, 2, 11, 386, DateTimeKind.Local).AddTicks(1443),
                             Name = "Pizza Dough",
                             Servings = 2
                         },
                         new
                         {
                             Id = -5,
-                            CreatedDate = new DateTime(2024, 10, 14, 19, 36, 11, 801, DateTimeKind.Local).AddTicks(5645),
+                            CreatedDate = new DateTime(2024, 10, 15, 22, 2, 11, 386, DateTimeKind.Local).AddTicks(1458),
                             Description = "Homemade pizza with tomato sauce and cheese topping.",
-                            ModifiedDate = new DateTime(2024, 10, 14, 19, 36, 11, 801, DateTimeKind.Local).AddTicks(5646),
+                            ModifiedDate = new DateTime(2024, 10, 15, 22, 2, 11, 386, DateTimeKind.Local).AddTicks(1459),
                             Name = "Pizza",
                             Servings = 2
                         });
@@ -828,7 +828,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = -1,
-                            ConversionFactor = 0.0,
+                            ConversionFactor = 0.23999999999999999,
                             Name = "cup",
                             Type = 1
                         },
