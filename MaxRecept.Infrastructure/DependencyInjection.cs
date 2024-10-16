@@ -27,7 +27,10 @@ public static class DependencyInjection
 
 	private static IServiceCollection AddDatabase(this IServiceCollection services, IConfiguration configuration)
 	{
-		services.AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
+		services.AddDbContextFactory<ApplicationDbContext>(options =>
+		{
+			options.UseSqlServer(configuration.GetConnectionString("DefaultConnection"));
+		});
 		return services;
 	}
 

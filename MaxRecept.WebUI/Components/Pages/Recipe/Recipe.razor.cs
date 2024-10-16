@@ -2,6 +2,7 @@
 using MaxRecept.Application.Services;
 using MaxRecept.Application.ViewModels;
 using MaxRecept.Domain.Enums;
+using MaxRecept.WebUI.Utilities;
 using Microsoft.AspNetCore.Components;
 using Microsoft.FluentUI.AspNetCore.Components;
 
@@ -66,8 +67,26 @@ public partial class Recipe : ComponentBase
             );
         }
     }
-	public void RefreshState()
+
+	private void UpdateServings(string selectedValue)
 	{
-		StateHasChanged();
+		Model!.SelectedServings = selectedValue;
+        UpdateQuantities();
+	}
+
+	private void UpdateQuantities()
+    {
+        foreach(var ingredient in Model!.RecipeIngredients)
+        {
+            if(ingredient.Unit!.Type != UnitType.Other && ingredient.Unit.ConversionFactor > 0)
+            {
+			    ingredient.SelectedQuantity = (UnitConvert.ConvertBetweenUnits(ingredient.Quantity, ingredient.Unit!, ingredient.SelectedUnit!) / Model.Servings) * double.Parse(Model.SelectedServings);
+            }
+            else
+            {
+			    ingredient.SelectedQuantity = (ingredient.Quantity / Model.Servings) * double.Parse(Model.SelectedServings);
+            }
+        }
+        StateHasChanged();
 	}
 }

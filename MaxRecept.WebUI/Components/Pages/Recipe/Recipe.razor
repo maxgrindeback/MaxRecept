@@ -80,16 +80,15 @@ else
 						  TOption="int"
 						  OptionText="@(i => i.ToString())"
 						  OptionValue="@(i => i.ToString())"
-						  @bind-Value="@Model.SelectedServings" /> // TODO måste uppdatera quantity, görs inte när jag bytte till OnUnitChanged i ingredientrow
+						  SelectedOption="Model.Servings"
+						  ValueChanged="@(value => UpdateServings(value))" />
 			<FluentLabel Typo="Typography.PaneHeader">Ingredienser</FluentLabel>
 			<ul>
 				@foreach (var ingredient in Model?.RecipeIngredients!)
 				{
 					<li>
 						<IngredientRow Ingredient="ingredient"
-									   Servings="@Model.Servings"
-									   SelectedServings="@Model.SelectedServings"
-									   RefreshParentState="RefreshState"/>
+									   UpdateQuantities="UpdateQuantities" />
 					</li>
 				}
 			</ul>

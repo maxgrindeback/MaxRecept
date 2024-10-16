@@ -11,16 +11,14 @@ public partial class IngredientRow : ComponentBase
 	[Inject] public required IRecipeService RecipeService { get; set; }
 
 	[Parameter] public required RecipeIngredientViewModel Ingredient { get; set; }
-	[Parameter] public int Servings { get; set; }
-	[Parameter] public string SelectedServings { get; set; } = string.Empty;
-	[Parameter] public EventCallback<RecipeIngredientViewModel> RefreshParentState { get; set; }
+	[Parameter] public EventCallback<RecipeIngredientViewModel> UpdateQuantities { get; set; }
 
 	private IEnumerable<UnitViewModel> availableUnits = [];
 	private string selectedUnitId = string.Empty;
 
 	protected override async Task OnInitializedAsync()
 	{
-		if(Ingredient.Unit!.Type != UnitType.Other && Ingredient.Unit.ConversionFactor > 0)
+		if (Ingredient.Unit!.Type != UnitType.Other && Ingredient.Unit.ConversionFactor > 0)
 		{
 			availableUnits = await RecipeService.GetUnitsWithUnitType(Ingredient.Unit!.Type);
 			selectedUnitId = Ingredient.Unit!.Id.ToString();
@@ -31,7 +29,6 @@ public partial class IngredientRow : ComponentBase
 	{
 		selectedUnitId = e.Value?.ToString() ?? "";
 		Ingredient.SelectedUnit = availableUnits.FirstOrDefault(u => u.Id.ToString() == selectedUnitId);
-		Ingredient.SelectedQuantity = UnitConvert.ConvertBetweenUnits(Ingredient.Quantity, Ingredient.Unit!, Ingredient.SelectedUnit!); // TODO multiplicera med selectedservings
-		RefreshParentState.InvokeAsync();
+		UpdateQuantities.InvokeAsync();
 	}
 }

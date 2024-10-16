@@ -9,11 +9,12 @@ using System.Security.Claims;
 
 namespace MaxRecept.Infrastructure.Persistence.Repositories;
 
-public class RecipeRepository(ApplicationDbContext context, AuthenticationStateProvider authenticationStateProvider) : IRecipeRepository
+public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFactory, AuthenticationStateProvider authenticationStateProvider) : IRecipeRepository
 {
     public async Task<Domain.Models.Recipe?> GetRecipeById(int id)
     {
-        var entity = await context.Recipes.Where(t => t.Id == id)
+		using var context = contextFactory.CreateDbContext();
+		var entity = await context.Recipes.Where(t => t.Id == id)
 			.Include(t => t.RecipeIngredients)
 				.ThenInclude(t => t.Unit)
 			.Include(t => t.Instruction)
@@ -47,6 +48,7 @@ public class RecipeRepository(ApplicationDbContext context, AuthenticationStateP
 
 	public async Task<IEnumerable<AutocompleteOption>> IngredientAutocomplete(string term)
 	{
+		using var context = contextFactory.CreateDbContext();
 		var options = await context.Ingredients
 			.Where(t => t.Name.ToLower().Contains(term.ToLower()))
 			.Select(t => new AutocompleteOption(t.Id.ToString(), t.Name))
@@ -57,6 +59,7 @@ public class RecipeRepository(ApplicationDbContext context, AuthenticationStateP
     
     public async Task<IEnumerable<AutocompleteOption>> RecipeAutocomplete(string term)
 	{
+		using var context = contextFactory.CreateDbContext();
 		var options = await context.Recipes
 			.Where(t => t.Name.ToLower().Contains(term.ToLower()))
 			.Select(t => new AutocompleteOption(t.Id.ToString(), t.Name))
@@ -67,6 +70,7 @@ public class RecipeRepository(ApplicationDbContext context, AuthenticationStateP
     
     public async Task<IEnumerable<AutocompleteOption>> UnitAutocomplete(string term)
 	{
+		using var context = contextFactory.CreateDbContext();
 		var options = await context.Units
 			.Where(t => t.Name.ToLower().Contains(term.ToLower()))
 			.Select(t => new AutocompleteOption(t.Id.ToString(), t.Name))
@@ -82,6 +86,7 @@ public class RecipeRepository(ApplicationDbContext context, AuthenticationStateP
 	/// <param name="userId">Id of the user.</param>
 	public void LikeRecipe(int recipeId, string userId)
 	{
+		using var context = contextFactory.CreateDbContext();
 		var entity = new UserRecipe
 		{
 			RecipeId = recipeId,
@@ -99,6 +104,7 @@ public class RecipeRepository(ApplicationDbContext context, AuthenticationStateP
 	/// <param name="userId">Id of the user.</param>
 	public void RemoveLikeFromRecipe(int recipeId, string userId)
 	{
+		using var context = contextFactory.CreateDbContext();
 		var entity = context.UserRecipes.FirstOrDefault(t => t.RecipeId == recipeId && t.UserId == userId);
 
 		if (entity != null)
@@ -116,13 +122,15 @@ public class RecipeRepository(ApplicationDbContext context, AuthenticationStateP
 	/// <returns>true if user has liked the recipe.</returns>
 	public Task<bool> HasLikedRecipe(int recipeId, string userId)
 	{
+		using var context = contextFactory.CreateDbContext();
 		return context.UserRecipes.Where(t => t.RecipeId == recipeId && t.UserId == userId)
 			.AnyAsync();
 	}
 
 	public async Task<IEnumerable<Domain.Models.Recipe>> FilterRecipes(RecipeFilterParams recipeFilterParams)
 	{
-        var authState = await authenticationStateProvider.GetAuthenticationStateAsync();
+		using var context = contextFactory.CreateDbContext();
+		var authState = await authenticationStateProvider.GetAuthenticationStateAsync();
 		var userId = authState.User.FindFirstValue(ClaimTypes.NameIdentifier);
 
         var recipes = await context.Recipes
@@ -136,6 +144,7 @@ public class RecipeRepository(ApplicationDbContext context, AuthenticationStateP
 	}
 	public async Task<IEnumerable<Domain.Models.Unit>> GetUnitsWithUnitType(UnitType unitType)
 	{
+		using var context = contextFactory.CreateDbContext();
 		var entities = await context.Units.Where(t => t.Type == unitType)
 			.ToListAsync();
 
