@@ -72,73 +72,78 @@ else
 		</div>
 	</FluentCard>
 
-
-	<FluentStack VerticalAlignment="VerticalAlignment.Top">
-		<FluentCard AreaRestricted="false"
-					Style="width: 70%; padding: 16px; margin: 10px;">
-			<FluentSelect Items="@Enumerable.Range(1, 10).ToArray()"
-						  TOption="int"
-						  OptionText="@(i => i.ToString())"
-						  OptionValue="@(i => i.ToString())"
-						  SelectedOption="Model.Servings"
-						  ValueChanged="@(value => UpdateServings(value))" />
-			<FluentLabel Typo="Typography.PaneHeader">Ingredienser</FluentLabel>
-			<ul>
-				@foreach (var ingredient in Model?.RecipeIngredients!)
-				{
-					<li>
-						<IngredientRow Ingredient="ingredient"
-									   UpdateQuantities="UpdateQuantities" />
-					</li>
-				}
-			</ul>
-		</FluentCard>
-		<FluentCard Style="width: 100%; padding: 16px; margin: 10px;">
-			<FluentLabel Typo="Typography.PaneHeader">Instruktioner</FluentLabel>
-
-			@if (Model.Instruction != null && Model.Instruction.Steps != null) // TODO ska alltid finnas?
+	<FluentCard Style="width: 100%; height:fit-content; padding: 16px; margin: 10px;"
+				AreaRestricted="false">
+		<FluentSelect Items="@Enumerable.Range(1, 10).ToArray()"
+						TOption="int"
+						OptionText="@(i => i.ToString())"
+						OptionValue="@(i => i.ToString())"
+						SelectedOption="Model.Servings"
+						ValueChanged="@(value => UpdateServings(value))" />
+		<FluentLabel Typo="Typography.PaneHeader">Ingredienser</FluentLabel>
+		<ul>
+			@foreach (var ingredient in Model?.RecipeIngredients!)
 			{
-				foreach (var step in Model.Instruction.Steps.OrderBy(s => s.StepNumber))
-				{
-
-					<FluentLabel Typo="Typography.H2">@step.StepNumber</FluentLabel>
-					<FluentLabel>@step.Text</FluentLabel>
-					<FluentDivider Style="width: 100%;" Role="DividerRole.Presentation"></FluentDivider>
-
-					@if (step.StepRecipeIngredientIds.Any())
-					{
-						var matchingIngredients = Model.RecipeIngredients
-						.Where(ingredient => step.StepRecipeIngredientIds.Contains(ingredient.Id))
-						.ToList();
-
-						@foreach (var ingredient in matchingIngredients)
-						{
-							<li>
-								@if (ingredient is RecipeAsIngredientViewModel recipeIngredient)
-								{
-									<a href="/Recipe/@recipeIngredient.UsedRecipe?.Id" target="_blank">
-										@($"{ingredient.SelectedQuantity} {recipeIngredient.SelectedUnit?.Name} {recipeIngredient.UsedRecipe?.Name}")
-									</a>							}
-								else if (ingredient is IngredientAsIngredientViewModel standardIngredient)
-								{
-									<FluentLabel>
-										@($"{ingredient.SelectedQuantity} {standardIngredient.SelectedUnit?.Name} {standardIngredient.Ingredient?.Name}")
-									</FluentLabel>
-								}
-								else
-								{
-									<FluentLabel>Error</FluentLabel>
-								}
-							</li>
-						}
-					}
-					@if(step.ImageUrl.Length > 0)
-					{
-						<img src="/Images/@step.ImageUrl" style="width: 350px; height: auto; object-fit: cover;" />
-					}
-				}
+				<li>
+					<IngredientRow Ingredient="ingredient"
+									UpdateQuantities="UpdateQuantities" />
+				</li>
 			}
-		</FluentCard>
-	</FluentStack>
+		</ul>
+	</FluentCard>
+	<FluentCard Style="width: 100%; height:fit-content; padding: 16px; margin: 10px;">
+		<FluentLabel Typo="Typography.PaneHeader">Instruktioner</FluentLabel>
+
+		@if (Model.Instruction != null && Model.Instruction.Steps != null) // TODO ska alltid finnas?
+		{
+			foreach (var step in Model.Instruction.Steps.OrderBy(s => s.StepNumber))
+			{
+				<FluentLabel Typo="Typography.H2">@step.StepNumber</FluentLabel>
+				@* <FluentDivider Style="width: 100%;" Role="DividerRole.Presentation"></FluentDivider> *@
+				<div class="row">
+					<div class="col-12 col-md-6">
+						<FluentLabel>@step.Text</FluentLabel>
+
+						@if (step.StepRecipeIngredientIds.Any())
+						{
+							var matchingIngredients = Model.RecipeIngredients
+							.Where(ingredient => step.StepRecipeIngredientIds.Contains(ingredient.Id))
+							.ToList();
+
+							<ul>
+								@foreach (var ingredient in matchingIngredients)
+								{
+									<li>
+										@if (ingredient is RecipeAsIngredientViewModel recipeIngredient)
+										{
+											<a href="/Recipe/@recipeIngredient.UsedRecipe?.Id" target="_blank">
+												@($"{ingredient.SelectedQuantity} {recipeIngredient.SelectedUnit?.Name} {recipeIngredient.UsedRecipe?.Name}")
+											</a>
+										}
+										else if (ingredient is IngredientAsIngredientViewModel standardIngredient)
+										{
+											<FluentLabel>
+												@($"{ingredient.SelectedQuantity} {standardIngredient.SelectedUnit?.Name} {standardIngredient.Ingredient?.Name}")
+											</FluentLabel>
+										}
+										else
+										{
+											<FluentLabel>Error</FluentLabel>
+										}
+									</li>
+								}
+							</ul>
+						}
+					</div>
+					<div class="col-12 col-md-6">
+						@if (step.ImageUrl.Length > 0)
+						{
+							<img src="/Images/@step.ImageUrl" style="width: 600px; height: 400px; object-fit: cover;" />
+						}
+					</div>
+				</div>
+			}
+		}
+	</FluentCard>
 
 }
