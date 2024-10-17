@@ -1,6 +1,7 @@
 ﻿@using MaxRecept.Application.ViewModels
 @using MaxRecept.Domain.DTOs
 @using MaxRecept.WebUI.Components.Shared
+@typeparam T
 @rendermode InteractiveServer
 
 
@@ -12,7 +13,8 @@
 					OnOptionsSearch="@(async e => await OnOptionsSearch.Invoke(e))"
 					MaximumSelectedOptions="1"
 					OptionText="@(item => item.Label.ToString())"
-					@bind-SelectedOptions="@SelectedItems">
+					@bind-SelectedOptions="@SelectedItems"
+					@onchange="OnValueChanged">
 
 	<SelectedOptionTemplate>
 		<FluentLabel>@context.Label</FluentLabel>

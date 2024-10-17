@@ -99,7 +99,6 @@ else
 			foreach (var step in Model.Instruction.Steps.OrderBy(s => s.StepNumber))
 			{
 				<FluentLabel Typo="Typography.H2">@step.StepNumber</FluentLabel>
-				@* <FluentDivider Style="width: 100%;" Role="DividerRole.Presentation"></FluentDivider> *@
 				<div class="row">
 					<div class="col-12 col-md-6">
 						<FluentLabel>@step.Text</FluentLabel>
@@ -142,6 +141,7 @@ else
 						}
 					</div>
 				</div>
+				<FluentDivider Style="width: 100%;" Role="DividerRole.Presentation"></FluentDivider>
 			}
 		}
 	</FluentCard>

@@ -28,7 +28,7 @@ else
 	</FluentButton>
 
 	<FluentDataGrid id="defaultGrid" @ref="ingredientGrid" Items=Model.RecipeIngredients.AsQueryable() GridTemplateColumns="1fr 1fr" TGridItem=RecipeIngredientViewModel>
-		<TemplateColumn Context="ingredientCol" Title="Ingrediens">
+@* 		<TemplateColumn Context="ingredientCol" Title="Ingrediens">
 			<CustomAutocomplete @ref="ingredientAutocompleteRefs[ingredientCol.Id]"
 								OnOptionsSearch=@GetIngredientSearchMethod(ingredientCol)
 								Placeholders=@(new List<string> { "Havregryn", "Socker", "Mjöl", "Potatis", "Bacon" } )
@@ -42,12 +42,9 @@ else
 														: (ingredientCol is IngredientAsIngredientViewModel ingredientAsIngredientId)
 														? ingredientAsIngredientId?.Ingredient?.Id
 														: 0) />
-		</TemplateColumn>
+		</TemplateColumn> *@
 		<TemplateColumn Context="unitCol" Title="Enhet">
-			<CustomAutocomplete @ref="unitAutocompleteRefs[unitCol.Id]"
-								OnOptionsSearch=@OnUnitSearchAsync
-								Placeholders=@(new List<string> { "kg", "dl", "msk", "st", "paket" } )
-								@bind-SelectedItem="unitCol.Unit.SelectedOption" />
+			<CustomAutocomplete T="RecipeIngredientViewModel" />
 		</TemplateColumn>
 
 	</FluentDataGrid>

@@ -118,4 +118,9 @@ public partial class EditRecipe : ComponentBase
         }
         else return null;
     }
+
+    private async Task OnSelectUnit((RecipeIngredientViewModel Item, string NewValue) args)
+    {
+
+    }
 }

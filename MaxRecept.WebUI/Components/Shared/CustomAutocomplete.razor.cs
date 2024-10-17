@@ -1,11 +1,15 @@
-﻿using MaxRecept.Domain.DTOs;
+﻿using MaxRecept.Application.ViewModels;
+using MaxRecept.Domain.DTOs;
 using Microsoft.AspNetCore.Components;
 using Microsoft.FluentUI.AspNetCore.Components;
 
 namespace MaxRecept.WebUI.Components.Shared;
 
-public partial class CustomAutocomplete : ComponentBase
+public partial class CustomAutocomplete<T> : ComponentBase
 {
+	[Parameter] public T Item { get; set; }
+	[Parameter] public EventCallback<(T, string)> OnSelectItem { get; set; }
+
 	private List<AutocompleteOption> _selectedItems = new List<AutocompleteOption>();
 
 	[Parameter]
@@ -99,6 +103,12 @@ public partial class CustomAutocomplete : ComponentBase
 		}
 
 		return "";
+	}
+
+	private void OnValueChanged(ChangeEventArgs e)
+	{
+		var args = (Item, e.Value?.ToString() ?? "");
+		OnSelectItem.InvokeAsync(args);
 	}
 
 	//protected override void OnInitialized()
