@@ -1,6 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace MaxRecept.Application.ViewModels;
+﻿namespace MaxRecept.Application.ViewModels;
 
 public class InstructionViewModel
 {

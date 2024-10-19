@@ -6,13 +6,15 @@ namespace MaxRecept.Domain.Repositories;
 
 public interface IRecipeRepository
 {
-    Task<Recipe?> GetRecipeById(int id);
-    Task<IEnumerable<AutocompleteOption>> IngredientAutocomplete(string term);
-    Task<IEnumerable<AutocompleteOption>> RecipeAutocomplete(string term);
-    Task<IEnumerable<AutocompleteOption>> UnitAutocomplete(string term);
+    Task<Recipe?> GetRecipeByIdAsync(int id);
+    Task<Unit?> GetUnitByIdAsync(int id);
+    Task<Ingredient?> GetIngredientByIdAsync(int id);
+	Task<IEnumerable<AutocompleteOption>> IngredientAutocompleteAsync(string term);
+    Task<IEnumerable<AutocompleteOption>> RecipeAutocompleteAsync(string term);
+    Task<IEnumerable<AutocompleteOption>> UnitAutocompleteAsync(string term);
 	void LikeRecipe(int recipeId, string userId);
 	void RemoveLikeFromRecipe(int recipeId, string userId);
-	Task<bool> HasLikedRecipe(int recipeId, string userId);
-	Task<IEnumerable<Recipe>> FilterRecipes(RecipeFilterParams recipeFilterParams);
-	Task<IEnumerable<Unit>> GetUnitsWithUnitType(UnitType unitType);
+	Task<bool> HasLikedRecipeAsync(int recipeId, string userId);
+	Task<IEnumerable<Recipe>> FilterRecipesAsync(RecipeFilterParams recipeFilterParams);
+	Task<IEnumerable<Unit>> GetUnitsWithUnitTypeAsync(UnitType unitType);
 }

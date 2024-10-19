@@ -1,8 +1,10 @@
 ﻿@using MaxRecept.Application.ViewModels
 @using MaxRecept.Domain.DTOs
 @using MaxRecept.WebUI.Components.Shared
+
+@* Workaround for https://github.com/dotnet/razor/issues/9683 *@
+@attribute [type: RenderModeInteractiveServer]
 @typeparam T
-@rendermode InteractiveServer
 
 
 <FluentAutocomplete TOption="AutocompleteOption"
@@ -13,8 +15,8 @@
 					OnOptionsSearch="@(async e => await OnOptionsSearch.Invoke(e))"
 					MaximumSelectedOptions="1"
 					OptionText="@(item => item.Label.ToString())"
-					@bind-SelectedOptions="@SelectedItems"
-					@onchange="OnValueChanged">
+					SelectedOptionsChanged=@OnValueChanged
+					SelectedOptions="@SelectedItems">
 
 	<SelectedOptionTemplate>
 		<FluentLabel>@context.Label</FluentLabel>

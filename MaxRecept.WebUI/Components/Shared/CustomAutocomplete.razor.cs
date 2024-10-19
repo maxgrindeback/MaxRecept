@@ -1,99 +1,23 @@
 ﻿using MaxRecept.Application.ViewModels;
 using MaxRecept.Domain.DTOs;
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Web;
 using Microsoft.FluentUI.AspNetCore.Components;
+using System.Collections.Generic;
 
 namespace MaxRecept.WebUI.Components.Shared;
 
 public partial class CustomAutocomplete<T> : ComponentBase
 {
-	[Parameter] public T Item { get; set; }
-	[Parameter] public EventCallback<(T, string)> OnSelectItem { get; set; }
+	[Parameter] public required T Item { get; set; }
+	[Parameter] public EventCallback<(T, int, string)> OnSelectItem { get; set; }
+	[Parameter] public IEnumerable<AutocompleteOption> SelectedItems { get; set; } = [];
+	[Parameter] public required Func<OptionsSearchEventArgs<AutocompleteOption>, Task> OnOptionsSearch { get; set; }
+	[Parameter] public IEnumerable<string>? Placeholders { get; set; }
+	[Parameter] public string? InitialSelectedLabel { get; set; }
+	[Parameter] public int? InitialSelectedId { get; set; }
 
-	private List<AutocompleteOption> _selectedItems = new List<AutocompleteOption>();
-
-	[Parameter]
-	public IEnumerable<AutocompleteOption> SelectedItems
-	{
-		get => _selectedItems;
-		set
-		{
-			if (!Equals(_selectedItems, value))
-			{
-				_selectedItems = value?.ToList() ?? new List<AutocompleteOption>();
-				SelectedItemsChanged.InvokeAsync(_selectedItems);
-				SelectedItemChanged.InvokeAsync(_selectedItems.FirstOrDefault());
-			}
-		}
-	}
-
-	[Parameter]
-	public AutocompleteOption SelectedItem
-	{
-		get => _selectedItems.FirstOrDefault();
-		set
-		{
-			if (_selectedItems.FirstOrDefault() != value)
-			{
-				if (value != null)
-				{
-					if (_selectedItems.Count == 0)
-					{
-						_selectedItems.Add(value);
-					}
-					else
-					{
-						_selectedItems[0] = value;
-					}
-
-					SelectedItemChanged.InvokeAsync(value);
-				}
-				else
-				{
-					_selectedItems.Clear(); // Handle clear case
-					SelectedItemChanged.InvokeAsync(null);
-				}
-
-				// Always update the SelectedItems after modifying the list
-				SelectedItemsChanged.InvokeAsync(_selectedItems);
-			}
-			//		if (_selectedItems.FirstOrDefault() != value && value != null)
-			//		{
-			//				if (_selectedItems.Count == 0)
-			//				{
-			//					_selectedItems.Add(value);
-			//				}
-			//				else
-			//				{
-			//					_selectedItems[0] = value;
-			//				}
-
-			//				SelectedItemChanged.InvokeAsync(value);
-			//				SelectedItemsChanged.InvokeAsync(_selectedItems);
-			//			}
-		}
-	}
-
-	[Parameter]
-	public EventCallback<AutocompleteOption> SelectedItemChanged { get; set; }
-
-	[Parameter]
-	public EventCallback<IEnumerable<AutocompleteOption>> SelectedItemsChanged { get; set; }
-
-
-
-	private Random _random = new Random();
-	[Parameter]
-	public Func<OptionsSearchEventArgs<AutocompleteOption>, Task> OnOptionsSearch { get; set; }
-
-	[Parameter] public IEnumerable<string> Placeholders { get; set; }
-
-	[Parameter]
-	public string? InitialSelectedLabel { get; set; }
-
-	[Parameter]
-	public int? InitialSelectedId { get; set; }
-
+	private readonly Random _random = new();
 	private string GetPlaceholder()
 	{
 		if (Placeholders != null && Placeholders.Any())
@@ -101,24 +25,36 @@ public partial class CustomAutocomplete<T> : ComponentBase
 			int index = _random.Next(Placeholders.Count());
 			return Placeholders.ElementAt(index);
 		}
-
 		return "";
 	}
 
-	private void OnValueChanged(ChangeEventArgs e)
+	private void OnValueChanged(IEnumerable<AutocompleteOption> selectedOptions)
 	{
-		var args = (Item, e.Value?.ToString() ?? "");
+		SelectedItems = selectedOptions;
+		var id = 0;
+		var label = "";
+		if (selectedOptions.Any()){
+			id = int.Parse(selectedOptions.First().Id);
+			label = selectedOptions.First().Label;
+		}
+		var args = (Item, id, label);
 		OnSelectItem.InvokeAsync(args);
 	}
 
-	//protected override void OnInitialized()
-	//{
-	//	if (!string.IsNullOrEmpty(InitialSelectedLabel) && InitialSelectedId != null /*&& InitialSelectedId > 0 funkar inte med negativ testdata*/)
-	//	{
-	//		SelectedItems = new List<AutocompleteOption>
-	//		{
-	//			new AutocompleteOption(InitialSelectedId.ToString()!, InitialSelectedLabel)
-	//		};
-	//	}
-	//}
+	protected override void OnInitialized()
+	{
+		if (!string.IsNullOrEmpty(InitialSelectedLabel) && InitialSelectedId != null /*&& InitialSelectedId > 0 funkar inte med negativ testdata*/)
+		{
+			SelectedItems = new List<AutocompleteOption>
+			{
+				new AutocompleteOption(InitialSelectedId.ToString()!, InitialSelectedLabel)
+			};
+		}
+	}
+}
+
+//Workaround for https://github.com/dotnet/razor/issues/9683
+class RenderModeInteractiveServer : RenderModeAttribute
+{
+	public override IComponentRenderMode Mode => RenderMode.InteractiveServer;
 }

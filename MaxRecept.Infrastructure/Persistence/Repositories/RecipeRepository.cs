@@ -11,7 +11,7 @@ namespace MaxRecept.Infrastructure.Persistence.Repositories;
 
 public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFactory, AuthenticationStateProvider authenticationStateProvider) : IRecipeRepository
 {
-    public async Task<Domain.Models.Recipe?> GetRecipeById(int id)
+    public async Task<Domain.Models.Recipe?> GetRecipeByIdAsync(int id)
     {
 		using var context = contextFactory.CreateDbContext();
 		var entity = await context.Recipes.Where(t => t.Id == id)
@@ -46,7 +46,29 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
         return model;
     }
 
-	public async Task<IEnumerable<AutocompleteOption>> IngredientAutocomplete(string term)
+	public async Task<Domain.Models.Unit?> GetUnitByIdAsync(int id)
+	{
+		using var context = contextFactory.CreateDbContext();
+
+		var entity = await context.Units
+			.FirstOrDefaultAsync(t => t.Id == id);
+
+		var model = entity == null ? null : entity.Adapt<Domain.Models.Unit>();
+		return model;
+	}
+	
+	public async Task<Domain.Models.Ingredient?> GetIngredientByIdAsync(int id)
+	{
+		using var context = contextFactory.CreateDbContext();
+
+		var entity = await context.Ingredients
+			.FirstOrDefaultAsync(t => t.Id == id);
+
+		var model = entity == null ? null : entity.Adapt<Domain.Models.Ingredient>();
+		return model;
+	}
+
+	public async Task<IEnumerable<AutocompleteOption>> IngredientAutocompleteAsync(string term)
 	{
 		using var context = contextFactory.CreateDbContext();
 		var options = await context.Ingredients
@@ -57,7 +79,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 		return options;
 	}
     
-    public async Task<IEnumerable<AutocompleteOption>> RecipeAutocomplete(string term)
+    public async Task<IEnumerable<AutocompleteOption>> RecipeAutocompleteAsync(string term)
 	{
 		using var context = contextFactory.CreateDbContext();
 		var options = await context.Recipes
@@ -68,7 +90,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 		return options;
 	}
     
-    public async Task<IEnumerable<AutocompleteOption>> UnitAutocomplete(string term)
+    public async Task<IEnumerable<AutocompleteOption>> UnitAutocompleteAsync(string term)
 	{
 		using var context = contextFactory.CreateDbContext();
 		var options = await context.Units
@@ -120,14 +142,14 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 	/// <param name="recipeId">Id of the recipe.</param>
 	/// <param name="userId">Id of the user.</param>
 	/// <returns>true if user has liked the recipe.</returns>
-	public Task<bool> HasLikedRecipe(int recipeId, string userId)
+	public Task<bool> HasLikedRecipeAsync(int recipeId, string userId)
 	{
 		using var context = contextFactory.CreateDbContext();
 		return context.UserRecipes.Where(t => t.RecipeId == recipeId && t.UserId == userId)
 			.AnyAsync();
 	}
 
-	public async Task<IEnumerable<Domain.Models.Recipe>> FilterRecipes(RecipeFilterParams recipeFilterParams)
+	public async Task<IEnumerable<Domain.Models.Recipe>> FilterRecipesAsync(RecipeFilterParams recipeFilterParams)
 	{
 		using var context = contextFactory.CreateDbContext();
 		var authState = await authenticationStateProvider.GetAuthenticationStateAsync();
@@ -142,7 +164,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 
 		return recipes.Adapt<IEnumerable<Domain.Models.Recipe>>();
 	}
-	public async Task<IEnumerable<Domain.Models.Unit>> GetUnitsWithUnitType(UnitType unitType)
+	public async Task<IEnumerable<Domain.Models.Unit>> GetUnitsWithUnitTypeAsync(UnitType unitType)
 	{
 		using var context = contextFactory.CreateDbContext();
 		var entities = await context.Units.Where(t => t.Type == unitType)

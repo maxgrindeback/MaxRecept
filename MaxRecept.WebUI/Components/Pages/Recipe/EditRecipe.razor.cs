@@ -17,50 +17,50 @@ public partial class EditRecipe : ComponentBase
 
     public RecipeViewModel? Model { get; set; }
     FluentDataGrid<RecipeIngredientViewModel> ingredientGrid; // ta bort?
-    private Dictionary<int, CustomAutocomplete> ingredientAutocompleteRefs = new();
-    private Dictionary<int, CustomAutocomplete> unitAutocompleteRefs = new();
+    //private Dictionary<int, CustomAutocomplete> ingredientAutocompleteRefs = new();
+    //private Dictionary<int, CustomAutocomplete> unitAutocompleteRefs = new();
 
     protected override async Task OnInitializedAsync()
     {
         Model = await RecipeService.GetRecipeByIdAsync(Id);
     }
 
-    private void UpdateIngredients()
-    {
-        foreach (var recipeIngredient in Model!.RecipeIngredients)
-        {
-            if (ingredientAutocompleteRefs.TryGetValue(recipeIngredient.Id, out var ingredientAutocomplete))
-            {
-                var selectedIngredient = ingredientAutocomplete?.SelectedItems.FirstOrDefault();
+    //private void UpdateIngredients()
+    //{
+    //    foreach (var recipeIngredient in Model!.RecipeIngredients)
+    //    {
+    //        if (ingredientAutocompleteRefs.TryGetValue(recipeIngredient.Id, out var ingredientAutocomplete))
+    //        {
+    //            var selectedIngredient = ingredientAutocomplete?.SelectedItems.FirstOrDefault();
 
-                if (selectedIngredient != null)
-                {
-                    if (recipeIngredient is RecipeAsIngredientViewModel recipeAsIngredient)
-                    {
-                        recipeAsIngredient.UsedRecipe!.Id = int.Parse(selectedIngredient.Id);
-                        recipeAsIngredient.UsedRecipe!.Name = selectedIngredient.Label;
-                    }
-                    else if (recipeIngredient is IngredientAsIngredientViewModel IngredientAsIngredient)
-                    {
-                        IngredientAsIngredient.Ingredient!.Id = int.Parse(selectedIngredient.Id);
-                        IngredientAsIngredient.Ingredient!.Name = selectedIngredient.Label;
-                    }
-                }
+    //            if (selectedIngredient != null)
+    //            {
+    //                if (recipeIngredient is RecipeAsIngredientViewModel recipeAsIngredient)
+    //                {
+    //                    recipeAsIngredient.UsedRecipe!.Id = int.Parse(selectedIngredient.Id);
+    //                    recipeAsIngredient.UsedRecipe!.Name = selectedIngredient.Label;
+    //                }
+    //                else if (recipeIngredient is IngredientAsIngredientViewModel IngredientAsIngredient)
+    //                {
+    //                    IngredientAsIngredient.Ingredient!.Id = int.Parse(selectedIngredient.Id);
+    //                    IngredientAsIngredient.Ingredient!.Name = selectedIngredient.Label;
+    //                }
+    //            }
 
-            }
+    //        }
 
-            if (unitAutocompleteRefs.TryGetValue(recipeIngredient.Id, out var unitAutocomplete))
-            {
-                var selectedUnit = unitAutocomplete?.SelectedItems.FirstOrDefault();
+    //        if (unitAutocompleteRefs.TryGetValue(recipeIngredient.Id, out var unitAutocomplete))
+    //        {
+    //            var selectedUnit = unitAutocomplete?.SelectedItems.FirstOrDefault();
 
-                if (selectedUnit != null)
-                {
-                    recipeIngredient.Unit!.Id = int.Parse(selectedUnit.Id);
-                    recipeIngredient.Unit!.Name = selectedUnit.Label;
-                }
-            }
-        }
-    }
+    //            if (selectedUnit != null)
+    //            {
+    //                recipeIngredient.Unit!.Id = int.Parse(selectedUnit.Id);
+    //                recipeIngredient.Unit!.Name = selectedUnit.Label;
+    //            }
+    //        }
+    //    }
+    //}
     private void AddRow()
     {
         var newIngredient = new IngredientViewModel
@@ -118,9 +118,23 @@ public partial class EditRecipe : ComponentBase
         }
         else return null;
     }
-
-    private async Task OnSelectUnit((RecipeIngredientViewModel Item, string NewValue) args)
+	private async Task OnSelectUnitAsync((RecipeIngredientViewModel unit, int id, string label) args)
     {
-
-    }
+		//args.Item.Unit = args.id > 0 ? await RecipeService.GetUnitByIdAsync(args.id) : null; TODO kolla att det är positivt när inga negativa värden finns i testdatan
+		args.unit.Unit = args.id !=  0 ? await RecipeService.GetUnitByIdAsync(args.id) : null;
+		StateHasChanged();
+	}
+	private async Task OnSelectIngredientAsync((RecipeIngredientViewModel ingredient, int id, string label) args)
+	{
+		if (args.ingredient is RecipeAsIngredientViewModel recipeAsIngredient)
+        {
+			recipeAsIngredient.UsedRecipe = new RecipeViewModel() { Id = Id, Name = args.label };
+			//TODO kolla att det är positivt när inga negativa värden finns i testdatan
+		}
+		else if (args.ingredient is IngredientAsIngredientViewModel ingredientAsIngredient)
+        {
+			ingredientAsIngredient.Ingredient = args.id != 0 ? await RecipeService.GetIngredientByIdAsync(args.id) : null;
+			//TODO kolla att det är positivt när inga negativa värden finns i testdatan
+		}
+	}
 }
