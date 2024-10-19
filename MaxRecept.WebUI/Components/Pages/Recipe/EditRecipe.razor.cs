@@ -16,51 +16,12 @@ public partial class EditRecipe : ComponentBase
     public int Id { get; set; }
 
     public RecipeViewModel? Model { get; set; }
-    FluentDataGrid<RecipeIngredientViewModel> ingredientGrid; // ta bort?
-    //private Dictionary<int, CustomAutocomplete> ingredientAutocompleteRefs = new();
-    //private Dictionary<int, CustomAutocomplete> unitAutocompleteRefs = new();
 
     protected override async Task OnInitializedAsync()
     {
         Model = await RecipeService.GetRecipeByIdAsync(Id);
     }
 
-    //private void UpdateIngredients()
-    //{
-    //    foreach (var recipeIngredient in Model!.RecipeIngredients)
-    //    {
-    //        if (ingredientAutocompleteRefs.TryGetValue(recipeIngredient.Id, out var ingredientAutocomplete))
-    //        {
-    //            var selectedIngredient = ingredientAutocomplete?.SelectedItems.FirstOrDefault();
-
-    //            if (selectedIngredient != null)
-    //            {
-    //                if (recipeIngredient is RecipeAsIngredientViewModel recipeAsIngredient)
-    //                {
-    //                    recipeAsIngredient.UsedRecipe!.Id = int.Parse(selectedIngredient.Id);
-    //                    recipeAsIngredient.UsedRecipe!.Name = selectedIngredient.Label;
-    //                }
-    //                else if (recipeIngredient is IngredientAsIngredientViewModel IngredientAsIngredient)
-    //                {
-    //                    IngredientAsIngredient.Ingredient!.Id = int.Parse(selectedIngredient.Id);
-    //                    IngredientAsIngredient.Ingredient!.Name = selectedIngredient.Label;
-    //                }
-    //            }
-
-    //        }
-
-    //        if (unitAutocompleteRefs.TryGetValue(recipeIngredient.Id, out var unitAutocomplete))
-    //        {
-    //            var selectedUnit = unitAutocomplete?.SelectedItems.FirstOrDefault();
-
-    //            if (selectedUnit != null)
-    //            {
-    //                recipeIngredient.Unit!.Id = int.Parse(selectedUnit.Id);
-    //                recipeIngredient.Unit!.Name = selectedUnit.Label;
-    //            }
-    //        }
-    //    }
-    //}
     private void AddRow()
     {
         var newIngredient = new IngredientViewModel
@@ -69,10 +30,7 @@ public partial class EditRecipe : ComponentBase
         };
         var newUnit = new UnitViewModel
         {
-            Id = -1,
-            Name = "test",
-            ConversionFactor = 2,
-            Type = Domain.Enums.UnitType.Mass
+            Id = -1
         };
         var newIngredientAsIngredient = new IngredientAsIngredientViewModel
         {
