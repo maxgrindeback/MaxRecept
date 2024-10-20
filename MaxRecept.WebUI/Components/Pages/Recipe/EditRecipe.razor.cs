@@ -22,23 +22,42 @@ public partial class EditRecipe : ComponentBase
         Model = await RecipeService.GetRecipeByIdAsync(Id);
     }
 
-    private void AddRow()
+    private void AddRow(bool isRecipe = false)
     {
-        var newIngredient = new IngredientViewModel
-        {
-            Id = -1
-        };
         var newUnit = new UnitViewModel
         {
             Id = -1
         };
-        var newIngredientAsIngredient = new IngredientAsIngredientViewModel
+        if (isRecipe)
         {
-            Id = -1,
-            Unit = newUnit,
-            Ingredient = newIngredient
-        };
-        Model!.RecipeIngredients.Add(newIngredientAsIngredient);
+			var newRecipe = new RecipeViewModel
+			{
+				Id = -1
+			};
+
+			var newIngredientAsIngredient = new RecipeAsIngredientViewModel
+			{
+				Id = -1,
+				Unit = newUnit,
+				UsedRecipe = newRecipe
+			};
+			Model!.RecipeIngredients.Add(newIngredientAsIngredient);
+		}
+        else
+        {
+			var newIngredient = new IngredientViewModel
+			{
+				Id = -1
+			};
+
+			var newIngredientAsIngredient = new IngredientAsIngredientViewModel
+            {
+                Id = -1,
+                Unit = newUnit,
+                Ingredient = newIngredient
+            };
+            Model!.RecipeIngredients.Add(newIngredientAsIngredient);
+        }
     }
     private async Task OnIngredientSearchAsync(OptionsSearchEventArgs<AutocompleteOption> e)
     {

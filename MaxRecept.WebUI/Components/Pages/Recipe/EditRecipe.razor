@@ -20,8 +20,12 @@ else
 	<FluentNumberField @bind-Value="Model.Servings" Label="Portioner" Max="9999" Min="0 " />
 
 	<FluentButton IconStart="@(new Icons.Regular.Size16.Add())"
-				  OnClick="@AddRow">
-		Lägg till rad
+				  OnClick="@(e => AddRow(isRecipe: false))">
+		Lägg till ingrediens
+	</FluentButton>
+	<FluentButton IconStart="@(new Icons.Regular.Size16.Add())"
+				  OnClick="@(e => AddRow(isRecipe: true))">
+		Lägg till recept som ingrediens
 	</FluentButton>
 
 	<FluentDataGrid id="defaultGrid" Items=Model.RecipeIngredients.AsQueryable() GridTemplateColumns="1fr 1fr" TGridItem=RecipeIngredientViewModel>
