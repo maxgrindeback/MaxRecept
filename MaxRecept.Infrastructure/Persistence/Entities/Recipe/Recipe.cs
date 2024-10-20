@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using MaxRecept.Infrastructure.Persistence.Entities.Identity;
+using System.ComponentModel.DataAnnotations;
 
 namespace MaxRecept.Infrastructure.Persistence.Entities.Recipe;
 
@@ -17,4 +18,6 @@ public class Recipe
     public DateTime CreatedDate { get; set; } = DateTime.Now;
     public DateTime ModifiedDate { get; set; } = DateTime.Now;
     public int Servings { get; set; }
+	public string CreatedByUserId { get; set; } = null!;
+	public ApplicationUser CreatedByUser { get; set; } = null!;
 }
