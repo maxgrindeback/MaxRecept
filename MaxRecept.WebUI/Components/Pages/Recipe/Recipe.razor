@@ -70,6 +70,11 @@ else
 				<FluentIcon Value="@(new Icons.Regular.Size32.Heart())" Color="Color.Error"/>
 			}
 		</div>
+		<h3>@if(Model.CreatedByUser != null)
+			{
+				@Model.CreatedByUser.UserName	
+			}
+		</h3>
 	</FluentCard>
 
 	<FluentCard Style="width: 100%; height:fit-content; padding: 16px; margin: 10px;"

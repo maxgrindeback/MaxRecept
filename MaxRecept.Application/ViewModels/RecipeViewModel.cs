@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using MaxRecept.Domain.Models;
+using System.ComponentModel.DataAnnotations;
 
 namespace MaxRecept.Application.ViewModels;
 
@@ -22,6 +23,7 @@ public class RecipeViewModel
     public List<ImageViewModel> Images { get; set; } = new List<ImageViewModel>();
     public DateTime CreatedDate { get; set; }
     public DateTime ModifiedDate { get; set; }
+	public ApplicationUser? CreatedByUser { get; set; }
 
 	private int _servings;
 	public int Servings

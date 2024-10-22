@@ -11,4 +11,5 @@ public class Recipe
     public DateTime CreatedDate { get; set; }
     public DateTime ModifiedDate { get; set; }
     public int Servings { get; set; }
+	public ApplicationUser? CreatedByUser { get; set; }
 }
