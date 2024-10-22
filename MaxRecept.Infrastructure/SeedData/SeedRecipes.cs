@@ -40,8 +40,9 @@ public static class SeedRecipes
             Id = -1,
             Name = "Scrambled Eggs",
             Description = "Quick and easy scrambled eggs for breakfast.",
-            Servings = 2
-        };
+            Servings = 2,
+            CreatedByUserId = "a652edfc-eeab-4b50-960d-7447e1b8b2e3"
+		};
 
         // Images
         var scrambledEggsImage1 = new Image { Id = -1, Url = "scrambledeggsyummy.jpg", RecipeId = scrambledEggs.Id };
@@ -79,8 +80,9 @@ public static class SeedRecipes
             Id = -2,
             Name = "Pasta Carbonara",
             Description = "A classic Italian pasta dish with creamy sauce.",
-            Servings = 1
-        };
+            Servings = 1,
+			CreatedByUserId = "a652edfc-eeab-4b50-960d-7447e1b8b2e3"
+		};
 
         // Images
         var carbonaraImage1 = new Image { Id = -4, Url = "carb.png",  RecipeId = pastaCarbonara.Id };
@@ -119,8 +121,9 @@ public static class SeedRecipes
             Id = -3,
             Name = "Tomato Sauce",
             Description = "Classic tomato sauce for pizza and pasta.",
-            Servings = 2
-        };
+            Servings = 2,
+			CreatedByUserId = "a652edfc-eeab-4b50-960d-7447e1b8b2e3"
+		};
 
         // Images
         var tomatoSauceImage1 = new Image { Id = -6, Url = "tomatosauce.jpg", RecipeId = tomatoSauce.Id };
@@ -161,8 +164,9 @@ public static class SeedRecipes
             Id = -4,
             Name = "Pizza Dough",
             Description = "Homemade pizza dough.",
-            Servings = 2
-        };
+            Servings = 2,
+			CreatedByUserId = "a652edfc-eeab-4b50-960d-7447e1b8b2e3"
+		};
 
         // Images
         var pizzaDoughImage1 = new Image { Id = -7, Url = "pizzaadoucg.jpg", RecipeId = pizzaDough.Id };
@@ -201,8 +205,9 @@ public static class SeedRecipes
             Id = -5,
             Name = "Pizza",
             Description = "Homemade pizza with tomato sauce and cheese topping.",
-            Servings = 2
-        };
+            Servings = 2,
+			CreatedByUserId = "a652edfc-eeab-4b50-960d-7447e1b8b2e3"
+		};
 
         // Images
         var pizzaImage1 = new Image { Id = -8, Url = "pizza.jfif", RecipeId = pizza.Id };

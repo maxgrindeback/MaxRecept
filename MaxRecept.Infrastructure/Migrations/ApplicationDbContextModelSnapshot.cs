@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace MaxRecept.Infrastructure.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    partial class AppDbContextModelSnapshot : ModelSnapshot
+    partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     {
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
@@ -313,6 +313,10 @@ namespace MaxRecept.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("CreatedByUserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime2");
 
@@ -334,51 +338,58 @@ namespace MaxRecept.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CreatedByUserId");
+
                     b.ToTable("Recipes");
 
                     b.HasData(
                         new
                         {
                             Id = -1,
-                            CreatedDate = new DateTime(2024, 10, 15, 22, 2, 11, 386, DateTimeKind.Local).AddTicks(1304),
+                            CreatedByUserId = "a652edfc-eeab-4b50-960d-7447e1b8b2e3",
+                            CreatedDate = new DateTime(2024, 10, 22, 20, 19, 17, 211, DateTimeKind.Local).AddTicks(2215),
                             Description = "Quick and easy scrambled eggs for breakfast.",
-                            ModifiedDate = new DateTime(2024, 10, 15, 22, 2, 11, 386, DateTimeKind.Local).AddTicks(1344),
+                            ModifiedDate = new DateTime(2024, 10, 22, 20, 19, 17, 211, DateTimeKind.Local).AddTicks(2258),
                             Name = "Scrambled Eggs",
                             Servings = 2
                         },
                         new
                         {
                             Id = -2,
-                            CreatedDate = new DateTime(2024, 10, 15, 22, 2, 11, 386, DateTimeKind.Local).AddTicks(1370),
+                            CreatedByUserId = "a652edfc-eeab-4b50-960d-7447e1b8b2e3",
+                            CreatedDate = new DateTime(2024, 10, 22, 20, 19, 17, 211, DateTimeKind.Local).AddTicks(2290),
                             Description = "A classic Italian pasta dish with creamy sauce.",
-                            ModifiedDate = new DateTime(2024, 10, 15, 22, 2, 11, 386, DateTimeKind.Local).AddTicks(1371),
+                            ModifiedDate = new DateTime(2024, 10, 22, 20, 19, 17, 211, DateTimeKind.Local).AddTicks(2291),
                             Name = "Pasta Carbonara",
                             Servings = 1
                         },
                         new
                         {
                             Id = -3,
-                            CreatedDate = new DateTime(2024, 10, 15, 22, 2, 11, 386, DateTimeKind.Local).AddTicks(1386),
+                            CreatedByUserId = "a652edfc-eeab-4b50-960d-7447e1b8b2e3",
+                            CreatedDate = new DateTime(2024, 10, 22, 20, 19, 17, 211, DateTimeKind.Local).AddTicks(2349),
                             Description = "Classic tomato sauce for pizza and pasta.",
-                            ModifiedDate = new DateTime(2024, 10, 15, 22, 2, 11, 386, DateTimeKind.Local).AddTicks(1422),
+                            ModifiedDate = new DateTime(2024, 10, 22, 20, 19, 17, 211, DateTimeKind.Local).AddTicks(2350),
                             Name = "Tomato Sauce",
                             Servings = 2
                         },
                         new
                         {
                             Id = -4,
-                            CreatedDate = new DateTime(2024, 10, 15, 22, 2, 11, 386, DateTimeKind.Local).AddTicks(1442),
+                            CreatedByUserId = "a652edfc-eeab-4b50-960d-7447e1b8b2e3",
+                            CreatedDate = new DateTime(2024, 10, 22, 20, 19, 17, 211, DateTimeKind.Local).AddTicks(2372),
                             Description = "Homemade pizza dough.",
-                            ModifiedDate = new DateTime(2024, 10, 15, 22, 2, 11, 386, DateTimeKind.Local).AddTicks(1443),
+                            ModifiedDate = new DateTime(2024, 10, 22, 20, 19, 17, 211, DateTimeKind.Local).AddTicks(2373),
                             Name = "Pizza Dough",
                             Servings = 2
                         },
                         new
                         {
                             Id = -5,
-                            CreatedDate = new DateTime(2024, 10, 15, 22, 2, 11, 386, DateTimeKind.Local).AddTicks(1458),
+                            CreatedByUserId = "a652edfc-eeab-4b50-960d-7447e1b8b2e3",
+                            CreatedDate = new DateTime(2024, 10, 22, 20, 19, 17, 211, DateTimeKind.Local).AddTicks(2393),
                             Description = "Homemade pizza with tomato sauce and cheese topping.",
-                            ModifiedDate = new DateTime(2024, 10, 15, 22, 2, 11, 386, DateTimeKind.Local).AddTicks(1459),
+                            ModifiedDate = new DateTime(2024, 10, 22, 20, 19, 17, 211, DateTimeKind.Local).AddTicks(2394),
                             Name = "Pizza",
                             Servings = 2
                         });
@@ -1274,6 +1285,17 @@ namespace MaxRecept.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("Recipe");
+                });
+
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Recipe", b =>
+                {
+                    b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Identity.ApplicationUser", "CreatedByUser")
+                        .WithMany()
+                        .HasForeignKey("CreatedByUserId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("CreatedByUser");
                 });
 
             modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.RecipeIngredient", b =>

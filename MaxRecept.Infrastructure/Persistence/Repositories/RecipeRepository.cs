@@ -21,6 +21,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 				.ThenInclude(t => t.Steps.OrderBy(t => t.StepNumber))
 					.ThenInclude(t => t.StepRecipeIngredients)
 			.Include(t => t.Images)
+			.Include(t => t.CreatedByUser)
 			.AsSplitQuery()
 			.FirstOrDefaultAsync();
 

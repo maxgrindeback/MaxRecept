@@ -37,7 +37,13 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             .HasValue<IngredientAsIngredient>("IngredientAsIngredient")
             .HasValue<RecipeAsIngredient>("RecipeAsIngredient");
 
-        // Seed database with recipe data
-        SeedRecipes.Seed(modelBuilder);
+		modelBuilder.Entity<Recipe>()
+			.HasOne(r => r.CreatedByUser)
+			.WithMany()
+			.HasForeignKey(r => r.CreatedByUserId)
+			.OnDelete(DeleteBehavior.NoAction);
+
+		// Seed database with recipe data
+		SeedRecipes.Seed(modelBuilder);
     }
 }
