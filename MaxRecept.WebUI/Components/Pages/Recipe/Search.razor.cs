@@ -1,5 +1,4 @@
 ﻿using MaxRecept.Application.Services;
-using MaxRecept.Application.ViewModels;
 using MaxRecept.Domain.DTOs;
 using MaxRecept.WebUI.Utilities;
 using Microsoft.AspNetCore.Components;
@@ -19,7 +18,7 @@ public partial class Search : ComponentBase
     [Parameter, SupplyParameterFromQuery]
     public bool OnlyLiked { get; set; } = false;
 
-	private IEnumerable<RecipeViewModel> searchResults = [];
+	private IEnumerable<Domain.Models.Recipe> searchResults = [];
 
 	protected override async Task OnInitializedAsync()
 	{

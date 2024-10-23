@@ -1,5 +1,5 @@
 ﻿@page "/EditRecipe/{id:int}"
-@using MaxRecept.Application.ViewModels
+@using MaxRecept.Domain.Models
 @using MaxRecept.Domain.DTOs
 @using MaxRecept.WebUI.Components.Shared
 @rendermode InteractiveServer
@@ -9,15 +9,15 @@
 <PageTitle>Recipe</PageTitle>
 
 
-@if (Model == null)
+@if (Recipe == null)
 {
 	<FluentProgressRing>Laddar recept</FluentProgressRing>
 }
 else
 {
-	<FluentTextField @bind-Value=Model.Name Label="Rubrik" Autofocus="@(Id < 0)" style="width: 50%;"></FluentTextField>
-	<FluentTextArea @bind-Value=Model.Description Label="Beskrivning" Resize="TextAreaResize.Both" style="width: 50%;" />
-	<FluentNumberField @bind-Value="Model.Servings" Label="Portioner" Max="9999" Min="0 " />
+	<FluentTextField @bind-Value=Recipe.Name Label="Rubrik" Autofocus="@(Id < 0)" style="width: 50%;"></FluentTextField>
+	<FluentTextArea @bind-Value=Recipe.Description Label="Beskrivning" Resize="TextAreaResize.Both" style="width: 50%;" />
+	<FluentNumberField @bind-Value="Recipe.Servings" Label="Portioner" Max="9999" Min="0 " />
 
 	<FluentButton IconStart="@(new Icons.Regular.Size16.Add())"
 				  OnClick="@(e => AddRow(isRecipe: false))">
@@ -28,12 +28,12 @@ else
 		Lägg till recept som ingrediens
 	</FluentButton>
 
-	<FluentDataGrid id="defaultGrid" Items=Model.RecipeIngredients.AsQueryable() GridTemplateColumns="1fr 1fr" TGridItem=RecipeIngredientViewModel>
+	<FluentDataGrid id="defaultGrid" Items=Recipe.RecipeIngredients.AsQueryable() GridTemplateColumns="1fr 1fr" TGridItem=RecipeIngredient>
 		<TemplateColumn Context="unitCol2" Title="Enhet">
 			<FluentNumberField @bind-Value="unitCol2.Quantity" Max="9999" Min="0 " />
 		</TemplateColumn>
 		<TemplateColumn Context="unitCol" Title="Enhet">
-			<CustomAutocomplete T="RecipeIngredientViewModel"
+			<CustomAutocomplete T="RecipeIngredient"
 								Item="unitCol"
 								OnOptionsSearch=@OnUnitSearchAsync
 								Placeholders=@(new List<string> { "kg", "dl", "msk", "st", "paket" } )
@@ -42,19 +42,19 @@ else
 								InitialSelectedId=@(unitCol?.Unit?.Id) />
 		</TemplateColumn>
 		<TemplateColumn Context="ingredientCol" Title="Ingrediens">
-			<CustomAutocomplete T="RecipeIngredientViewModel"
+			<CustomAutocomplete T="RecipeIngredient"
 								Item="ingredientCol"
 								OnOptionsSearch=@GetIngredientSearchMethod(ingredientCol)
 								Placeholders=@(new List<string> { "Havregryn", "Socker", "Mjöl", "Potatis", "Bacon" } )
 								OnSelectItem=@OnSelectIngredientAsync
-								InitialSelectedLabel=@((ingredientCol is RecipeAsIngredientViewModel recipeAsIngredientLabel) 
+								InitialSelectedLabel=@((ingredientCol is RecipeAsIngredient recipeAsIngredientLabel) 
 														? recipeAsIngredientLabel?.UsedRecipe?.Name 
-														: (ingredientCol is IngredientAsIngredientViewModel ingredientAsIngredientLabel)
+														: (ingredientCol is IngredientAsIngredient ingredientAsIngredientLabel)
 														? ingredientAsIngredientLabel?.Ingredient?.Name
 														: "Error")
-								InitialSelectedId=@((ingredientCol is RecipeAsIngredientViewModel recipeAsIngredientId) 
+								InitialSelectedId=@((ingredientCol is RecipeAsIngredient recipeAsIngredientId) 
 														? recipeAsIngredientId?.UsedRecipe?.Id 
-														: (ingredientCol is IngredientAsIngredientViewModel ingredientAsIngredientId)
+														: (ingredientCol is IngredientAsIngredient ingredientAsIngredientId)
 														? ingredientAsIngredientId?.Ingredient?.Id
 														: 0) />
 		</TemplateColumn>
@@ -62,7 +62,7 @@ else
 
 	<FluentLabel Typo="Typography.PaneHeader">Instruktioner</FluentLabel>
 
-	<FluentDataGrid id="defaultGrid2" Items=Model.Instruction.Steps.AsQueryable() GridTemplateColumns="1fr 1fr" TGridItem=StepViewModel>
+	<FluentDataGrid id="defaultGrid2" Items=Recipe.Instruction.Steps.AsQueryable() GridTemplateColumns="1fr 1fr" TGridItem=Step>
 		<TemplateColumn Context="col" Title="text">
 			<h2>@col.StepNumber</h2>
 			<FluentTextArea @bind-Value=col.Text Resize="TextAreaResize.Both" />

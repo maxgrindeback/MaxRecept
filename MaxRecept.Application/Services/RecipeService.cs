@@ -1,7 +1,7 @@
 ﻿using Mapster;
-using MaxRecept.Application.ViewModels;
 using MaxRecept.Domain.DTOs;
 using MaxRecept.Domain.Enums;
+using MaxRecept.Domain.Models;
 using MaxRecept.Domain.Repositories;
 
 namespace MaxRecept.Application.Services;
@@ -9,25 +9,22 @@ public class RecipeService(IRecipeRepository recipeRepository) : IRecipeService
 {
     private readonly IRecipeRepository _recipeRepository = recipeRepository;
 
-    public async Task<RecipeViewModel> GetRecipeByIdAsync(int id)
+    public async Task<Recipe?> GetRecipeByIdAsync(int id)
     {
         var model = await _recipeRepository.GetRecipeByIdAsync(id);
-        var viewModel = model.Adapt<RecipeViewModel>();
-        return viewModel;
+        return model;
     }
 
-	public async Task<UnitViewModel> GetUnitByIdAsync(int id)
+	public async Task<Unit?> GetUnitByIdAsync(int id)
 	{
 		var model = await _recipeRepository.GetUnitByIdAsync(id);
-		var viewModel = model.Adapt<UnitViewModel>();
-		return viewModel;
+		return model;
 	}
 	
-	public async Task<IngredientViewModel> GetIngredientByIdAsync(int id)
+	public async Task<Ingredient?> GetIngredientByIdAsync(int id)
 	{
 		var model = await _recipeRepository.GetIngredientByIdAsync(id);
-		var viewModel = model.Adapt<IngredientViewModel>();
-		return viewModel;
+		return model;
 	}
 
 	public async Task<IEnumerable<AutocompleteOption>> IngredientAutocomplete(string term)
@@ -51,28 +48,24 @@ public class RecipeService(IRecipeRepository recipeRepository) : IRecipeService
 	public void LikeRecipe(int recipeId, string userId)
 	{
 		_recipeRepository.LikeRecipe(recipeId, userId);
-		return;
 	}
 	public void RemoveLikeFromRecipe(int recipeId, string userId)
 	{
 		_recipeRepository.RemoveLikeFromRecipe(recipeId, userId);
-		return;
 	}
 	public async Task<bool> HasLikedRecipe(int recipeId, string userId)
 	{
-		return await _recipeRepository.HasLikedRecipeAsync(recipeId, userId);
+		var res = await _recipeRepository.HasLikedRecipeAsync(recipeId, userId);
+		return res;
 	}
-	public async Task<IEnumerable<RecipeViewModel>> FilterRecipes(RecipeFilterParams recipeFilterParams)
+	public async Task<IEnumerable<Recipe>> FilterRecipes(RecipeFilterParams recipeFilterParams)
 	{
 		var models = await _recipeRepository.FilterRecipesAsync(recipeFilterParams);
-		var viewModels = models.Adapt<IEnumerable<RecipeViewModel>>();
-		return viewModels;
+		return models;
 	}
-	public async Task<IEnumerable<UnitViewModel>> GetUnitsWithUnitType(UnitType unitType)
+	public async Task<IEnumerable<Unit>> GetUnitsWithUnitType(UnitType unitType)
     {
 		var models = await _recipeRepository.GetUnitsWithUnitTypeAsync(unitType);
-		var viewModels = models.Adapt<IEnumerable<UnitViewModel>>();
-		return viewModels;
+		return models;
 	}
-
 }

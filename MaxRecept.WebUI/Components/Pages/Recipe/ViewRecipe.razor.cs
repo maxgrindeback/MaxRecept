@@ -1,6 +1,4 @@
-﻿using Mapster;
-using MaxRecept.Application.Services;
-using MaxRecept.Application.ViewModels;
+﻿using MaxRecept.Application.Services;
 using MaxRecept.Domain.Enums;
 using MaxRecept.WebUI.Utilities;
 using Microsoft.AspNetCore.Components;
@@ -8,7 +6,7 @@ using Microsoft.FluentUI.AspNetCore.Components;
 
 namespace MaxRecept.WebUI.Components.Pages.Recipe;
 
-public partial class Recipe : ComponentBase
+public partial class ViewRecipe : ComponentBase
 {
 
     [Inject] public required IRecipeService RecipeService { get; set; }
@@ -17,7 +15,7 @@ public partial class Recipe : ComponentBase
 
     [Parameter] public int Id { get; set; }
 
-    public RecipeViewModel? Model { get; set; }
+    public Domain.Models.Recipe? Recipe { get; set; }
 
     private bool hasLikedRecipe;
     private bool mouseOverLike;
@@ -26,7 +24,7 @@ public partial class Recipe : ComponentBase
 
     protected override async Task OnInitializedAsync()
     {
-        Model = await RecipeService.GetRecipeByIdAsync(Id);
+        Recipe = await RecipeService.GetRecipeByIdAsync(Id);
         userId = await IdentityService.GetUserIdAsync();
         if (userId != null)
         {
@@ -70,21 +68,21 @@ public partial class Recipe : ComponentBase
 
 	private void UpdateServings(string selectedValue)
 	{
-		Model!.SelectedServings = selectedValue;
+		Recipe!.SelectedServings = selectedValue;
         UpdateQuantities();
 	}
 
 	private void UpdateQuantities()
     {
-        foreach(var ingredient in Model!.RecipeIngredients)
+        foreach(var ingredient in Recipe!.RecipeIngredients)
         {
             if(ingredient.Unit!.Type != UnitType.Other && ingredient.Unit.ConversionFactor > 0)
             {
-			    ingredient.SelectedQuantity = (UnitConvert.ConvertBetweenUnits(ingredient.Quantity, ingredient.Unit!, ingredient.SelectedUnit!) / Model.Servings) * double.Parse(Model.SelectedServings);
+			    ingredient.SelectedQuantity = (UnitConvert.ConvertBetweenUnits(ingredient.Quantity, ingredient.Unit!, ingredient.SelectedUnit!) / Recipe.Servings) * double.Parse(Recipe.SelectedServings);
             }
             else
             {
-			    ingredient.SelectedQuantity = (ingredient.Quantity / Model.Servings) * double.Parse(Model.SelectedServings);
+			    ingredient.SelectedQuantity = (ingredient.Quantity / Recipe.Servings) * double.Parse(Recipe.SelectedServings);
             }
         }
         StateHasChanged();

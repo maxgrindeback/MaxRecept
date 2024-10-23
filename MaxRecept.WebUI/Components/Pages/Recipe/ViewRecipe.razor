@@ -1,6 +1,6 @@
-﻿@page "/Recipe/{id:int}"
+﻿@page "/ViewRecipe/{id:int}"
 
-@using MaxRecept.Application.ViewModels
+@using MaxRecept.Domain.Models
 @using MaxRecept.WebUI.Components.Layout
 
 @rendermode InteractiveServer //Bara ha om man ska hantera UI events eller har data binding?
@@ -11,7 +11,7 @@
 
 <PageTitle>Recipe</PageTitle>
 
-@if (Model == null)
+@if (Recipe == null)
 {
 	<FluentProgressRing>Laddar recept</FluentProgressRing>
 	//TODO ta bort för det laddar för snabbt
@@ -24,24 +24,24 @@ else
 		//TODO: ska kolla om det är ens eget recept
 		<FluentAnchor Href=@($"EditRecipe/{Id}") title="Redigera recept">Redigera</FluentAnchor>
 	}
-	<FluentLabel Typo="Typography.PageTitle">@Model?.Name</FluentLabel>
-	<FluentLabel Typo="Typography.Body">@Model?.Description</FluentLabel>
+	<FluentLabel Typo="Typography.PageTitle">@Recipe?.Name</FluentLabel>
+	<FluentLabel Typo="Typography.Body">@Recipe?.Description</FluentLabel>
 
 	<FluentCard Style="width: 100%; height:fit-content; padding: 16px; margin: 10px;">
-		@if (Model.Images.Any())
+		@if (Recipe.Images.Any())
 		{
 			<div id="imageCarousel" class="carousel slide" style="width: 800px; height: auto;">
 				<div class="carousel-indicators">
-					@for (var i = 0; i < Model.Images.Count(); i++)
+					@for (var i = 0; i < Recipe.Images.Count(); i++)
 					{
 						<button type="button" data-bs-target="#imageCarousel" data-bs-slide-to="@i" class="@(i == 0 ? "active" : "")" aria-current="@(i == 0 ? "true" : "false" )" aria-label="Slide @i"></button>
 					}
 				</div>
 				<div class="carousel-inner">
-					@for (var i = 0; i < Model.Images.Count(); i++)
+					@for (var i = 0; i < Recipe.Images.Count(); i++)
 					{
 						<div class="carousel-item @(i == 0 ? "active" : "")">
-							<img src="/Images/@Model.Images[i].Url" alt="Recipe Image" style="width: 800px; height: auto; object-fit: cover;" />
+							<img src="/Images/@Recipe.Images[i].Url" alt="Recipe Image" style="width: 800px; height: auto; object-fit: cover;" />
 						</div>
 					}
 				</div>
@@ -70,9 +70,9 @@ else
 				<FluentIcon Value="@(new Icons.Regular.Size32.Heart())" Color="Color.Error"/>
 			}
 		</div>
-		<h3>@if(Model.CreatedByUser != null)
+		<h3>@if(Recipe.CreatedByUser != null)
 			{
-				@Model.CreatedByUser.UserName	
+				@Recipe.CreatedByUser.UserName	
 			}
 		</h3>
 	</FluentCard>
@@ -83,11 +83,11 @@ else
 						TOption="int"
 						OptionText="@(i => i.ToString())"
 						OptionValue="@(i => i.ToString())"
-						SelectedOption="Model.Servings"
+						SelectedOption="Recipe.Servings"
 						ValueChanged="@(value => UpdateServings(value))" />
 		<FluentLabel Typo="Typography.PaneHeader">Ingredienser</FluentLabel>
 		<ul>
-			@foreach (var ingredient in Model?.RecipeIngredients!)
+			@foreach (var ingredient in Recipe?.RecipeIngredients!)
 			{
 				<li>
 					<IngredientRow Ingredient="ingredient"
@@ -99,9 +99,9 @@ else
 	<FluentCard Style="width: 100%; height:fit-content; padding: 16px; margin: 10px;">
 		<FluentLabel Typo="Typography.PaneHeader">Instruktioner</FluentLabel>
 
-		@if (Model.Instruction != null && Model.Instruction.Steps != null) // TODO ska alltid finnas?
+		@if (Recipe.Instruction != null && Recipe.Instruction.Steps != null) // TODO ska alltid finnas?
 		{
-			foreach (var step in Model.Instruction.Steps.OrderBy(s => s.StepNumber))
+			foreach (var step in Recipe.Instruction.Steps.OrderBy(s => s.StepNumber))
 			{
 				<FluentLabel Typo="Typography.H2">@step.StepNumber</FluentLabel>
 				<div class="row">
@@ -110,7 +110,7 @@ else
 
 						@if (step.StepRecipeIngredientIds.Any())
 						{
-							var matchingIngredients = Model.RecipeIngredients
+							var matchingIngredients = Recipe.RecipeIngredients
 							.Where(ingredient => step.StepRecipeIngredientIds.Contains(ingredient.Id))
 							.ToList();
 
@@ -118,13 +118,13 @@ else
 								@foreach (var ingredient in matchingIngredients)
 								{
 									<li>
-										@if (ingredient is RecipeAsIngredientViewModel recipeIngredient)
+										@if (ingredient is RecipeAsIngredient recipeIngredient)
 										{
 											<a href="/Recipe/@recipeIngredient.UsedRecipe?.Id" target="_blank">
 												@($"{ingredient.SelectedQuantity} {recipeIngredient.SelectedUnit?.Name} {recipeIngredient.UsedRecipe?.Name}")
 											</a>
 										}
-										else if (ingredient is IngredientAsIngredientViewModel standardIngredient)
+										else if (ingredient is IngredientAsIngredient standardIngredient)
 										{
 											<FluentLabel>
 												@($"{ingredient.SelectedQuantity} {standardIngredient.SelectedUnit?.Name} {standardIngredient.Ingredient?.Name}")

@@ -1,5 +1,4 @@
 ﻿using Mapster;
-using MaxRecept.Application.ViewModels;
 
 namespace MaxRecept.Application.Mappers;
 
@@ -20,14 +19,6 @@ public class RecipeMapper
         TypeAdapterConfig<Infrastructure.Persistence.Entities.Recipe.RecipeIngredient, Domain.Models.RecipeIngredient>.NewConfig()
                 .Include<Infrastructure.Persistence.Entities.Recipe.RecipeAsIngredient, Domain.Models.RecipeAsIngredient>()
                 .Include<Infrastructure.Persistence.Entities.Recipe.IngredientAsIngredient, Domain.Models.IngredientAsIngredient>();
-        #endregion
-
-        #region DTO/ViewModel
-
-        // Map derived ingredients
-        TypeAdapterConfig<Domain.Models.RecipeIngredient, RecipeIngredientViewModel>.NewConfig()
-                .Include<Domain.Models.RecipeAsIngredient, RecipeAsIngredientViewModel>()
-                .Include<Domain.Models.IngredientAsIngredient, IngredientAsIngredientViewModel>();
         #endregion
     }
 }

@@ -1,9 +1,7 @@
-﻿using MaxRecept.Application.ViewModels;
-using MaxRecept.Domain.DTOs;
+﻿using MaxRecept.Domain.DTOs;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.FluentUI.AspNetCore.Components;
-using System.Collections.Generic;
 
 namespace MaxRecept.WebUI.Components.Shared;
 

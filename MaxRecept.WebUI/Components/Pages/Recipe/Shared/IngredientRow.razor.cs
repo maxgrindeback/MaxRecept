@@ -1,6 +1,6 @@
 ﻿using MaxRecept.Application.Services;
-using MaxRecept.Application.ViewModels;
 using MaxRecept.Domain.Enums;
+using MaxRecept.Domain.Models;
 using MaxRecept.WebUI.Utilities;
 using Microsoft.AspNetCore.Components;
 
@@ -10,10 +10,10 @@ public partial class IngredientRow : ComponentBase
 {
 	[Inject] public required IRecipeService RecipeService { get; set; }
 
-	[Parameter] public required RecipeIngredientViewModel Ingredient { get; set; }
-	[Parameter] public EventCallback<RecipeIngredientViewModel> UpdateQuantities { get; set; }
+	[Parameter] public required RecipeIngredient Ingredient { get; set; }
+	[Parameter] public EventCallback<RecipeIngredient> UpdateQuantities { get; set; }
 
-	private IEnumerable<UnitViewModel> availableUnits = [];
+	private IEnumerable<Unit> availableUnits = [];
 	private string selectedUnitId = string.Empty;
 
 	protected override async Task OnInitializedAsync()

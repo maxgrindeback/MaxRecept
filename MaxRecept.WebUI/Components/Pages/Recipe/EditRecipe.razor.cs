@@ -1,6 +1,6 @@
 ﻿using MaxRecept.Application.Services;
-using MaxRecept.Application.ViewModels;
 using MaxRecept.Domain.DTOs;
+using MaxRecept.Domain.Models;
 using MaxRecept.WebUI.Components.Shared;
 using Microsoft.AspNetCore.Components;
 using Microsoft.FluentUI.AspNetCore.Components;
@@ -15,48 +15,48 @@ public partial class EditRecipe : ComponentBase
     [Parameter]
     public int Id { get; set; }
 
-    public RecipeViewModel? Model { get; set; }
+    public Domain.Models.Recipe? Recipe { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
-        Model = await RecipeService.GetRecipeByIdAsync(Id);
+        Recipe = await RecipeService.GetRecipeByIdAsync(Id);
     }
 
     private void AddRow(bool isRecipe = false)
     {
-        var newUnit = new UnitViewModel
+        var newUnit = new Unit
         {
             Id = -1
         };
         if (isRecipe)
         {
-			var newRecipe = new RecipeViewModel
+			var newRecipe = new Domain.Models.Recipe
 			{
 				Id = -1
 			};
 
-			var newIngredientAsIngredient = new RecipeAsIngredientViewModel
+			var newIngredientAsIngredient = new RecipeAsIngredient
 			{
 				Id = -1,
 				Unit = newUnit,
 				UsedRecipe = newRecipe
 			};
-			Model!.RecipeIngredients.Add(newIngredientAsIngredient);
+			Recipe!.RecipeIngredients.Add(newIngredientAsIngredient);
 		}
         else
         {
-			var newIngredient = new IngredientViewModel
+			var newIngredient = new Ingredient
 			{
 				Id = -1
 			};
 
-			var newIngredientAsIngredient = new IngredientAsIngredientViewModel
+			var newIngredientAsIngredient = new IngredientAsIngredient
             {
                 Id = -1,
                 Unit = newUnit,
                 Ingredient = newIngredient
             };
-            Model!.RecipeIngredients.Add(newIngredientAsIngredient);
+            Recipe!.RecipeIngredients.Add(newIngredientAsIngredient);
         }
     }
     private async Task OnIngredientSearchAsync(OptionsSearchEventArgs<AutocompleteOption> e)
@@ -85,30 +85,30 @@ public partial class EditRecipe : ComponentBase
     }
     private Func<OptionsSearchEventArgs<AutocompleteOption>, Task> GetIngredientSearchMethod(object ingredientCol)
     {
-        if (ingredientCol is RecipeAsIngredientViewModel)
+        if (ingredientCol is RecipeAsIngredient)
         {
             return OnRecipeSearchAsync;
         }
-        else if (ingredientCol is IngredientAsIngredientViewModel)
+        else if (ingredientCol is IngredientAsIngredient)
         {
             return OnIngredientSearchAsync;
         }
         else return null;
     }
-	private async Task OnSelectUnitAsync((RecipeIngredientViewModel unit, int id, string label) args)
+	private async Task OnSelectUnitAsync((RecipeIngredient unit, int id, string label) args)
     {
 		//args.Item.Unit = args.id > 0 ? await RecipeService.GetUnitByIdAsync(args.id) : null; TODO kolla att det är positivt när inga negativa värden finns i testdatan
 		args.unit.Unit = args.id !=  0 ? await RecipeService.GetUnitByIdAsync(args.id) : null;
 		StateHasChanged();
 	}
-	private async Task OnSelectIngredientAsync((RecipeIngredientViewModel ingredient, int id, string label) args)
+	private async Task OnSelectIngredientAsync((RecipeIngredient ingredient, int id, string label) args)
 	{
-		if (args.ingredient is RecipeAsIngredientViewModel recipeAsIngredient)
+		if (args.ingredient is RecipeAsIngredient recipeAsIngredient)
         {
-			recipeAsIngredient.UsedRecipe = new RecipeViewModel() { Id = Id, Name = args.label };
+			recipeAsIngredient.UsedRecipe = new Domain.Models.Recipe() { Id = Id, Name = args.label };
 			//TODO kolla att det är positivt när inga negativa värden finns i testdatan
 		}
-		else if (args.ingredient is IngredientAsIngredientViewModel ingredientAsIngredient)
+		else if (args.ingredient is IngredientAsIngredient ingredientAsIngredient)
         {
 			ingredientAsIngredient.Ingredient = args.id != 0 ? await RecipeService.GetIngredientByIdAsync(args.id) : null;
 			//TODO kolla att det är positivt när inga negativa värden finns i testdatan
