@@ -1,7 +1,6 @@
 ﻿using MaxRecept.Application.Services;
 using MaxRecept.Domain.DTOs;
 using MaxRecept.Domain.Models;
-using MaxRecept.WebUI.Components.Shared;
 using Microsoft.AspNetCore.Components;
 using Microsoft.FluentUI.AspNetCore.Components;
 
@@ -22,7 +21,13 @@ public partial class EditRecipe : ComponentBase
         Recipe = await RecipeService.GetRecipeByIdAsync(Id);
     }
 
-    private void AddRow(bool isRecipe = false)
+    private async void SaveRecipe()
+    {
+        await RecipeService.UpdateRecipeAsync(Recipe);
+    }
+
+
+	private void AddRow(bool isRecipe = false)
     {
         var newUnit = new Unit
         {

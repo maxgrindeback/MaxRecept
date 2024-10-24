@@ -7,6 +7,7 @@ namespace MaxRecept.Domain.Repositories;
 public interface IRecipeRepository
 {
     Task<Recipe?> GetRecipeByIdAsync(int id);
+    Task UpdateRecipeAsync(Recipe model);
     Task<Unit?> GetUnitByIdAsync(int id);
     Task<Ingredient?> GetIngredientByIdAsync(int id);
 	Task<IEnumerable<AutocompleteOption>> IngredientAutocompleteAsync(string term);

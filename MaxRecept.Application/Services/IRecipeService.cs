@@ -7,7 +7,8 @@ namespace MaxRecept.Application.Services;
 public interface IRecipeService
 {
     Task<Recipe?> GetRecipeByIdAsync(int id);
-    Task<Unit?> GetUnitByIdAsync(int id);
+    Task UpdateRecipeAsync(Recipe model);
+	Task<Unit?> GetUnitByIdAsync(int id);
     Task<Ingredient?> GetIngredientByIdAsync(int id);
 	Task<IEnumerable<AutocompleteOption>> IngredientAutocomplete(string term);
     Task<IEnumerable<AutocompleteOption>> RecipeAutocomplete(string term);
