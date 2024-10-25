@@ -8,41 +8,55 @@ namespace MaxRecept.WebUI.Components.Pages.Recipe;
 
 public partial class EditRecipe : ComponentBase
 {
-    [Inject]
-    public required IRecipeService RecipeService { get; set; }
+    [Inject] public required IRecipeService RecipeService { get; set; }
 
-    [Parameter]
-    public int Id { get; set; }
+    [Inject] public required IIdentityService IdentityService { get; set; }
+
+    [Parameter] public int? Id { get; set; }
 
     public Domain.Models.Recipe? Recipe { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
-        Recipe = await RecipeService.GetRecipeByIdAsync(Id);
+        if(Id == null)
+        {
+            Recipe = new Domain.Models.Recipe()
+            {
+                Instruction = new Instruction(),
+                CreatedByUserId = await IdentityService.GetUserIdAsync() ?? ""
+            };
+        }
+        else
+        {
+            Recipe = await RecipeService.GetRecipeByIdAsync(Id.Value);
+        }
     }
 
     private async void SaveRecipe()
     {
-        await RecipeService.UpdateRecipeAsync(Recipe);
+        if(Id > 0)
+        {
+            await RecipeService.UpdateRecipeAsync(Recipe);
+        }
+        else
+        {
+            await RecipeService.AddRecipeAsync(Recipe);
+        }
     }
 
 
 	private void AddRow(bool isRecipe = false)
     {
-        var newUnit = new Unit
-        {
-            Id = -1
-        };
+        var newUnit = new Unit();
         if (isRecipe)
         {
 			var newRecipe = new Domain.Models.Recipe
 			{
-				Id = -1
+                Instruction = new Instruction()
 			};
 
 			var newIngredientAsIngredient = new RecipeAsIngredient
 			{
-				Id = -1,
 				Unit = newUnit,
 				UsedRecipe = newRecipe
 			};
@@ -50,19 +64,25 @@ public partial class EditRecipe : ComponentBase
 		}
         else
         {
-			var newIngredient = new Ingredient
-			{
-				Id = -1
-			};
-
 			var newIngredientAsIngredient = new IngredientAsIngredient
             {
-                Id = -1,
                 Unit = newUnit,
-                Ingredient = newIngredient
+                Ingredient = new Ingredient()
             };
             Recipe!.RecipeIngredients.Add(newIngredientAsIngredient);
         }
+    }
+    
+    private void AddStep()
+    {
+        Recipe.Instruction.Steps.Add(new Step()
+		{
+			StepNumber = Recipe.Instruction.Steps.Count() + 1
+		});
+    }
+    private void AddImage()
+    {
+        Recipe.Images.Add(new Image());
     }
     private async Task OnIngredientSearchAsync(OptionsSearchEventArgs<AutocompleteOption> e)
     {
@@ -110,7 +130,7 @@ public partial class EditRecipe : ComponentBase
 	{
 		if (args.ingredient is RecipeAsIngredient recipeAsIngredient)
         {
-			recipeAsIngredient.UsedRecipe = new Domain.Models.Recipe() { Id = Id, Name = args.label };
+			recipeAsIngredient.UsedRecipe = new Domain.Models.Recipe() { Id = args.id, Name = args.label, Instruction = new Instruction() };
 			//TODO kolla att det är positivt när inga negativa värden finns i testdatan
 		}
 		else if (args.ingredient is IngredientAsIngredient ingredientAsIngredient)

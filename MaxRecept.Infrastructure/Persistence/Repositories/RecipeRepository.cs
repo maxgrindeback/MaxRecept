@@ -6,6 +6,7 @@ using MaxRecept.Infrastructure.Persistence.Entities.Recipe;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace MaxRecept.Infrastructure.Persistence.Repositories;
 
@@ -46,11 +47,11 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
         var model = entity == null ? null : entity.Adapt<Domain.Models.Recipe>();
         return model;
     }
+
     public async Task UpdateRecipeAsync(Domain.Models.Recipe model)
     {
-        using var context = contextFactory.CreateDbContext();
+        await using var context = contextFactory.CreateDbContext();
 
-        // Retrieve the existing entity from the database
         var entity = await context.Recipes.Where(t => t.Id == model.Id)
 			.AsNoTracking()
 			.Include(t => t.RecipeIngredients)
@@ -85,30 +86,11 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
             throw new InvalidOperationException("Recipe not found.");
         }
 
-		//foreach (var recipeIngredient in entity.RecipeIngredients)
-		//{
-		//	if (recipeIngredient.Unit != null)
-		//	{
-		//		context.Entry(recipeIngredient.Unit).State = EntityState.Detached;
-		//	}
-		//}
-
 		model.Adapt(entity);
-
-		//// Reattach related entities as needed
-		//foreach (var recipeIngredient in entity.RecipeIngredients)
-		//{
-		//	if (recipeIngredient.Unit != null)
-		//	{
-		//		// Attach the unit if it's not already tracked
-		//		context.Attach(recipeIngredient.Unit);
-		//	}
-		//}
 		context.Recipes.Attach(entity);
 
+		// Mark everything as modified
 		context.Entry(entity).State = EntityState.Modified;
-
-		// Use LINQ to update related entities and mark them as modified
 		entity.RecipeIngredients
 			.Where(ri => model.RecipeIngredients.Any(mri => mri.Id == ri.Id))
 			.ToList()
@@ -121,7 +103,6 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 					context.Entry(ri.Unit).State = EntityState.Modified;
 				}
 			});
-
 		entity.Instruction?.Steps
 			.Where(step => model.Instruction.Steps.Any(ms => ms.StepNumber == step.StepNumber))
 			.ToList()
@@ -132,13 +113,56 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 			.ToList()
 			.ForEach(img => context.Entry(img).State = EntityState.Modified);
 
-
-		// Save changes to the database
+		// Save
 		await context.SaveChangesAsync();
     }
 
+	public async Task AddRecipeAsync(Domain.Models.Recipe model)
+	{
+		await using var context = contextFactory.CreateDbContext();
 
-    public async Task<Domain.Models.Unit?> GetUnitByIdAsync(int id)
+		var entity = model.Adapt<Recipe>();
+
+		if (entity.RecipeIngredients != null)
+		{
+			foreach (var ingredient in entity.RecipeIngredients)
+			{
+				if (ingredient.Unit != null)
+				{
+					context.Entry(ingredient.Unit).State = EntityState.Unchanged;
+				}
+
+				if (ingredient is IngredientAsIngredient ingredientAsIngredient)
+				{
+					context.Entry(ingredientAsIngredient.Ingredient).State = EntityState.Unchanged;
+				}
+				else if (ingredient is RecipeAsIngredient recipeAsIngredient)
+				{
+					context.Entry(recipeAsIngredient.UsedRecipe).State = EntityState.Unchanged;
+				}
+			}
+		}
+
+		if (entity.Images != null)
+		{
+			foreach (var image in entity.Images)
+			{
+				context.Entry(image).State = EntityState.Added;
+			}
+		}
+
+		if (entity.CreatedByUser != null)
+		{
+			context.Entry(entity.CreatedByUser).State = EntityState.Unchanged;
+		}
+
+		context.Recipes.Add(entity);
+
+		// Save
+		await context.SaveChangesAsync();
+	}
+
+	public async Task<Domain.Models.Unit?> GetUnitByIdAsync(int id)
 	{
 		await using var context = contextFactory.CreateDbContext();
 

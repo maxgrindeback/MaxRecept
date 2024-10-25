@@ -19,6 +19,11 @@ public class RecipeService(IRecipeRepository recipeRepository) : IRecipeService
     {
         await _recipeRepository.UpdateRecipeAsync(model);
     }
+	
+	public async Task AddRecipeAsync(Recipe model)
+    {
+        await _recipeRepository.AddRecipeAsync(model);
+    }
 
 	public async Task<Unit?> GetUnitByIdAsync(int id)
 	{

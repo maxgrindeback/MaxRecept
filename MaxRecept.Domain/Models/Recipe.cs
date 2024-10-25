@@ -6,14 +6,15 @@ public class Recipe
     public string Name { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
     public List<RecipeIngredient> RecipeIngredients { get; set; } = new List<RecipeIngredient>();
-    public Instruction? Instruction { get; set; }
+    public required Instruction Instruction { get; set; }
     public List<Image> Images { get; set; } = new List<Image>();
     public DateTime CreatedDate { get; set; }
     public DateTime ModifiedDate { get; set; }
 	public ApplicationUser? CreatedByUser { get; set; }
+	public string CreatedByUserId { get; set; } = string.Empty;
 
-	//public int Servings { get; set; }
-	private int _servings;
+    //public int Servings { get; set; }
+    private int _servings;
 	public int Servings
 	{
 		get => _servings;

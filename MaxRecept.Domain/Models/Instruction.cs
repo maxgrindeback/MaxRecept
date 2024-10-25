@@ -3,5 +3,5 @@
 public class Instruction
 {
     public int Id { get; set; }
-    public IEnumerable<Step> Steps { get; set; } = new List<Step>();
+    public List<Step> Steps { get; set; } = new List<Step>();
 }

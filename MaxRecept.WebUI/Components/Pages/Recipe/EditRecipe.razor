@@ -1,4 +1,4 @@
-﻿@page "/EditRecipe/{id:int}"
+﻿@page "/EditRecipe/{id:int?}"
 @using MaxRecept.Domain.Models
 @using MaxRecept.Domain.DTOs
 @using MaxRecept.WebUI.Components.Shared
@@ -66,11 +66,25 @@ else
 
 	<FluentLabel Typo="Typography.PaneHeader">Instruktioner</FluentLabel>
 
+	<FluentButton IconStart="@(new Icons.Regular.Size16.Add())"
+				  OnClick="@AddStep">
+		Lägg till steg
+	</FluentButton>
 	<FluentDataGrid id="defaultGrid2" Items=Recipe.Instruction.Steps.AsQueryable() GridTemplateColumns="1fr 1fr" TGridItem=Step>
 		<TemplateColumn Context="col" Title="text">
 			<h2>@col.StepNumber</h2>
 			<FluentTextArea @bind-Value=col.Text Resize="TextAreaResize.Both" />
 			<FluentTextField @bind-Value=col.ImageUrl></FluentTextField>
+		</TemplateColumn>
+	</FluentDataGrid>
+
+	<FluentButton IconStart="@(new Icons.Regular.Size16.Add())"
+				  OnClick="@AddImage">
+		Lägg till bild
+	</FluentButton>
+	<FluentDataGrid id="defaultGrid3" Items=Recipe.Images.AsQueryable() GridTemplateColumns="1fr 1fr" TGridItem=Image>
+		<TemplateColumn Context="col" Title="url">
+			<FluentTextField @bind-Value=col.Url></FluentTextField>
 		</TemplateColumn>
 	</FluentDataGrid>
 }
