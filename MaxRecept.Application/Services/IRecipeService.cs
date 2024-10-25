@@ -6,7 +6,7 @@ namespace MaxRecept.Application.Services;
 
 public interface IRecipeService
 {
-    Task<Recipe?> GetRecipeByIdAsync(int id);
+    Task<Recipe> GetRecipeByIdAsync(int id);
     Task UpdateRecipeAsync(Recipe model);
     Task AddRecipeAsync(Recipe model);
 	Task<Unit?> GetUnitByIdAsync(int id);

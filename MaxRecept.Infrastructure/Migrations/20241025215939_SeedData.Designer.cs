@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace MaxRecept.Infrastructure.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20241022181917_SeedData")]
+    [Migration("20241025215939_SeedData")]
     partial class SeedData
     {
         /// <inheritdoc />
@@ -114,50 +114,50 @@ namespace MaxRecept.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            Id = -4,
-                            RecipeId = -2,
+                            Id = 4,
+                            RecipeId = 2,
                             Url = "carb.png"
                         },
                         new
                         {
-                            Id = -5,
-                            RecipeId = -2,
+                            Id = 5,
+                            RecipeId = 2,
                             Url = "carbonara.jfif"
                         },
                         new
                         {
-                            Id = -1,
-                            RecipeId = -1,
+                            Id = 1,
+                            RecipeId = 1,
                             Url = "scrambledeggsyummy.jpg"
                         },
                         new
                         {
-                            Id = -2,
-                            RecipeId = -1,
+                            Id = 2,
+                            RecipeId = 1,
                             Url = "scrambledeggs.jpg"
                         },
                         new
                         {
-                            Id = -3,
-                            RecipeId = -1,
+                            Id = 3,
+                            RecipeId = 1,
                             Url = "egssbread.jpeg"
                         },
                         new
                         {
-                            Id = -6,
-                            RecipeId = -3,
+                            Id = 6,
+                            RecipeId = 3,
                             Url = "tomatosauce.jpg"
                         },
                         new
                         {
-                            Id = -7,
-                            RecipeId = -4,
+                            Id = 7,
+                            RecipeId = 4,
                             Url = "pizzaadoucg.jpg"
                         },
                         new
                         {
-                            Id = -8,
-                            RecipeId = -5,
+                            Id = 8,
+                            RecipeId = 5,
                             Url = "pizza.jfif"
                         });
                 });
@@ -182,82 +182,82 @@ namespace MaxRecept.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            Id = -1,
+                            Id = 1,
                             Name = "pasta"
                         },
                         new
                         {
-                            Id = -2,
+                            Id = 2,
                             Name = "egg"
                         },
                         new
                         {
-                            Id = -3,
+                            Id = 3,
                             Name = "cheese"
                         },
                         new
                         {
-                            Id = -4,
+                            Id = 4,
                             Name = "bacon"
                         },
                         new
                         {
-                            Id = -5,
+                            Id = 5,
                             Name = "butter"
                         },
                         new
                         {
-                            Id = -6,
+                            Id = 6,
                             Name = "salt"
                         },
                         new
                         {
-                            Id = -7,
+                            Id = 7,
                             Name = "pepper"
                         },
                         new
                         {
-                            Id = -8,
+                            Id = 8,
                             Name = "tomatoes"
                         },
                         new
                         {
-                            Id = -9,
+                            Id = 9,
                             Name = "olive oil"
                         },
                         new
                         {
-                            Id = -10,
+                            Id = 10,
                             Name = "garlic"
                         },
                         new
                         {
-                            Id = -11,
+                            Id = 11,
                             Name = "dried basil"
                         },
                         new
                         {
-                            Id = -12,
+                            Id = 12,
                             Name = "dried oregano"
                         },
                         new
                         {
-                            Id = -13,
+                            Id = 13,
                             Name = "flour"
                         },
                         new
                         {
-                            Id = -14,
+                            Id = 14,
                             Name = "water"
                         },
                         new
                         {
-                            Id = -15,
+                            Id = 15,
                             Name = "yeast"
                         },
                         new
                         {
-                            Id = -16,
+                            Id = 16,
                             Name = "sugar"
                         });
                 });
@@ -283,28 +283,28 @@ namespace MaxRecept.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            Id = -1,
-                            RecipeId = -1
+                            Id = 1,
+                            RecipeId = 1
                         },
                         new
                         {
-                            Id = -2,
-                            RecipeId = -2
+                            Id = 2,
+                            RecipeId = 2
                         },
                         new
                         {
-                            Id = -4,
-                            RecipeId = -4
+                            Id = 4,
+                            RecipeId = 4
                         },
                         new
                         {
-                            Id = -3,
-                            RecipeId = -3
+                            Id = 3,
+                            RecipeId = 3
                         },
                         new
                         {
-                            Id = -5,
-                            RecipeId = -5
+                            Id = 5,
+                            RecipeId = 5
                         });
                 });
 
@@ -348,51 +348,51 @@ namespace MaxRecept.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            Id = -1,
-                            CreatedByUserId = "a652edfc-eeab-4b50-960d-7447e1b8b2e3",
-                            CreatedDate = new DateTime(2024, 10, 22, 20, 19, 17, 211, DateTimeKind.Local).AddTicks(2215),
+                            Id = 1,
+                            CreatedByUserId = "0e3b01fe-785b-4bdf-87de-eed53db33811",
+                            CreatedDate = new DateTime(2024, 10, 25, 23, 59, 39, 169, DateTimeKind.Local).AddTicks(5819),
                             Description = "Quick and easy scrambled eggs for breakfast.",
-                            ModifiedDate = new DateTime(2024, 10, 22, 20, 19, 17, 211, DateTimeKind.Local).AddTicks(2258),
+                            ModifiedDate = new DateTime(2024, 10, 25, 23, 59, 39, 169, DateTimeKind.Local).AddTicks(5856),
                             Name = "Scrambled Eggs",
                             Servings = 2
                         },
                         new
                         {
-                            Id = -2,
-                            CreatedByUserId = "a652edfc-eeab-4b50-960d-7447e1b8b2e3",
-                            CreatedDate = new DateTime(2024, 10, 22, 20, 19, 17, 211, DateTimeKind.Local).AddTicks(2290),
+                            Id = 2,
+                            CreatedByUserId = "0e3b01fe-785b-4bdf-87de-eed53db33811",
+                            CreatedDate = new DateTime(2024, 10, 25, 23, 59, 39, 169, DateTimeKind.Local).AddTicks(5912),
                             Description = "A classic Italian pasta dish with creamy sauce.",
-                            ModifiedDate = new DateTime(2024, 10, 22, 20, 19, 17, 211, DateTimeKind.Local).AddTicks(2291),
+                            ModifiedDate = new DateTime(2024, 10, 25, 23, 59, 39, 169, DateTimeKind.Local).AddTicks(5914),
                             Name = "Pasta Carbonara",
                             Servings = 1
                         },
                         new
                         {
-                            Id = -3,
-                            CreatedByUserId = "a652edfc-eeab-4b50-960d-7447e1b8b2e3",
-                            CreatedDate = new DateTime(2024, 10, 22, 20, 19, 17, 211, DateTimeKind.Local).AddTicks(2349),
+                            Id = 3,
+                            CreatedByUserId = "0e3b01fe-785b-4bdf-87de-eed53db33811",
+                            CreatedDate = new DateTime(2024, 10, 25, 23, 59, 39, 169, DateTimeKind.Local).AddTicks(5928),
                             Description = "Classic tomato sauce for pizza and pasta.",
-                            ModifiedDate = new DateTime(2024, 10, 22, 20, 19, 17, 211, DateTimeKind.Local).AddTicks(2350),
+                            ModifiedDate = new DateTime(2024, 10, 25, 23, 59, 39, 169, DateTimeKind.Local).AddTicks(5930),
                             Name = "Tomato Sauce",
                             Servings = 2
                         },
                         new
                         {
-                            Id = -4,
-                            CreatedByUserId = "a652edfc-eeab-4b50-960d-7447e1b8b2e3",
-                            CreatedDate = new DateTime(2024, 10, 22, 20, 19, 17, 211, DateTimeKind.Local).AddTicks(2372),
+                            Id = 4,
+                            CreatedByUserId = "0e3b01fe-785b-4bdf-87de-eed53db33811",
+                            CreatedDate = new DateTime(2024, 10, 25, 23, 59, 39, 169, DateTimeKind.Local).AddTicks(5946),
                             Description = "Homemade pizza dough.",
-                            ModifiedDate = new DateTime(2024, 10, 22, 20, 19, 17, 211, DateTimeKind.Local).AddTicks(2373),
+                            ModifiedDate = new DateTime(2024, 10, 25, 23, 59, 39, 169, DateTimeKind.Local).AddTicks(5947),
                             Name = "Pizza Dough",
                             Servings = 2
                         },
                         new
                         {
-                            Id = -5,
-                            CreatedByUserId = "a652edfc-eeab-4b50-960d-7447e1b8b2e3",
-                            CreatedDate = new DateTime(2024, 10, 22, 20, 19, 17, 211, DateTimeKind.Local).AddTicks(2393),
+                            Id = 5,
+                            CreatedByUserId = "0e3b01fe-785b-4bdf-87de-eed53db33811",
+                            CreatedDate = new DateTime(2024, 10, 25, 23, 59, 39, 169, DateTimeKind.Local).AddTicks(6007),
                             Description = "Homemade pizza with tomato sauce and cheese topping.",
-                            ModifiedDate = new DateTime(2024, 10, 22, 20, 19, 17, 211, DateTimeKind.Local).AddTicks(2394),
+                            ModifiedDate = new DateTime(2024, 10, 25, 23, 59, 39, 169, DateTimeKind.Local).AddTicks(6009),
                             Name = "Pizza",
                             Servings = 2
                         });
@@ -466,179 +466,179 @@ namespace MaxRecept.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            Id = -1,
+                            Id = 1,
                             ImageUrl = "pizza.jfif",
-                            InstructionId = -1,
+                            InstructionId = 1,
                             StepNumber = 1,
                             Text = "Crack the eggs into a bowl."
                         },
                         new
                         {
-                            Id = -2,
+                            Id = 2,
                             ImageUrl = "carbonara.jfif",
-                            InstructionId = -1,
+                            InstructionId = 1,
                             StepNumber = 2,
                             Text = "Whisk the eggs until well combined."
                         },
                         new
                         {
-                            Id = -3,
+                            Id = 3,
                             ImageUrl = "tomatosauce.jpg",
-                            InstructionId = -1,
+                            InstructionId = 1,
                             StepNumber = 3,
                             Text = "Heat a pan over medium heat and melt butter."
                         },
                         new
                         {
-                            Id = -4,
+                            Id = 4,
                             ImageUrl = "pizzaadoucg.jpg",
-                            InstructionId = -1,
+                            InstructionId = 1,
                             StepNumber = 4,
                             Text = "Pour the eggs into the pan and cook, stirring gently."
                         },
                         new
                         {
-                            Id = -5,
+                            Id = 5,
                             ImageUrl = "carb.png",
-                            InstructionId = -1,
+                            InstructionId = 1,
                             StepNumber = 5,
                             Text = "Season with salt and pepper to taste."
                         },
                         new
                         {
-                            Id = -6,
+                            Id = 6,
                             ImageUrl = "carbonara.jfif",
-                            InstructionId = -2,
+                            InstructionId = 2,
                             StepNumber = 1,
                             Text = "Cook the pasta according to package instructions."
                         },
                         new
                         {
-                            Id = -7,
+                            Id = 7,
                             ImageUrl = "",
-                            InstructionId = -2,
+                            InstructionId = 2,
                             StepNumber = 2,
                             Text = "In a bowl, whisk eggs and grated cheese together."
                         },
                         new
                         {
-                            Id = -8,
+                            Id = 8,
                             ImageUrl = "pizzaadoucg.jpg",
-                            InstructionId = -2,
+                            InstructionId = 2,
                             StepNumber = 3,
                             Text = "Cook bacon in a pan until crispy."
                         },
                         new
                         {
-                            Id = -9,
+                            Id = 9,
                             ImageUrl = "",
-                            InstructionId = -2,
+                            InstructionId = 2,
                             StepNumber = 4,
                             Text = "Mix cooked pasta with the egg mixture, adding bacon and black pepper."
                         },
                         new
                         {
-                            Id = -10,
+                            Id = 10,
                             ImageUrl = "",
-                            InstructionId = -3,
+                            InstructionId = 3,
                             StepNumber = 1,
                             Text = "Heat olive oil in a saucepan over medium heat."
                         },
                         new
                         {
-                            Id = -11,
+                            Id = 11,
                             ImageUrl = "",
-                            InstructionId = -3,
+                            InstructionId = 3,
                             StepNumber = 2,
                             Text = "Add garlic and sauté until fragrant."
                         },
                         new
                         {
-                            Id = -12,
+                            Id = 12,
                             ImageUrl = "",
-                            InstructionId = -3,
+                            InstructionId = 3,
                             StepNumber = 3,
                             Text = "Add tomatoes, salt, sugar, dried basil, and dried oregano."
                         },
                         new
                         {
-                            Id = -13,
+                            Id = 13,
                             ImageUrl = "",
-                            InstructionId = -3,
+                            InstructionId = 3,
                             StepNumber = 4,
-                            Text = "Simmer for 30-45 minutes, stirring occasionally."
+                            Text = "Simmer for 3045 minutes, stirring occasionally."
                         },
                         new
                         {
-                            Id = -14,
+                            Id = 14,
                             ImageUrl = "",
-                            InstructionId = -4,
+                            InstructionId = 4,
                             StepNumber = 1,
-                            Text = "In a bowl, combine warm water, yeast, and sugar. Let it sit for 5-10 minutes until frothy."
+                            Text = "In a bowl, combine warm water, yeast, and sugar. Let it sit for 510 minutes until frothy."
                         },
                         new
                         {
-                            Id = -15,
+                            Id = 15,
                             ImageUrl = "",
-                            InstructionId = -4,
+                            InstructionId = 4,
                             StepNumber = 2,
                             Text = "In a large bowl, mix flour and salt. Make a well in the center and pour in the yeast mixture and olive oil."
                         },
                         new
                         {
-                            Id = -16,
+                            Id = 16,
                             ImageUrl = "",
-                            InstructionId = -4,
+                            InstructionId = 4,
                             StepNumber = 3,
                             Text = "Mix until the dough comes together. Knead the dough on a floured surface until smooth."
                         },
                         new
                         {
-                            Id = -17,
+                            Id = 17,
                             ImageUrl = "",
-                            InstructionId = -4,
+                            InstructionId = 4,
                             StepNumber = 4,
                             Text = "Place the dough in a lightly oiled bowl, cover with a damp cloth, and let it rise for about 1 hour or until doubled in size."
                         },
                         new
                         {
-                            Id = -18,
+                            Id = 18,
                             ImageUrl = "",
-                            InstructionId = -5,
+                            InstructionId = 5,
                             StepNumber = 1,
                             Text = "Preheat the oven to 450°F."
                         },
                         new
                         {
-                            Id = -19,
+                            Id = 19,
                             ImageUrl = "",
-                            InstructionId = -5,
+                            InstructionId = 5,
                             StepNumber = 2,
                             Text = "Roll out the pizza dough into a round shape."
                         },
                         new
                         {
-                            Id = -20,
+                            Id = 20,
                             ImageUrl = "",
-                            InstructionId = -5,
+                            InstructionId = 5,
                             StepNumber = 3,
                             Text = "Spread the tomato sauce evenly over the dough."
                         },
                         new
                         {
-                            Id = -21,
+                            Id = 21,
                             ImageUrl = "",
-                            InstructionId = -5,
+                            InstructionId = 5,
                             StepNumber = 4,
                             Text = "Sprinkle cheese over the sauce."
                         },
                         new
                         {
-                            Id = -22,
+                            Id = 22,
                             ImageUrl = "",
-                            InstructionId = -5,
+                            InstructionId = 5,
                             StepNumber = 5,
-                            Text = "Bake in the preheated oven for 15-20 minutes or until crust is golden and cheese is melted."
+                            Text = "Bake in the preheated oven for 1520 minutes or until crust is golden and cheese is melted."
                         });
                 });
 
@@ -665,153 +665,153 @@ namespace MaxRecept.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            Id = -1,
-                            RecipeIngredientId = -1,
-                            StepId = -1
+                            Id = 1,
+                            RecipeIngredientId = 1,
+                            StepId = 1
                         },
                         new
                         {
-                            Id = -2,
-                            RecipeIngredientId = -2,
-                            StepId = -3
+                            Id = 2,
+                            RecipeIngredientId = 2,
+                            StepId = 3
                         },
                         new
                         {
-                            Id = -3,
-                            RecipeIngredientId = -3,
-                            StepId = -5
+                            Id = 3,
+                            RecipeIngredientId = 3,
+                            StepId = 5
                         },
                         new
                         {
-                            Id = -4,
-                            RecipeIngredientId = -4,
-                            StepId = -5
+                            Id = 4,
+                            RecipeIngredientId = 4,
+                            StepId = 5
                         },
                         new
                         {
-                            Id = -5,
-                            RecipeIngredientId = -5,
-                            StepId = -6
+                            Id = 5,
+                            RecipeIngredientId = 5,
+                            StepId = 6
                         },
                         new
                         {
-                            Id = -6,
-                            RecipeIngredientId = -9,
-                            StepId = -7
+                            Id = 6,
+                            RecipeIngredientId = 9,
+                            StepId = 7
                         },
                         new
                         {
-                            Id = -7,
-                            RecipeIngredientId = -6,
-                            StepId = -7
+                            Id = 7,
+                            RecipeIngredientId = 6,
+                            StepId = 7
                         },
                         new
                         {
-                            Id = -8,
-                            RecipeIngredientId = -7,
-                            StepId = -8
+                            Id = 8,
+                            RecipeIngredientId = 7,
+                            StepId = 8
                         },
                         new
                         {
-                            Id = -9,
-                            RecipeIngredientId = -8,
-                            StepId = -9
+                            Id = 9,
+                            RecipeIngredientId = 8,
+                            StepId = 9
                         },
                         new
                         {
-                            Id = -10,
-                            RecipeIngredientId = -11,
-                            StepId = -10
+                            Id = 10,
+                            RecipeIngredientId = 11,
+                            StepId = 10
                         },
                         new
                         {
-                            Id = -11,
-                            RecipeIngredientId = -12,
-                            StepId = -11
+                            Id = 11,
+                            RecipeIngredientId = 12,
+                            StepId = 11
                         },
                         new
                         {
-                            Id = -12,
-                            RecipeIngredientId = -10,
-                            StepId = -12
+                            Id = 12,
+                            RecipeIngredientId = 10,
+                            StepId = 12
                         },
                         new
                         {
-                            Id = -13,
-                            RecipeIngredientId = -13,
-                            StepId = -12
+                            Id = 13,
+                            RecipeIngredientId = 13,
+                            StepId = 12
                         },
                         new
                         {
-                            Id = -14,
-                            RecipeIngredientId = -14,
-                            StepId = -12
+                            Id = 14,
+                            RecipeIngredientId = 14,
+                            StepId = 12
                         },
                         new
                         {
-                            Id = -15,
-                            RecipeIngredientId = -15,
-                            StepId = -12
+                            Id = 15,
+                            RecipeIngredientId = 15,
+                            StepId = 12
                         },
                         new
                         {
-                            Id = -16,
-                            RecipeIngredientId = -16,
-                            StepId = -12
+                            Id = 16,
+                            RecipeIngredientId = 16,
+                            StepId = 12
                         },
                         new
                         {
-                            Id = -17,
-                            RecipeIngredientId = -18,
-                            StepId = -14
+                            Id = 17,
+                            RecipeIngredientId = 18,
+                            StepId = 14
                         },
                         new
                         {
-                            Id = -18,
-                            RecipeIngredientId = -19,
-                            StepId = -14
+                            Id = 18,
+                            RecipeIngredientId = 19,
+                            StepId = 14
                         },
                         new
                         {
-                            Id = -19,
-                            RecipeIngredientId = -20,
-                            StepId = -14
+                            Id = 19,
+                            RecipeIngredientId = 20,
+                            StepId = 14
                         },
                         new
                         {
-                            Id = -20,
-                            RecipeIngredientId = -17,
-                            StepId = -15
+                            Id = 20,
+                            RecipeIngredientId = 17,
+                            StepId = 15
                         },
                         new
                         {
-                            Id = -21,
-                            RecipeIngredientId = -21,
-                            StepId = -15
+                            Id = 21,
+                            RecipeIngredientId = 21,
+                            StepId = 15
                         },
                         new
                         {
-                            Id = -22,
-                            RecipeIngredientId = -22,
-                            StepId = -15
+                            Id = 22,
+                            RecipeIngredientId = 22,
+                            StepId = 15
                         },
                         new
                         {
-                            Id = -23,
-                            RecipeIngredientId = -25,
-                            StepId = -19
+                            Id = 23,
+                            RecipeIngredientId = 25,
+                            StepId = 19
                         },
                         new
                         {
-                            Id = -24,
-                            RecipeIngredientId = -24,
-                            StepId = -20
+                            Id = 24,
+                            RecipeIngredientId = 24,
+                            StepId = 20
                         },
                         new
                         {
-                            Id = -25,
-                            RecipeIngredientId = -23,
-                            StepId = -21
+                            Id = 25,
+                            RecipeIngredientId = 23,
+                            StepId = 21
                         });
                 });
 
@@ -841,42 +841,42 @@ namespace MaxRecept.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            Id = -1,
+                            Id = 1,
                             ConversionFactor = 0.23999999999999999,
                             Name = "cup",
                             Type = 1
                         },
                         new
                         {
-                            Id = -2,
+                            Id = 2,
                             ConversionFactor = 0.014999999999999999,
                             Name = "tablespoon",
                             Type = 1
                         },
                         new
                         {
-                            Id = -3,
+                            Id = 3,
                             ConversionFactor = 0.0050000000000000001,
                             Name = "teaspoon",
                             Type = 1
                         },
                         new
                         {
-                            Id = -4,
+                            Id = 4,
                             ConversionFactor = 0.0,
                             Name = "slice",
                             Type = 2
                         },
                         new
                         {
-                            Id = -5,
+                            Id = 5,
                             ConversionFactor = 0.0,
                             Name = "pinch",
                             Type = 2
                         },
                         new
                         {
-                            Id = -6,
+                            Id = 6,
                             ConversionFactor = 0.0,
                             Name = "pcs",
                             Type = 2
@@ -1054,187 +1054,187 @@ namespace MaxRecept.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            Id = -2,
+                            Id = 2,
                             Quantity = 1.0,
-                            RecipeId = -1,
-                            UnitId = -2,
-                            IngredientId = -5
+                            RecipeId = 1,
+                            UnitId = 2,
+                            IngredientId = 5
                         },
                         new
                         {
-                            Id = -1,
+                            Id = 1,
                             Quantity = 4.0,
-                            RecipeId = -1,
-                            UnitId = -6,
-                            IngredientId = -2
+                            RecipeId = 1,
+                            UnitId = 6,
+                            IngredientId = 2
                         },
                         new
                         {
-                            Id = -4,
+                            Id = 4,
                             Quantity = 1.0,
-                            RecipeId = -1,
-                            UnitId = -5,
-                            IngredientId = -7
+                            RecipeId = 1,
+                            UnitId = 5,
+                            IngredientId = 7
                         },
                         new
                         {
-                            Id = -3,
+                            Id = 3,
                             Quantity = 1.0,
-                            RecipeId = -1,
-                            UnitId = -5,
-                            IngredientId = -6
+                            RecipeId = 1,
+                            UnitId = 5,
+                            IngredientId = 6
                         },
                         new
                         {
-                            Id = -7,
+                            Id = 7,
                             Quantity = 4.0,
-                            RecipeId = -2,
-                            UnitId = -4,
-                            IngredientId = -4
+                            RecipeId = 2,
+                            UnitId = 4,
+                            IngredientId = 4
                         },
                         new
                         {
-                            Id = -6,
+                            Id = 6,
                             Quantity = 3.0,
-                            RecipeId = -2,
-                            UnitId = -2,
-                            IngredientId = -3
+                            RecipeId = 2,
+                            UnitId = 2,
+                            IngredientId = 3
                         },
                         new
                         {
-                            Id = -9,
+                            Id = 9,
                             Quantity = 1.0,
-                            RecipeId = -2,
-                            UnitId = -6,
-                            IngredientId = -2
+                            RecipeId = 2,
+                            UnitId = 6,
+                            IngredientId = 2
                         },
                         new
                         {
-                            Id = -5,
+                            Id = 5,
                             Quantity = 2.0,
-                            RecipeId = -2,
-                            UnitId = -1,
-                            IngredientId = -1
+                            RecipeId = 2,
+                            UnitId = 1,
+                            IngredientId = 1
                         },
                         new
                         {
-                            Id = -8,
+                            Id = 8,
                             Quantity = 1.0,
-                            RecipeId = -2,
-                            UnitId = -5,
-                            IngredientId = -7
+                            RecipeId = 2,
+                            UnitId = 5,
+                            IngredientId = 7
                         },
                         new
                         {
-                            Id = -15,
+                            Id = 15,
                             Quantity = 1.0,
-                            RecipeId = -3,
-                            UnitId = -3,
-                            IngredientId = -11
+                            RecipeId = 3,
+                            UnitId = 3,
+                            IngredientId = 11
                         },
                         new
                         {
-                            Id = -16,
+                            Id = 16,
                             Quantity = 1.0,
-                            RecipeId = -3,
-                            UnitId = -3,
-                            IngredientId = -12
+                            RecipeId = 3,
+                            UnitId = 3,
+                            IngredientId = 12
                         },
                         new
                         {
-                            Id = -10,
+                            Id = 10,
                             Quantity = 2.0,
-                            RecipeId = -3,
-                            UnitId = -1,
-                            IngredientId = -8
+                            RecipeId = 3,
+                            UnitId = 1,
+                            IngredientId = 8
                         },
                         new
                         {
-                            Id = -12,
+                            Id = 12,
                             Quantity = 3.0,
-                            RecipeId = -3,
-                            UnitId = -6,
-                            IngredientId = -10
+                            RecipeId = 3,
+                            UnitId = 6,
+                            IngredientId = 10
                         },
                         new
                         {
-                            Id = -11,
+                            Id = 11,
                             Quantity = 2.0,
-                            RecipeId = -3,
-                            UnitId = -2,
-                            IngredientId = -9
+                            RecipeId = 3,
+                            UnitId = 2,
+                            IngredientId = 9
                         },
                         new
                         {
-                            Id = -13,
+                            Id = 13,
                             Quantity = 1.0,
-                            RecipeId = -3,
-                            UnitId = -3,
-                            IngredientId = -6
+                            RecipeId = 3,
+                            UnitId = 3,
+                            IngredientId = 6
                         },
                         new
                         {
-                            Id = -14,
+                            Id = 14,
                             Quantity = 1.0,
-                            RecipeId = -3,
-                            UnitId = -3,
-                            IngredientId = -16
+                            RecipeId = 3,
+                            UnitId = 3,
+                            IngredientId = 16
                         },
                         new
                         {
-                            Id = -17,
+                            Id = 17,
                             Quantity = 2.0,
-                            RecipeId = -4,
-                            UnitId = -1,
-                            IngredientId = -13
+                            RecipeId = 4,
+                            UnitId = 1,
+                            IngredientId = 13
                         },
                         new
                         {
-                            Id = -22,
+                            Id = 22,
                             Quantity = 2.0,
-                            RecipeId = -4,
-                            UnitId = -2,
-                            IngredientId = -9
+                            RecipeId = 4,
+                            UnitId = 2,
+                            IngredientId = 9
                         },
                         new
                         {
-                            Id = -21,
+                            Id = 21,
                             Quantity = 1.0,
-                            RecipeId = -4,
-                            UnitId = -3,
-                            IngredientId = -6
+                            RecipeId = 4,
+                            UnitId = 3,
+                            IngredientId = 6
                         },
                         new
                         {
-                            Id = -20,
+                            Id = 20,
                             Quantity = 1.0,
-                            RecipeId = -4,
-                            UnitId = -3,
-                            IngredientId = -16
+                            RecipeId = 4,
+                            UnitId = 3,
+                            IngredientId = 16
                         },
                         new
                         {
-                            Id = -19,
+                            Id = 19,
                             Quantity = 1.0,
-                            RecipeId = -4,
-                            UnitId = -2,
-                            IngredientId = -15
+                            RecipeId = 4,
+                            UnitId = 2,
+                            IngredientId = 15
                         },
                         new
                         {
-                            Id = -18,
+                            Id = 18,
                             Quantity = 1.0,
-                            RecipeId = -4,
-                            UnitId = -1,
-                            IngredientId = -14
+                            RecipeId = 4,
+                            UnitId = 1,
+                            IngredientId = 14
                         },
                         new
                         {
-                            Id = -23,
+                            Id = 23,
                             Quantity = 2.0,
-                            RecipeId = -5,
-                            UnitId = -1,
-                            IngredientId = -3
+                            RecipeId = 5,
+                            UnitId = 1,
+                            IngredientId = 3
                         });
                 });
 
@@ -1252,19 +1252,19 @@ namespace MaxRecept.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            Id = -24,
+                            Id = 24,
                             Quantity = 1.0,
-                            RecipeId = -5,
-                            UnitId = -1,
-                            UsedRecipeId = -3
+                            RecipeId = 5,
+                            UnitId = 1,
+                            UsedRecipeId = 3
                         },
                         new
                         {
-                            Id = -25,
+                            Id = 25,
                             Quantity = 1.0,
-                            RecipeId = -5,
-                            UnitId = -6,
-                            UsedRecipeId = -4
+                            RecipeId = 5,
+                            UnitId = 6,
+                            UsedRecipeId = 4
                         });
                 });
 

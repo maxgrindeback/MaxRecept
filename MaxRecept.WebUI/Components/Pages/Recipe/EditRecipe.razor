@@ -2,9 +2,11 @@
 @using MaxRecept.Domain.Models
 @using MaxRecept.Domain.DTOs
 @using MaxRecept.WebUI.Components.Shared
+@using Microsoft.AspNetCore.Authorization
 @rendermode InteractiveServer
 @inject AccentBaseColor AccentBaseColor
 @attribute [StreamRendering]
+@attribute [Authorize]
 
 <PageTitle>Recipe</PageTitle>
 

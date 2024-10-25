@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace MaxRecept.Infrastructure.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20241022181746_Initial")]
+    [Migration("20241025215806_Initial")]
     partial class Initial
     {
         /// <inheritdoc />

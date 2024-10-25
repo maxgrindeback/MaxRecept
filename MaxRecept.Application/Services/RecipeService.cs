@@ -9,10 +9,14 @@ public class RecipeService(IRecipeRepository recipeRepository) : IRecipeService
 {
     private readonly IRecipeRepository _recipeRepository = recipeRepository;
 
-    public async Task<Recipe?> GetRecipeByIdAsync(int id)
+    public async Task<Recipe> GetRecipeByIdAsync(int id)
     {
         var model = await _recipeRepository.GetRecipeByIdAsync(id);
-        return model;
+		if (model == null)
+		{
+			throw new NotFoundException($"Recipe with ID {id} not found.");
+		}
+		return model;
     }
 	
 	public async Task UpdateRecipeAsync(Recipe model)
