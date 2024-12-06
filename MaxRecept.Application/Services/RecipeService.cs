@@ -12,10 +12,10 @@ public class RecipeService(IRecipeRepository recipeRepository) : IRecipeService
     public async Task<Recipe> GetRecipeByIdAsync(int id)
     {
         var model = await _recipeRepository.GetRecipeByIdAsync(id);
-		if (model == null)
-		{
-			throw new NotFoundException($"Recipe with ID {id} not found.");
-		}
+		//if (model == null) kommer inte ihåg varför jag kommenterade bort det
+		//{
+		//	throw new NotFoundException($"Recipe with ID {id} not found.");
+		//}
 		return model;
     }
 	
