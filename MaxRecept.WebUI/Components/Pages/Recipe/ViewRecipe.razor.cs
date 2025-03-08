@@ -23,6 +23,7 @@ public partial class ViewRecipe : ComponentBase
     private bool hasLikedRecipe;
     private bool mouseOverLike;
     private int recipeRatingRounded;
+    private bool editUnitMode;
     string? userId;
 
     protected override async Task OnInitializedAsync()

@@ -81,22 +81,29 @@ else
 
 	<FluentCard Style="width: 100%; height:fit-content; padding: 16px; margin: 10px;"
 				AreaRestricted="false">
-		<FluentSelect Items="@Enumerable.Range(1, 10).ToArray()"
-						TOption="int"
-						OptionText="@(i => i.ToString())"
-						OptionValue="@(i => i.ToString())"
-						SelectedOption="Recipe.Servings"
-						ValueChanged="@(value => UpdateServings(value))" />
-		<FluentLabel Typo="Typography.PaneHeader">Ingredienser</FluentLabel>
-		<ul>
+		<FluentStack Style="justify-content: space-between; align-items: center; width: 100%;">
+			<FluentLabel Typo="Typography.PaneHeader">Ingredienser</FluentLabel>
+			<div class="d-flex flex-row gap-2">
+				<FluentCheckbox @bind-Value="@editUnitMode" Label="Ändra enheter" />
+					<div class="d-flex flex-row">
+						<FluentSelect Items="@Enumerable.Range(1, 10).ToArray()"
+										TOption="int"
+										OptionText="@(i => i.ToString())"
+										OptionValue="@(i => i.ToString())"
+										SelectedOption="Recipe.Servings"
+										ValueChanged="@(value => UpdateServings(value))"
+										Label="Portioner"/>
+					</div>
+			</div>
+		</FluentStack>
+		<FluentStack Orientation="Orientation.Vertical">
 			@foreach (var ingredient in Recipe?.RecipeIngredients!)
 			{
-				<li>
-					<IngredientRow Ingredient="ingredient"
-									UpdateQuantities="UpdateQuantities" />
-				</li>
+				<IngredientRow Ingredient="ingredient"
+							   UpdateQuantities="UpdateQuantities"
+							   EditUnitMode="@editUnitMode"/>
 			}
-		</ul>
+		</FluentStack>
 	</FluentCard>
 	<FluentCard Style="width: 100%; height:fit-content; padding: 16px; margin: 10px;">
 		<FluentLabel Typo="Typography.PaneHeader">Instruktioner</FluentLabel>

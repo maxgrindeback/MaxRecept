@@ -9,9 +9,9 @@ namespace MaxRecept.WebUI.Components.Pages.Recipe.Shared;
 public partial class IngredientRow : ComponentBase
 {
 	[Inject] public required IRecipeService RecipeService { get; set; }
-
 	[Parameter] public required RecipeIngredient Ingredient { get; set; }
 	[Parameter] public EventCallback<RecipeIngredient> UpdateQuantities { get; set; }
+	[Parameter] public bool EditUnitMode { get; set; }
 
 	private IEnumerable<Unit> availableUnits = [];
 	private string selectedUnitId = string.Empty;
