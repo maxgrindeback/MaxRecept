@@ -13,7 +13,7 @@
 
 @if (Ingredient is RecipeAsIngredient recipeIngredient)
 {
-	<a href="/Recipe/@recipeIngredient.UsedRecipe?.Id" target="_blank">
+	<a href="/ViewRecipe/@recipeIngredient.UsedRecipe?.Id" target="_blank">
 		@($"{Ingredient.SelectedQuantity} {recipeIngredient.SelectedUnit?.Name} {recipeIngredient.UsedRecipe?.Name}")
 	</a>
 }

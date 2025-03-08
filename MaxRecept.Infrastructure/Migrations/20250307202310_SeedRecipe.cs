@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace MaxRecept.Infrastructure.Migrations
 {
     /// <inheritdoc />
-    public partial class SeedData : Migration
+    public partial class SeedRecipe : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -41,11 +41,11 @@ namespace MaxRecept.Infrastructure.Migrations
                 columns: new[] { "Id", "CreatedByUserId", "CreatedDate", "Description", "ModifiedDate", "Name", "Servings" },
                 values: new object[,]
                 {
-                    { 1, "0e3b01fe-785b-4bdf-87de-eed53db33811", new DateTime(2024, 10, 25, 23, 59, 39, 169, DateTimeKind.Local).AddTicks(5819), "Quick and easy scrambled eggs for breakfast.", new DateTime(2024, 10, 25, 23, 59, 39, 169, DateTimeKind.Local).AddTicks(5856), "Scrambled Eggs", 2 },
-                    { 2, "0e3b01fe-785b-4bdf-87de-eed53db33811", new DateTime(2024, 10, 25, 23, 59, 39, 169, DateTimeKind.Local).AddTicks(5912), "A classic Italian pasta dish with creamy sauce.", new DateTime(2024, 10, 25, 23, 59, 39, 169, DateTimeKind.Local).AddTicks(5914), "Pasta Carbonara", 1 },
-                    { 3, "0e3b01fe-785b-4bdf-87de-eed53db33811", new DateTime(2024, 10, 25, 23, 59, 39, 169, DateTimeKind.Local).AddTicks(5928), "Classic tomato sauce for pizza and pasta.", new DateTime(2024, 10, 25, 23, 59, 39, 169, DateTimeKind.Local).AddTicks(5930), "Tomato Sauce", 2 },
-                    { 4, "0e3b01fe-785b-4bdf-87de-eed53db33811", new DateTime(2024, 10, 25, 23, 59, 39, 169, DateTimeKind.Local).AddTicks(5946), "Homemade pizza dough.", new DateTime(2024, 10, 25, 23, 59, 39, 169, DateTimeKind.Local).AddTicks(5947), "Pizza Dough", 2 },
-                    { 5, "0e3b01fe-785b-4bdf-87de-eed53db33811", new DateTime(2024, 10, 25, 23, 59, 39, 169, DateTimeKind.Local).AddTicks(6007), "Homemade pizza with tomato sauce and cheese topping.", new DateTime(2024, 10, 25, 23, 59, 39, 169, DateTimeKind.Local).AddTicks(6009), "Pizza", 2 }
+                    { 1, "769adaa3-8848-48e2-8a6b-cbe6d977e644", new DateTime(2025, 3, 7, 21, 23, 10, 664, DateTimeKind.Local).AddTicks(8757), "Quick and easy scrambled eggs for breakfast.", new DateTime(2025, 3, 7, 21, 23, 10, 664, DateTimeKind.Local).AddTicks(8775), "Scrambled Eggs", 2 },
+                    { 2, "769adaa3-8848-48e2-8a6b-cbe6d977e644", new DateTime(2025, 3, 7, 21, 23, 10, 664, DateTimeKind.Local).AddTicks(8799), "A classic Italian pasta dish with creamy sauce.", new DateTime(2025, 3, 7, 21, 23, 10, 664, DateTimeKind.Local).AddTicks(8800), "Pasta Carbonara", 1 },
+                    { 3, "769adaa3-8848-48e2-8a6b-cbe6d977e644", new DateTime(2025, 3, 7, 21, 23, 10, 664, DateTimeKind.Local).AddTicks(8818), "Classic tomato sauce for pizza and pasta.", new DateTime(2025, 3, 7, 21, 23, 10, 664, DateTimeKind.Local).AddTicks(8819), "Tomato Sauce", 2 },
+                    { 4, "769adaa3-8848-48e2-8a6b-cbe6d977e644", new DateTime(2025, 3, 7, 21, 23, 10, 664, DateTimeKind.Local).AddTicks(8839), "Homemade pizza dough.", new DateTime(2025, 3, 7, 21, 23, 10, 664, DateTimeKind.Local).AddTicks(8839), "Pizza Dough", 2 },
+                    { 5, "769adaa3-8848-48e2-8a6b-cbe6d977e644", new DateTime(2025, 3, 7, 21, 23, 10, 664, DateTimeKind.Local).AddTicks(8858), "Homemade pizza with tomato sauce and cheese topping.", new DateTime(2025, 3, 7, 21, 23, 10, 664, DateTimeKind.Local).AddTicks(8859), "Pizza", 2 }
                 });
 
             migrationBuilder.InsertData(

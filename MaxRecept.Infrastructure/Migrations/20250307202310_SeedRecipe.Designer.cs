@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace MaxRecept.Infrastructure.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20241025215939_SeedData")]
-    partial class SeedData
+    [Migration("20250307202310_SeedRecipe")]
+    partial class SeedRecipe
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -349,50 +349,50 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedByUserId = "0e3b01fe-785b-4bdf-87de-eed53db33811",
-                            CreatedDate = new DateTime(2024, 10, 25, 23, 59, 39, 169, DateTimeKind.Local).AddTicks(5819),
+                            CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
+                            CreatedDate = new DateTime(2025, 3, 7, 21, 23, 10, 664, DateTimeKind.Local).AddTicks(8757),
                             Description = "Quick and easy scrambled eggs for breakfast.",
-                            ModifiedDate = new DateTime(2024, 10, 25, 23, 59, 39, 169, DateTimeKind.Local).AddTicks(5856),
+                            ModifiedDate = new DateTime(2025, 3, 7, 21, 23, 10, 664, DateTimeKind.Local).AddTicks(8775),
                             Name = "Scrambled Eggs",
                             Servings = 2
                         },
                         new
                         {
                             Id = 2,
-                            CreatedByUserId = "0e3b01fe-785b-4bdf-87de-eed53db33811",
-                            CreatedDate = new DateTime(2024, 10, 25, 23, 59, 39, 169, DateTimeKind.Local).AddTicks(5912),
+                            CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
+                            CreatedDate = new DateTime(2025, 3, 7, 21, 23, 10, 664, DateTimeKind.Local).AddTicks(8799),
                             Description = "A classic Italian pasta dish with creamy sauce.",
-                            ModifiedDate = new DateTime(2024, 10, 25, 23, 59, 39, 169, DateTimeKind.Local).AddTicks(5914),
+                            ModifiedDate = new DateTime(2025, 3, 7, 21, 23, 10, 664, DateTimeKind.Local).AddTicks(8800),
                             Name = "Pasta Carbonara",
                             Servings = 1
                         },
                         new
                         {
                             Id = 3,
-                            CreatedByUserId = "0e3b01fe-785b-4bdf-87de-eed53db33811",
-                            CreatedDate = new DateTime(2024, 10, 25, 23, 59, 39, 169, DateTimeKind.Local).AddTicks(5928),
+                            CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
+                            CreatedDate = new DateTime(2025, 3, 7, 21, 23, 10, 664, DateTimeKind.Local).AddTicks(8818),
                             Description = "Classic tomato sauce for pizza and pasta.",
-                            ModifiedDate = new DateTime(2024, 10, 25, 23, 59, 39, 169, DateTimeKind.Local).AddTicks(5930),
+                            ModifiedDate = new DateTime(2025, 3, 7, 21, 23, 10, 664, DateTimeKind.Local).AddTicks(8819),
                             Name = "Tomato Sauce",
                             Servings = 2
                         },
                         new
                         {
                             Id = 4,
-                            CreatedByUserId = "0e3b01fe-785b-4bdf-87de-eed53db33811",
-                            CreatedDate = new DateTime(2024, 10, 25, 23, 59, 39, 169, DateTimeKind.Local).AddTicks(5946),
+                            CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
+                            CreatedDate = new DateTime(2025, 3, 7, 21, 23, 10, 664, DateTimeKind.Local).AddTicks(8839),
                             Description = "Homemade pizza dough.",
-                            ModifiedDate = new DateTime(2024, 10, 25, 23, 59, 39, 169, DateTimeKind.Local).AddTicks(5947),
+                            ModifiedDate = new DateTime(2025, 3, 7, 21, 23, 10, 664, DateTimeKind.Local).AddTicks(8839),
                             Name = "Pizza Dough",
                             Servings = 2
                         },
                         new
                         {
                             Id = 5,
-                            CreatedByUserId = "0e3b01fe-785b-4bdf-87de-eed53db33811",
-                            CreatedDate = new DateTime(2024, 10, 25, 23, 59, 39, 169, DateTimeKind.Local).AddTicks(6007),
+                            CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
+                            CreatedDate = new DateTime(2025, 3, 7, 21, 23, 10, 664, DateTimeKind.Local).AddTicks(8858),
                             Description = "Homemade pizza with tomato sauce and cheese topping.",
-                            ModifiedDate = new DateTime(2024, 10, 25, 23, 59, 39, 169, DateTimeKind.Local).AddTicks(6009),
+                            ModifiedDate = new DateTime(2025, 3, 7, 21, 23, 10, 664, DateTimeKind.Local).AddTicks(8859),
                             Name = "Pizza",
                             Servings = 2
                         });

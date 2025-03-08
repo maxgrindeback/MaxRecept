@@ -41,7 +41,7 @@ public static class SeedRecipes
             Name = "Scrambled Eggs",
             Description = "Quick and easy scrambled eggs for breakfast.",
             Servings = 2,
-            CreatedByUserId = "0e3b01fe-785b-4bdf-87de-eed53db33811"
+            CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644"
 		};
 
         // Images
@@ -81,7 +81,7 @@ public static class SeedRecipes
             Name = "Pasta Carbonara",
             Description = "A classic Italian pasta dish with creamy sauce.",
             Servings = 1,
-			CreatedByUserId = "0e3b01fe-785b-4bdf-87de-eed53db33811"
+			CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644"
 		};
 
         // Images
@@ -122,7 +122,7 @@ public static class SeedRecipes
             Name = "Tomato Sauce",
             Description = "Classic tomato sauce for pizza and pasta.",
             Servings = 2,
-			CreatedByUserId = "0e3b01fe-785b-4bdf-87de-eed53db33811"
+			CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644"
 		};
 
         // Images
@@ -165,7 +165,7 @@ public static class SeedRecipes
             Name = "Pizza Dough",
             Description = "Homemade pizza dough.",
             Servings = 2,
-			CreatedByUserId = "0e3b01fe-785b-4bdf-87de-eed53db33811"
+			CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644"
 		};
 
         // Images
@@ -206,7 +206,7 @@ public static class SeedRecipes
             Name = "Pizza",
             Description = "Homemade pizza with tomato sauce and cheese topping.",
             Servings = 2,
-			CreatedByUserId = "0e3b01fe-785b-4bdf-87de-eed53db33811"
+			CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644"
 		};
 
         // Images
