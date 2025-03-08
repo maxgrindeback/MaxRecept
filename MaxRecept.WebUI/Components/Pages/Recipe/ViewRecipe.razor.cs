@@ -3,6 +3,8 @@ using MaxRecept.Domain.Enums;
 using MaxRecept.WebUI.Utilities;
 using Microsoft.AspNetCore.Components;
 using Microsoft.FluentUI.AspNetCore.Components;
+using System.Threading.Tasks;
+using Serilog;
 
 namespace MaxRecept.WebUI.Components.Pages.Recipe;
 
@@ -12,6 +14,7 @@ public partial class ViewRecipe : ComponentBase
     [Inject] public required IRecipeService RecipeService { get; set; }
     [Inject] public required IIdentityService IdentityService { get; set; }
     [Inject] public required IToastService ToastService { get; set; }
+    [Inject] public required ILogger<ViewRecipe> Logger { get; set; }
 
     [Parameter] public int Id { get; set; }
 
@@ -19,7 +22,7 @@ public partial class ViewRecipe : ComponentBase
 
     private bool hasLikedRecipe;
     private bool mouseOverLike;
-    private int selectedValue = 0;
+    private int recipeRatingRounded;
     string? userId;
 
     protected override async Task OnInitializedAsync()
@@ -30,6 +33,7 @@ public partial class ViewRecipe : ComponentBase
         {
             hasLikedRecipe = await RecipeService.HasLikedRecipe(Id, userId);
         }
+        recipeRatingRounded = (int)Math.Round(Recipe.Rating);
     }
 
     private void OnMouseOverLike()
@@ -87,4 +91,21 @@ public partial class ViewRecipe : ComponentBase
         }
         StateHasChanged();
 	}
+
+    private void RateRecipe(int value)
+    {
+        try
+        {
+            RecipeService.RateRecipe(Id, value, userId);
+        }
+        catch (ArgumentException ex)
+        {
+            //errorMessage = ex.Message;
+        }
+        catch (Exception ex)
+        {
+            //errorMessage = "An error occurred while submitting your rating.";
+            Logger.LogError(ex, "Failed to rate recipe {RecipeId} by user {UserId}", Id, userId);
+        }
+    }
 }

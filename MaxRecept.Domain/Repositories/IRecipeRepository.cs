@@ -19,4 +19,5 @@ public interface IRecipeRepository
 	Task<bool> HasLikedRecipeAsync(int recipeId, string userId);
 	Task<IEnumerable<Recipe>> FilterRecipesAsync(RecipeFilterParams recipeFilterParams);
 	Task<IEnumerable<Unit>> GetUnitsWithUnitTypeAsync(UnitType unitType);
+	void RateRecipe(int recipeId, int value, string? userId = null);
 }

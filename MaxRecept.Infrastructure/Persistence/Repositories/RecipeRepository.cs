@@ -23,6 +23,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 					.ThenInclude(t => t.StepRecipeIngredients)
 			.Include(t => t.Images)
 			.Include(t => t.CreatedByUser)
+			.Include(t => t.Ratings)
 			.AsSplitQuery()
 			.FirstOrDefaultAsync();
 
@@ -290,4 +291,18 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 
 		return entities.Adapt<IEnumerable<Domain.Models.Unit>>();
 	}
+
+    public void RateRecipe(int recipeId, int value, string? userId = null)
+    {
+        using var context = contextFactory.CreateDbContext();
+        var entity = new Rating
+        {
+            RecipeId = recipeId,
+            UserId = userId,
+			Value = value
+        };
+
+        context.Rating.Add(entity);
+        context.SaveChanges();
+    }
 }

@@ -41,8 +41,10 @@ public static class SeedRecipes
             Name = "Scrambled Eggs",
             Description = "Quick and easy scrambled eggs for breakfast.",
             Servings = 2,
-            CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644"
-		};
+            CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
+            CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
+            ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864)
+        };
 
         // Images
         var scrambledEggsImage1 = new Image { Id = 1, Url = "scrambledeggsyummy.jpg", RecipeId = scrambledEggs.Id };
@@ -81,8 +83,10 @@ public static class SeedRecipes
             Name = "Pasta Carbonara",
             Description = "A classic Italian pasta dish with creamy sauce.",
             Servings = 1,
-			CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644"
-		};
+			CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
+            CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
+            ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864)
+        };
 
         // Images
         var carbonaraImage1 = new Image { Id = 4, Url = "carb.png",  RecipeId = pastaCarbonara.Id };
@@ -122,8 +126,10 @@ public static class SeedRecipes
             Name = "Tomato Sauce",
             Description = "Classic tomato sauce for pizza and pasta.",
             Servings = 2,
-			CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644"
-		};
+			CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
+            CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
+            ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864)
+        };
 
         // Images
         var tomatoSauceImage1 = new Image { Id = 6, Url = "tomatosauce.jpg", RecipeId = tomatoSauce.Id };
@@ -165,8 +171,10 @@ public static class SeedRecipes
             Name = "Pizza Dough",
             Description = "Homemade pizza dough.",
             Servings = 2,
-			CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644"
-		};
+			CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
+            CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
+            ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864)
+        };
 
         // Images
         var pizzaDoughImage1 = new Image { Id = 7, Url = "pizzaadoucg.jpg", RecipeId = pizzaDough.Id };
@@ -206,8 +214,10 @@ public static class SeedRecipes
             Name = "Pizza",
             Description = "Homemade pizza with tomato sauce and cheese topping.",
             Servings = 2,
-			CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644"
-		};
+			CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
+            CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
+            ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864)
+        };
 
         // Images
         var pizzaImage1 = new Image { Id = 8, Url = "pizza.jfif", RecipeId = pizza.Id };

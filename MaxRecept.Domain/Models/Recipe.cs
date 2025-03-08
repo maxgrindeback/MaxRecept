@@ -25,4 +25,7 @@ public class Recipe
 		}
 	}
 	public string SelectedServings { get; set; } = string.Empty;
+
+	public double Rating { get; set; }
+	public int NumberOfRatings { get; set; }
 }

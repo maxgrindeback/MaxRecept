@@ -1,5 +1,4 @@
-﻿using Mapster;
-using MaxRecept.Domain.DTOs;
+﻿using MaxRecept.Domain.DTOs;
 using MaxRecept.Domain.Enums;
 using MaxRecept.Domain.Models;
 using MaxRecept.Domain.Repositories;
@@ -81,5 +80,13 @@ public class RecipeService(IRecipeRepository recipeRepository) : IRecipeService
     {
 		var models = await _recipeRepository.GetUnitsWithUnitTypeAsync(unitType);
 		return models;
+	}
+
+    public void RateRecipe(int recipeId, int value, string? userId = null)
+    {
+        if (value < 1 || value > 5)
+            throw new ArgumentException("Invalid rating. Must be between 1 and 5.");
+
+        _recipeRepository.RateRecipe(recipeId, value, userId);
 	}
 }

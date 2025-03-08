@@ -17,9 +17,24 @@ public class RecipeMapper
                  src => src.StepRecipeIngredients.Select(sri => sri.RecipeIngredientId));
 
         // Map derived ingredients
-        TypeAdapterConfig<Infrastructure.Persistence.Entities.Recipe.RecipeIngredient, Domain.Models.RecipeIngredient>.NewConfig()
-                .Include<Infrastructure.Persistence.Entities.Recipe.RecipeAsIngredient, Domain.Models.RecipeAsIngredient>()
-                .Include<Infrastructure.Persistence.Entities.Recipe.IngredientAsIngredient, Domain.Models.IngredientAsIngredient>();
+        TypeAdapterConfig<Infrastructure.Persistence.Entities.Recipe.RecipeIngredient, Domain.Models.RecipeIngredient>
+            .NewConfig()
+            .Include<Infrastructure.Persistence.Entities.Recipe.RecipeAsIngredient, Domain.Models.RecipeAsIngredient>()
+            .Include<Infrastructure.Persistence.Entities.Recipe.IngredientAsIngredient, Domain.Models.IngredientAsIngredient>();
+
+        // Calculate average rating 
+        TypeAdapterConfig<Infrastructure.Persistence.Entities.Recipe.Recipe, Domain.Models.Recipe>
+            .NewConfig()
+            .Map(dest => dest.Rating,
+                 src => src.Ratings
+                           .Where(r => r.Value >= 1 && r.Value <= 5)
+                           .Any()
+                      ? src.Ratings.Where(r => r.Value >= 1 && r.Value <= 5).Average(r => r.Value)
+                      : 0)
+            .Map(dest => dest.NumberOfRatings,
+                 src => src.Ratings.Count(r => r.Value >= 1 && r.Value <= 5));
+
+
         #endregion
 
         #region
