@@ -1,9 +1,17 @@
-.page {
+/*.page {
     position: relative;
     display: flex;
     flex-direction: column;
     background-color: #f7f6f2;
     min-height: 100vh;
+}*/
+.page {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--neutral-fill-layer-rest);
+    min-height: 100vh;
+    color: var(--neutral-foreground-rest);
 }
 
 main {

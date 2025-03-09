@@ -1,4 +1,4 @@
-﻿<!-- Set the default theme -->
+﻿@* <FluentDesignTheme @bind-Mode="@Mode" @bind-OfficeColor="@OfficeColor" StorageName="theme" /> *@
 <loading-theme storage-name="theme"></loading-theme>
 <script src="_content/Microsoft.FluentUI.AspNetCore.Components/js/loading-theme.js" type="text/javascript"></script>
 
@@ -23,3 +23,8 @@
 </body>
 
 </html>
+
+@* @code {
+    public DesignThemeModes Mode { get; set; } = DesignThemeModes.Light;
+    public OfficeColor? OfficeColor { get; set; } = OfficeColorUtilities.GetRandom();
+} *@

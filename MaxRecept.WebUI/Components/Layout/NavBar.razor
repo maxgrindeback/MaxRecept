@@ -3,6 +3,8 @@
 
 @rendermode InteractiveServer
 
+<FluentDesignTheme @bind-Mode="@Mode" @bind-OfficeColor="@OfficeColor" StorageName="theme" />
+
 <div class="navbar navbar-expand-lg">
     <div class="container-fluid">
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -29,7 +31,15 @@
             </ul>
 
             <div class="me-auto">
-                <div class="d-flex flex-row align-items-center">
+                <div class="d-flex flex-row align-items-center gap-1">
+                    <FluentSelect Width="150px"
+                                  Items="themeModeNames.Keys"
+                                  @bind-SelectedOption="@Mode">
+                        <OptionTemplate>
+                            @themeModeNames[context]
+                        </OptionTemplate>
+                    </FluentSelect>
+
                     <FluentSearch @bind-Value="@query"
                                   @bind-Value:after=HandleSearchInput
                                   Placeholder="Sök efter recept"

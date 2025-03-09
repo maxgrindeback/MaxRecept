@@ -15,6 +15,15 @@ public partial class NavBar : ComponentBase, IDisposable
     //[Inject]
     //private AccentStrokeControlActive AccentStrokeControlActive { get; set; } = default!;
 
+    private Dictionary<DesignThemeModes, string> themeModeNames = new()
+    {
+        { DesignThemeModes.System, "Systemets tema" },
+        { DesignThemeModes.Light, "Ljust läge" },
+        { DesignThemeModes.Dark, "Mörkt läge" }
+    };
+    public DesignThemeModes Mode { get; set; }
+    public OfficeColor? OfficeColor { get; set; }
+
     private string query = string.Empty;
     private bool isSignedIn;
     private FluentPersona? fluentPersona;

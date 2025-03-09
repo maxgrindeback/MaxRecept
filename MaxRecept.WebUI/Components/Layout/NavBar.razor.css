@@ -2,7 +2,8 @@
     position: sticky;
     top: 0;
     z-index: 1000;
-    background-color: #fcfbf7;
+    background-color: var(--neutral-fill-layer-rest);
+    color: var(--neutral-foreground-rest);
     height: 3.5rem;
     width: 100%;
     box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.05);
@@ -13,7 +14,7 @@
 }
 
 .nav-link {
-    color: #2d3738;
+    color: var(--neutral-foreground-rest);
 }
 
     .nav-link:hover {
@@ -26,7 +27,8 @@
 }
 
 .navbar-collapse {
-    background-color: #fcfbf7;
+    background-color: var(--neutral-fill-layer-rest);
+    color: var(--neutral-foreground-rest);
 }
 
 .navbar-toggler-icon {
