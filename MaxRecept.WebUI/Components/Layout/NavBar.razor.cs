@@ -28,11 +28,8 @@ public partial class NavBar : ComponentBase, IDisposable
     private void OnLocationChanged(object? sender, LocationChangedEventArgs e)
     {
         // Make sure query is cleared after search
-        if(query.Length > 0)
-        {
-            query = string.Empty;
-            StateHasChanged();
-        }
+        query = string.Empty;
+        StateHasChanged();
     }
 
     public void Dispose()
