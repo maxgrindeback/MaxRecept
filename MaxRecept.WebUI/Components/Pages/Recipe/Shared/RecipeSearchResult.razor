@@ -7,11 +7,14 @@
 		}
 		<div class="mt-2" style="padding-left: 20px; padding-right: 20px;">
 			<FluentLabel Typo="Typography.Header">@Recipe.Name</FluentLabel>
-			<FluentRating Max="5"
-						  Value="3"
-						  IconWidth="20px"
-						  ReadOnly="true"
-						  IconColor="Color.Accent" />
+			<div class="d-flex flex-row gap-2">
+				<FluentRating Max="5"
+							  Value="RoundedRating"
+							  IconWidth="20px"
+							  ReadOnly="true"
+							  IconColor="Color.Accent" />
+				<FluentLabel>@Recipe.Rating.ToString("0.0#") av 5 (@Recipe.NumberOfRatings röster)</FluentLabel>
+			</div>
 		</div>
 	</FluentCard>
 </a>

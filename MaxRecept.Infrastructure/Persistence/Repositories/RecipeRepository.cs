@@ -279,6 +279,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 				(string.IsNullOrWhiteSpace(recipeFilterParams.Query) || r.Name.ToLower().Contains(recipeFilterParams.Query.ToLower())) &&
                 (!recipeFilterParams.OnlyLiked || context.UserRecipes.Any(ur => ur.UserId == userId && ur.RecipeId == r.Id)))
 			.Include(t => t.Images)
+			.Include(t => t.Ratings)
 			.ToListAsync();
 
 		return recipes.Adapt<IEnumerable<Domain.Models.Recipe>>();
