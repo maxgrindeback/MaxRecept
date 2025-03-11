@@ -5,6 +5,7 @@ using MaxRecept.Domain.Repositories;
 using MaxRecept.Infrastructure.Persistence.Entities.Recipe;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 using System.Security.Claims;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
@@ -274,15 +275,55 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 		var authState = await authenticationStateProvider.GetAuthenticationStateAsync();
 		var userId = authState.User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-        var recipes = await context.Recipes
-			.Where(r =>
+		// Filter Recipes
+        IQueryable<Recipe> recipes = context.Recipes
+                    .Where(r =>
 				(string.IsNullOrWhiteSpace(recipeFilterParams.Query) || r.Name.ToLower().Contains(recipeFilterParams.Query.ToLower())) &&
-                (!recipeFilterParams.OnlyLiked || context.UserRecipes.Any(ur => ur.UserId == userId && ur.RecipeId == r.Id)))
+				(!recipeFilterParams.OnlyLiked || context.UserRecipes.Any(ur => ur.UserId == userId && ur.RecipeId == r.Id)))
 			.Include(t => t.Images)
-			.Include(t => t.Ratings)
-			.ToListAsync();
+			.Include(t => t.Ratings);
 
-		return recipes.Adapt<IEnumerable<Domain.Models.Recipe>>();
+
+		// Sorting
+        switch (recipeFilterParams.SortBy)
+        {
+            case (int)SortByValues.Name:
+                recipes = recipeFilterParams.SortOrder == (int)SortOrderValues.Desc
+                    ? recipes.OrderByDescending(r => r.Name)
+                    : recipes.OrderBy(r => r.Name);
+                break;
+
+            case (int)SortByValues.DateCreated:
+                recipes = recipeFilterParams.SortOrder == (int)SortOrderValues.Desc
+                    ? recipes.OrderByDescending(r => r.CreatedDate)
+                    : recipes.OrderBy(r => r.CreatedDate);
+                break;
+
+            case (int)SortByValues.DateModified:
+                recipes = recipeFilterParams.SortOrder == (int)SortOrderValues.Desc
+                    ? recipes.OrderByDescending(r => r.ModifiedDate)
+                    : recipes.OrderBy(r => r.ModifiedDate);
+                break;
+
+            case (int)SortByValues.Rating:
+                recipes = recipeFilterParams.SortOrder == (int)SortOrderValues.Desc
+                    ? recipes.OrderByDescending(r =>
+                        r.Ratings.Where(rating => rating.Value >= 1 && rating.Value <= 5).Any()
+                            ? r.Ratings.Where(rating => rating.Value >= 1 && rating.Value <= 5).Average(rating => (double?)rating.Value) ?? 0
+                            : 0)
+                    : recipes.OrderBy(r =>
+                        r.Ratings.Where(rating => rating.Value >= 1 && rating.Value <= 5).Any()
+                            ? r.Ratings.Where(rating => rating.Value >= 1 && rating.Value <= 5).Average(rating => (double?)rating.Value) ?? 0
+                            : 0);
+                break;
+
+            default:
+                recipes = recipes.OrderBy(r => r.Name);
+                break;
+        }
+
+
+        return recipes.Adapt<IEnumerable<Domain.Models.Recipe>>();
 	}
 	public async Task<IEnumerable<Domain.Models.Unit>> GetUnitsWithUnitTypeAsync(UnitType unitType)
 	{

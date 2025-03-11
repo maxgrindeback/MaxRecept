@@ -8,8 +8,10 @@ public static class UrlBuilder
     /// <param name="baseUri">The base URI (e.g. "/Search")</param>
     /// <param name="query">The search query string.</param>
     /// <param name="onlyLiked">Indicates if only liked recipes should be shown.</param>
+    /// <param name="sortBy">What to sort result by. Should be one of the strings in the enum SortByValues</param>
+    /// <param name="sortOrder">Ascending or descending. Should be one of the strings in the enum SortOrderValues (asc or desc)</param>
     /// <returns>A URL string with the specified parameters.</returns>
-    public static string BuildSearchUrl(string baseUri, string? query = null, bool onlyLiked = false)
+    public static string BuildSearchUrl(string baseUri, string? query = null, bool onlyLiked = false, string? sortBy = null, string? sortOrder = null)
     {
         var queryParams = new List<string>();
 
@@ -23,11 +25,21 @@ public static class UrlBuilder
             queryParams.Add("onlyLiked=true");
         }
 
+        if (!string.IsNullOrWhiteSpace(sortBy))
+        {
+            queryParams.Add($"sortBy={sortBy}");
+        }
+
+        if (!string.IsNullOrWhiteSpace(sortOrder))
+        {
+            queryParams.Add($"sortOrder={sortOrder}");
+        }
+
         if (queryParams.Any())
         {
             return $"{baseUri}?{string.Join("&", queryParams)}";
         }
 
-        return baseUri; // No query params
+        return baseUri;
     }
 }
