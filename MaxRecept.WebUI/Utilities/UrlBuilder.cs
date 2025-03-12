@@ -2,6 +2,9 @@
 
 public static class UrlBuilder
 {
+    private const string DefaultSortBy = "rating";
+    private const string DefaultSortOrder = "desc";
+
     /// <summary>
     /// Builds a search URL with optional query parameters.
     /// </summary>
@@ -25,12 +28,12 @@ public static class UrlBuilder
             queryParams.Add("onlyLiked=true");
         }
 
-        if (!string.IsNullOrWhiteSpace(sortBy))
+        if (!string.IsNullOrWhiteSpace(sortBy) && sortBy.ToLower() != DefaultSortBy)
         {
             queryParams.Add($"sortBy={sortBy}");
         }
 
-        if (!string.IsNullOrWhiteSpace(sortOrder))
+        if (!string.IsNullOrWhiteSpace(sortOrder) && sortOrder.ToLower() != DefaultSortOrder)
         {
             queryParams.Add($"sortOrder={sortOrder}");
         }

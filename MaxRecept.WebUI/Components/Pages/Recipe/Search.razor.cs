@@ -28,8 +28,8 @@ public partial class Search : ComponentBase
 
 
     private IEnumerable<Domain.Models.Recipe> searchResults = [];
-    private SortByValues SelectedSortBy { get; set; } = SortByValues.Rating;
-    private SortOrderValues SelectedSortOrder { get; set; } = SortOrderValues.Desc;
+    private SortByValues SelectedSortBy { get; set; }
+    private SortOrderValues SelectedSortOrder { get; set; }
 
 
     private readonly Dictionary<SortByValues, string> sortByOptions = new()
@@ -48,6 +48,11 @@ public partial class Search : ComponentBase
 
     protected override async Task OnInitializedAsync()
 	{
+        // Sync selected sorting enums with query parameters or fallback to defaults (Rating/Desc)
+        SelectedSortBy = Enum.TryParse<SortByValues>(SortBy, true, out var parsedSortBy) ? parsedSortBy : SortByValues.Rating;
+        SelectedSortOrder = Enum.TryParse<SortOrderValues>(SortOrder, true, out var parsedSortOrder) ? parsedSortOrder : SortOrderValues.Desc;
+        
+        // Filter list based on query parameters
         RecipeFilterParams filters = new()
         {
             Query = Query,
@@ -64,8 +69,6 @@ public partial class Search : ComponentBase
         // SortOrder And SortBy are not updated automatically
         SortBy = SelectedSortBy.ToString();
         SortOrder = SelectedSortOrder.ToString();
-
-        //TODO BuildSearchUrl should not add default values to url
 
         // Build url with selected paramers and navigate to it
         var searchUrl = UrlBuilder.BuildSearchUrl("/Search", Query, OnlyLiked, SortBy, SortOrder);
