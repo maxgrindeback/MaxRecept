@@ -6,4 +6,5 @@ public class RecipeFilterParams
     public bool OnlyLiked { get; set; } = false;
     public int SortBy { get; set; }
     public int SortOrder { get; set; }
+    public IEnumerable<int> IngredientIds { get; set; } = [];
 }

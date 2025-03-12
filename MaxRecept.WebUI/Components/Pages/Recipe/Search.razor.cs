@@ -5,6 +5,8 @@ using MaxRecept.Infrastructure.Services;
 using MaxRecept.WebUI.Utilities;
 using Microsoft.AspNetCore.Components;
 using Microsoft.FluentUI.AspNetCore.Components;
+using static System.Runtime.InteropServices.JavaScript.JSType;
+using System.Diagnostics.Metrics;
 
 namespace MaxRecept.WebUI.Components.Pages.Recipe;
 
@@ -28,10 +30,19 @@ public partial class Search : ComponentBase
     [Parameter, SupplyParameterFromQuery]
     public string SortOrder { get; set; } = string.Empty;
 
+    [Parameter, SupplyParameterFromQuery]
+    public string Ingredients { get; set; } = string.Empty;
 
-    private IEnumerable<Domain.Models.Recipe> searchResults = [];
+
+    // Filter values for when the parameter isn't enough
     private SortByValues SelectedSortBy { get; set; }
     private SortOrderValues SelectedSortOrder { get; set; }
+    private IEnumerable<AutocompleteOption> SelectedIngredients { get; set; } = [];
+
+
+
+
+    private IEnumerable<Domain.Models.Recipe> searchResults = [];
 
     private readonly Dictionary<SortByValues, string> sortByOptions = new()
     {
@@ -49,10 +60,26 @@ public partial class Search : ComponentBase
 
     protected override async Task OnInitializedAsync()
 	{
+        Ingredients ??= string.Empty;
+        List<int> ingredientIds = [];
 
-        // Sync selected sorting enums with query parameters or fallback to defaults (Rating/Desc)
+        if (Ingredients.Length > 0)
+        {
+            ingredientIds = Ingredients
+                .Split(',', StringSplitOptions.RemoveEmptyEntries)
+                .Select(id => int.TryParse(id, out var parsedId) ? parsedId : (int?)null)
+                .OfType<int>()
+                .ToList();
+        }
+
+        // Sync filters with query parameters if they exist or set to defaults
         SelectedSortBy = Enum.TryParse<SortByValues>(SortBy, true, out var parsedSortBy) ? parsedSortBy : SortByValues.Rating;
         SelectedSortOrder = Enum.TryParse<SortOrderValues>(SortOrder, true, out var parsedSortOrder) ? parsedSortOrder : SortOrderValues.Desc;
+
+        if (ingredientIds.Any())
+        {
+            SelectedIngredients = await RecipeService.GetIngredientAutocompleteOptionsFromIngredientIds(ingredientIds);
+        }
 
         // Don't limit to only liked recipes if user is not logged in
         if (!await IdentityService.IsSignedInAsync())
@@ -66,7 +93,8 @@ public partial class Search : ComponentBase
             Query = Query,
             OnlyLiked = OnlyLiked,
             SortBy = (int)(Enum.TryParse<SortByValues>(SortBy, true, out var sb) ? sb : 0),
-            SortOrder = (int)(Enum.TryParse<SortOrderValues>(SortOrder, true, out var so) ? so : 0)
+            SortOrder = (int)(Enum.TryParse<SortOrderValues>(SortOrder, true, out var so) ? so : 0),
+            IngredientIds = ingredientIds
         };
 
 	    searchResults = await RecipeService.FilterRecipes(filters);
@@ -79,8 +107,17 @@ public partial class Search : ComponentBase
         SortOrder = SelectedSortOrder.ToString();
 
         // Build url with selected paramers and navigate to it
-        var searchUrl = UrlBuilder.BuildSearchUrl("/Search", Query, OnlyLiked, SortBy, SortOrder);
+        var searchUrl = UrlBuilder.BuildSearchUrl("/Search", Query, OnlyLiked, SortBy, SortOrder, SelectedIngredients.Select(i => i.Id));
         NavigationManager.NavigateTo(searchUrl, true);
     }
 
+    private async Task OnIngredientSearchAsync(OptionsSearchEventArgs<AutocompleteOption> e)
+    {
+        if (e.Text.Length < 1)
+        {
+            e.Items = null;
+            return;
+        }
+        e.Items = await RecipeService.IngredientAutocomplete(e.Text);
+    }
 }

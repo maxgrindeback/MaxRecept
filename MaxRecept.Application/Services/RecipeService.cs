@@ -58,7 +58,13 @@ public class RecipeService(IRecipeRepository recipeRepository) : IRecipeService
         return dto;
     }
 
-	public void LikeRecipe(int recipeId, string userId)
+    public async Task<IEnumerable<AutocompleteOption>> GetIngredientAutocompleteOptionsFromIngredientIds(IEnumerable<int> ingredientIds)
+    {
+        var dto = await _recipeRepository.GetIngredientAutocompleteOptionsFromIngredientIds(ingredientIds);
+        return dto;
+    }
+
+    public void LikeRecipe(int recipeId, string userId)
 	{
 		_recipeRepository.LikeRecipe(recipeId, userId);
 	}

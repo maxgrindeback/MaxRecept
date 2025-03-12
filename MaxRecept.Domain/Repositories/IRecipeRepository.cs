@@ -14,7 +14,8 @@ public interface IRecipeRepository
 	Task<IEnumerable<AutocompleteOption>> IngredientAutocompleteAsync(string term);
     Task<IEnumerable<AutocompleteOption>> RecipeAutocompleteAsync(string term);
     Task<IEnumerable<AutocompleteOption>> UnitAutocompleteAsync(string term);
-	void LikeRecipe(int recipeId, string userId);
+    Task<IEnumerable<AutocompleteOption>> GetIngredientAutocompleteOptionsFromIngredientIds(IEnumerable<int> ingredientIds);
+    void LikeRecipe(int recipeId, string userId);
 	void RemoveLikeFromRecipe(int recipeId, string userId);
 	Task<bool> HasLikedRecipeAsync(int recipeId, string userId);
 	Task<IEnumerable<Recipe>> FilterRecipesAsync(RecipeFilterParams recipeFilterParams);

@@ -1,5 +1,6 @@
 ﻿@page "/Search"
 @using MaxRecept.Domain.DTOs
+@using MaxRecept.Domain.Models
 @using MaxRecept.WebUI.Components.Shared
 @using MaxRecept.WebUI.Components.Pages.Recipe.Shared
 @rendermode InteractiveServer
@@ -37,6 +38,18 @@
         <FluentCheckbox @bind-Value="@OnlyLiked" Label="Gillade" />
     </Authorized>
 </AuthorizeView>
+
+<FluentAutocomplete TOption="AutocompleteOption"
+                    AutoComplete="off"
+                    Autofocus="false"
+                    Label="Ingredienser"
+                    Width="250px"
+                    Placeholder="Ingredienser"
+                    OnOptionsSearch="@OnIngredientSearchAsync"
+                    MaximumSelectedOptions="50"
+                    OptionText="@(item => item.Label)"
+                    @bind-SelectedOptions="@SelectedIngredients" />
+
 
 <FluentButton OnClick="GetRecipes">Sök</FluentButton>
 

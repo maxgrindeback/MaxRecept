@@ -219,12 +219,24 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 		return options;
 	}
 
-	/// <summary>
-	/// Adds a relation between a user and a recipe, indicating that the user liked the recipe.
-	/// </summary>
-	/// <param name="recipeId">Id of the recipe.</param>
-	/// <param name="userId">Id of the user.</param>
-	public void LikeRecipe(int recipeId, string userId)
+    public async Task<IEnumerable<AutocompleteOption>> GetIngredientAutocompleteOptionsFromIngredientIds(IEnumerable<int> ingredientIds)
+    {
+        await using var context = contextFactory.CreateDbContext();
+
+        var options = await context.Ingredients
+            .Where(t => ingredientIds.Contains(t.Id))
+            .Select(t => new AutocompleteOption(t.Id.ToString(), t.Name))
+            .ToListAsync();
+
+        return options;
+    }
+
+    /// <summary>
+    /// Adds a relation between a user and a recipe, indicating that the user liked the recipe.
+    /// </summary>
+    /// <param name="recipeId">Id of the recipe.</param>
+    /// <param name="userId">Id of the user.</param>
+    public void LikeRecipe(int recipeId, string userId)
 	{
 		using var context = contextFactory.CreateDbContext();
 		var entity = new UserRecipe
@@ -277,10 +289,13 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 
 		// Filter Recipes
         IQueryable<Recipe> recipes = context.Recipes
-                    .Where(r =>
-				(string.IsNullOrWhiteSpace(recipeFilterParams.Query) || r.Name.ToLower().Contains(recipeFilterParams.Query.ToLower())) &&
-				(!recipeFilterParams.OnlyLiked || context.UserRecipes.Any(ur => ur.UserId == userId && ur.RecipeId == r.Id)))
-			.Include(t => t.Images)
+            .Where(r => string.IsNullOrWhiteSpace(recipeFilterParams.Query) || r.Name.ToLower().Contains(recipeFilterParams.Query.ToLower()))
+			.Where(r => !recipeFilterParams.OnlyLiked || context.UserRecipes.Any(ur => ur.UserId == userId && ur.RecipeId == r.Id))
+            .Where(r => !recipeFilterParams.IngredientIds.Any() ||
+				r.RecipeIngredients
+					.OfType<IngredientAsIngredient>()
+					.Any(ri => recipeFilterParams.IngredientIds.Contains(ri.IngredientId)))
+            .Include(t => t.Images)
 			.Include(t => t.Ratings);
 
 
