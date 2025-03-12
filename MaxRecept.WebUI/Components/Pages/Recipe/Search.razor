@@ -32,7 +32,11 @@
     </OptionTemplate>
 </FluentSelect>
 
-<FluentCheckbox @bind-Value="@OnlyLiked" Label="Gillade" />
+<AuthorizeView>
+    <Authorized>
+        <FluentCheckbox @bind-Value="@OnlyLiked" Label="Gillade" />
+    </Authorized>
+</AuthorizeView>
 
 <FluentButton OnClick="GetRecipes">Sök</FluentButton>
 

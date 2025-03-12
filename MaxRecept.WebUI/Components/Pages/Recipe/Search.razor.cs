@@ -1,6 +1,7 @@
 ﻿using MaxRecept.Application.Services;
 using MaxRecept.Domain.DTOs;
 using MaxRecept.Domain.Enums;
+using MaxRecept.Infrastructure.Services;
 using MaxRecept.WebUI.Utilities;
 using Microsoft.AspNetCore.Components;
 using Microsoft.FluentUI.AspNetCore.Components;
@@ -11,6 +12,7 @@ public partial class Search : ComponentBase
 {
 
 	[Inject] public required IRecipeService RecipeService { get; set; }
+    [Inject] public required IIdentityService IdentityService { get; set; }
     [Inject] public required NavigationManager NavigationManager { get; set; }
 
 
@@ -31,7 +33,6 @@ public partial class Search : ComponentBase
     private SortByValues SelectedSortBy { get; set; }
     private SortOrderValues SelectedSortOrder { get; set; }
 
-
     private readonly Dictionary<SortByValues, string> sortByOptions = new()
     {
         { SortByValues.Name, "Namn" },
@@ -48,10 +49,17 @@ public partial class Search : ComponentBase
 
     protected override async Task OnInitializedAsync()
 	{
+
         // Sync selected sorting enums with query parameters or fallback to defaults (Rating/Desc)
         SelectedSortBy = Enum.TryParse<SortByValues>(SortBy, true, out var parsedSortBy) ? parsedSortBy : SortByValues.Rating;
         SelectedSortOrder = Enum.TryParse<SortOrderValues>(SortOrder, true, out var parsedSortOrder) ? parsedSortOrder : SortOrderValues.Desc;
-        
+
+        // Don't limit to only liked recipes if user is not logged in
+        if (!await IdentityService.IsSignedInAsync())
+        {
+            OnlyLiked = false;
+        }
+
         // Filter list based on query parameters
         RecipeFilterParams filters = new()
         {
