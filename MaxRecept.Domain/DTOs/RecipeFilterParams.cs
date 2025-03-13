@@ -7,4 +7,5 @@ public class RecipeFilterParams
     public int SortBy { get; set; }
     public int SortOrder { get; set; }
     public IEnumerable<int> IngredientIds { get; set; } = [];
+    public bool MatchAllIngredients { get; set; } = false;
 }

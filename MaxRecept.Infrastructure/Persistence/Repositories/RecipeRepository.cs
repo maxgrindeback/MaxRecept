@@ -292,9 +292,14 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
             .Where(r => string.IsNullOrWhiteSpace(recipeFilterParams.Query) || r.Name.ToLower().Contains(recipeFilterParams.Query.ToLower()))
 			.Where(r => !recipeFilterParams.OnlyLiked || context.UserRecipes.Any(ur => ur.UserId == userId && ur.RecipeId == r.Id))
             .Where(r => !recipeFilterParams.IngredientIds.Any() ||
-				r.RecipeIngredients
-					.OfType<IngredientAsIngredient>()
-					.Any(ri => recipeFilterParams.IngredientIds.Contains(ri.IngredientId)))
+				(recipeFilterParams.MatchAllIngredients
+					? recipeFilterParams.IngredientIds
+						.All(selectedId => r.RecipeIngredients
+							.OfType<IngredientAsIngredient>()
+							.Any(ri => ri.IngredientId == selectedId))
+					: r.RecipeIngredients
+						.OfType<IngredientAsIngredient>()
+						.Any(ri => recipeFilterParams.IngredientIds.Contains(ri.IngredientId))))
             .Include(t => t.Images)
 			.Include(t => t.Ratings);
 

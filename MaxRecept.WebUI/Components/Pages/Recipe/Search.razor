@@ -50,6 +50,8 @@
                     OptionText="@(item => item.Label)"
                     @bind-SelectedOptions="@SelectedIngredients" />
 
+<FluentCheckbox @bind-Value="@MatchAllIngredients" Label="Endast recept med alla valda ingredienser" />
+
 
 <FluentButton OnClick="GetRecipes">Sök</FluentButton>
 

@@ -14,7 +14,7 @@ public static class UrlBuilder
     /// <param name="sortBy">What to sort result by. Should be one of the strings in the enum SortByValues</param>
     /// <param name="sortOrder">Ascending or descending. Should be one of the strings in the enum SortOrderValues (asc or desc)</param>
     /// <returns>A URL string with the specified parameters.</returns>
-    public static string BuildSearchUrl(string baseUri, string? query = null, bool onlyLiked = false, string? sortBy = null, string? sortOrder = null, IEnumerable<string>? ingredientIds = null)
+    public static string BuildSearchUrl(string baseUri, string? query = null, bool onlyLiked = false, string? sortBy = null, string? sortOrder = null, IEnumerable<string>? ingredientIds = null, bool matchAllIngredients = false)
     {
         var queryParams = new List<string>();
 
@@ -41,6 +41,11 @@ public static class UrlBuilder
         if (ingredientIds != null && ingredientIds.Any())
         {
             queryParams.Add($"ingredients={string.Join(",", ingredientIds)}");
+        }
+
+        if (matchAllIngredients)
+        {
+            queryParams.Add("matchAllIngredients=true");
         }
 
         if (queryParams.Any())

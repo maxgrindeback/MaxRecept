@@ -32,6 +32,9 @@ public partial class Search : ComponentBase
 
     [Parameter, SupplyParameterFromQuery]
     public string Ingredients { get; set; } = string.Empty;
+    
+    [Parameter, SupplyParameterFromQuery]
+    public bool MatchAllIngredients { get; set; } = false;
 
 
     // Filter values for when the parameter isn't enough
@@ -94,7 +97,8 @@ public partial class Search : ComponentBase
             OnlyLiked = OnlyLiked,
             SortBy = (int)(Enum.TryParse<SortByValues>(SortBy, true, out var sb) ? sb : 0),
             SortOrder = (int)(Enum.TryParse<SortOrderValues>(SortOrder, true, out var so) ? so : 0),
-            IngredientIds = ingredientIds
+            IngredientIds = ingredientIds,
+            MatchAllIngredients = MatchAllIngredients
         };
 
 	    searchResults = await RecipeService.FilterRecipes(filters);
@@ -107,7 +111,7 @@ public partial class Search : ComponentBase
         SortOrder = SelectedSortOrder.ToString();
 
         // Build url with selected paramers and navigate to it
-        var searchUrl = UrlBuilder.BuildSearchUrl("/Search", Query, OnlyLiked, SortBy, SortOrder, SelectedIngredients.Select(i => i.Id));
+        var searchUrl = UrlBuilder.BuildSearchUrl("/Search", Query, OnlyLiked, SortBy, SortOrder, SelectedIngredients.Select(i => i.Id), MatchAllIngredients);
         NavigationManager.NavigateTo(searchUrl, true);
     }
 
