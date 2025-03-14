@@ -1,3 +1,4 @@
+using Blazored.LocalStorage;
 using Mapster;
 using MaxRecept.Application;
 using MaxRecept.Application.Mappers;
@@ -20,6 +21,7 @@ builder.Host.UseSerilog((context, configuration) =>
     configuration.ReadFrom.Configuration(context.Configuration));
 builder.Services.AddHttpClient();
 builder.Services.AddFluentUIComponents();
+builder.Services.AddBlazoredLocalStorage();
 
 var app = builder.Build();
 
