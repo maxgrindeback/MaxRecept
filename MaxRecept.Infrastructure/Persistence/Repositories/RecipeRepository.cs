@@ -5,9 +5,7 @@ using MaxRecept.Domain.Repositories;
 using MaxRecept.Infrastructure.Persistence.Entities.Recipe;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.EntityFrameworkCore;
-using System.Linq.Expressions;
 using System.Security.Claims;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace MaxRecept.Infrastructure.Persistence.Repositories;
 
@@ -16,7 +14,10 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
     public async Task<Domain.Models.Recipe?> GetRecipeByIdAsync(int id)
     {
 		await using var context = contextFactory.CreateDbContext();
-		var entity = await context.Recipes.Where(t => t.Id == id)
+        var authState = await authenticationStateProvider.GetAuthenticationStateAsync();
+        var userId = authState.User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+		var query = context.Recipes.Where(t => t.Id == id)
 			.Include(t => t.RecipeIngredients)
 				.ThenInclude(t => t.Unit)
 			.Include(t => t.Instruction)
@@ -25,8 +26,16 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 			.Include(t => t.Images)
 			.Include(t => t.CreatedByUser)
 			.Include(t => t.Ratings)
-			.AsSplitQuery()
-			.FirstOrDefaultAsync();
+			.Include(t => t.RecipeNotes.Where(t => t.UserId == userId))
+			.AsSplitQuery();
+
+		// Include notes if logged in
+        if (userId != null)
+        {
+            query = query.Include(t => t.RecipeNotes.Where(t => t.UserId == userId));
+        }
+
+        var entity = await query.FirstOrDefaultAsync();
 
         // Loading derived entities
         if (entity != null)
@@ -365,6 +374,37 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
         };
 
         context.Rating.Add(entity);
+        context.SaveChanges();
+    }
+	public void AddNoteToRecipe(int recipeId, string note, string? userId = null)
+    {
+        if (userId == null)
+        {
+            throw new ArgumentException("UserId is required to add a note.");
+        }
+
+        using var context = contextFactory.CreateDbContext();
+
+        // Look for an existing note from this user for this recipe
+        var existingNote = context.RecipeNote
+            .FirstOrDefault(rn => rn.RecipeId == recipeId && rn.UserId == userId);
+
+        if (existingNote != null)
+        {
+            existingNote.Note = note;
+        }
+        else
+        {
+            var newNote = new RecipeNote
+            {
+                RecipeId = recipeId,
+                UserId = userId,
+                Note = note
+            };
+
+            context.RecipeNote.Add(newNote);
+        }
+
         context.SaveChanges();
     }
 }

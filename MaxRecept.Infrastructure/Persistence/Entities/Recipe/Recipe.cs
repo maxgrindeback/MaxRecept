@@ -21,4 +21,6 @@ public class Recipe
 	public string CreatedByUserId { get; set; } = null!;
 	public ApplicationUser CreatedByUser { get; set; } = null!;
     public IEnumerable<Rating> Ratings { get; set; } = new List<Rating>();
+    public IEnumerable<RecipeNote> RecipeNotes { get; set; } = new List<RecipeNote>();
+
 }

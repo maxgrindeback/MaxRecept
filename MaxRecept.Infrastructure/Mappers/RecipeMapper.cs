@@ -32,8 +32,9 @@ public class RecipeMapper
                       ? src.Ratings.Where(r => r.Value >= 1 && r.Value <= 5).Average(r => r.Value)
                       : 0)
             .Map(dest => dest.NumberOfRatings,
-                 src => src.Ratings.Count(r => r.Value >= 1 && r.Value <= 5));
-
+                 src => src.Ratings.Count(r => r.Value >= 1 && r.Value <= 5))
+            .Map(dest => dest.RecipeNote,
+                 src => src.RecipeNotes.OrderBy(x => x.Id).Select(x => x.Note).FirstOrDefault());
 
         #endregion
 

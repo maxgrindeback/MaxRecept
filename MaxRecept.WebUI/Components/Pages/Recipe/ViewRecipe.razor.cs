@@ -109,4 +109,40 @@ public partial class ViewRecipe : ComponentBase
             Logger.LogError(ex, "Failed to rate recipe {RecipeId} by user {UserId}", Id, userId);
         }
     }
+
+    private void SaveNote(ChangeEventArgs e)
+    {
+        var note = e.Value?.ToString() ?? "";
+
+        if (userId == null)
+        {
+            ToastService.ShowToast(
+                ToastIntent.Info,
+                "Logga in för att spara anteckningar permanent.",
+                4000
+            );
+            return;
+        }
+
+        try
+        {
+            Recipe.RecipeNote = note;
+            RecipeService.AddNoteToRecipe(Id, note, userId);
+            ToastService.ShowToast(
+                ToastIntent.Success,
+                "Anteckning sparad!",
+                2000
+            );
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Failed to save note for recipe {RecipeId} by user {UserId}", Id, userId);
+            ToastService.ShowToast(
+                ToastIntent.Error,
+                "Kunde inte spara anteckningen.",
+                4000
+            );
+        }
+    }
+
 }

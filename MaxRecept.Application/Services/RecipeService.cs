@@ -95,4 +95,9 @@ public class RecipeService(IRecipeRepository recipeRepository) : IRecipeService
 
         _recipeRepository.RateRecipe(recipeId, value, userId);
 	}
+    
+    public void AddNoteToRecipe(int recipeId, string note, string? userId = null)
+    {
+        _recipeRepository.AddNoteToRecipe(recipeId, note, userId);
+	}
 }

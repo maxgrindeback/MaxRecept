@@ -17,7 +17,7 @@ namespace MaxRecept.Infrastructure.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "9.0.2")
+                .HasAnnotation("ProductVersion", "9.0.3")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -455,6 +455,34 @@ namespace MaxRecept.Infrastructure.Migrations
                     b.HasDiscriminator<string>("RecipeIngredientType").HasValue("RecipeIngredient");
 
                     b.UseTphMappingStrategy();
+                });
+
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.RecipeNote", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Note")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("RecipeId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RecipeId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("RecipeNote");
                 });
 
             modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Step", b =>
@@ -1317,7 +1345,7 @@ namespace MaxRecept.Infrastructure.Migrations
             modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Rating", b =>
                 {
                     b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Recipe", "Recipe")
-                        .WithMany()
+                        .WithMany("Ratings")
                         .HasForeignKey("RecipeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -1353,6 +1381,25 @@ namespace MaxRecept.Infrastructure.Migrations
                     b.Navigation("Recipe");
 
                     b.Navigation("Unit");
+                });
+
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.RecipeNote", b =>
+                {
+                    b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Recipe", "Recipe")
+                        .WithMany("RecipeNotes")
+                        .HasForeignKey("RecipeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Identity.ApplicationUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Recipe");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Step", b =>
@@ -1480,7 +1527,11 @@ namespace MaxRecept.Infrastructure.Migrations
 
                     b.Navigation("Instruction");
 
+                    b.Navigation("Ratings");
+
                     b.Navigation("RecipeIngredients");
+
+                    b.Navigation("RecipeNotes");
                 });
 
             modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Step", b =>

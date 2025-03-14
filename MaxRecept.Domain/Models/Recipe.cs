@@ -28,4 +28,5 @@ public class Recipe
 
 	public double Rating { get; set; }
 	public int NumberOfRatings { get; set; }
+	public string RecipeNote { get; set; } = string.Empty;
 }

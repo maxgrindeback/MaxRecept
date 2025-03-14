@@ -21,4 +21,5 @@ public interface IRecipeService
 	Task<IEnumerable<Recipe>> FilterRecipes(RecipeFilterParams recipeFilterParams);
 	Task<IEnumerable<Unit>> GetUnitsWithUnitType(UnitType unitType);
     void RateRecipe(int recipeId, int value, string? userId = null);
+    void AddNoteToRecipe(int recipeId, string note, string? userId = null);
 }

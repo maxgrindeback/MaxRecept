@@ -79,6 +79,15 @@ else
 		</h3>
 	</FluentCard>
 
+@* 	<FluentTextArea @bind-Value="Recipe.RecipeNote"
+					@bind-Value:event="onchange"
+					@bind-Value:changed="SaveNote"
+					Label="Anteckning:" /> *@
+
+	<FluentTextArea Value="@Recipe.RecipeNote"
+					@onchange="SaveNote"
+					Label="Anteckning:" />
+
 	<FluentCard Style="width: 100%; height:fit-content; padding: 16px; margin: 10px;"
 				AreaRestricted="false">
 		<FluentStack Style="justify-content: space-between; align-items: center; width: 100%;">
