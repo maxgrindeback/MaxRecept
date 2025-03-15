@@ -392,6 +392,11 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
         if (existingNote != null)
         {
             existingNote.Note = note;
+
+			if(note == "")
+			{
+				context.RecipeNote.Remove(existingNote);
+			}
         }
         else
         {

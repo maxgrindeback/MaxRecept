@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.FluentUI.AspNetCore.Components;
 using System.Threading.Tasks;
 using Serilog;
+using Blazored.LocalStorage;
 
 namespace MaxRecept.WebUI.Components.Pages.Recipe;
 
@@ -15,26 +16,59 @@ public partial class ViewRecipe : ComponentBase
     [Inject] public required IIdentityService IdentityService { get; set; }
     [Inject] public required IToastService ToastService { get; set; }
     [Inject] public required ILogger<ViewRecipe> Logger { get; set; }
+    [Inject] public required ILocalStorageService LocalStorage { get; set; }
 
     [Parameter] public int Id { get; set; }
 
-    public Domain.Models.Recipe? Recipe { get; set; }
+    public required Domain.Models.Recipe Recipe { get; set; }
 
     private bool hasLikedRecipe;
     private bool mouseOverLike;
     private int recipeRatingRounded;
     private bool editUnitMode;
     string? userId;
+    private bool _initialized = false;
 
     protected override async Task OnInitializedAsync()
     {
         Recipe = await RecipeService.GetRecipeByIdAsync(Id);
         userId = await IdentityService.GetUserIdAsync();
+
         if (userId != null)
         {
             hasLikedRecipe = await RecipeService.HasLikedRecipe(Id, userId);
         }
         recipeRatingRounded = (int)Math.Round(Recipe.Rating);
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_initialized || Recipe == null)
+            return;
+
+        _initialized = true;
+
+        var localNote = await LocalStorage.GetItemAsync<string>($"recipe-note-{Id}");
+
+        if (!string.IsNullOrEmpty(localNote))
+        {
+            if (!string.IsNullOrEmpty(Recipe.RecipeNote))
+            {
+                Recipe.RecipeNote += $"\n{localNote}";
+            }
+            else
+            {
+                Recipe.RecipeNote = localNote;
+            }
+
+            if (userId != null)
+            {
+                RecipeService.AddNoteToRecipe(Id, Recipe.RecipeNote, userId);
+                await LocalStorage.RemoveItemAsync($"recipe-note-{Id}");
+            }
+
+            StateHasChanged();
+        }
     }
 
     private void OnMouseOverLike()
@@ -110,17 +144,18 @@ public partial class ViewRecipe : ComponentBase
         }
     }
 
-    private void SaveNote(ChangeEventArgs e)
+    private async void SaveNote(ChangeEventArgs e)
     {
         var note = e.Value?.ToString() ?? "";
 
         if (userId == null)
         {
             ToastService.ShowToast(
-                ToastIntent.Info,
-                "Logga in för att spara anteckningar permanent.",
-                4000
+                ToastIntent.Warning,
+                "Anteckning sparad i webbläsaren. Logga in för att säkerställa att dina anteckningar inte försvinner.",
+                7000
             );
+            await LocalStorage.SetItemAsync($"recipe-note-{Id}", note);
             return;
         }
 
