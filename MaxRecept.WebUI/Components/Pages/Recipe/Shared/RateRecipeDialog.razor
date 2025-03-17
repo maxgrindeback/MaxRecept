@@ -1,0 +1,11 @@
+﻿@using MaxRecept.Domain.Models
+
+@implements IDialogContentComponent<RateRecipeDialogContext>
+
+<FluentStack VerticalAlignment="VerticalAlignment.Center" HorizontalAlignment="HorizontalAlignment.Center" Style="padding: 1rem;">
+    @* <FluentLabel>Tack för att du vill betygsätta detta recept!</FluentLabel> *@
+
+    <FluentRating Max="5"
+                  @bind-Value="Content.UserRating" />
+
+</FluentStack>

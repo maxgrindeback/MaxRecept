@@ -6,6 +6,7 @@ using Microsoft.FluentUI.AspNetCore.Components;
 using System.Threading.Tasks;
 using Serilog;
 using Blazored.LocalStorage;
+using MaxRecept.WebUI.Components.Pages.Recipe.Shared;
 
 namespace MaxRecept.WebUI.Components.Pages.Recipe;
 
@@ -17,10 +18,11 @@ public partial class ViewRecipe : ComponentBase
     [Inject] public required IToastService ToastService { get; set; }
     [Inject] public required ILogger<ViewRecipe> Logger { get; set; }
     [Inject] public required ILocalStorageService LocalStorage { get; set; }
+    [Inject] public required IDialogService DialogService { get; set; }
 
     [Parameter] public int Id { get; set; }
 
-    public required Domain.Models.Recipe Recipe { get; set; }
+    public Domain.Models.Recipe? Recipe { get; set; }
 
     private bool hasLikedRecipe;
     private bool mouseOverLike;
@@ -127,11 +129,53 @@ public partial class ViewRecipe : ComponentBase
         StateHasChanged();
 	}
 
-    private void RateRecipe(int value)
+    private async Task OpenRateDialogAsync()
     {
+        if(Recipe == null)
+        {
+            return;
+        }
+
+        var context = new RateRecipeDialogContext
+        {
+            UserRating = Recipe.UserRating,
+            RecipeId = Id,
+            UserId = userId
+        };
+
+        var parameters = new DialogParameters
+        {
+            Title = "Betygsätt receptet",
+            OnDialogResult = DialogService.CreateDialogCallback(this, HandleDialog),
+            PrimaryAction = "Spara",
+            PrimaryActionEnabled = /*context.UserRating > 0*/true,
+            SecondaryAction = "Avbryt",
+            Width = "400px",
+            Height = "400px",
+            TrapFocus = true,
+            Modal = true
+        };
+
+        await DialogService.ShowDialogAsync<RateRecipeDialog>(
+            context,
+            parameters);
+    }
+    private async Task HandleDialog(DialogResult result)
+    {
+        if (result.Cancelled)
+        {
+            return;
+        }
+
         try
         {
-            RecipeService.RateRecipe(Id, value, userId);
+            if (result.Data is not RateRecipeDialogContext data)
+            {
+                return;
+            }
+            RecipeService.RateRecipe(Id, data.UserRating, userId);
+            Recipe = await RecipeService.GetRecipeByIdAsync(Id);
+            recipeRatingRounded = (int)Math.Round(Recipe.Rating);
         }
         catch (ArgumentException ex)
         {

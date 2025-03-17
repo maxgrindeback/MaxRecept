@@ -56,6 +56,13 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
         }
 
         var model = entity == null ? null : entity.Adapt<Domain.Models.Recipe>();
+
+		// Add the users rating
+        if (model != null && entity != null && userId != null)
+        {
+			model.UserRating = entity.Ratings.FirstOrDefault(t => t.UserId == userId)?.Value ?? 0;
+        }
+
         return model;
     }
 
@@ -366,14 +373,24 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
     public void RateRecipe(int recipeId, int value, string? userId = null)
     {
         using var context = contextFactory.CreateDbContext();
-        var entity = new Rating
-        {
-            RecipeId = recipeId,
-            UserId = userId,
-			Value = value
-        };
 
-        context.Rating.Add(entity);
+        var existingRating = context.Rating.FirstOrDefault(r => r.RecipeId == recipeId && r.UserId == userId);
+
+        if (existingRating != null)
+        {
+            existingRating.Value = value;
+        }
+        else
+        {
+            var entity = new Rating
+            {
+                RecipeId = recipeId,
+                UserId = userId,
+                Value = value
+            };
+
+            context.Rating.Add(entity);
+        }
         context.SaveChanges();
     }
 	public void AddNoteToRecipe(int recipeId, string note, string? userId = null)

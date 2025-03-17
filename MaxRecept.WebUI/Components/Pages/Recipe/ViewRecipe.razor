@@ -57,9 +57,10 @@ else
 		}
 		<FluentStack VerticalAlignment="VerticalAlignment.Center">
 			<FluentRating Max="5"
-						  ValueChanged="@RateRecipe"
-						  Value="@recipeRatingRounded" />
+						  Value="@recipeRatingRounded"
+						  ReadOnly="true" />
 			<FluentLabel>@Recipe.Rating.ToString("0.0#") av 5 (@Recipe.NumberOfRatings röster)</FluentLabel>
+			<FluentButton OnClick="@OpenRateDialogAsync">Betygsätt recept</FluentButton>
 		</FluentStack>
 
 		<div @onmouseover="OnMouseOverLike" @onmouseout="OnMouseLeavingLike">

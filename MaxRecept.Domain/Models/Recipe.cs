@@ -27,6 +27,7 @@ public class Recipe
 	public string SelectedServings { get; set; } = string.Empty;
 
 	public double Rating { get; set; }
+	public int UserRating { get; set; } // 0 by default, means the user has not rated it
 	public int NumberOfRatings { get; set; }
 	public string RecipeNote { get; set; } = string.Empty;
 }
