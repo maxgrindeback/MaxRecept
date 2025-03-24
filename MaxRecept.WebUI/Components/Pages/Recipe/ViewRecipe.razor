@@ -56,6 +56,10 @@ else
 						  Value="@recipeRatingRounded"
 						  ReadOnly="true" />
 			<FluentLabel>@Recipe.Rating.ToString("0.0#") av 5 (@Recipe.NumberOfRatings röster)</FluentLabel>
+			@if (Recipe.UserRating > 0)
+			{
+				<FluentLabel>Du har gett receptet @Recipe.UserRating stjärnor</FluentLabel>
+			}
 			<FluentButton OnClick="@OpenRateDialogAsync">Betygsätt recept</FluentButton>
 		</FluentStack>
 

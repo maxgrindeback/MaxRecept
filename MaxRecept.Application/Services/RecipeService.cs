@@ -88,12 +88,12 @@ public class RecipeService(IRecipeRepository recipeRepository) : IRecipeService
 		return models;
 	}
 
-    public void RateRecipe(int recipeId, int value, string? userId = null)
+    public void RateRecipe(int recipeId, int value, string? userId = null, int? ratingToReplace = null)
     {
         if (value < 1 || value > 5)
             throw new ArgumentException("Invalid rating. Must be between 1 and 5.");
 
-        _recipeRepository.RateRecipe(recipeId, value, userId);
+        _recipeRepository.RateRecipe(recipeId, value, userId, ratingToReplace);
 	}
     
     public void AddNoteToRecipe(int recipeId, string note, string? userId = null)

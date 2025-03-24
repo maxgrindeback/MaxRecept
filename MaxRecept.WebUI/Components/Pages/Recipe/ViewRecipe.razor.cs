@@ -50,11 +50,35 @@ public partial class ViewRecipe : ComponentBase
 
         _initialized = true;
 
+        await SetDataFromLocalStorage();
+    }
+
+    private async Task SetDataFromLocalStorage()
+    {
         var localNote = await LocalStorage.GetItemAsync<string>($"recipe-note-{Id}");
+
+        var localRating = await LocalStorage.GetItemAsync<string>($"recipe-rating-{Id}");
+
+        if (!string.IsNullOrEmpty(localRating))
+        {
+            if (userId == null)
+            {
+                Recipe!.UserRating = int.Parse(localRating);
+            }
+            else
+            {
+                // TODO: visa inte varje gång metoden anropas
+                ToastService.ShowToast(
+                    ToastIntent.Warning,
+                    "Detta recept har betygsatts av någon på denna enhet som inte var inloggad. Logga ut om du vill se det betyget.",
+                    7000
+                );
+            }
+        }
 
         if (!string.IsNullOrEmpty(localNote))
         {
-            if (!string.IsNullOrEmpty(Recipe.RecipeNote))
+            if (!string.IsNullOrEmpty(Recipe!.RecipeNote))
             {
                 Recipe.RecipeNote += $"\n{localNote}";
             }
@@ -69,8 +93,8 @@ public partial class ViewRecipe : ComponentBase
                 await LocalStorage.RemoveItemAsync($"recipe-note-{Id}");
             }
 
-            StateHasChanged();
         }
+        StateHasChanged();
     }
 
     private void OnMouseOverLike()
@@ -173,11 +197,30 @@ public partial class ViewRecipe : ComponentBase
             {
                 return;
             }
-            RecipeService.RateRecipe(Id, data.UserRating, userId);
+            RecipeService.RateRecipe(Id, data.UserRating, userId, Recipe?.UserRating);
             Recipe = await RecipeService.GetRecipeByIdAsync(Id);
             recipeRatingRounded = (int)Math.Round(Recipe.Rating);
+
+            var toastText = "Tack för ditt betyg!";
+            var toastLength = 3000;
+            var toastIntent = ToastIntent.Info;
+
+            if (userId == null)
+            {
+                await LocalStorage.SetItemAsync($"recipe-rating-{Id}", data.UserRating);
+                toastText = "Tack för ditt betyg! Det sparas i webbläsaren så att du inte glömmer det, men logga gärna in för att säkerställa att det inte försvinner.";
+                toastLength = 10000;
+                toastIntent = ToastIntent.Warning;
+            }
+            await SetDataFromLocalStorage();
+
+            ToastService.ShowToast(
+                toastIntent,
+                toastText,
+                toastLength
+            );
         }
-        catch (ArgumentException ex)
+        catch (ArgumentException)
         {
             //errorMessage = ex.Message;
         }
@@ -205,7 +248,7 @@ public partial class ViewRecipe : ComponentBase
 
         try
         {
-            Recipe.RecipeNote = note;
+            Recipe!.RecipeNote = note;
             RecipeService.AddNoteToRecipe(Id, note, userId);
             ToastService.ShowToast(
                 ToastIntent.Success,

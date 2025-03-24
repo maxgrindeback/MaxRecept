@@ -370,11 +370,25 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 		return entities.Adapt<IEnumerable<Domain.Models.Unit>>();
 	}
 
-    public void RateRecipe(int recipeId, int value, string? userId = null)
+    public void RateRecipe(int recipeId, int value, string? userId = null, int? ratingToReplace = null)
     {
         using var context = contextFactory.CreateDbContext();
 
-        var existingRating = context.Rating.FirstOrDefault(r => r.RecipeId == recipeId && r.UserId == userId && r.UserId != null);
+		Rating? existingRating = null;
+
+        if (userId == null)
+		{
+			if (ratingToReplace != null && ratingToReplace >= 1 && ratingToReplace <= 5)
+			{
+				// Not logged in and user has changed a previous rating. We'll just grab the first matching rating and change it
+				existingRating = context.Rating.FirstOrDefault(r => r.RecipeId == recipeId && r.UserId == null && r.Value == ratingToReplace);
+			}
+		}
+		else
+		{
+			// Logged in
+			existingRating = context.Rating.FirstOrDefault(r => r.RecipeId == recipeId && r.UserId == userId);
+		}
 
         if (existingRating != null)
         {
