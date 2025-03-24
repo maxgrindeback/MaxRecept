@@ -374,7 +374,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
     {
         using var context = contextFactory.CreateDbContext();
 
-        var existingRating = context.Rating.FirstOrDefault(r => r.RecipeId == recipeId && r.UserId == userId);
+        var existingRating = context.Rating.FirstOrDefault(r => r.RecipeId == recipeId && r.UserId == userId && r.UserId != null);
 
         if (existingRating != null)
         {
