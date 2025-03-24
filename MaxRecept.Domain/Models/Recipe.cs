@@ -6,7 +6,7 @@ public class Recipe
     public string Name { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
     public List<RecipeIngredient> RecipeIngredients { get; set; } = new List<RecipeIngredient>();
-    public Instruction? Instruction { get; set; }
+    public List<Instruction> Instructions { get; set; } = new List<Instruction>();
     public List<Image> Images { get; set; } = new List<Image>();
     public DateTime CreatedDate { get; set; }
     public DateTime ModifiedDate { get; set; }

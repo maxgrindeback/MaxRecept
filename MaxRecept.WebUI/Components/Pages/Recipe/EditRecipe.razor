@@ -72,7 +72,7 @@ else
 				  OnClick="@AddStep">
 		Lägg till steg
 	</FluentButton>
-	<FluentDataGrid id="defaultGrid2" Items=Recipe.Instruction.Steps.AsQueryable() GridTemplateColumns="1fr 1fr" TGridItem=Step>
+	<FluentDataGrid id="defaultGrid2" Items=Recipe.Instructions.First().Steps.AsQueryable() GridTemplateColumns="1fr 1fr" TGridItem=Step> @* TODO: include all instructions *@
 		<TemplateColumn Context="col" Title="text">
 			<h2>@col.StepNumber</h2>
 			<FluentTextArea @bind-Value=col.Text Resize="TextAreaResize.Both" />

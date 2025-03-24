@@ -20,7 +20,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 		var query = context.Recipes.Where(t => t.Id == id)
 			.Include(t => t.RecipeIngredients)
 				.ThenInclude(t => t.Unit)
-			.Include(t => t.Instruction)
+			.Include(t => t.Instructions)
 				.ThenInclude(t => t.Steps.OrderBy(t => t.StepNumber))
 					.ThenInclude(t => t.StepRecipeIngredients)
 			.Include(t => t.Images)
@@ -74,7 +74,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 			.AsNoTracking()
 			.Include(t => t.RecipeIngredients)
                 .ThenInclude(t => t.Unit)
-            .Include(t => t.Instruction)
+            .Include(t => t.Instructions)
                 .ThenInclude(t => t.Steps.OrderBy(t => t.StepNumber))
                     .ThenInclude(t => t.StepRecipeIngredients)
             .Include(t => t.Images)
@@ -121,12 +121,22 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 					context.Entry(ri.Unit).State = EntityState.Modified;
 				}
 			});
-		entity.Instruction?.Steps
-			.Where(step => model.Instruction.Steps.Any(ms => ms.StepNumber == step.StepNumber))
-			.ToList()
-			.ForEach(step => context.Entry(step).State = EntityState.Modified);
 
-		entity.Images
+		entity.Instructions
+			.Where(instr => model.Instructions.Any(mInstr => mInstr.Id == instr.Id))
+            .ToList()
+            .ForEach(instr =>
+            {
+                context.Entry(instr).State = EntityState.Modified;
+                instr.Steps
+                    .Where(step => model.Instructions
+                        .FirstOrDefault(mInstr => mInstr.Id == instr.Id)?
+                        .Steps.Any(ms => ms.StepNumber == step.StepNumber) == true)
+                    .ToList()
+                    .ForEach(step => context.Entry(step).State = EntityState.Modified);
+            });
+
+        entity.Images
 			.Where(img => model.Images.Any(mi => mi.Url == img.Url))
 			.ToList()
 			.ForEach(img => context.Entry(img).State = EntityState.Modified);

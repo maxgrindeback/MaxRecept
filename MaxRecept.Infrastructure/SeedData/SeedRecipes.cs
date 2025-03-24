@@ -1,4 +1,5 @@
 ﻿using MaxRecept.Domain.Enums;
+using MaxRecept.Infrastructure.Persistence.Entities.Identity;
 using MaxRecept.Infrastructure.Persistence.Entities.Recipe;
 using Microsoft.EntityFrameworkCore;
 
@@ -244,7 +245,95 @@ public static class SeedRecipes
         var pizzaStepIngredient2 = new StepRecipeIngredient { Id = 24, RecipeIngredientId = pizzaTomatoSauce.Id, StepId = pizzaStep3.Id };
         var pizzaStepIngredient3 = new StepRecipeIngredient { Id = 25, RecipeIngredientId = pizzaCheese.Id, StepId = pizzaStep4.Id };
 
+        // Create Bruschetta Recipe
+        var bruschettaAndGarlicBread = new Recipe
+        {
+            Id = 6,
+            Name = "Bruschetta & Garlic Bread",
+            Description = "Two quick and delicious appetizers perfect for any occasion.",
+            Servings = 2,
+            CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
+            CreatedDate = new DateTime(2025, 3, 24, 15, 0, 0, DateTimeKind.Local),
+            ModifiedDate = new DateTime(2025, 3, 24, 15, 0, 0, DateTimeKind.Local)
+        };
+
+        // Bruschetta Images
+        var bruschettaGarlicBreadImage1 = new Image { Id = 9, Url = "pizza.jfif", RecipeId = bruschettaAndGarlicBread.Id };
+
+        // Create Bruschetta ingredients
+        var bruschettaBread = new IngredientAsIngredient { Id = 26, Quantity = 4, UnitId = slice.Id, IngredientId = flour.Id, RecipeId = bruschettaAndGarlicBread.Id };
+        var bruschettaTomatoes = new IngredientAsIngredient { Id = 27, Quantity = 2, UnitId = cup.Id, IngredientId = tomatoes.Id, RecipeId = bruschettaAndGarlicBread.Id };
+        var bruschettaGarlic = new IngredientAsIngredient { Id = 28, Quantity = 1, UnitId = pcs.Id, IngredientId = garlic.Id, RecipeId = bruschettaAndGarlicBread.Id };
+        var bruschettaOliveOil = new IngredientAsIngredient { Id = 29, Quantity = 2, UnitId = tablespoon.Id, IngredientId = oliveOil.Id, RecipeId = bruschettaAndGarlicBread.Id };
+        var bruschettaBasil = new IngredientAsIngredient { Id = 30, Quantity = 1, UnitId = teaspoon.Id, IngredientId = driedBasil.Id, RecipeId = bruschettaAndGarlicBread.Id };
+
+        var garlicBreadBread = new IngredientAsIngredient { Id = 31, Quantity = 4, UnitId = slice.Id, IngredientId = flour.Id, RecipeId = bruschettaAndGarlicBread.Id };
+        var garlicBreadGarlic = new IngredientAsIngredient { Id = 32, Quantity = 2, UnitId = pcs.Id, IngredientId = garlic.Id, RecipeId = bruschettaAndGarlicBread.Id };
+        var garlicBreadButter = new IngredientAsIngredient { Id = 33, Quantity = 2, UnitId = tablespoon.Id, IngredientId = butter.Id, RecipeId = bruschettaAndGarlicBread.Id };
+        var garlicBreadCheese = new IngredientAsIngredient { Id = 34, Quantity = 1, UnitId = cup.Id, IngredientId = cheese.Id, RecipeId = bruschettaAndGarlicBread.Id };
+
+        // Create Bruschetta instructions
+        var bruschettaInstruction = new Instruction
+        {
+            Id = 6,
+            RecipeId = bruschettaAndGarlicBread.Id,
+            Title = "Bruschetta"
+        };
+
+        var garlicBreadInstruction = new Instruction
+        {
+            Id = 7,
+            RecipeId = bruschettaAndGarlicBread.Id,
+            Title = "Garlic Bread"
+        };
+
+        // Bruschetta steps
+        var bruschettaStep1 = new Step { Id = 23, InstructionId = bruschettaInstruction.Id, StepNumber = 1, Text = "Chop the tomatoes and garlic finely." };
+        var bruschettaStep2 = new Step { Id = 24, InstructionId = bruschettaInstruction.Id, StepNumber = 2, Text = "Mix tomatoes, garlic, basil, and olive oil in a bowl." };
+        var bruschettaStep3 = new Step { Id = 25, InstructionId = bruschettaInstruction.Id, StepNumber = 3, Text = "Toast the bread slices until golden brown." };
+        var bruschettaStep4 = new Step { Id = 26, InstructionId = bruschettaInstruction.Id, StepNumber = 4, Text = "Spoon the tomato mixture onto the toasted bread and serve." };
+
+        // Garlic Bread steps
+        var garlicBreadStep1 = new Step { Id = 27, InstructionId = garlicBreadInstruction.Id, StepNumber = 1, Text = "Mix softened butter with minced garlic." };
+        var garlicBreadStep2 = new Step { Id = 28, InstructionId = garlicBreadInstruction.Id, StepNumber = 2, Text = "Spread garlic butter on each slice of bread." };
+        var garlicBreadStep3 = new Step { Id = 29, InstructionId = garlicBreadInstruction.Id, StepNumber = 3, Text = "Sprinkle grated cheese on top of the bread slices."};
+        var garlicBreadStep4 = new Step { Id = 30, InstructionId = garlicBreadInstruction.Id, StepNumber = 4, Text = "Bake in the oven at 180°C for 10 minutes or until golden and crispy." };
+
+        // Bruschetta step ingredients
+        var bruschettaStepIngredient1 = new StepRecipeIngredient { Id = 26, RecipeIngredientId = bruschettaTomatoes.Id, StepId = bruschettaStep1.Id };
+        var bruschettaStepIngredient2 = new StepRecipeIngredient { Id = 27, RecipeIngredientId = bruschettaGarlic.Id, StepId = bruschettaStep1.Id };
+        var bruschettaStepIngredient3 = new StepRecipeIngredient { Id = 28, RecipeIngredientId = bruschettaBasil.Id, StepId = bruschettaStep2.Id };
+        var bruschettaStepIngredient4 = new StepRecipeIngredient { Id = 29, RecipeIngredientId = bruschettaOliveOil.Id, StepId = bruschettaStep2.Id };
+        var bruschettaStepIngredient5 = new StepRecipeIngredient { Id = 30, RecipeIngredientId = bruschettaBread.Id, StepId = bruschettaStep3.Id };
+
+        // Garlic Bread step ingredients
+        var garlicBreadStepIngredient1 = new StepRecipeIngredient { Id = 31, RecipeIngredientId = garlicBreadGarlic.Id, StepId = garlicBreadStep1.Id };
+        var garlicBreadStepIngredient2 = new StepRecipeIngredient { Id = 32, RecipeIngredientId = garlicBreadButter.Id, StepId = garlicBreadStep1.Id };
+        var garlicBreadStepIngredient3 = new StepRecipeIngredient { Id = 33, RecipeIngredientId = garlicBreadBread.Id, StepId = garlicBreadStep2.Id };
+        var garlicBreadStepIngredient4 = new StepRecipeIngredient { Id = 34, RecipeIngredientId = garlicBreadCheese.Id, StepId = garlicBreadStep3.Id };
+
+        var user = new ApplicationUser
+        {
+            Id = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
+            UserName = "max.grindeback@outlook.com",
+            NormalizedUserName = "MAX.GRINDEBACK@OUTLOOK.COM",
+            Email = "max.grindeback@outlook.com",
+            NormalizedEmail = "MAX.GRINDEBACK@OUTLOOK.COM",
+            EmailConfirmed = false,
+            PasswordHash = "AQAAAAIAAYagAAAAEIMP42wej8d0fruJhRw0NhgcO5U1CZXicz8HJMiZjPyxoKmO3Z5ttizwhSTjdBR1Cw==",
+            SecurityStamp = "5TWNFKMB5EONZ7CEQ5MDGB3MF5T2VYOQ",
+            ConcurrencyStamp = "5c8279b9-b0db-4b2c-a21e-043aa59fa744",
+            PhoneNumber = null,
+            PhoneNumberConfirmed = false,
+            TwoFactorEnabled = false,
+            LockoutEnd = null,
+            LockoutEnabled = true,
+            AccessFailedCount = 0
+        };
+
         // Add to DbContext
+        modelBuilder.Entity<ApplicationUser>().HasData(user);
+
         modelBuilder.Entity<Unit>().HasData(cup, tablespoon, teaspoon, slice, pinch, pcs);
         modelBuilder.Entity<Ingredient>().HasData(pasta, egg, cheese, bacon, butter, salt, pepper, tomatoes, oliveOil, garlic, driedBasil, driedOregano, flour, water, yeast, sugar);
         modelBuilder.Entity<Step>().HasData(
@@ -252,15 +341,18 @@ public static class SeedRecipes
             carbonaraStep1, carbonaraStep2, carbonaraStep3, carbonaraStep4,
             tomatoSauceStep1, tomatoSauceStep2, tomatoSauceStep3, tomatoSauceStep4,
             pizzaDoughStep1, pizzaDoughStep2, pizzaDoughStep3, pizzaDoughStep4,
-            pizzaStep1, pizzaStep2, pizzaStep3, pizzaStep4, pizzaStep5
+            pizzaStep1, pizzaStep2, pizzaStep3, pizzaStep4, pizzaStep5,
+            bruschettaStep1, bruschettaStep2, bruschettaStep3, bruschettaStep4,
+            garlicBreadStep1, garlicBreadStep2, garlicBreadStep3, garlicBreadStep4
         );
-        modelBuilder.Entity<Instruction>().HasData(scrambledEggsInstructions, carbonaraInstructions, pizzaDoughInstructions, tomatoSauceInstructions, pizzaInstructions);
+        modelBuilder.Entity<Instruction>().HasData(scrambledEggsInstructions, carbonaraInstructions, pizzaDoughInstructions, tomatoSauceInstructions, pizzaInstructions, bruschettaInstruction, garlicBreadInstruction);
         modelBuilder.Entity<IngredientAsIngredient>().HasData(
             scrambledButter, scrambledEgg, scrambledPepper, scrambledSalt,
             carbonaraBacon, carbonaraCheese, carbonaraEgg, carbonaraPasta, carbonaraPepper,
             tomatoSauceDriedBasil, tomatoSauceDriedOregano, tomatoSauceTomatoes, tomatoSauceGarlic, tomatoSauceOliveOil, tomatoSauceSalt, tomatoSauceSugar,
-            pizzaDoughFlour, pizzaDoughOliveOil, pizzaDoughSalt, pizzaDoughSugar, pizzaDoughYeast, pizzaDoughWater,
-            pizzaCheese
+            pizzaDoughFlour, pizzaDoughOliveOil, pizzaDoughSalt, pizzaDoughSugar, pizzaDoughYeast, pizzaDoughWater, pizzaCheese,
+            bruschettaBread, bruschettaTomatoes, bruschettaGarlic, bruschettaOliveOil, bruschettaBasil,
+            garlicBreadBread, garlicBreadGarlic, garlicBreadButter, garlicBreadCheese
         );
         modelBuilder.Entity<RecipeAsIngredient>().HasData(
             pizzaTomatoSauce, pizzaPizzaDough
@@ -270,16 +362,19 @@ public static class SeedRecipes
             scrambledEggsImage1, scrambledEggsImage2, scrambledEggsImage3,
             tomatoSauceImage1,
             pizzaDoughImage1,
-            pizzaImage1
+            pizzaImage1,
+            bruschettaGarlicBreadImage1
         );
-        modelBuilder.Entity<Recipe>().HasData(scrambledEggs, pastaCarbonara, tomatoSauce, pizzaDough, pizza);
+        modelBuilder.Entity<Recipe>().HasData(scrambledEggs, pastaCarbonara, tomatoSauce, pizzaDough, pizza, bruschettaAndGarlicBread);
 
         modelBuilder.Entity<StepRecipeIngredient>().HasData(
             scrambledEggsStepIngredient1, scrambledEggsStepIngredient2, scrambledEggsStepIngredient3, scrambledEggsStepIngredient4,
             carbonaraStepIngredient1, carbonaraStepIngredient2, carbonaraStepIngredient3, carbonaraStepIngredient4, carbonaraStepIngredient5,
             tomatoSauceStepIngredient1, tomatoSauceStepIngredient2, tomatoSauceStepIngredient3, tomatoSauceStepIngredient4, tomatoSauceStepIngredient5, tomatoSauceStepIngredient6, tomatoSauceStepIngredient7,
             pizzaDoughStepIngredient1, pizzaDoughStepIngredient2, pizzaDoughStepIngredient3, pizzaDoughStepIngredient4, pizzaDoughStepIngredient5, pizzaDoughStepIngredient6,
-            pizzaStepIngredient1, pizzaStepIngredient2, pizzaStepIngredient3
+            pizzaStepIngredient1, pizzaStepIngredient2, pizzaStepIngredient3,
+            bruschettaStepIngredient1, bruschettaStepIngredient2, bruschettaStepIngredient3, bruschettaStepIngredient4, bruschettaStepIngredient5,
+            garlicBreadStepIngredient1, garlicBreadStepIngredient2, garlicBreadStepIngredient3, garlicBreadStepIngredient4
         );
     }
 }

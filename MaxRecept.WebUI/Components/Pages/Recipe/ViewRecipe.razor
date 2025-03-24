@@ -53,8 +53,8 @@ else
 		}
 		<FluentStack VerticalAlignment="VerticalAlignment.Center">
 			<FluentRating Max="5"
-						  Value="@recipeRatingRounded"
-						  ReadOnly="true" />
+			Value="@recipeRatingRounded"
+			ReadOnly="true" />
 			<FluentLabel>@Recipe.Rating.ToString("0.0#") av 5 (@Recipe.NumberOfRatings röster)</FluentLabel>
 			@if (Recipe.UserRating > 0)
 			{
@@ -80,92 +80,100 @@ else
 		</h3>
 	</FluentCard>
 
-@* 	<FluentTextArea @bind-Value="Recipe.RecipeNote"
+	@* 	<FluentTextArea @bind-Value="Recipe.RecipeNote"
 					@bind-Value:event="onchange"
 					@bind-Value:changed="SaveNote"
 					Label="Anteckning:" /> *@
 
 	<FluentTextArea Value="@Recipe.RecipeNote"
-					@onchange="SaveNote"
-					Label="Anteckning:" />
+	@onchange="SaveNote"
+	Label="Anteckning:" />
 
 	<FluentCard Style="width: 100%; height:fit-content; padding: 16px; margin: 10px;"
-				AreaRestricted="false">
+	AreaRestricted="false">
 		<FluentStack Style="justify-content: space-between; align-items: center; width: 100%;">
 			<FluentLabel Typo="Typography.PaneHeader">Ingredienser</FluentLabel>
 			<div class="d-flex flex-row gap-2">
 				<FluentCheckbox @bind-Value="@editUnitMode" Label="Ändra enheter" />
-					<div class="d-flex flex-row">
-						<FluentSelect Items="@Enumerable.Range(1, 10).ToArray()"
-										TOption="int"
-										OptionText="@(i => i.ToString())"
-										OptionValue="@(i => i.ToString())"
-										SelectedOption="Recipe.Servings"
-										ValueChanged="@(value => UpdateServings(value))"
-										Label="Portioner"/>
-					</div>
+				<div class="d-flex flex-row">
+					<FluentSelect Items="@Enumerable.Range(1, 10).ToArray()"
+					TOption="int"
+					OptionText="@(i => i.ToString())"
+					OptionValue="@(i => i.ToString())"
+					SelectedOption="Recipe.Servings"
+					ValueChanged="@(value => UpdateServings(value))"
+					Label="Portioner"/>
+				</div>
 			</div>
 		</FluentStack>
 		<FluentStack Orientation="Orientation.Vertical">
 			@foreach (var ingredient in Recipe?.RecipeIngredients!)
 			{
 				<IngredientRow Ingredient="ingredient"
-							   UpdateQuantities="UpdateQuantities"
-							   EditUnitMode="@editUnitMode"/>
+				UpdateQuantities="UpdateQuantities"
+				EditUnitMode="@editUnitMode"/>
 			}
 		</FluentStack>
 	</FluentCard>
 	<FluentCard Style="width: 100%; height:fit-content; padding: 16px; margin: 10px;">
 		<FluentLabel Typo="Typography.PaneHeader">Instruktioner</FluentLabel>
 
-		@if (Recipe.Instruction != null && Recipe.Instruction.Steps != null) // TODO ska alltid finnas?
+		@if (Recipe.Instructions.Any()) // TODO ska alltid finnas?
 		{
-			foreach (var step in Recipe.Instruction.Steps.OrderBy(s => s.StepNumber))
+			foreach (var instruction in Recipe.Instructions)
 			{
-				<FluentLabel Typo="Typography.H2">@step.StepNumber</FluentLabel>
-				<div class="row">
-					<div class="col-12 col-md-6">
-						<FluentLabel>@step.Text</FluentLabel>
+				if (!string.IsNullOrEmpty(instruction.Title))
+				{
+					<FluentLabel Typo="Typography.PaneHeader" Class="mt-4 mb-2">@instruction.Title</FluentLabel>
+				}
 
-						@if (step.StepRecipeIngredientIds.Any())
-						{
-							var matchingIngredients = Recipe.RecipeIngredients
-							.Where(ingredient => step.StepRecipeIngredientIds.Contains(ingredient.Id))
-							.ToList();
+				foreach (var step in instruction.Steps.OrderBy(s => s.StepNumber))
+				{
+					<FluentLabel Typo="Typography.H5">Steg @step.StepNumber</FluentLabel>
+					<div class="row">
+						<div class="col-12 col-md-6">
+							<FluentLabel>@step.Text</FluentLabel>
 
-							<ul>
-								@foreach (var ingredient in matchingIngredients)
-								{
-									<li>
-										@if (ingredient is RecipeAsIngredient recipeIngredient)
-										{
-											<a href="/ViewRecipe/@recipeIngredient.UsedRecipe?.Id" target="_blank">
-												@($"{ingredient.SelectedQuantity} {recipeIngredient.SelectedUnit?.Name} {recipeIngredient.UsedRecipe?.Name}")
-											</a>
-										}
-										else if (ingredient is IngredientAsIngredient standardIngredient)
-										{
-											<FluentLabel>
-												@($"{ingredient.SelectedQuantity} {standardIngredient.SelectedUnit?.Name} {standardIngredient.Ingredient?.Name}")
-											</FluentLabel>
-										}
-										else
-										{
-											<FluentLabel>Error</FluentLabel>
-										}
-									</li>
-								}
-							</ul>
-						}
+							@if (step.StepRecipeIngredientIds.Any())
+							{
+								var matchingIngredients = Recipe.RecipeIngredients
+								.Where(ingredient => step.StepRecipeIngredientIds.Contains(ingredient.Id))
+								.ToList();
+
+								<ul>
+									@foreach (var ingredient in matchingIngredients)
+									{
+										<li>
+											@if (ingredient is RecipeAsIngredient recipeIngredient)
+											{
+												<a href="/ViewRecipe/@recipeIngredient.UsedRecipe?.Id" target="_blank">
+													@($"{ingredient.SelectedQuantity} {recipeIngredient.SelectedUnit?.Name} {recipeIngredient.UsedRecipe?.Name}")
+												</a>
+											}
+											else if (ingredient is IngredientAsIngredient standardIngredient)
+											{
+												<FluentLabel>
+													@($"{ingredient.SelectedQuantity} {standardIngredient.SelectedUnit?.Name} {standardIngredient.Ingredient?.Name}")
+												</FluentLabel>
+											}
+											else
+											{
+												<FluentLabel>Error</FluentLabel>
+											}
+										</li>
+									}
+								</ul>
+							}
+						</div>
+						<div class="col-12 col-md-6">
+							@if (step.ImageUrl.Length > 0)
+							{
+								<img src="/Images/@step.ImageUrl" style="width: 600px; height: 400px; object-fit: cover;" />
+							}
+						</div>
 					</div>
-					<div class="col-12 col-md-6">
-						@if (step.ImageUrl.Length > 0)
-						{
-							<img src="/Images/@step.ImageUrl" style="width: 600px; height: 400px; object-fit: cover;" />
-						}
-					</div>
-				</div>
-				<FluentDivider Style="width: 100%;" Role="DividerRole.Presentation"></FluentDivider>
+					<FluentDivider Style="width: 100%;" Role="DividerRole.Presentation"></FluentDivider>
+				}
 			}
 		}
 	</FluentCard>

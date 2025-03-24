@@ -13,10 +13,10 @@ public class Recipe
     [MaxLength(500)]
     public string Description { get; set; } = string.Empty;
     public IEnumerable<RecipeIngredient> RecipeIngredients { get; set; } = new List<RecipeIngredient>();
-    public Instruction? Instruction { get; set; }
+    public IEnumerable<Instruction> Instructions { get; set; } = new List<Instruction>();
     public IEnumerable<Image> Images { get; set; } = new List<Image>();
-    public DateTime CreatedDate { get; set; } = DateTime.Now;
-    public DateTime ModifiedDate { get; set; } = DateTime.Now;
+    public DateTime CreatedDate { get; set; } = DateTime.Now; //TODO: utc?
+    public DateTime ModifiedDate { get; set; } = DateTime.Now; //TODO: utc?
     public int Servings { get; set; }
 	public string CreatedByUserId { get; set; } = null!;
 	public ApplicationUser CreatedByUser { get; set; } = null!;

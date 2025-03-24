@@ -22,7 +22,8 @@ public partial class EditRecipe : ComponentBase
         {
             Recipe = new Domain.Models.Recipe()
             {
-                Instruction = new Instruction(),
+                //Instruction = new Instruction(),
+                Instructions = new List<Instruction> { new Instruction() },
                 CreatedByUserId = await IdentityService.GetUserIdAsync() ?? ""
             };
         }
@@ -52,7 +53,8 @@ public partial class EditRecipe : ComponentBase
         {
 			var newRecipe = new Domain.Models.Recipe
 			{
-                Instruction = new Instruction()
+                //Instruction = new Instruction()
+                Instructions = new List<Instruction> { new Instruction() }
 			};
 
 			var newIngredientAsIngredient = new RecipeAsIngredient
@@ -75,9 +77,10 @@ public partial class EditRecipe : ComponentBase
     
     private void AddStep()
     {
-        Recipe.Instruction.Steps.Add(new Step()
-		{
-			StepNumber = Recipe.Instruction.Steps.Count() + 1
+        // TODO: include all instructions
+        Recipe.Instructions.First().Steps.Add(new Step()
+        {
+			StepNumber = Recipe.Instructions.First().Steps.Count() + 1
 		});
     }
     private void AddImage()
@@ -130,7 +133,7 @@ public partial class EditRecipe : ComponentBase
 	{
 		if (args.ingredient is RecipeAsIngredient recipeAsIngredient)
         {
-			recipeAsIngredient.UsedRecipe = new Domain.Models.Recipe() { Id = args.id, Name = args.label, Instruction = new Instruction() };
+			recipeAsIngredient.UsedRecipe = new Domain.Models.Recipe() { Id = args.id, Name = args.label, Instructions = [new()] };
 			//TODO kolla att det är positivt när inga negativa värden finns i testdatan
 		}
 		else if (args.ingredient is IngredientAsIngredient ingredientAsIngredient)

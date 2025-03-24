@@ -12,15 +12,15 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace MaxRecept.Infrastructure.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250308142239_Rating")]
-    partial class Rating
+    [Migration("20250324161150_Initial")]
+    partial class Initial
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "9.0.2")
+                .HasAnnotation("ProductVersion", "9.0.3")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -88,6 +88,24 @@ namespace MaxRecept.Infrastructure.Migrations
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
 
                     b.ToTable("AspNetUsers", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "5c8279b9-b0db-4b2c-a21e-043aa59fa744",
+                            Email = "max.grindeback@outlook.com",
+                            EmailConfirmed = false,
+                            LockoutEnabled = true,
+                            NormalizedEmail = "MAX.GRINDEBACK@OUTLOOK.COM",
+                            NormalizedUserName = "MAX.GRINDEBACK@OUTLOOK.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEIMP42wej8d0fruJhRw0NhgcO5U1CZXicz8HJMiZjPyxoKmO3Z5ttizwhSTjdBR1Cw==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "5TWNFKMB5EONZ7CEQ5MDGB3MF5T2VYOQ",
+                            TwoFactorEnabled = false,
+                            UserName = "max.grindeback@outlook.com"
+                        });
                 });
 
             modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Image", b =>
@@ -158,6 +176,12 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 8,
                             RecipeId = 5,
+                            Url = "pizza.jfif"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            RecipeId = 6,
                             Url = "pizza.jfif"
                         });
                 });
@@ -273,10 +297,13 @@ namespace MaxRecept.Infrastructure.Migrations
                     b.Property<int>("RecipeId")
                         .HasColumnType("int");
 
+                    b.Property<string>("Title")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
                     b.HasKey("Id");
 
-                    b.HasIndex("RecipeId")
-                        .IsUnique();
+                    b.HasIndex("RecipeId");
 
                     b.ToTable("Instructions");
 
@@ -284,27 +311,44 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
-                            RecipeId = 1
+                            RecipeId = 1,
+                            Title = ""
                         },
                         new
                         {
                             Id = 2,
-                            RecipeId = 2
+                            RecipeId = 2,
+                            Title = ""
                         },
                         new
                         {
                             Id = 4,
-                            RecipeId = 4
+                            RecipeId = 4,
+                            Title = ""
                         },
                         new
                         {
                             Id = 3,
-                            RecipeId = 3
+                            RecipeId = 3,
+                            Title = ""
                         },
                         new
                         {
                             Id = 5,
-                            RecipeId = 5
+                            RecipeId = 5,
+                            Title = ""
+                        },
+                        new
+                        {
+                            Id = 6,
+                            RecipeId = 6,
+                            Title = "Bruschetta"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            RecipeId = 6,
+                            Title = "Garlic Bread"
                         });
                 });
 
@@ -377,9 +421,9 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 1,
                             CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
-                            CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 246, DateTimeKind.Local).AddTicks(2255),
+                            CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Description = "Quick and easy scrambled eggs for breakfast.",
-                            ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(3697),
+                            ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Name = "Scrambled Eggs",
                             Servings = 2
                         },
@@ -389,7 +433,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
                             CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Description = "A classic Italian pasta dish with creamy sauce.",
-                            ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6870),
+                            ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Name = "Pasta Carbonara",
                             Servings = 1
                         },
@@ -397,9 +441,9 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 3,
                             CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
-                            CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6897),
+                            CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Description = "Classic tomato sauce for pizza and pasta.",
-                            ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6898),
+                            ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Name = "Tomato Sauce",
                             Servings = 2
                         },
@@ -407,9 +451,9 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 4,
                             CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
-                            CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6923),
+                            CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Description = "Homemade pizza dough.",
-                            ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6924),
+                            ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Name = "Pizza Dough",
                             Servings = 2
                         },
@@ -417,10 +461,20 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 5,
                             CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
-                            CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6948),
+                            CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Description = "Homemade pizza with tomato sauce and cheese topping.",
-                            ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6948),
+                            ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Name = "Pizza",
+                            Servings = 2
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
+                            CreatedDate = new DateTime(2025, 3, 24, 15, 0, 0, 0, DateTimeKind.Local),
+                            Description = "Two quick and delicious appetizers perfect for any occasion.",
+                            ModifiedDate = new DateTime(2025, 3, 24, 15, 0, 0, 0, DateTimeKind.Local),
+                            Name = "Bruschetta & Garlic Bread",
                             Servings = 2
                         });
                 });
@@ -458,6 +512,33 @@ namespace MaxRecept.Infrastructure.Migrations
                     b.HasDiscriminator<string>("RecipeIngredientType").HasValue("RecipeIngredient");
 
                     b.UseTphMappingStrategy();
+                });
+
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.RecipeNote", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Note")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("RecipeId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RecipeId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("RecipeNote");
                 });
 
             modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Step", b =>
@@ -666,6 +747,70 @@ namespace MaxRecept.Infrastructure.Migrations
                             InstructionId = 5,
                             StepNumber = 5,
                             Text = "Bake in the preheated oven for 1520 minutes or until crust is golden and cheese is melted."
+                        },
+                        new
+                        {
+                            Id = 23,
+                            ImageUrl = "",
+                            InstructionId = 6,
+                            StepNumber = 1,
+                            Text = "Chop the tomatoes and garlic finely."
+                        },
+                        new
+                        {
+                            Id = 24,
+                            ImageUrl = "",
+                            InstructionId = 6,
+                            StepNumber = 2,
+                            Text = "Mix tomatoes, garlic, basil, and olive oil in a bowl."
+                        },
+                        new
+                        {
+                            Id = 25,
+                            ImageUrl = "",
+                            InstructionId = 6,
+                            StepNumber = 3,
+                            Text = "Toast the bread slices until golden brown."
+                        },
+                        new
+                        {
+                            Id = 26,
+                            ImageUrl = "",
+                            InstructionId = 6,
+                            StepNumber = 4,
+                            Text = "Spoon the tomato mixture onto the toasted bread and serve."
+                        },
+                        new
+                        {
+                            Id = 27,
+                            ImageUrl = "",
+                            InstructionId = 7,
+                            StepNumber = 1,
+                            Text = "Mix softened butter with minced garlic."
+                        },
+                        new
+                        {
+                            Id = 28,
+                            ImageUrl = "",
+                            InstructionId = 7,
+                            StepNumber = 2,
+                            Text = "Spread garlic butter on each slice of bread."
+                        },
+                        new
+                        {
+                            Id = 29,
+                            ImageUrl = "",
+                            InstructionId = 7,
+                            StepNumber = 3,
+                            Text = "Sprinkle grated cheese on top of the bread slices."
+                        },
+                        new
+                        {
+                            Id = 30,
+                            ImageUrl = "",
+                            InstructionId = 7,
+                            StepNumber = 4,
+                            Text = "Bake in the oven at 180°C for 10 minutes or until golden and crispy."
                         });
                 });
 
@@ -839,6 +984,60 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 25,
                             RecipeIngredientId = 23,
                             StepId = 21
+                        },
+                        new
+                        {
+                            Id = 26,
+                            RecipeIngredientId = 27,
+                            StepId = 23
+                        },
+                        new
+                        {
+                            Id = 27,
+                            RecipeIngredientId = 28,
+                            StepId = 23
+                        },
+                        new
+                        {
+                            Id = 28,
+                            RecipeIngredientId = 30,
+                            StepId = 24
+                        },
+                        new
+                        {
+                            Id = 29,
+                            RecipeIngredientId = 29,
+                            StepId = 24
+                        },
+                        new
+                        {
+                            Id = 30,
+                            RecipeIngredientId = 26,
+                            StepId = 25
+                        },
+                        new
+                        {
+                            Id = 31,
+                            RecipeIngredientId = 32,
+                            StepId = 27
+                        },
+                        new
+                        {
+                            Id = 32,
+                            RecipeIngredientId = 33,
+                            StepId = 27
+                        },
+                        new
+                        {
+                            Id = 33,
+                            RecipeIngredientId = 31,
+                            StepId = 28
+                        },
+                        new
+                        {
+                            Id = 34,
+                            RecipeIngredientId = 34,
+                            StepId = 29
                         });
                 });
 
@@ -1262,6 +1461,78 @@ namespace MaxRecept.Infrastructure.Migrations
                             RecipeId = 5,
                             UnitId = 1,
                             IngredientId = 3
+                        },
+                        new
+                        {
+                            Id = 26,
+                            Quantity = 4.0,
+                            RecipeId = 6,
+                            UnitId = 4,
+                            IngredientId = 13
+                        },
+                        new
+                        {
+                            Id = 27,
+                            Quantity = 2.0,
+                            RecipeId = 6,
+                            UnitId = 1,
+                            IngredientId = 8
+                        },
+                        new
+                        {
+                            Id = 28,
+                            Quantity = 1.0,
+                            RecipeId = 6,
+                            UnitId = 6,
+                            IngredientId = 10
+                        },
+                        new
+                        {
+                            Id = 29,
+                            Quantity = 2.0,
+                            RecipeId = 6,
+                            UnitId = 2,
+                            IngredientId = 9
+                        },
+                        new
+                        {
+                            Id = 30,
+                            Quantity = 1.0,
+                            RecipeId = 6,
+                            UnitId = 3,
+                            IngredientId = 11
+                        },
+                        new
+                        {
+                            Id = 31,
+                            Quantity = 4.0,
+                            RecipeId = 6,
+                            UnitId = 4,
+                            IngredientId = 13
+                        },
+                        new
+                        {
+                            Id = 32,
+                            Quantity = 2.0,
+                            RecipeId = 6,
+                            UnitId = 6,
+                            IngredientId = 10
+                        },
+                        new
+                        {
+                            Id = 33,
+                            Quantity = 2.0,
+                            RecipeId = 6,
+                            UnitId = 2,
+                            IngredientId = 5
+                        },
+                        new
+                        {
+                            Id = 34,
+                            Quantity = 1.0,
+                            RecipeId = 6,
+                            UnitId = 1,
+                            IngredientId = 3
                         });
                 });
 
@@ -1309,8 +1580,8 @@ namespace MaxRecept.Infrastructure.Migrations
             modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Instruction", b =>
                 {
                     b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Recipe", "Recipe")
-                        .WithOne("Instruction")
-                        .HasForeignKey("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Instruction", "RecipeId")
+                        .WithMany("Instructions")
+                        .HasForeignKey("RecipeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -1320,7 +1591,7 @@ namespace MaxRecept.Infrastructure.Migrations
             modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Rating", b =>
                 {
                     b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Recipe", "Recipe")
-                        .WithMany()
+                        .WithMany("Ratings")
                         .HasForeignKey("RecipeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -1356,6 +1627,23 @@ namespace MaxRecept.Infrastructure.Migrations
                     b.Navigation("Recipe");
 
                     b.Navigation("Unit");
+                });
+
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.RecipeNote", b =>
+                {
+                    b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Recipe", "Recipe")
+                        .WithMany("RecipeNotes")
+                        .HasForeignKey("RecipeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Identity.ApplicationUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId");
+
+                    b.Navigation("Recipe");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Step", b =>
@@ -1481,9 +1769,13 @@ namespace MaxRecept.Infrastructure.Migrations
                 {
                     b.Navigation("Images");
 
-                    b.Navigation("Instruction");
+                    b.Navigation("Instructions");
+
+                    b.Navigation("Ratings");
 
                     b.Navigation("RecipeIngredients");
+
+                    b.Navigation("RecipeNotes");
                 });
 
             modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Step", b =>
