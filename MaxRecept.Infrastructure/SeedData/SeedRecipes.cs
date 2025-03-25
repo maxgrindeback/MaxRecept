@@ -44,7 +44,9 @@ public static class SeedRecipes
             Servings = 2,
             CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
             CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
-            ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864)
+            ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
+            ActiveMinutes = 20,
+            TotalMinutes = 20
         };
 
         // Images
@@ -87,7 +89,9 @@ public static class SeedRecipes
             Servings = 1,
 			CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
             CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
-            ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864)
+            ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
+            ActiveMinutes = 15,
+            TotalMinutes = 15
         };
 
         // Images
@@ -131,7 +135,9 @@ public static class SeedRecipes
             Servings = 2,
 			CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
             CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
-            ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864)
+            ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
+            ActiveMinutes = 120,
+            TotalMinutes = 120
         };
 
         // Images
@@ -177,7 +183,9 @@ public static class SeedRecipes
             Servings = 2,
 			CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
             CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
-            ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864)
+            ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
+            ActiveMinutes = 30,
+            TotalMinutes = 120
         };
 
         // Images
@@ -221,7 +229,9 @@ public static class SeedRecipes
             Servings = 2,
 			CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
             CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
-            ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864)
+            ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
+            ActiveMinutes = 40,
+            TotalMinutes = 40
         };
 
         // Images
@@ -259,7 +269,9 @@ public static class SeedRecipes
             Servings = 2,
             CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
             CreatedDate = new DateTime(2025, 3, 24, 15, 0, 0, DateTimeKind.Local),
-            ModifiedDate = new DateTime(2025, 3, 24, 15, 0, 0, DateTimeKind.Local)
+            ModifiedDate = new DateTime(2025, 3, 24, 15, 0, 0, DateTimeKind.Local),
+            ActiveMinutes = 60,
+            TotalMinutes = 60
         };
 
         // Bruschetta Images

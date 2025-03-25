@@ -384,6 +384,9 @@ namespace MaxRecept.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("ActiveMinutes")
+                        .HasColumnType("int");
+
                     b.Property<string>("CreatedByUserId")
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
@@ -407,6 +410,9 @@ namespace MaxRecept.Infrastructure.Migrations
                     b.Property<int>("Servings")
                         .HasColumnType("int");
 
+                    b.Property<int>("TotalMinutes")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("CreatedByUserId");
@@ -417,62 +423,74 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
+                            ActiveMinutes = 20,
                             CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
                             CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Description = "Quick and easy scrambled eggs for breakfast.",
                             ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Name = "Scrambled Eggs",
-                            Servings = 2
+                            Servings = 2,
+                            TotalMinutes = 20
                         },
                         new
                         {
                             Id = 2,
+                            ActiveMinutes = 15,
                             CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
                             CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Description = "A classic Italian pasta dish with creamy sauce.",
                             ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Name = "Pasta Carbonara",
-                            Servings = 1
+                            Servings = 1,
+                            TotalMinutes = 15
                         },
                         new
                         {
                             Id = 3,
+                            ActiveMinutes = 120,
                             CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
                             CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Description = "Classic tomato sauce for pizza and pasta.",
                             ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Name = "Tomato Sauce",
-                            Servings = 2
+                            Servings = 2,
+                            TotalMinutes = 120
                         },
                         new
                         {
                             Id = 4,
+                            ActiveMinutes = 30,
                             CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
                             CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Description = "Homemade pizza dough.",
                             ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Name = "Pizza Dough",
-                            Servings = 2
+                            Servings = 2,
+                            TotalMinutes = 120
                         },
                         new
                         {
                             Id = 5,
+                            ActiveMinutes = 40,
                             CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
                             CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Description = "Homemade pizza with tomato sauce and cheese topping.",
                             ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Name = "Pizza",
-                            Servings = 2
+                            Servings = 2,
+                            TotalMinutes = 40
                         },
                         new
                         {
                             Id = 6,
+                            ActiveMinutes = 60,
                             CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
                             CreatedDate = new DateTime(2025, 3, 24, 15, 0, 0, 0, DateTimeKind.Local),
                             Description = "Two quick and delicious appetizers perfect for any occasion.",
                             ModifiedDate = new DateTime(2025, 3, 24, 15, 0, 0, 0, DateTimeKind.Local),
                             Name = "Bruschetta & Garlic Bread",
-                            Servings = 2
+                            Servings = 2,
+                            TotalMinutes = 60
                         });
                 });
 

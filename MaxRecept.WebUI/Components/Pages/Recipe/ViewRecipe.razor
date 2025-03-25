@@ -78,6 +78,21 @@ else
 				@Recipe.CreatedByUser.UserName	
 			}
 		</h3>
+
+		@if (Recipe.TotalMinutes > Recipe.ActiveMinutes)
+		{
+			<p>
+				@Recipe.ActiveMinutes minuter arbete <br />
+				@Recipe.TotalMinutes minuter total tid
+			</p>
+		}
+		else
+		{
+			<p>
+				@Recipe.ActiveMinutes minuter
+			</p>
+		}
+
 	</FluentCard>
 
 	@* 	<FluentTextArea @bind-Value="Recipe.RecipeNote"

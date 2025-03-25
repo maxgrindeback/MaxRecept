@@ -326,19 +326,19 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 		var authState = await authenticationStateProvider.GetAuthenticationStateAsync();
 		var userId = authState.User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-		// Filter Recipes
+        // Filter Recipes
         IQueryable<Recipe> recipes = context.Recipes
             .Where(r => string.IsNullOrWhiteSpace(recipeFilterParams.Query) || r.Name.ToLower().Contains(recipeFilterParams.Query.ToLower()))
-			.Where(r => !recipeFilterParams.OnlyLiked || context.UserRecipes.Any(ur => ur.UserId == userId && ur.RecipeId == r.Id))
-    //        .Where(r => !recipeFilterParams.IngredientIds.Any() ||
-				//(recipeFilterParams.MatchAllIngredients
-				//	? recipeFilterParams.IngredientIds
-				//		.All(selectedId => r.RecipeIngredients
-				//			.OfType<IngredientAsIngredient>()
-				//			.Any(ri => ri.IngredientId == selectedId))
-				//	: r.RecipeIngredients
-				//		.OfType<IngredientAsIngredient>()
-				//		.Any(ri => recipeFilterParams.IngredientIds.Contains(ri.IngredientId))))
+            .Where(r => !recipeFilterParams.OnlyLiked || context.UserRecipes.Any(ur => ur.UserId == userId && ur.RecipeId == r.Id))
+            //        .Where(r => !recipeFilterParams.IngredientIds.Any() ||
+            //(recipeFilterParams.MatchAllIngredients
+            //	? recipeFilterParams.IngredientIds
+            //		.All(selectedId => r.RecipeIngredients
+            //			.OfType<IngredientAsIngredient>()
+            //			.Any(ri => ri.IngredientId == selectedId))
+            //	: r.RecipeIngredients
+            //		.OfType<IngredientAsIngredient>()
+            //		.Any(ri => recipeFilterParams.IngredientIds.Contains(ri.IngredientId))))
             .Where(r => !recipeFilterParams.IngredientIds.Any()
                     || (recipeFilterParams.MatchAllIngredients
                         ? recipeFilterParams.IngredientIds.All(selectedId =>
@@ -351,7 +351,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
                             .OfType<IngredientAsIngredient>()
                             .Any(ri => recipeFilterParams.IngredientIds.Contains(ri.IngredientId))))
             .Include(t => t.Images)
-			.Include(t => t.Ratings);
+            .Include(t => t.Ratings);
 
 
 		// Sorting

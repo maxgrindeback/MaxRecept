@@ -22,5 +22,6 @@ public class Recipe
 	public ApplicationUser CreatedByUser { get; set; } = null!;
     public IEnumerable<Rating> Ratings { get; set; } = new List<Rating>();
     public IEnumerable<RecipeNote> RecipeNotes { get; set; } = new List<RecipeNote>();
-
+    public int ActiveMinutes { get; set; }
+    public int TotalMinutes { get; set; }
 }
