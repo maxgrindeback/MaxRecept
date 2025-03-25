@@ -32,4 +32,5 @@ public class Recipe
 	public string RecipeNote { get; set; } = string.Empty;
     public int ActiveMinutes { get; set; }
     public int TotalMinutes { get; set; }
+    public List<RecipeTag> RecipeTags { get; set; } = new List<RecipeTag>();
 }

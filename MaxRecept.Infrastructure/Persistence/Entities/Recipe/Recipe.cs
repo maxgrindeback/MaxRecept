@@ -24,4 +24,5 @@ public class Recipe
     public IEnumerable<RecipeNote> RecipeNotes { get; set; } = new List<RecipeNote>();
     public int ActiveMinutes { get; set; }
     public int TotalMinutes { get; set; }
+    public IEnumerable<RecipeRecipeTag> RecipeRecipeTags { get; set; } = new List<RecipeRecipeTag>();
 }

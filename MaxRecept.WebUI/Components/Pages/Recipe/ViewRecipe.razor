@@ -93,6 +93,21 @@ else
 			</p>
 		}
 
+		<FluentLabel Typo="Typography.Body">Skapat: @Recipe.CreatedDate.ToString("yyyy-MM-dd HH:mm")</FluentLabel>
+		@if(Recipe.ModifiedDate != Recipe.CreatedDate)
+		{
+			<FluentLabel Typo="Typography.Body">Ändrat: @Recipe.ModifiedDate.ToString("yyyy-MM-dd HH:mm")</FluentLabel>
+		}
+		@if (Recipe.RecipeTags.Any())
+		{
+			<FluentLabel Typo="Typography.H5">Taggar:</FluentLabel>
+			foreach(var tag in Recipe.RecipeTags)
+			{
+				<FluentLabel Typo="Typography.Body">@tag.TagName</FluentLabel>
+			}
+		}
+
+
 	</FluentCard>
 
 	@* 	<FluentTextArea @bind-Value="Recipe.RecipeNote"

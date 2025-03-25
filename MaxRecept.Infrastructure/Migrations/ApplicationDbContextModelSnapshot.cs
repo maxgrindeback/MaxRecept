@@ -622,6 +622,134 @@ namespace MaxRecept.Infrastructure.Migrations
                     b.ToTable("RecipeNote");
                 });
 
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.RecipeRecipeTag", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("RecipeId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RecipeTagId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RecipeId");
+
+                    b.HasIndex("RecipeTagId");
+
+                    b.ToTable("RecipeRecipeTag");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            RecipeId = 1,
+                            RecipeTagId = 4
+                        },
+                        new
+                        {
+                            Id = 2,
+                            RecipeId = 1,
+                            RecipeTagId = 6
+                        },
+                        new
+                        {
+                            Id = 3,
+                            RecipeId = 1,
+                            RecipeTagId = 3
+                        },
+                        new
+                        {
+                            Id = 4,
+                            RecipeId = 4,
+                            RecipeTagId = 1
+                        },
+                        new
+                        {
+                            Id = 5,
+                            RecipeId = 4,
+                            RecipeTagId = 2
+                        },
+                        new
+                        {
+                            Id = 6,
+                            RecipeId = 4,
+                            RecipeTagId = 3
+                        },
+                        new
+                        {
+                            Id = 7,
+                            RecipeId = 4,
+                            RecipeTagId = 4
+                        },
+                        new
+                        {
+                            Id = 8,
+                            RecipeId = 4,
+                            RecipeTagId = 5
+                        },
+                        new
+                        {
+                            Id = 9,
+                            RecipeId = 4,
+                            RecipeTagId = 6
+                        });
+                });
+
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.RecipeTag", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("TagName")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("RecipeTags");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            TagName = "Fredagsmys"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            TagName = "Laktosfritt"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            TagName = "Glutenfritt"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            TagName = "Lunch"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            TagName = "Julmat"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            TagName = "Frukost"
+                        });
+                });
+
             modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Step", b =>
                 {
                     b.Property<int>("Id")
@@ -1738,6 +1866,25 @@ namespace MaxRecept.Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.RecipeRecipeTag", b =>
+                {
+                    b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Recipe", "Recipe")
+                        .WithMany("RecipeRecipeTags")
+                        .HasForeignKey("RecipeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Recipe.RecipeTag", "RecipeTag")
+                        .WithMany()
+                        .HasForeignKey("RecipeTagId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Recipe");
+
+                    b.Navigation("RecipeTag");
+                });
+
             modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Step", b =>
                 {
                     b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Instruction", "Instruction")
@@ -1868,6 +2015,8 @@ namespace MaxRecept.Infrastructure.Migrations
                     b.Navigation("RecipeIngredientSets");
 
                     b.Navigation("RecipeNotes");
+
+                    b.Navigation("RecipeRecipeTags");
                 });
 
             modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.RecipeIngredientSet", b =>

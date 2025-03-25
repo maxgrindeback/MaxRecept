@@ -35,6 +35,14 @@ public static class SeedRecipes
         var pinch = new Unit { Id = 5, Name = "pinch", Type = UnitType.Other };
         var pcs = new Unit { Id = 6, Name = "pcs", Type = UnitType.Other };
 
+        // Create Tags
+        var tag1 = new RecipeTag { Id = 1, TagName = "Fredagsmys" };
+        var tag2 = new RecipeTag { Id = 2, TagName = "Laktosfritt" };
+        var tag3 = new RecipeTag { Id = 3, TagName = "Glutenfritt" };
+        var tag4 = new RecipeTag { Id = 4, TagName = "Lunch" };
+        var tag5 = new RecipeTag { Id = 5, TagName = "Julmat" };
+        var tag6 = new RecipeTag { Id = 6, TagName = "Frukost" };
+
         // Create Scrambled Eggs recipe
         var scrambledEggs = new Recipe
         {
@@ -48,6 +56,11 @@ public static class SeedRecipes
             ActiveMinutes = 20,
             TotalMinutes = 20
         };
+
+        // Tags
+        var scrambledTag1 = new RecipeRecipeTag { Id = 1, RecipeTagId = tag4.Id, RecipeId = scrambledEggs.Id };
+        var scrambledTag2 = new RecipeRecipeTag { Id = 2, RecipeTagId = tag6.Id, RecipeId = scrambledEggs.Id };
+        var scrambledTag3 = new RecipeRecipeTag { Id = 3, RecipeTagId = tag3.Id, RecipeId = scrambledEggs.Id };
 
         // Images
         var scrambledEggsImage1 = new Image { Id = 1, Url = "scrambledeggsyummy.jpg", RecipeId = scrambledEggs.Id };
@@ -187,6 +200,14 @@ public static class SeedRecipes
             ActiveMinutes = 30,
             TotalMinutes = 120
         };
+
+        // Tags
+        var pizzaDoughTag1 = new RecipeRecipeTag { Id = 4, RecipeTagId = tag1.Id, RecipeId = pizzaDough.Id };
+        var pizzaDoughTag2 = new RecipeRecipeTag { Id = 5, RecipeTagId = tag2.Id, RecipeId = pizzaDough.Id };
+        var pizzaDoughTag3 = new RecipeRecipeTag { Id = 6, RecipeTagId = tag3.Id, RecipeId = pizzaDough.Id };
+        var pizzaDoughTag4 = new RecipeRecipeTag { Id = 7, RecipeTagId = tag4.Id, RecipeId = pizzaDough.Id };
+        var pizzaDoughTag5 = new RecipeRecipeTag { Id = 8, RecipeTagId = tag5.Id, RecipeId = pizzaDough.Id };
+        var pizzaDoughTag6 = new RecipeRecipeTag { Id = 9, RecipeTagId = tag6.Id, RecipeId = pizzaDough.Id };
 
         // Images
         var pizzaDoughImage1 = new Image { Id = 7, Url = "pizzaadoucg.jpg", RecipeId = pizzaDough.Id };
@@ -353,6 +374,9 @@ public static class SeedRecipes
 
         // Add to DbContext
         modelBuilder.Entity<ApplicationUser>().HasData(user);
+
+        modelBuilder.Entity<RecipeTag>().HasData(tag1, tag2, tag3, tag4, tag5, tag6);
+        modelBuilder.Entity<RecipeRecipeTag>().HasData(scrambledTag1, scrambledTag2, scrambledTag3, pizzaDoughTag1, pizzaDoughTag2, pizzaDoughTag3, pizzaDoughTag4, pizzaDoughTag5, pizzaDoughTag6);
 
         modelBuilder.Entity<Unit>().HasData(cup, tablespoon, teaspoon, slice, pinch, pcs);
         modelBuilder.Entity<Ingredient>().HasData(pasta, egg, cheese, bacon, butter, salt, pepper, tomatoes, oliveOil, garlic, driedBasil, driedOregano, flour, water, yeast, sugar);

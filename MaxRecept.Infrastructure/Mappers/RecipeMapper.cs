@@ -22,10 +22,10 @@ public class RecipeMapper
             .Include<Infrastructure.Persistence.Entities.Recipe.RecipeAsIngredient, Domain.Models.RecipeAsIngredient>()
             .Include<Infrastructure.Persistence.Entities.Recipe.IngredientAsIngredient, Domain.Models.IngredientAsIngredient>();
 
-        // Calculate average rating 
+        // Map recipe
         TypeAdapterConfig<Infrastructure.Persistence.Entities.Recipe.Recipe, Domain.Models.Recipe>
             .NewConfig()
-            .Map(dest => dest.Rating,
+            .Map(dest => dest.Rating, // Calculate average rating 
                  src => src.Ratings
                            .Where(r => r.Value >= 1 && r.Value <= 5)
                            .Any()
@@ -34,7 +34,11 @@ public class RecipeMapper
             .Map(dest => dest.NumberOfRatings,
                  src => src.Ratings.Count(r => r.Value >= 1 && r.Value <= 5))
             .Map(dest => dest.RecipeNote,
-                 src => src.RecipeNotes.OrderBy(x => x.Id).Select(x => x.Note).FirstOrDefault());
+                 src => src.RecipeNotes.OrderBy(x => x.Id).Select(x => x.Note).FirstOrDefault())
+            .Map(dest => dest.RecipeTags,
+                src => src.RecipeRecipeTags
+                    .Select(rrt => rrt.RecipeTag)
+                    .Where(rt => rt != null)); // just in case
 
         #endregion
 
@@ -46,10 +50,22 @@ public class RecipeMapper
             .Map(dest => dest.StepRecipeIngredients,
                  src => src.StepRecipeIngredientIds.Select(id => new StepRecipeIngredient { RecipeIngredientId = id }));
 
+        // Map derived ingredients
         TypeAdapterConfig<Domain.Models.RecipeIngredient, Infrastructure.Persistence.Entities.Recipe.RecipeIngredient>
             .NewConfig()
             .Include<Domain.Models.RecipeAsIngredient, Infrastructure.Persistence.Entities.Recipe.RecipeAsIngredient>()
             .Include<Domain.Models.IngredientAsIngredient, Infrastructure.Persistence.Entities.Recipe.IngredientAsIngredient>();
+
+        // Map recipe
+        TypeAdapterConfig<Domain.Models.Recipe, Infrastructure.Persistence.Entities.Recipe.Recipe>
+            .NewConfig()
+            .Map(dest => dest.RecipeRecipeTags,
+                 src => src.RecipeTags
+                           .Select(tag => new RecipeRecipeTag
+                           {
+                               RecipeTagId = tag.Id
+                           }));
+
 
         #endregion
     }

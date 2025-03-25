@@ -28,7 +28,9 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 			.Include(t => t.CreatedByUser)
 			.Include(t => t.Ratings)
 			.Include(t => t.RecipeNotes.Where(t => t.UserId == userId))
-			.AsSplitQuery();
+            .Include(t => t.RecipeRecipeTags)
+                .ThenInclude(t => t.RecipeTag)
+            .AsSplitQuery();
 
 		// Include notes if logged in
         if (userId != null)
@@ -351,10 +353,12 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
                             .OfType<IngredientAsIngredient>()
                             .Any(ri => recipeFilterParams.IngredientIds.Contains(ri.IngredientId))))
             .Include(t => t.Images)
-            .Include(t => t.Ratings);
+            .Include(t => t.Ratings)
+			.Include(t => t.RecipeRecipeTags)
+                .ThenInclude(t => t.RecipeTag);
 
 
-		// Sorting
+        // Sorting
         switch (recipeFilterParams.SortBy)
         {
             case (int)SortByValues.Name:

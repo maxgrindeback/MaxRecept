@@ -20,6 +20,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     public DbSet<UserRecipe> UserRecipes { get; set; }
     public DbSet<Rating> Rating { get; set; }
     public DbSet<RecipeNote> RecipeNote { get; set; }
+    public DbSet<RecipeTag> RecipeTags { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
