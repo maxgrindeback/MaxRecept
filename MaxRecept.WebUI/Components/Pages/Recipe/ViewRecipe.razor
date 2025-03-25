@@ -107,11 +107,18 @@ else
 			</div>
 		</FluentStack>
 		<FluentStack Orientation="Orientation.Vertical">
-			@foreach (var ingredient in Recipe?.RecipeIngredients!)
+			@foreach (var set in Recipe.RecipeIngredientSets!)
 			{
-				<IngredientRow Ingredient="ingredient"
-				UpdateQuantities="UpdateQuantities"
-				EditUnitMode="@editUnitMode"/>
+				if (!string.IsNullOrEmpty(set.Title))
+				{
+					<FluentLabel Typo="Typography.PaneHeader" Class="mt-4 mb-2">@set.Title</FluentLabel>
+				}
+				foreach (var ingredient in set.RecipeIngredients)
+				{
+					<IngredientRow Ingredient="ingredient"
+								   UpdateQuantities="UpdateQuantities"
+								   EditUnitMode="@editUnitMode" />
+				}
 			}
 		</FluentStack>
 	</FluentCard>
@@ -136,9 +143,11 @@ else
 
 							@if (step.StepRecipeIngredientIds.Any())
 							{
-								var matchingIngredients = Recipe.RecipeIngredients
+								var matchingIngredients = Recipe.RecipeIngredientSets
+								.SelectMany(set => set.RecipeIngredients)
 								.Where(ingredient => step.StepRecipeIngredientIds.Contains(ingredient.Id))
 								.ToList();
+
 
 								<ul>
 									@foreach (var ingredient in matchingIngredients)

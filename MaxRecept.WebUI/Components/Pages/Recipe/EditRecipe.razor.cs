@@ -62,7 +62,7 @@ public partial class EditRecipe : ComponentBase
 				Unit = newUnit,
 				UsedRecipe = newRecipe
 			};
-			Recipe!.RecipeIngredients.Add(newIngredientAsIngredient);
+			Recipe!.RecipeIngredientSets.First().RecipeIngredients.Add(newIngredientAsIngredient); // TODO inte bara första
 		}
         else
         {
@@ -71,7 +71,7 @@ public partial class EditRecipe : ComponentBase
                 Unit = newUnit,
                 Ingredient = new Ingredient()
             };
-            Recipe!.RecipeIngredients.Add(newIngredientAsIngredient);
+            Recipe!.RecipeIngredientSets.First().RecipeIngredients.Add(newIngredientAsIngredient); // TODO inte bara första
         }
     }
     

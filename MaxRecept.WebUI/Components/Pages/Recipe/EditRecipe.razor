@@ -34,7 +34,7 @@ else
 		Spara
 	</FluentButton>
 
-	<FluentDataGrid id="defaultGrid" Items=Recipe.RecipeIngredients.AsQueryable() GridTemplateColumns="1fr 1fr" TGridItem=RecipeIngredient>
+	<FluentDataGrid id="defaultGrid" Items=Recipe.RecipeIngredientSets.First().RecipeIngredients.AsQueryable() GridTemplateColumns="1fr 1fr" TGridItem=RecipeIngredient> @* TODO inte bara första *@
 		<TemplateColumn Context="unitCol2" Title="Enhet">
 			<FluentNumberField @bind-Value="unitCol2.Quantity" Max="9999" Min="0 " />
 		</TemplateColumn>

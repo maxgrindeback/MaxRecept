@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace MaxRecept.Infrastructure.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250324161150_Initial")]
+    [Migration("20250325120859_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -490,7 +490,7 @@ namespace MaxRecept.Infrastructure.Migrations
                     b.Property<double>("Quantity")
                         .HasColumnType("float");
 
-                    b.Property<int>("RecipeId")
+                    b.Property<int>("RecipeIngredientSetId")
                         .HasColumnType("int");
 
                     b.Property<string>("RecipeIngredientType")
@@ -503,7 +503,7 @@ namespace MaxRecept.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("RecipeId");
+                    b.HasIndex("RecipeIngredientSetId");
 
                     b.HasIndex("UnitId");
 
@@ -512,6 +512,72 @@ namespace MaxRecept.Infrastructure.Migrations
                     b.HasDiscriminator<string>("RecipeIngredientType").HasValue("RecipeIngredient");
 
                     b.UseTphMappingStrategy();
+                });
+
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.RecipeIngredientSet", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("RecipeId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Title")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RecipeId");
+
+                    b.ToTable("RecipeIngredientSets");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            RecipeId = 1,
+                            Title = ""
+                        },
+                        new
+                        {
+                            Id = 2,
+                            RecipeId = 2,
+                            Title = ""
+                        },
+                        new
+                        {
+                            Id = 4,
+                            RecipeId = 4,
+                            Title = ""
+                        },
+                        new
+                        {
+                            Id = 3,
+                            RecipeId = 3,
+                            Title = ""
+                        },
+                        new
+                        {
+                            Id = 5,
+                            RecipeId = 5,
+                            Title = ""
+                        },
+                        new
+                        {
+                            Id = 6,
+                            RecipeId = 6,
+                            Title = "Bruschetta"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            RecipeId = 6,
+                            Title = "Garlic bread"
+                        });
                 });
 
             modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.RecipeNote", b =>
@@ -1282,7 +1348,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 2,
                             Quantity = 1.0,
-                            RecipeId = 1,
+                            RecipeIngredientSetId = 1,
                             UnitId = 2,
                             IngredientId = 5
                         },
@@ -1290,7 +1356,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 1,
                             Quantity = 4.0,
-                            RecipeId = 1,
+                            RecipeIngredientSetId = 1,
                             UnitId = 6,
                             IngredientId = 2
                         },
@@ -1298,7 +1364,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 4,
                             Quantity = 1.0,
-                            RecipeId = 1,
+                            RecipeIngredientSetId = 1,
                             UnitId = 5,
                             IngredientId = 7
                         },
@@ -1306,7 +1372,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 3,
                             Quantity = 1.0,
-                            RecipeId = 1,
+                            RecipeIngredientSetId = 1,
                             UnitId = 5,
                             IngredientId = 6
                         },
@@ -1314,7 +1380,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 7,
                             Quantity = 4.0,
-                            RecipeId = 2,
+                            RecipeIngredientSetId = 2,
                             UnitId = 4,
                             IngredientId = 4
                         },
@@ -1322,7 +1388,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 6,
                             Quantity = 3.0,
-                            RecipeId = 2,
+                            RecipeIngredientSetId = 2,
                             UnitId = 2,
                             IngredientId = 3
                         },
@@ -1330,7 +1396,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 9,
                             Quantity = 1.0,
-                            RecipeId = 2,
+                            RecipeIngredientSetId = 2,
                             UnitId = 6,
                             IngredientId = 2
                         },
@@ -1338,7 +1404,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 5,
                             Quantity = 2.0,
-                            RecipeId = 2,
+                            RecipeIngredientSetId = 2,
                             UnitId = 1,
                             IngredientId = 1
                         },
@@ -1346,7 +1412,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 8,
                             Quantity = 1.0,
-                            RecipeId = 2,
+                            RecipeIngredientSetId = 2,
                             UnitId = 5,
                             IngredientId = 7
                         },
@@ -1354,7 +1420,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 15,
                             Quantity = 1.0,
-                            RecipeId = 3,
+                            RecipeIngredientSetId = 3,
                             UnitId = 3,
                             IngredientId = 11
                         },
@@ -1362,7 +1428,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 16,
                             Quantity = 1.0,
-                            RecipeId = 3,
+                            RecipeIngredientSetId = 3,
                             UnitId = 3,
                             IngredientId = 12
                         },
@@ -1370,7 +1436,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 10,
                             Quantity = 2.0,
-                            RecipeId = 3,
+                            RecipeIngredientSetId = 3,
                             UnitId = 1,
                             IngredientId = 8
                         },
@@ -1378,7 +1444,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 12,
                             Quantity = 3.0,
-                            RecipeId = 3,
+                            RecipeIngredientSetId = 3,
                             UnitId = 6,
                             IngredientId = 10
                         },
@@ -1386,7 +1452,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 11,
                             Quantity = 2.0,
-                            RecipeId = 3,
+                            RecipeIngredientSetId = 3,
                             UnitId = 2,
                             IngredientId = 9
                         },
@@ -1394,7 +1460,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 13,
                             Quantity = 1.0,
-                            RecipeId = 3,
+                            RecipeIngredientSetId = 3,
                             UnitId = 3,
                             IngredientId = 6
                         },
@@ -1402,7 +1468,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 14,
                             Quantity = 1.0,
-                            RecipeId = 3,
+                            RecipeIngredientSetId = 3,
                             UnitId = 3,
                             IngredientId = 16
                         },
@@ -1410,7 +1476,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 17,
                             Quantity = 2.0,
-                            RecipeId = 4,
+                            RecipeIngredientSetId = 4,
                             UnitId = 1,
                             IngredientId = 13
                         },
@@ -1418,7 +1484,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 22,
                             Quantity = 2.0,
-                            RecipeId = 4,
+                            RecipeIngredientSetId = 4,
                             UnitId = 2,
                             IngredientId = 9
                         },
@@ -1426,7 +1492,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 21,
                             Quantity = 1.0,
-                            RecipeId = 4,
+                            RecipeIngredientSetId = 4,
                             UnitId = 3,
                             IngredientId = 6
                         },
@@ -1434,7 +1500,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 20,
                             Quantity = 1.0,
-                            RecipeId = 4,
+                            RecipeIngredientSetId = 4,
                             UnitId = 3,
                             IngredientId = 16
                         },
@@ -1442,7 +1508,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 19,
                             Quantity = 1.0,
-                            RecipeId = 4,
+                            RecipeIngredientSetId = 4,
                             UnitId = 2,
                             IngredientId = 15
                         },
@@ -1450,7 +1516,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 18,
                             Quantity = 1.0,
-                            RecipeId = 4,
+                            RecipeIngredientSetId = 4,
                             UnitId = 1,
                             IngredientId = 14
                         },
@@ -1458,7 +1524,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 23,
                             Quantity = 2.0,
-                            RecipeId = 5,
+                            RecipeIngredientSetId = 5,
                             UnitId = 1,
                             IngredientId = 3
                         },
@@ -1466,7 +1532,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 26,
                             Quantity = 4.0,
-                            RecipeId = 6,
+                            RecipeIngredientSetId = 6,
                             UnitId = 4,
                             IngredientId = 13
                         },
@@ -1474,7 +1540,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 27,
                             Quantity = 2.0,
-                            RecipeId = 6,
+                            RecipeIngredientSetId = 6,
                             UnitId = 1,
                             IngredientId = 8
                         },
@@ -1482,7 +1548,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 28,
                             Quantity = 1.0,
-                            RecipeId = 6,
+                            RecipeIngredientSetId = 6,
                             UnitId = 6,
                             IngredientId = 10
                         },
@@ -1490,7 +1556,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 29,
                             Quantity = 2.0,
-                            RecipeId = 6,
+                            RecipeIngredientSetId = 6,
                             UnitId = 2,
                             IngredientId = 9
                         },
@@ -1498,7 +1564,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 30,
                             Quantity = 1.0,
-                            RecipeId = 6,
+                            RecipeIngredientSetId = 6,
                             UnitId = 3,
                             IngredientId = 11
                         },
@@ -1506,7 +1572,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 31,
                             Quantity = 4.0,
-                            RecipeId = 6,
+                            RecipeIngredientSetId = 7,
                             UnitId = 4,
                             IngredientId = 13
                         },
@@ -1514,7 +1580,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 32,
                             Quantity = 2.0,
-                            RecipeId = 6,
+                            RecipeIngredientSetId = 7,
                             UnitId = 6,
                             IngredientId = 10
                         },
@@ -1522,7 +1588,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 33,
                             Quantity = 2.0,
-                            RecipeId = 6,
+                            RecipeIngredientSetId = 7,
                             UnitId = 2,
                             IngredientId = 5
                         },
@@ -1530,7 +1596,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 34,
                             Quantity = 1.0,
-                            RecipeId = 6,
+                            RecipeIngredientSetId = 7,
                             UnitId = 1,
                             IngredientId = 3
                         });
@@ -1552,7 +1618,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 24,
                             Quantity = 1.0,
-                            RecipeId = 5,
+                            RecipeIngredientSetId = 5,
                             UnitId = 1,
                             UsedRecipeId = 3
                         },
@@ -1560,7 +1626,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 25,
                             Quantity = 1.0,
-                            RecipeId = 5,
+                            RecipeIngredientSetId = 5,
                             UnitId = 6,
                             UsedRecipeId = 4
                         });
@@ -1612,9 +1678,9 @@ namespace MaxRecept.Infrastructure.Migrations
 
             modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.RecipeIngredient", b =>
                 {
-                    b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Recipe", "Recipe")
+                    b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Recipe.RecipeIngredientSet", "RecipeIngredientSet")
                         .WithMany("RecipeIngredients")
-                        .HasForeignKey("RecipeId")
+                        .HasForeignKey("RecipeIngredientSetId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -1624,9 +1690,20 @@ namespace MaxRecept.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Recipe");
+                    b.Navigation("RecipeIngredientSet");
 
                     b.Navigation("Unit");
+                });
+
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.RecipeIngredientSet", b =>
+                {
+                    b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Recipe", "Recipe")
+                        .WithMany("RecipeIngredientSets")
+                        .HasForeignKey("RecipeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Recipe");
                 });
 
             modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.RecipeNote", b =>
@@ -1773,9 +1850,14 @@ namespace MaxRecept.Infrastructure.Migrations
 
                     b.Navigation("Ratings");
 
-                    b.Navigation("RecipeIngredients");
+                    b.Navigation("RecipeIngredientSets");
 
                     b.Navigation("RecipeNotes");
+                });
+
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.RecipeIngredientSet", b =>
+                {
+                    b.Navigation("RecipeIngredients");
                 });
 
             modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Step", b =>

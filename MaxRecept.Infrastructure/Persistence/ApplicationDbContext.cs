@@ -14,6 +14,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     public DbSet<Step> Steps { get; set; }
     public DbSet<Unit> Units { get; set; }
     public DbSet<RecipeIngredient> RecipeIngredients { get; set; }
+    public DbSet<RecipeIngredientSet> RecipeIngredientSets { get; set; }
     public DbSet<RecipeAsIngredient> RecipeAsIngredients { get; set; }
     public DbSet<IngredientAsIngredient> IngredientAsIngredients { get; set; }
     public DbSet<UserRecipe> UserRecipes { get; set; }

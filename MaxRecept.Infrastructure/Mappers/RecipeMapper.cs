@@ -8,7 +8,7 @@ public class RecipeMapper
 {
     public static void ConfigureMappings()
     {
-        #region Entity/DTO
+        #region Entity → Domain
 
         // Convert join table ids to list
         TypeAdapterConfig<Infrastructure.Persistence.Entities.Recipe.Step, Domain.Models.Step>
@@ -38,7 +38,9 @@ public class RecipeMapper
 
         #endregion
 
-        #region
+
+        #region Domain → Entity
+
         TypeAdapterConfig<Domain.Models.Step, Infrastructure.Persistence.Entities.Recipe.Step>
             .NewConfig()
             .Map(dest => dest.StepRecipeIngredients,
@@ -48,6 +50,7 @@ public class RecipeMapper
             .NewConfig()
             .Include<Domain.Models.RecipeAsIngredient, Infrastructure.Persistence.Entities.Recipe.RecipeAsIngredient>()
             .Include<Domain.Models.IngredientAsIngredient, Infrastructure.Persistence.Entities.Recipe.IngredientAsIngredient>();
+
         #endregion
     }
 }

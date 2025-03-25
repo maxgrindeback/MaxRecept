@@ -18,8 +18,9 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
         var userId = authState.User.FindFirstValue(ClaimTypes.NameIdentifier);
 
 		var query = context.Recipes.Where(t => t.Id == id)
-			.Include(t => t.RecipeIngredients)
-				.ThenInclude(t => t.Unit)
+			.Include(t => t.RecipeIngredientSets)
+				.ThenInclude(t => t.RecipeIngredients)
+					.ThenInclude(t => t.Unit)
 			.Include(t => t.Instructions)
 				.ThenInclude(t => t.Steps.OrderBy(t => t.StepNumber))
 					.ThenInclude(t => t.StepRecipeIngredients)
@@ -40,19 +41,22 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
         // Loading derived entities
         if (entity != null)
         {
-            context.Entry(entity)
-                .Collection(t => t.RecipeIngredients)
-                .Query()
-                .OfType<IngredientAsIngredient>()
-                .Include(t => t.Ingredient)
-                .Load();
+            foreach (var ingredientSet in entity.RecipeIngredientSets)
+            {
+                context.Entry(ingredientSet)
+                    .Collection(t => t.RecipeIngredients)
+                    .Query()
+                    .OfType<IngredientAsIngredient>()
+                    .Include(t => t.Ingredient)
+                    .Load();
 
-            context.Entry(entity)
-                .Collection(t => t.RecipeIngredients)
-                .Query()
-                .OfType<RecipeAsIngredient>()
-                .Include(t => t.UsedRecipe)
-                .Load();
+                context.Entry(ingredientSet)
+                    .Collection(t => t.RecipeIngredients)
+                    .Query()
+                    .OfType<RecipeAsIngredient>()
+                    .Include(t => t.UsedRecipe)
+                    .Load();
+            }
         }
 
         var model = entity == null ? null : entity.Adapt<Domain.Models.Recipe>();
@@ -72,8 +76,9 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 
         var entity = await context.Recipes.Where(t => t.Id == model.Id)
 			.AsNoTracking()
-			.Include(t => t.RecipeIngredients)
-                .ThenInclude(t => t.Unit)
+			.Include(t => t.RecipeIngredientSets)
+				.ThenInclude(t => t.RecipeIngredients)
+					.ThenInclude(t => t.Unit)
             .Include(t => t.Instructions)
                 .ThenInclude(t => t.Steps.OrderBy(t => t.StepNumber))
                     .ThenInclude(t => t.StepRecipeIngredients)
@@ -85,19 +90,22 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
         // Loading derived entities
         if (entity != null)
         {
-            context.Entry(entity)
-                .Collection(t => t.RecipeIngredients)
-                .Query()
-                .OfType<IngredientAsIngredient>()
-                .Include(t => t.Ingredient)
-                .Load();
+			foreach(var set in entity.RecipeIngredientSets)
+			{
+				context.Entry(set)
+					.Collection(t => t.RecipeIngredients)
+					.Query()
+					.OfType<IngredientAsIngredient>()
+					.Include(t => t.Ingredient)
+					.Load();
 
-            context.Entry(entity)
-                .Collection(t => t.RecipeIngredients)
-                .Query()
-                .OfType<RecipeAsIngredient>()
-                .Include(t => t.UsedRecipe)
-                .Load();
+				context.Entry(set)
+					.Collection(t => t.RecipeIngredients)
+					.Query()
+					.OfType<RecipeAsIngredient>()
+					.Include(t => t.UsedRecipe)
+					.Load();
+			}
         }
         if (entity == null)
         {
@@ -109,20 +117,22 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 
 		// Mark everything as modified
 		context.Entry(entity).State = EntityState.Modified;
-		entity.RecipeIngredients
-			.Where(ri => model.RecipeIngredients.Any(mri => mri.Id == ri.Id))
-			.ToList()
-			.ForEach(ri =>
-			{
-				context.Entry(ri).State = EntityState.Modified;
+        foreach (var ingredientSet in entity.RecipeIngredientSets)
+        {
+            foreach (var ri in ingredientSet.RecipeIngredients
+                .Where(ri => model.RecipeIngredientSets
+                    .SelectMany(set => set.RecipeIngredients)
+                    .Any(mri => mri.Id == ri.Id)))
+            {
+                context.Entry(ri).State = EntityState.Modified;
+                if (ri.Unit != null)
+                {
+                    context.Entry(ri.Unit).State = EntityState.Modified;
+                }
+            }
+        }
 
-				if (ri.Unit != null)
-				{
-					context.Entry(ri.Unit).State = EntityState.Modified;
-				}
-			});
-
-		entity.Instructions
+        entity.Instructions
 			.Where(instr => model.Instructions.Any(mInstr => mInstr.Id == instr.Id))
             .ToList()
             .ForEach(instr =>
@@ -151,25 +161,28 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 
 		var entity = model.Adapt<Recipe>();
 
-		if (entity.RecipeIngredients != null)
-		{
-			foreach (var ingredient in entity.RecipeIngredients)
-			{
-				if (ingredient.Unit != null)
-				{
-					context.Entry(ingredient.Unit).State = EntityState.Unchanged;
-				}
+        if (entity.RecipeIngredientSets != null)
+        {
+            foreach (var set in entity.RecipeIngredientSets)
+            {
+                foreach (var ingredient in set.RecipeIngredients)
+                {
+                    if (ingredient.Unit != null)
+                    {
+                        context.Entry(ingredient.Unit).State = EntityState.Unchanged;
+                    }
 
-				if (ingredient is IngredientAsIngredient ingredientAsIngredient)
-				{
-					context.Entry(ingredientAsIngredient.Ingredient).State = EntityState.Unchanged;
-				}
-				else if (ingredient is RecipeAsIngredient recipeAsIngredient)
-				{
-					context.Entry(recipeAsIngredient.UsedRecipe).State = EntityState.Unchanged;
-				}
-			}
-		}
+                    if (ingredient is IngredientAsIngredient ingredientAsIngredient)
+                    {
+                        context.Entry(ingredientAsIngredient.Ingredient).State = EntityState.Unchanged;
+                    }
+                    else if (ingredient is RecipeAsIngredient recipeAsIngredient)
+                    {
+                        context.Entry(recipeAsIngredient.UsedRecipe).State = EntityState.Unchanged;
+                    }
+                }
+            }
+        }
 
 		if (entity.Images != null)
 		{
@@ -317,15 +330,26 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
         IQueryable<Recipe> recipes = context.Recipes
             .Where(r => string.IsNullOrWhiteSpace(recipeFilterParams.Query) || r.Name.ToLower().Contains(recipeFilterParams.Query.ToLower()))
 			.Where(r => !recipeFilterParams.OnlyLiked || context.UserRecipes.Any(ur => ur.UserId == userId && ur.RecipeId == r.Id))
-            .Where(r => !recipeFilterParams.IngredientIds.Any() ||
-				(recipeFilterParams.MatchAllIngredients
-					? recipeFilterParams.IngredientIds
-						.All(selectedId => r.RecipeIngredients
-							.OfType<IngredientAsIngredient>()
-							.Any(ri => ri.IngredientId == selectedId))
-					: r.RecipeIngredients
-						.OfType<IngredientAsIngredient>()
-						.Any(ri => recipeFilterParams.IngredientIds.Contains(ri.IngredientId))))
+    //        .Where(r => !recipeFilterParams.IngredientIds.Any() ||
+				//(recipeFilterParams.MatchAllIngredients
+				//	? recipeFilterParams.IngredientIds
+				//		.All(selectedId => r.RecipeIngredients
+				//			.OfType<IngredientAsIngredient>()
+				//			.Any(ri => ri.IngredientId == selectedId))
+				//	: r.RecipeIngredients
+				//		.OfType<IngredientAsIngredient>()
+				//		.Any(ri => recipeFilterParams.IngredientIds.Contains(ri.IngredientId))))
+            .Where(r => !recipeFilterParams.IngredientIds.Any()
+                    || (recipeFilterParams.MatchAllIngredients
+                        ? recipeFilterParams.IngredientIds.All(selectedId =>
+                            r.RecipeIngredientSets
+                                .SelectMany(set => set.RecipeIngredients)
+                                .OfType<IngredientAsIngredient>()
+                                .Any(ri => ri.IngredientId == selectedId))
+                        : r.RecipeIngredientSets
+                            .SelectMany(set => set.RecipeIngredients)
+                            .OfType<IngredientAsIngredient>()
+                            .Any(ri => recipeFilterParams.IngredientIds.Contains(ri.IngredientId))))
             .Include(t => t.Images)
 			.Include(t => t.Ratings);
 

@@ -139,7 +139,7 @@ public partial class ViewRecipe : ComponentBase
 
 	private void UpdateQuantities()
     {
-        foreach(var ingredient in Recipe!.RecipeIngredients)
+        foreach(var ingredient in Recipe!.RecipeIngredientSets.SelectMany(set => set.RecipeIngredients))
         {
             if(ingredient.Unit!.Type != UnitType.Other && ingredient.Unit.ConversionFactor > 0)
             {

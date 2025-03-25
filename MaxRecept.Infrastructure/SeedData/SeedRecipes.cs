@@ -53,10 +53,11 @@ public static class SeedRecipes
         var scrambledEggsImage3 = new Image { Id = 3, Url = "egssbread.jpeg", RecipeId = scrambledEggs.Id };
 
         // Create Scrambled Eggs ingredients
-        var scrambledEgg = new IngredientAsIngredient { Id = 1, Quantity = 4, UnitId = pcs.Id, IngredientId = egg.Id, RecipeId = scrambledEggs.Id };
-        var scrambledButter = new IngredientAsIngredient { Id = 2, Quantity = 1, UnitId = tablespoon.Id, IngredientId = butter.Id, RecipeId = scrambledEggs.Id };
-        var scrambledSalt = new IngredientAsIngredient { Id = 3, Quantity = 1, UnitId = pinch.Id, IngredientId = salt.Id, RecipeId = scrambledEggs.Id };
-        var scrambledPepper = new IngredientAsIngredient { Id = 4, Quantity = 1, UnitId = pinch.Id, IngredientId = pepper.Id, RecipeId = scrambledEggs.Id };
+        var scrambledIngredientSet = new RecipeIngredientSet { Id = 1, RecipeId = scrambledEggs.Id };
+        var scrambledEgg = new IngredientAsIngredient { Id = 1, Quantity = 4, UnitId = pcs.Id, IngredientId = egg.Id, RecipeIngredientSetId = scrambledIngredientSet.Id };
+        var scrambledButter = new IngredientAsIngredient { Id = 2, Quantity = 1, UnitId = tablespoon.Id, IngredientId = butter.Id, RecipeIngredientSetId = scrambledIngredientSet.Id };
+        var scrambledSalt = new IngredientAsIngredient { Id = 3, Quantity = 1, UnitId = pinch.Id, IngredientId = salt.Id, RecipeIngredientSetId = scrambledIngredientSet.Id };
+        var scrambledPepper = new IngredientAsIngredient { Id = 4, Quantity = 1, UnitId = pinch.Id, IngredientId = pepper.Id, RecipeIngredientSetId = scrambledIngredientSet.Id };
 
         // Create Scrambled Eggs instructions
         var scrambledEggsInstructions = new Instruction
@@ -94,11 +95,12 @@ public static class SeedRecipes
         var carbonaraImage2 = new Image { Id = 5, Url = "carbonara.jfif", RecipeId = pastaCarbonara.Id };
 
         // Create Pasta Carbonara ingredients
-        var carbonaraPasta = new IngredientAsIngredient { Id = 5, Quantity = 2, UnitId = cup.Id, IngredientId = pasta.Id, RecipeId = pastaCarbonara.Id };
-        var carbonaraCheese = new IngredientAsIngredient { Id = 6, Quantity = 3, UnitId = tablespoon.Id, IngredientId = cheese.Id, RecipeId = pastaCarbonara.Id };
-        var carbonaraBacon = new IngredientAsIngredient { Id = 7, Quantity = 4, UnitId = slice.Id, IngredientId = bacon.Id, RecipeId = pastaCarbonara.Id };
-        var carbonaraPepper = new IngredientAsIngredient { Id = 8, Quantity = 1, UnitId = pinch.Id, IngredientId = pepper.Id, RecipeId = pastaCarbonara.Id };
-        var carbonaraEgg = new IngredientAsIngredient { Id = 9, Quantity = 1, UnitId = pcs.Id, IngredientId = egg.Id, RecipeId = pastaCarbonara.Id };
+        var carbonaraIngredientSet = new RecipeIngredientSet { Id = 2, RecipeId = pastaCarbonara.Id };
+        var carbonaraPasta = new IngredientAsIngredient { Id = 5, Quantity = 2, UnitId = cup.Id, IngredientId = pasta.Id, RecipeIngredientSetId = carbonaraIngredientSet.Id };
+        var carbonaraCheese = new IngredientAsIngredient { Id = 6, Quantity = 3, UnitId = tablespoon.Id, IngredientId = cheese.Id, RecipeIngredientSetId = carbonaraIngredientSet.Id };
+        var carbonaraBacon = new IngredientAsIngredient { Id = 7, Quantity = 4, UnitId = slice.Id, IngredientId = bacon.Id, RecipeIngredientSetId = carbonaraIngredientSet.Id };
+        var carbonaraPepper = new IngredientAsIngredient { Id = 8, Quantity = 1, UnitId = pinch.Id, IngredientId = pepper.Id, RecipeIngredientSetId = carbonaraIngredientSet.Id };
+        var carbonaraEgg = new IngredientAsIngredient { Id = 9, Quantity = 1, UnitId = pcs.Id, IngredientId = egg.Id, RecipeIngredientSetId = carbonaraIngredientSet.Id };
 
         // Create Pasta Carbonara instructions
         var carbonaraInstructions = new Instruction
@@ -136,13 +138,14 @@ public static class SeedRecipes
         var tomatoSauceImage1 = new Image { Id = 6, Url = "tomatosauce.jpg", RecipeId = tomatoSauce.Id };
 
         // Create Tomato Sauce ingredients
-        var tomatoSauceTomatoes = new IngredientAsIngredient { Id = 10, Quantity = 2, UnitId = cup.Id, IngredientId = tomatoes.Id, RecipeId = tomatoSauce.Id };
-        var tomatoSauceOliveOil = new IngredientAsIngredient { Id = 11, Quantity = 2, UnitId = tablespoon.Id, IngredientId = oliveOil.Id, RecipeId = tomatoSauce.Id };
-        var tomatoSauceGarlic = new IngredientAsIngredient { Id = 12, Quantity = 3, UnitId = pcs.Id, IngredientId = garlic.Id, RecipeId = tomatoSauce.Id };
-        var tomatoSauceSalt = new IngredientAsIngredient { Id = 13, Quantity = 1, UnitId = teaspoon.Id, IngredientId = salt.Id, RecipeId = tomatoSauce.Id };
-        var tomatoSauceSugar = new IngredientAsIngredient { Id = 14, Quantity = 1, UnitId = teaspoon.Id, IngredientId = sugar.Id, RecipeId = tomatoSauce.Id };
-        var tomatoSauceDriedBasil = new IngredientAsIngredient { Id = 15, Quantity = 1, UnitId = teaspoon.Id, IngredientId = driedBasil.Id, RecipeId = tomatoSauce.Id };
-        var tomatoSauceDriedOregano = new IngredientAsIngredient { Id = 16, Quantity = 1, UnitId = teaspoon.Id, IngredientId = driedOregano.Id, RecipeId = tomatoSauce.Id };
+        var tomatoSauceIngredientSet = new RecipeIngredientSet { Id = 3, RecipeId = tomatoSauce.Id };
+        var tomatoSauceTomatoes = new IngredientAsIngredient { Id = 10, Quantity = 2, UnitId = cup.Id, IngredientId = tomatoes.Id, RecipeIngredientSetId = tomatoSauceIngredientSet.Id };
+        var tomatoSauceOliveOil = new IngredientAsIngredient { Id = 11, Quantity = 2, UnitId = tablespoon.Id, IngredientId = oliveOil.Id, RecipeIngredientSetId = tomatoSauceIngredientSet.Id };
+        var tomatoSauceGarlic = new IngredientAsIngredient { Id = 12, Quantity = 3, UnitId = pcs.Id, IngredientId = garlic.Id, RecipeIngredientSetId = tomatoSauceIngredientSet.Id };
+        var tomatoSauceSalt = new IngredientAsIngredient { Id = 13, Quantity = 1, UnitId = teaspoon.Id, IngredientId = salt.Id, RecipeIngredientSetId = tomatoSauceIngredientSet.Id };
+        var tomatoSauceSugar = new IngredientAsIngredient { Id = 14, Quantity = 1, UnitId = teaspoon.Id, IngredientId = sugar.Id, RecipeIngredientSetId = tomatoSauceIngredientSet.Id };
+        var tomatoSauceDriedBasil = new IngredientAsIngredient { Id = 15, Quantity = 1, UnitId = teaspoon.Id, IngredientId = driedBasil.Id, RecipeIngredientSetId = tomatoSauceIngredientSet.Id };
+        var tomatoSauceDriedOregano = new IngredientAsIngredient { Id = 16, Quantity = 1, UnitId = teaspoon.Id, IngredientId = driedOregano.Id, RecipeIngredientSetId = tomatoSauceIngredientSet.Id };
 
         // Create Tomato Sauce instructions
         var tomatoSauceInstructions = new Instruction
@@ -181,12 +184,13 @@ public static class SeedRecipes
         var pizzaDoughImage1 = new Image { Id = 7, Url = "pizzaadoucg.jpg", RecipeId = pizzaDough.Id };
 
         // Create Pizza Dough ingredients
-        var pizzaDoughFlour = new IngredientAsIngredient { Id = 17, Quantity = 2, UnitId = cup.Id, IngredientId = flour.Id, RecipeId = pizzaDough.Id };
-        var pizzaDoughWater = new IngredientAsIngredient { Id = 18, Quantity = 1, UnitId = cup.Id, IngredientId = water.Id, RecipeId = pizzaDough.Id };
-        var pizzaDoughYeast = new IngredientAsIngredient { Id = 19, Quantity = 1, UnitId = tablespoon.Id, IngredientId = yeast.Id, RecipeId = pizzaDough.Id };
-        var pizzaDoughSugar = new IngredientAsIngredient { Id = 20, Quantity = 1, UnitId = teaspoon.Id, IngredientId = sugar.Id, RecipeId = pizzaDough.Id };
-        var pizzaDoughSalt = new IngredientAsIngredient { Id = 21, Quantity = 1, UnitId = teaspoon.Id, IngredientId = salt.Id, RecipeId = pizzaDough.Id };
-        var pizzaDoughOliveOil = new IngredientAsIngredient { Id = 22, Quantity = 2, UnitId = tablespoon.Id, IngredientId = oliveOil.Id, RecipeId = pizzaDough.Id };
+        var pizzaDoughIngredientSet = new RecipeIngredientSet { Id = 4, RecipeId = pizzaDough.Id };
+        var pizzaDoughFlour = new IngredientAsIngredient { Id = 17, Quantity = 2, UnitId = cup.Id, IngredientId = flour.Id, RecipeIngredientSetId = pizzaDoughIngredientSet.Id };
+        var pizzaDoughWater = new IngredientAsIngredient { Id = 18, Quantity = 1, UnitId = cup.Id, IngredientId = water.Id, RecipeIngredientSetId = pizzaDoughIngredientSet.Id };
+        var pizzaDoughYeast = new IngredientAsIngredient { Id = 19, Quantity = 1, UnitId = tablespoon.Id, IngredientId = yeast.Id, RecipeIngredientSetId = pizzaDoughIngredientSet.Id };
+        var pizzaDoughSugar = new IngredientAsIngredient { Id = 20, Quantity = 1, UnitId = teaspoon.Id, IngredientId = sugar.Id, RecipeIngredientSetId = pizzaDoughIngredientSet.Id };
+        var pizzaDoughSalt = new IngredientAsIngredient { Id = 21, Quantity = 1, UnitId = teaspoon.Id, IngredientId = salt.Id, RecipeIngredientSetId = pizzaDoughIngredientSet.Id };
+        var pizzaDoughOliveOil = new IngredientAsIngredient { Id = 22, Quantity = 2, UnitId = tablespoon.Id, IngredientId = oliveOil.Id, RecipeIngredientSetId = pizzaDoughIngredientSet.Id };
 
         // Create Pizza Dough instructions
         var pizzaDoughInstructions = new Instruction
@@ -224,9 +228,10 @@ public static class SeedRecipes
         var pizzaImage1 = new Image { Id = 8, Url = "pizza.jfif", RecipeId = pizza.Id };
 
         // Create Pizza ingredients
-        var pizzaCheese = new IngredientAsIngredient { Id = 23, Quantity = 2, UnitId = cup.Id, IngredientId = cheese.Id, RecipeId = pizza.Id };
-        var pizzaTomatoSauce = new RecipeAsIngredient { Id = 24, Quantity = 1, UnitId = cup.Id, UsedRecipeId = tomatoSauce.Id, RecipeId = pizza.Id };
-        var pizzaPizzaDough = new RecipeAsIngredient { Id = 25, Quantity = 1, UnitId = pcs.Id, UsedRecipeId = pizzaDough.Id, RecipeId = pizza.Id };
+        var pizzaIngredientSet = new RecipeIngredientSet { Id = 5, RecipeId = pizza.Id };
+        var pizzaCheese = new IngredientAsIngredient { Id = 23, Quantity = 2, UnitId = cup.Id, IngredientId = cheese.Id, RecipeIngredientSetId = pizzaIngredientSet.Id };
+        var pizzaTomatoSauce = new RecipeAsIngredient { Id = 24, Quantity = 1, UnitId = cup.Id, UsedRecipeId = tomatoSauce.Id, RecipeIngredientSetId = pizzaIngredientSet.Id };
+        var pizzaPizzaDough = new RecipeAsIngredient { Id = 25, Quantity = 1, UnitId = pcs.Id, UsedRecipeId = pizzaDough.Id, RecipeIngredientSetId = pizzaIngredientSet.Id };
 
         // Create Pizza instructions
         var pizzaInstructions = new Instruction
@@ -261,16 +266,19 @@ public static class SeedRecipes
         var bruschettaGarlicBreadImage1 = new Image { Id = 9, Url = "pizza.jfif", RecipeId = bruschettaAndGarlicBread.Id };
 
         // Create Bruschetta ingredients
-        var bruschettaBread = new IngredientAsIngredient { Id = 26, Quantity = 4, UnitId = slice.Id, IngredientId = flour.Id, RecipeId = bruschettaAndGarlicBread.Id };
-        var bruschettaTomatoes = new IngredientAsIngredient { Id = 27, Quantity = 2, UnitId = cup.Id, IngredientId = tomatoes.Id, RecipeId = bruschettaAndGarlicBread.Id };
-        var bruschettaGarlic = new IngredientAsIngredient { Id = 28, Quantity = 1, UnitId = pcs.Id, IngredientId = garlic.Id, RecipeId = bruschettaAndGarlicBread.Id };
-        var bruschettaOliveOil = new IngredientAsIngredient { Id = 29, Quantity = 2, UnitId = tablespoon.Id, IngredientId = oliveOil.Id, RecipeId = bruschettaAndGarlicBread.Id };
-        var bruschettaBasil = new IngredientAsIngredient { Id = 30, Quantity = 1, UnitId = teaspoon.Id, IngredientId = driedBasil.Id, RecipeId = bruschettaAndGarlicBread.Id };
+        var bruschettaIngredientSet1 = new RecipeIngredientSet { Id = 6, RecipeId = bruschettaAndGarlicBread.Id, Title = "Bruschetta" };
+        var bruschettaIngredientSet2 = new RecipeIngredientSet { Id = 7, RecipeId = bruschettaAndGarlicBread.Id, Title = "Garlic bread"};
 
-        var garlicBreadBread = new IngredientAsIngredient { Id = 31, Quantity = 4, UnitId = slice.Id, IngredientId = flour.Id, RecipeId = bruschettaAndGarlicBread.Id };
-        var garlicBreadGarlic = new IngredientAsIngredient { Id = 32, Quantity = 2, UnitId = pcs.Id, IngredientId = garlic.Id, RecipeId = bruschettaAndGarlicBread.Id };
-        var garlicBreadButter = new IngredientAsIngredient { Id = 33, Quantity = 2, UnitId = tablespoon.Id, IngredientId = butter.Id, RecipeId = bruschettaAndGarlicBread.Id };
-        var garlicBreadCheese = new IngredientAsIngredient { Id = 34, Quantity = 1, UnitId = cup.Id, IngredientId = cheese.Id, RecipeId = bruschettaAndGarlicBread.Id };
+        var bruschettaBread = new IngredientAsIngredient { Id = 26, Quantity = 4, UnitId = slice.Id, IngredientId = flour.Id, RecipeIngredientSetId = bruschettaIngredientSet1.Id };
+        var bruschettaTomatoes = new IngredientAsIngredient { Id = 27, Quantity = 2, UnitId = cup.Id, IngredientId = tomatoes.Id, RecipeIngredientSetId = bruschettaIngredientSet1.Id };
+        var bruschettaGarlic = new IngredientAsIngredient { Id = 28, Quantity = 1, UnitId = pcs.Id, IngredientId = garlic.Id, RecipeIngredientSetId = bruschettaIngredientSet1.Id };
+        var bruschettaOliveOil = new IngredientAsIngredient { Id = 29, Quantity = 2, UnitId = tablespoon.Id, IngredientId = oliveOil.Id, RecipeIngredientSetId = bruschettaIngredientSet1.Id };
+        var bruschettaBasil = new IngredientAsIngredient { Id = 30, Quantity = 1, UnitId = teaspoon.Id, IngredientId = driedBasil.Id, RecipeIngredientSetId = bruschettaIngredientSet1.Id };
+
+        var garlicBreadBread = new IngredientAsIngredient { Id = 31, Quantity = 4, UnitId = slice.Id, IngredientId = flour.Id, RecipeIngredientSetId = bruschettaIngredientSet2.Id };
+        var garlicBreadGarlic = new IngredientAsIngredient { Id = 32, Quantity = 2, UnitId = pcs.Id, IngredientId = garlic.Id, RecipeIngredientSetId = bruschettaIngredientSet2.Id };
+        var garlicBreadButter = new IngredientAsIngredient { Id = 33, Quantity = 2, UnitId = tablespoon.Id, IngredientId = butter.Id, RecipeIngredientSetId = bruschettaIngredientSet2.Id };
+        var garlicBreadCheese = new IngredientAsIngredient { Id = 34, Quantity = 1, UnitId = cup.Id, IngredientId = cheese.Id, RecipeIngredientSetId = bruschettaIngredientSet2.Id };
 
         // Create Bruschetta instructions
         var bruschettaInstruction = new Instruction
@@ -346,6 +354,7 @@ public static class SeedRecipes
             garlicBreadStep1, garlicBreadStep2, garlicBreadStep3, garlicBreadStep4
         );
         modelBuilder.Entity<Instruction>().HasData(scrambledEggsInstructions, carbonaraInstructions, pizzaDoughInstructions, tomatoSauceInstructions, pizzaInstructions, bruschettaInstruction, garlicBreadInstruction);
+        modelBuilder.Entity<RecipeIngredientSet>().HasData(scrambledIngredientSet, carbonaraIngredientSet, pizzaDoughIngredientSet, tomatoSauceIngredientSet, pizzaIngredientSet, bruschettaIngredientSet1, bruschettaIngredientSet2);
         modelBuilder.Entity<IngredientAsIngredient>().HasData(
             scrambledButter, scrambledEgg, scrambledPepper, scrambledSalt,
             carbonaraBacon, carbonaraCheese, carbonaraEgg, carbonaraPasta, carbonaraPepper,

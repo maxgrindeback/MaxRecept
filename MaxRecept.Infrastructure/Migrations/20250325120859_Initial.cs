@@ -272,41 +272,21 @@ namespace MaxRecept.Infrastructure.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "RecipeIngredients",
+                name: "RecipeIngredientSets",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     RecipeId = table.Column<int>(type: "int", nullable: false),
-                    Quantity = table.Column<double>(type: "float", nullable: false),
-                    UnitId = table.Column<int>(type: "int", nullable: false),
-                    RecipeIngredientType = table.Column<string>(type: "nvarchar(34)", maxLength: 34, nullable: false),
-                    IngredientId = table.Column<int>(type: "int", nullable: true),
-                    UsedRecipeId = table.Column<int>(type: "int", nullable: true)
+                    Title = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_RecipeIngredients", x => x.Id);
+                    table.PrimaryKey("PK_RecipeIngredientSets", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_RecipeIngredients_Ingredients_IngredientId",
-                        column: x => x.IngredientId,
-                        principalTable: "Ingredients",
-                        principalColumn: "Id");
-                    table.ForeignKey(
-                        name: "FK_RecipeIngredients_Recipes_RecipeId",
+                        name: "FK_RecipeIngredientSets_Recipes_RecipeId",
                         column: x => x.RecipeId,
                         principalTable: "Recipes",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_RecipeIngredients_Recipes_UsedRecipeId",
-                        column: x => x.UsedRecipeId,
-                        principalTable: "Recipes",
-                        principalColumn: "Id");
-                    table.ForeignKey(
-                        name: "FK_RecipeIngredients_Units_UnitId",
-                        column: x => x.UnitId,
-                        principalTable: "Units",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -381,6 +361,46 @@ namespace MaxRecept.Infrastructure.Migrations
                         name: "FK_Steps_Instructions_InstructionId",
                         column: x => x.InstructionId,
                         principalTable: "Instructions",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "RecipeIngredients",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    RecipeIngredientSetId = table.Column<int>(type: "int", nullable: false),
+                    Quantity = table.Column<double>(type: "float", nullable: false),
+                    UnitId = table.Column<int>(type: "int", nullable: false),
+                    RecipeIngredientType = table.Column<string>(type: "nvarchar(34)", maxLength: 34, nullable: false),
+                    IngredientId = table.Column<int>(type: "int", nullable: true),
+                    UsedRecipeId = table.Column<int>(type: "int", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_RecipeIngredients", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_RecipeIngredients_Ingredients_IngredientId",
+                        column: x => x.IngredientId,
+                        principalTable: "Ingredients",
+                        principalColumn: "Id");
+                    table.ForeignKey(
+                        name: "FK_RecipeIngredients_RecipeIngredientSets_RecipeIngredientSetId",
+                        column: x => x.RecipeIngredientSetId,
+                        principalTable: "RecipeIngredientSets",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_RecipeIngredients_Recipes_UsedRecipeId",
+                        column: x => x.UsedRecipeId,
+                        principalTable: "Recipes",
+                        principalColumn: "Id");
+                    table.ForeignKey(
+                        name: "FK_RecipeIngredients_Units_UnitId",
+                        column: x => x.UnitId,
+                        principalTable: "Units",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -490,8 +510,22 @@ namespace MaxRecept.Infrastructure.Migrations
                 });
 
             migrationBuilder.InsertData(
+                table: "RecipeIngredientSets",
+                columns: new[] { "Id", "RecipeId", "Title" },
+                values: new object[,]
+                {
+                    { 1, 1, "" },
+                    { 2, 2, "" },
+                    { 3, 3, "" },
+                    { 4, 4, "" },
+                    { 5, 5, "" },
+                    { 6, 6, "Bruschetta" },
+                    { 7, 6, "Garlic bread" }
+                });
+
+            migrationBuilder.InsertData(
                 table: "RecipeIngredients",
-                columns: new[] { "Id", "IngredientId", "Quantity", "RecipeId", "RecipeIngredientType", "UnitId" },
+                columns: new[] { "Id", "IngredientId", "Quantity", "RecipeIngredientSetId", "RecipeIngredientType", "UnitId" },
                 values: new object[,]
                 {
                     { 1, 2, 4.0, 1, "IngredientAsIngredient", 6 },
@@ -521,7 +555,7 @@ namespace MaxRecept.Infrastructure.Migrations
 
             migrationBuilder.InsertData(
                 table: "RecipeIngredients",
-                columns: new[] { "Id", "Quantity", "RecipeId", "RecipeIngredientType", "UnitId", "UsedRecipeId" },
+                columns: new[] { "Id", "Quantity", "RecipeIngredientSetId", "RecipeIngredientType", "UnitId", "UsedRecipeId" },
                 values: new object[,]
                 {
                     { 24, 1.0, 5, "RecipeAsIngredient", 1, 3 },
@@ -530,7 +564,7 @@ namespace MaxRecept.Infrastructure.Migrations
 
             migrationBuilder.InsertData(
                 table: "RecipeIngredients",
-                columns: new[] { "Id", "IngredientId", "Quantity", "RecipeId", "RecipeIngredientType", "UnitId" },
+                columns: new[] { "Id", "IngredientId", "Quantity", "RecipeIngredientSetId", "RecipeIngredientType", "UnitId" },
                 values: new object[,]
                 {
                     { 26, 13, 4.0, 6, "IngredientAsIngredient", 4 },
@@ -538,10 +572,10 @@ namespace MaxRecept.Infrastructure.Migrations
                     { 28, 10, 1.0, 6, "IngredientAsIngredient", 6 },
                     { 29, 9, 2.0, 6, "IngredientAsIngredient", 2 },
                     { 30, 11, 1.0, 6, "IngredientAsIngredient", 3 },
-                    { 31, 13, 4.0, 6, "IngredientAsIngredient", 4 },
-                    { 32, 10, 2.0, 6, "IngredientAsIngredient", 6 },
-                    { 33, 5, 2.0, 6, "IngredientAsIngredient", 2 },
-                    { 34, 3, 1.0, 6, "IngredientAsIngredient", 1 }
+                    { 31, 13, 4.0, 7, "IngredientAsIngredient", 4 },
+                    { 32, 10, 2.0, 7, "IngredientAsIngredient", 6 },
+                    { 33, 5, 2.0, 7, "IngredientAsIngredient", 2 },
+                    { 34, 3, 1.0, 7, "IngredientAsIngredient", 1 }
                 });
 
             migrationBuilder.InsertData(
@@ -682,9 +716,9 @@ namespace MaxRecept.Infrastructure.Migrations
                 column: "IngredientId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_RecipeIngredients_RecipeId",
+                name: "IX_RecipeIngredients_RecipeIngredientSetId",
                 table: "RecipeIngredients",
-                column: "RecipeId");
+                column: "RecipeIngredientSetId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_RecipeIngredients_UnitId",
@@ -695,6 +729,11 @@ namespace MaxRecept.Infrastructure.Migrations
                 name: "IX_RecipeIngredients_UsedRecipeId",
                 table: "RecipeIngredients",
                 column: "UsedRecipeId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_RecipeIngredientSets_RecipeId",
+                table: "RecipeIngredientSets",
+                column: "RecipeId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_RecipeNote_RecipeId",
@@ -773,6 +812,9 @@ namespace MaxRecept.Infrastructure.Migrations
 
             migrationBuilder.DropTable(
                 name: "Ingredients");
+
+            migrationBuilder.DropTable(
+                name: "RecipeIngredientSets");
 
             migrationBuilder.DropTable(
                 name: "Units");
