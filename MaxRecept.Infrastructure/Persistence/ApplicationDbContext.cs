@@ -19,8 +19,9 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     public DbSet<IngredientAsIngredient> IngredientAsIngredients { get; set; }
     public DbSet<UserRecipe> UserRecipes { get; set; }
     public DbSet<Rating> Rating { get; set; }
-    public DbSet<RecipeNote> RecipeNote { get; set; }
+    public DbSet<RecipeNote> RecipeNotes { get; set; }
     public DbSet<RecipeTag> RecipeTags { get; set; }
+    public DbSet<Comment> Comments { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

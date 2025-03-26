@@ -89,8 +89,8 @@ public static class SeedRecipes
             Description = "Quick and easy scrambled eggs for breakfast.",
             Servings = 2,
             CreatedByUserId = user2.Id,
-            CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
-            ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
+            CreatedDateUtc = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
+            ModifiedDateUtc = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
             ActiveMinutes = 20,
             TotalMinutes = 20
         };
@@ -131,6 +131,103 @@ public static class SeedRecipes
         var scrambledEggsStepIngredient3 = new StepRecipeIngredient { Id = 3, RecipeIngredientId = scrambledSalt.Id, StepId = scrambledEggsStep5.Id };
         var scrambledEggsStepIngredient4 = new StepRecipeIngredient { Id = 4, RecipeIngredientId = scrambledPepper.Id, StepId = scrambledEggsStep5.Id };
 
+        var scrambledEggsComment1 = new Comment
+        {
+            Id = 1,
+            DisplayName = "Carl Åkersson",
+            UserId = null,
+            CreatedAtUtc = new DateTime(2025, 3, 26, 15, 12, 44, DateTimeKind.Utc),
+            IpAddress = "185.212.45.98",
+            IsDeleted = false,
+            ParentId = null,
+            RecipeId = scrambledEggs.Id,
+            Text = "Ja vad ska man säga, det är ägg"
+        };
+        var scrambledEggsComment2 = new Comment
+        {
+            Id = 2,
+            DisplayName = user2.UserName,
+            UserId = user2.Id,
+            CreatedAtUtc = new DateTime(2025, 3, 26, 15, 13, 44, DateTimeKind.Utc),
+            IpAddress = "185.212.66.55",
+            IsDeleted = false,
+            ParentId = 1,
+            RecipeId = scrambledEggs.Id,
+            Text = "Värt att kommentera bara för att säga det?"
+        };
+        var scrambledEggsComment3 = new Comment
+        {
+            Id = 3,
+            DisplayName = user1.UserName,
+            UserId = user1.Id,
+            CreatedAtUtc = new DateTime(2025, 3, 26, 15, 13, 44, DateTimeKind.Utc),
+            IpAddress = "444.555.22.33",
+            IsDeleted = false,
+            ParentId = null,
+            RecipeId = scrambledEggs.Id,
+            Text = "Det var bra och enkelt att laga men det var alldeles för lite salt. Jag älskar salt. Allså på riktigt ääälskar! Så om du är som jag och älskar salt så skulle jag rekommendera att du har mer salt än vad som står i receptet. Speciellt ifall du ska äta í vardagsrummet och inte har salt där inne så kan det vara bra att salta tillräckligt i förväg."
+        };
+        var scrambledEggsComment4 = new Comment
+        {
+            Id = 4,
+            DisplayName = user2.UserName,
+            UserId = user2.Id,
+            CreatedAtUtc = new DateTime(2025, 3, 27, 11, 15, 01, DateTimeKind.Utc),
+            IpAddress = "185.212.66.55",
+            IsDeleted = false,
+            ParentId = 3,
+            RecipeId = scrambledEggs.Id,
+            Text = "Vänta borde jag ha mer eller mindre salt än vad som står?"
+        };
+        var scrambledEggsComment5 = new Comment
+        {
+            Id = 5,
+            DisplayName = user1.UserName,
+            UserId = user1.Id,
+            CreatedAtUtc = new DateTime(2025, 3, 27, 19, 55, 12, DateTimeKind.Utc),
+            IpAddress = "444.555.22.33",
+            IsDeleted = false,
+            ParentId = 4,
+            RecipeId = scrambledEggs.Id,
+            Text = "Mer salt. Kan du inte läsa eller?"
+        };
+        var scrambledEggsComment6 = new Comment
+        {
+            Id = 6,
+            DisplayName = user1.UserName,
+            UserId = user1.Id,
+            CreatedAtUtc = new DateTime(2025, 3, 27, 19, 55, 12, DateTimeKind.Utc),
+            IpAddress = "444.555.22.33",
+            IsDeleted = true,
+            ParentId = null,
+            RecipeId = scrambledEggs.Id,
+            Text = "Denna kommentar är borttagen"
+        };
+        var scrambledEggsComment7 = new Comment
+        {
+            Id = 7,
+            DisplayName = user1.UserName,
+            UserId = user1.Id,
+            CreatedAtUtc = new DateTime(2025, 3, 27, 19, 55, 12, DateTimeKind.Utc),
+            IpAddress = "444.555.22.33",
+            IsDeleted = true,
+            ParentId = null,
+            RecipeId = scrambledEggs.Id,
+            Text = "Här skriver jag något dumt så kommentaren kommer bli borttagen"
+        };
+        var scrambledEggsComment8 = new Comment
+        {
+            Id = 8,
+            DisplayName = null,
+            UserId = user1.Id,
+            CreatedAtUtc = new DateTime(2025, 3, 28, 19, 55, 12, DateTimeKind.Utc),
+            IpAddress = "444.555.22.39",
+            IsDeleted = false,
+            ParentId = 7,
+            RecipeId = scrambledEggs.Id,
+            Text = "Oj det var väl lite onödigt att säga så"
+        };
+
         // Create Pasta Carbonara Recipe
         var pastaCarbonara = new Recipe
         {
@@ -139,8 +236,8 @@ public static class SeedRecipes
             Description = "A classic Italian pasta dish with creamy sauce.",
             Servings = 1,
 			CreatedByUserId = user1.Id,
-            CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
-            ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
+            CreatedDateUtc = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
+            ModifiedDateUtc = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
             ActiveMinutes = 15,
             TotalMinutes = 15
         };
@@ -185,8 +282,8 @@ public static class SeedRecipes
             Description = "Classic tomato sauce for pizza and pasta.",
             Servings = 2,
 			CreatedByUserId = user2.Id,
-            CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
-            ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
+            CreatedDateUtc = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
+            ModifiedDateUtc = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
             ActiveMinutes = 120,
             TotalMinutes = 120
         };
@@ -233,8 +330,8 @@ public static class SeedRecipes
             Description = "Homemade pizza dough.",
             Servings = 2,
 			CreatedByUserId = user2.Id,
-            CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
-            ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
+            CreatedDateUtc = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
+            ModifiedDateUtc = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
             ActiveMinutes = 30,
             TotalMinutes = 120
         };
@@ -287,8 +384,8 @@ public static class SeedRecipes
             Description = "Homemade pizza with tomato sauce and cheese topping.",
             Servings = 2,
 			CreatedByUserId = user2.Id,
-            CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
-            ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
+            CreatedDateUtc = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
+            ModifiedDateUtc = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
             ActiveMinutes = 40,
             TotalMinutes = 40
         };
@@ -327,8 +424,8 @@ public static class SeedRecipes
             Description = "Two quick and delicious appetizers perfect for any occasion.",
             Servings = 2,
             CreatedByUserId = user1.Id,
-            CreatedDate = new DateTime(2025, 3, 24, 15, 0, 0, DateTimeKind.Local),
-            ModifiedDate = new DateTime(2025, 3, 24, 15, 0, 0, DateTimeKind.Local),
+            CreatedDateUtc = new DateTime(2025, 3, 24, 15, 0, 0, DateTimeKind.Local),
+            ModifiedDateUtc = new DateTime(2025, 3, 24, 15, 0, 0, DateTimeKind.Local),
             ActiveMinutes = 60,
             TotalMinutes = 60
         };
@@ -388,6 +485,18 @@ public static class SeedRecipes
         var garlicBreadStepIngredient3 = new StepRecipeIngredient { Id = 33, RecipeIngredientId = garlicBreadBread.Id, StepId = garlicBreadStep2.Id };
         var garlicBreadStepIngredient4 = new StepRecipeIngredient { Id = 34, RecipeIngredientId = garlicBreadCheese.Id, StepId = garlicBreadStep3.Id };
 
+        var bruschettaComment1 = new Comment
+        {
+            Id = 9,
+            DisplayName = "Carl Åkersson",
+            UserId = null,
+            CreatedAtUtc = new DateTime(2025, 3, 26, 15, 12, 44, DateTimeKind.Utc),
+            IpAddress = "185.212.45.98",
+            IsDeleted = false,
+            ParentId = null,
+            RecipeId = bruschettaAndGarlicBread.Id,
+            Text = "Woooow det var såå gott"
+        };
 
         // Add to DbContext
         modelBuilder.Entity<ApplicationUser>().HasData(user1, user2);
@@ -436,6 +545,10 @@ public static class SeedRecipes
             pizzaStepIngredient1, pizzaStepIngredient2, pizzaStepIngredient3,
             bruschettaStepIngredient1, bruschettaStepIngredient2, bruschettaStepIngredient3, bruschettaStepIngredient4, bruschettaStepIngredient5,
             garlicBreadStepIngredient1, garlicBreadStepIngredient2, garlicBreadStepIngredient3, garlicBreadStepIngredient4
+        );
+        modelBuilder.Entity<Comment>().HasData(
+            scrambledEggsComment1,
+            scrambledEggsComment2, scrambledEggsComment3, scrambledEggsComment4, scrambledEggsComment5, scrambledEggsComment6, scrambledEggsComment7, scrambledEggsComment8, bruschettaComment1
         );
     }
 }

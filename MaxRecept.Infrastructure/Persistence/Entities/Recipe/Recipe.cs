@@ -15,8 +15,8 @@ public class Recipe
     public IEnumerable<RecipeIngredientSet> RecipeIngredientSets { get; set; } = new List<RecipeIngredientSet>();
     public IEnumerable<Instruction> Instructions { get; set; } = new List<Instruction>();
     public IEnumerable<Image> Images { get; set; } = new List<Image>();
-    public DateTime CreatedDate { get; set; } = DateTime.Now; //TODO: utc?
-    public DateTime ModifiedDate { get; set; } = DateTime.Now; //TODO: utc?
+    public DateTime CreatedDateUtc { get; set; } = DateTime.UtcNow;
+    public DateTime ModifiedDateUtc { get; set; } = DateTime.UtcNow;
     public int Servings { get; set; }
 	public string CreatedByUserId { get; set; } = null!;
 	public ApplicationUser CreatedByUser { get; set; } = null!;
@@ -25,4 +25,5 @@ public class Recipe
     public int ActiveMinutes { get; set; }
     public int TotalMinutes { get; set; }
     public IEnumerable<RecipeRecipeTag> RecipeRecipeTags { get; set; } = new List<RecipeRecipeTag>();
+    public IEnumerable<Comment> Comments { get; set; } = new List<Comment>();
 }

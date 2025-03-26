@@ -30,6 +30,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 			.Include(t => t.RecipeNotes.Where(t => t.UserId == userId))
             .Include(t => t.RecipeRecipeTags)
                 .ThenInclude(t => t.RecipeTag)
+            .Include(t => t.Comments)
             .AsSplitQuery();
 
 		// Include notes if logged in
@@ -88,11 +89,47 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
             model.CreatedByUser.AverageRating = (decimal)(validRatings.Any()
                 ? validRatings.Average(r => r.Value)
                 : 0);
+
+            model.Comments = BuildCommentTree(entity.Comments.ToList());
         }
 
 
         return model;
     }
+    private List<Domain.Models.Comment> BuildCommentTree(List<Comment> flatComments)
+    {
+        // Step 1: Manually map each entity to the domain model (no Replies filled yet)
+        var domainLookup = flatComments.ToDictionary(
+            c => c.Id,
+            c => new Domain.Models.Comment
+            {
+                Id = c.Id,
+                ParentId = c.ParentId,
+                CreatedAtUtc = c.CreatedAtUtc,
+                IsDeleted = c.IsDeleted,
+                Text = c.Text,
+                DisplayName = c.DisplayName,
+                Replies = new List<Domain.Models.Comment>()
+            });
+
+        var topLevelComments = new List<Domain.Models.Comment>();
+
+        // Step 2: Assign children to parents
+        foreach (var domainComment in domainLookup.Values)
+        {
+            if (domainComment.ParentId.HasValue && domainLookup.TryGetValue(domainComment.ParentId.Value, out var parent))
+            {
+                parent.Replies.Add(domainComment);
+            }
+            else
+            {
+                topLevelComments.Add(domainComment);
+            }
+        }
+
+        return topLevelComments;
+    }
+
 
     public async Task UpdateRecipeAsync(Domain.Models.Recipe model)
     {
@@ -377,7 +414,8 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
             .Include(t => t.Images)
             .Include(t => t.Ratings)
 			.Include(t => t.RecipeRecipeTags)
-                .ThenInclude(t => t.RecipeTag);
+                .ThenInclude(t => t.RecipeTag)
+            .Include(t => t.Comments);
 
 
         // Sorting
@@ -391,14 +429,14 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 
             case (int)SortByValues.DateCreated:
                 recipes = recipeFilterParams.SortOrder == (int)SortOrderValues.Desc
-                    ? recipes.OrderByDescending(r => r.CreatedDate)
-                    : recipes.OrderBy(r => r.CreatedDate);
+                    ? recipes.OrderByDescending(r => r.CreatedDateUtc)
+                    : recipes.OrderBy(r => r.CreatedDateUtc);
                 break;
 
             case (int)SortByValues.DateModified:
                 recipes = recipeFilterParams.SortOrder == (int)SortOrderValues.Desc
-                    ? recipes.OrderByDescending(r => r.ModifiedDate)
-                    : recipes.OrderBy(r => r.ModifiedDate);
+                    ? recipes.OrderByDescending(r => r.ModifiedDateUtc)
+                    : recipes.OrderBy(r => r.ModifiedDateUtc);
                 break;
 
             case (int)SortByValues.Rating:
@@ -477,7 +515,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
         using var context = contextFactory.CreateDbContext();
 
         // Look for an existing note from this user for this recipe
-        var existingNote = context.RecipeNote
+        var existingNote = context.RecipeNotes
             .FirstOrDefault(rn => rn.RecipeId == recipeId && rn.UserId == userId);
 
         if (existingNote != null)
@@ -486,7 +524,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 
 			if(note == "")
 			{
-				context.RecipeNote.Remove(existingNote);
+				context.RecipeNotes.Remove(existingNote);
 			}
         }
         else
@@ -498,7 +536,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
                 Note = note
             };
 
-            context.RecipeNote.Add(newNote);
+            context.RecipeNotes.Add(newNote);
         }
 
         context.SaveChanges();

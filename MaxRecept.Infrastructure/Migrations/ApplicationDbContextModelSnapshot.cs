@@ -121,6 +121,151 @@ namespace MaxRecept.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Comment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("DisplayName")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("IpAddress")
+                        .HasMaxLength(45)
+                        .HasColumnType("nvarchar(45)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<int?>("ParentId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RecipeId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RecipeId");
+
+                    b.ToTable("Comments");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAtUtc = new DateTime(2025, 3, 26, 15, 12, 44, 0, DateTimeKind.Utc),
+                            DisplayName = "Carl Åkersson",
+                            IpAddress = "185.212.45.98",
+                            IsDeleted = false,
+                            RecipeId = 1,
+                            Text = "Ja vad ska man säga, det är ägg"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedAtUtc = new DateTime(2025, 3, 26, 15, 13, 44, 0, DateTimeKind.Utc),
+                            DisplayName = "maximus",
+                            IpAddress = "185.212.66.55",
+                            IsDeleted = false,
+                            ParentId = 1,
+                            RecipeId = 1,
+                            Text = "Värt att kommentera bara för att säga det?",
+                            UserId = "769adaa3-8848-48e2-8a6b-cbe6d977e643"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedAtUtc = new DateTime(2025, 3, 26, 15, 13, 44, 0, DateTimeKind.Utc),
+                            DisplayName = "max.grindeback@outlook.com",
+                            IpAddress = "444.555.22.33",
+                            IsDeleted = false,
+                            RecipeId = 1,
+                            Text = "Det var bra och enkelt att laga men det var alldeles för lite salt. Jag älskar salt. Allså på riktigt ääälskar! Så om du är som jag och älskar salt så skulle jag rekommendera att du har mer salt än vad som står i receptet. Speciellt ifall du ska äta í vardagsrummet och inte har salt där inne så kan det vara bra att salta tillräckligt i förväg.",
+                            UserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CreatedAtUtc = new DateTime(2025, 3, 27, 11, 15, 1, 0, DateTimeKind.Utc),
+                            DisplayName = "maximus",
+                            IpAddress = "185.212.66.55",
+                            IsDeleted = false,
+                            ParentId = 3,
+                            RecipeId = 1,
+                            Text = "Vänta borde jag ha mer eller mindre salt än vad som står?",
+                            UserId = "769adaa3-8848-48e2-8a6b-cbe6d977e643"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CreatedAtUtc = new DateTime(2025, 3, 27, 19, 55, 12, 0, DateTimeKind.Utc),
+                            DisplayName = "max.grindeback@outlook.com",
+                            IpAddress = "444.555.22.33",
+                            IsDeleted = false,
+                            ParentId = 4,
+                            RecipeId = 1,
+                            Text = "Mer salt. Kan du inte läsa eller?",
+                            UserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CreatedAtUtc = new DateTime(2025, 3, 27, 19, 55, 12, 0, DateTimeKind.Utc),
+                            DisplayName = "max.grindeback@outlook.com",
+                            IpAddress = "444.555.22.33",
+                            IsDeleted = true,
+                            RecipeId = 1,
+                            Text = "Denna kommentar är borttagen",
+                            UserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CreatedAtUtc = new DateTime(2025, 3, 27, 19, 55, 12, 0, DateTimeKind.Utc),
+                            DisplayName = "max.grindeback@outlook.com",
+                            IpAddress = "444.555.22.33",
+                            IsDeleted = true,
+                            RecipeId = 1,
+                            Text = "Här skriver jag något dumt så kommentaren kommer bli borttagen",
+                            UserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CreatedAtUtc = new DateTime(2025, 3, 28, 19, 55, 12, 0, DateTimeKind.Utc),
+                            IpAddress = "444.555.22.39",
+                            IsDeleted = false,
+                            ParentId = 7,
+                            RecipeId = 1,
+                            Text = "Oj det var väl lite onödigt att säga så",
+                            UserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            CreatedAtUtc = new DateTime(2025, 3, 26, 15, 12, 44, 0, DateTimeKind.Utc),
+                            DisplayName = "Carl Åkersson",
+                            IpAddress = "185.212.45.98",
+                            IsDeleted = false,
+                            RecipeId = 6,
+                            Text = "Woooow det var såå gott"
+                        });
+                });
+
             modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Image", b =>
                 {
                     b.Property<int>("Id")
@@ -401,7 +546,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
-                    b.Property<DateTime>("CreatedDate")
+                    b.Property<DateTime>("CreatedDateUtc")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Description")
@@ -409,7 +554,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
-                    b.Property<DateTime>("ModifiedDate")
+                    b.Property<DateTime>("ModifiedDateUtc")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Name")
@@ -435,9 +580,9 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 1,
                             ActiveMinutes = 20,
                             CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e643",
-                            CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
+                            CreatedDateUtc = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Description = "Quick and easy scrambled eggs for breakfast.",
-                            ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
+                            ModifiedDateUtc = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Name = "Scrambled Eggs",
                             Servings = 2,
                             TotalMinutes = 20
@@ -447,9 +592,9 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 2,
                             ActiveMinutes = 15,
                             CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
-                            CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
+                            CreatedDateUtc = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Description = "A classic Italian pasta dish with creamy sauce.",
-                            ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
+                            ModifiedDateUtc = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Name = "Pasta Carbonara",
                             Servings = 1,
                             TotalMinutes = 15
@@ -459,9 +604,9 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 3,
                             ActiveMinutes = 120,
                             CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e643",
-                            CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
+                            CreatedDateUtc = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Description = "Classic tomato sauce for pizza and pasta.",
-                            ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
+                            ModifiedDateUtc = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Name = "Tomato Sauce",
                             Servings = 2,
                             TotalMinutes = 120
@@ -471,9 +616,9 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 4,
                             ActiveMinutes = 30,
                             CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e643",
-                            CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
+                            CreatedDateUtc = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Description = "Homemade pizza dough.",
-                            ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
+                            ModifiedDateUtc = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Name = "Pizza Dough",
                             Servings = 2,
                             TotalMinutes = 120
@@ -483,9 +628,9 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 5,
                             ActiveMinutes = 40,
                             CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e643",
-                            CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
+                            CreatedDateUtc = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Description = "Homemade pizza with tomato sauce and cheese topping.",
-                            ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
+                            ModifiedDateUtc = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Name = "Pizza",
                             Servings = 2,
                             TotalMinutes = 40
@@ -495,9 +640,9 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 6,
                             ActiveMinutes = 60,
                             CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
-                            CreatedDate = new DateTime(2025, 3, 24, 15, 0, 0, 0, DateTimeKind.Local),
+                            CreatedDateUtc = new DateTime(2025, 3, 24, 15, 0, 0, 0, DateTimeKind.Local),
                             Description = "Two quick and delicious appetizers perfect for any occasion.",
-                            ModifiedDate = new DateTime(2025, 3, 24, 15, 0, 0, 0, DateTimeKind.Local),
+                            ModifiedDateUtc = new DateTime(2025, 3, 24, 15, 0, 0, 0, DateTimeKind.Local),
                             Name = "Bruschetta & Garlic Bread",
                             Servings = 2,
                             TotalMinutes = 60
@@ -629,7 +774,7 @@ namespace MaxRecept.Infrastructure.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("RecipeNote");
+                    b.ToTable("RecipeNotes");
                 });
 
             modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.RecipeRecipeTag", b =>
@@ -1785,6 +1930,17 @@ namespace MaxRecept.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Comment", b =>
+                {
+                    b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Recipe", "Recipe")
+                        .WithMany("Comments")
+                        .HasForeignKey("RecipeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Recipe");
+                });
+
             modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Image", b =>
                 {
                     b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Recipe", "Recipe")
@@ -2016,6 +2172,8 @@ namespace MaxRecept.Infrastructure.Migrations
 
             modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Recipe", b =>
                 {
+                    b.Navigation("Comments");
+
                     b.Navigation("Images");
 
                     b.Navigation("Instructions");

@@ -40,6 +40,8 @@ public class RecipeMapper
                     .Select(rrt => rrt.RecipeTag)
                     .Where(rt => rt != null)); // just in case
 
+        //TypeAdapterConfig<Infrastructure.Persistence.Entities.Recipe.Comment, Comment>.NewConfig()
+        //    .Ignore(dest => dest); // We’ll handle that manually
         #endregion
 
 

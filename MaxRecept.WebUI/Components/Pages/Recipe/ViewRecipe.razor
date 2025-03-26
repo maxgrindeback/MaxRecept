@@ -26,46 +26,46 @@ else
 
 			<!-- LEFT: Image carousel (flex-grow) -->
 			<div class="responsive-left">
-                @if (Recipe.Images.Any())
-                {
-                    <div id="imageCarousel" class="carousel slide" style="height: auto; border: 2px solid lightgray; border-radius: 15px;">
-                        <div class="carousel-indicators">
-                            @for (var i = 0; i < Recipe.Images.Count(); i++)
-                            {
-                                <button type="button" data-bs-target="#imageCarousel" data-bs-slide-to="@i" class="@(i == 0 ? "active" : "")" aria-current="@(i == 0 ? "true" : "false" )" aria-label="Slide @i"></button>
-                            }
-                        </div>
-                        <div class="carousel-inner">
-                            @for (var i = 0; i < Recipe.Images.Count(); i++)
-                            {
-                                <div class="carousel-item @(i == 0 ? "active" : "")">
-                                    <img src="/Images/@Recipe.Images[i].Url" alt="Recipe Image" style="width: 100%; height: 500px; object-fit: cover; border-radius: 15px;" />
-                                </div>
-                            }
-                        </div>
-                        <button class="carousel-control-prev" type="button" data-bs-target="#imageCarousel" data-bs-slide="prev">
-                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                            <span class="visually-hidden">Previous</span>
-                        </button>
-                        <button class="carousel-control-next" type="button" data-bs-target="#imageCarousel" data-bs-slide="next">
-                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                            <span class="visually-hidden">Next</span>
-                        </button>
-                    </div>
-                }
+				@if (Recipe.Images.Any())
+				{
+					<div id="imageCarousel" class="carousel slide" style="height: auto; border: 2px solid lightgray; border-radius: 15px;">
+						<div class="carousel-indicators">
+							@for (var i = 0; i < Recipe.Images.Count(); i++)
+							{
+								<button type="button" data-bs-target="#imageCarousel" data-bs-slide-to="@i" class="@(i == 0 ? "active" : "")" aria-current="@(i == 0 ? "true" : "false" )" aria-label="Slide @i"></button>
+							}
+						</div>
+						<div class="carousel-inner">
+							@for (var i = 0; i < Recipe.Images.Count(); i++)
+							{
+								<div class="carousel-item @(i == 0 ? "active" : "")">
+									<img src="/Images/@Recipe.Images[i].Url" alt="Recipe Image" style="width: 100%; height: 500px; object-fit: cover; border-radius: 15px;" />
+								</div>
+							}
+						</div>
+						<button class="carousel-control-prev" type="button" data-bs-target="#imageCarousel" data-bs-slide="prev">
+							<span class="carousel-control-prev-icon" aria-hidden="true"></span>
+							<span class="visually-hidden">Previous</span>
+						</button>
+						<button class="carousel-control-next" type="button" data-bs-target="#imageCarousel" data-bs-slide="next">
+							<span class="carousel-control-next-icon" aria-hidden="true"></span>
+							<span class="visually-hidden">Next</span>
+						</button>
+					</div>
+				}
 			</div>
 
 			<!-- RIGHT: Fixed width details -->
 			<div class="responsive-right">
 
 				<FluentCard Style="height:fit-content; margin-bottom: 10px;"
-							AreaRestricted="false">
+				AreaRestricted="false">
 					<FluentLabel Typo="Typography.PageTitle">@Recipe?.Name</FluentLabel>
 					<FluentLabel Typo="Typography.Body" Class="mt-2 mb-2">@Recipe?.Description</FluentLabel>
 				</FluentCard>
 
 				<FluentCard Style="height:fit-content;  margin-bottom: 10px;"
-							AreaRestricted="false">
+				AreaRestricted="false">
 					<FluentPersona Name="@Recipe.CreatedByUser.UserName" ImageSize="50px">
 						<FluentLabel Color="Color.Neutral" Weight="FontWeight.Bold">@Recipe.CreatedByUser.UserName</FluentLabel>
 						<FluentLabel Color="Color.Info">@Recipe.CreatedByUser.NumberOfRecipes recept</FluentLabel>
@@ -74,7 +74,7 @@ else
 				</FluentCard>
 				<FluentStack>
 					<FluentCard Style="height:fit-content; margin-bottom: 10px;"
-								AreaRestricted="false">
+					AreaRestricted="false">
 						<FluentStack VerticalAlignment="VerticalAlignment.Center">
 							<FluentIcon Value="@(new Icons.Regular.Size32.Timer())" Color="Color.Accent" />
 							@if (Recipe.TotalMinutes > Recipe.ActiveMinutes)
@@ -91,7 +91,7 @@ else
 						</FluentStack>
 					</FluentCard>
 					<FluentCard Style="margin-bottom: 10px;"
-								AreaRestricted="false">
+					AreaRestricted="false">
 						<div @onmouseover="OnMouseOverLike" @onmouseout="OnMouseLeavingLike">
 							@if (mouseOverLike || hasLikedRecipe)
 							{
@@ -106,7 +106,7 @@ else
 					</FluentCard>
 				</FluentStack>
 				<FluentCard Style="height:fit-content; margin-bottom: 10px;"
-							AreaRestricted="false">
+				AreaRestricted="false">
 					@if (Recipe.RecipeTags.Any())
 					{
 						<FluentStack HorizontalGap="5" VerticalGap="5" Wrap=true>
@@ -125,11 +125,11 @@ else
 
 
 					<FluentCard Style="height:fit-content; margin-bottom: 10px; "
-								AreaRestricted="false">
+					AreaRestricted="false">
 						<FluentStack VerticalAlignment="VerticalAlignment.Center">
 							<FluentRating Max="5"
-										  Value="@recipeRatingRounded"
-										  ReadOnly="true" />
+							Value="@recipeRatingRounded"
+							ReadOnly="true" />
 							<FluentLabel>@Recipe.Rating.ToString("0.0#") av 5 (@Recipe.NumberOfRatings betyg)</FluentLabel>
 							<FluentButton OnClick="@OpenRateDialogAsync">Sätt betyg</FluentButton>
 						</FluentStack>
@@ -152,7 +152,7 @@ else
 	<div class="responsive-layout mb-4">
 		<div class="responsive-left">
 			<FluentCard Style="width: 100%; height:fit-content;"
-						AreaRestricted="false">
+			AreaRestricted="false">
 
 				<FluentStack Style="justify-content: space-between; align-items: center; width: 100%;">
 					<FluentLabel Typo="Typography.PaneHeader">Ingredienser</FluentLabel>
@@ -178,8 +178,8 @@ else
 						foreach (var ingredient in set.RecipeIngredients)
 						{
 							<IngredientRow Ingredient="ingredient"
-										   UpdateQuantities="UpdateQuantities"
-										   EditUnitMode="@editUnitMode" />
+							UpdateQuantities="UpdateQuantities"
+							EditUnitMode="@editUnitMode" />
 						}
 					}
 				</FluentStack>
@@ -187,13 +187,13 @@ else
 		</div>
 		<div class="responsive-right">
 			<FluentCard Style="width: 100%; height:fit-content;"
-						AreaRestricted="false">
+			AreaRestricted="false">
 				<FluentLabel Typo="Typography.PaneHeader" Class="mb-4">Personliga anteckningar</FluentLabel>
 				<FluentTextArea Value="@Recipe.RecipeNote"
-								@onchange="SaveNote"
-								Placeholder="Något du vill komma ihåg till nästa gång?"
-								style="width:100%"
-								Rows="6"/>
+				@onchange="SaveNote"
+				Placeholder="Något du vill komma ihåg till nästa gång?"
+				style="width:100%"
+				Rows="6"/>
 			</FluentCard>
 		</div>
 	</div>
@@ -261,5 +261,11 @@ else
 			}
 		}
 	</FluentCard>
-
+	<FluentCard Style="width: 100%; height:fit-content;" Class="mb-4">
+		<FluentLabel Typo="Typography.PaneHeader">Kommentarer</FluentLabel>
+		@if (Recipe.Comments.Any()) 
+		{
+			@RenderComments(Recipe.Comments, 0)
+		}
+	</FluentCard>
 }
