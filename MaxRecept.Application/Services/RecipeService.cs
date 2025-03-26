@@ -15,6 +15,13 @@ public class RecipeService(IRecipeRepository recipeRepository) : IRecipeService
 		//{
 		//	throw new NotFoundException($"Recipe with ID {id} not found.");
 		//}
+
+		// Placeholder image if no image has been uploaded
+		if (!model.Images.Any())
+		{
+			model.Images.Add(new Image { Id = -1, Url = "no-image.jpg" });
+		}
+
 		return model;
     }
 	

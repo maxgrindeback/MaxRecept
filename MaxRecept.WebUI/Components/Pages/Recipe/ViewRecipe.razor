@@ -26,7 +26,7 @@ else
 	<FluentCard Style="width: 100%; height:fit-content; padding: 16px; margin: 10px;">
 		@if (Recipe.Images.Any())
 		{
-			<div id="imageCarousel" class="carousel slide" style="width: 800px; height: auto;">
+			<div id="imageCarousel" class="carousel slide" style="width: 800px; height: auto; border: 2px solid lightgray; border-radius: 15px;">
 				<div class="carousel-indicators">
 					@for (var i = 0; i < Recipe.Images.Count(); i++)
 					{
@@ -37,7 +37,7 @@ else
 					@for (var i = 0; i < Recipe.Images.Count(); i++)
 					{
 						<div class="carousel-item @(i == 0 ? "active" : "")">
-							<img src="/Images/@Recipe.Images[i].Url" alt="Recipe Image" style="width: 800px; height: 500px; object-fit: cover;" />
+							<img src="/Images/@Recipe.Images[i].Url" alt="Recipe Image" style="width: 800px; height: 500px; object-fit: cover; border-radius: 15px;" />
 						</div>
 					}
 				</div>
@@ -51,18 +51,29 @@ else
 				</button>
 			</div>
 		}
-		<FluentStack VerticalAlignment="VerticalAlignment.Center">
-			<FluentRating Max="5"
-			Value="@recipeRatingRounded"
-			ReadOnly="true" />
-			<FluentLabel>@Recipe.Rating.ToString("0.0#") av 5 (@Recipe.NumberOfRatings röster)</FluentLabel>
-			@if (Recipe.UserRating > 0)
-			{
-				<FluentLabel>Du har gett receptet @Recipe.UserRating stjärnor</FluentLabel>
-			}
-			<FluentButton OnClick="@OpenRateDialogAsync">Betygsätt recept</FluentButton>
-		</FluentStack>
 
+		<FluentCard Style="width: 57%; height:fit-content; padding: 16px; margin: 10px;"
+					AreaRestricted="false">
+			<FluentStack VerticalAlignment="VerticalAlignment.Center">
+				<FluentRating Max="5"
+							  Value="@recipeRatingRounded"
+							  ReadOnly="true" />
+				<FluentLabel>@Recipe.Rating.ToString("0.0#") av 5 (@Recipe.NumberOfRatings röster)</FluentLabel>
+				<FluentButton OnClick="@OpenRateDialogAsync">Betygsätt recept</FluentButton>
+			</FluentStack>
+				@if (Recipe.UserRating > 0)
+				{
+					<FluentLabel Color="Color.Info">Du har gett receptet @Recipe.UserRating av 5</FluentLabel>
+				}
+		</FluentCard>
+		<FluentCard Style="width: 40%; height:fit-content; padding: 16px; margin: 10px;"
+					AreaRestricted="false">
+			<FluentPersona Name="@Recipe.CreatedByUser.UserName" ImageSize="50px">
+				<FluentLabel Color="Color.Neutral" Weight="FontWeight.Bold">@Recipe.CreatedByUser.UserName</FluentLabel>
+				<FluentLabel Color="Color.Info">@Recipe.CreatedByUser.NumberOfRecipes recept</FluentLabel>
+				<FluentLabel Color="Color.Info">@Recipe.CreatedByUser.AverageRating.ToString("0.0#") av 5 (@Recipe.CreatedByUser.NumberOfRatings röster)</FluentLabel>
+			</FluentPersona>
+		</FluentCard>
 		<div @onmouseover="OnMouseOverLike" @onmouseout="OnMouseLeavingLike">
 			@if (mouseOverLike || hasLikedRecipe)
 			{
@@ -73,11 +84,8 @@ else
 				<FluentIcon Value="@(new Icons.Regular.Size32.Heart())" Color="Color.Error"/>
 			}
 		</div>
-		<h3>@if(Recipe.CreatedByUser != null)
-			{
-				@Recipe.CreatedByUser.UserName	
-			}
-		</h3>
+
+
 
 		@if (Recipe.TotalMinutes > Recipe.ActiveMinutes)
 		{

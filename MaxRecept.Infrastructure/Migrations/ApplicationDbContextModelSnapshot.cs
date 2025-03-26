@@ -102,6 +102,22 @@ namespace MaxRecept.Infrastructure.Migrations
                             SecurityStamp = "5TWNFKMB5EONZ7CEQ5MDGB3MF5T2VYOQ",
                             TwoFactorEnabled = false,
                             UserName = "max.grindeback@outlook.com"
+                        },
+                        new
+                        {
+                            Id = "769adaa3-8848-48e2-8a6b-cbe6d977e643",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "5c8279b9-b0db-4b2c-a21e-043aa59fa744",
+                            Email = "max.grindeback1@outlook.com",
+                            EmailConfirmed = false,
+                            LockoutEnabled = true,
+                            NormalizedEmail = "MAX.GRINDEBACK1@OUTLOOK.COM",
+                            NormalizedUserName = "MAXIMUS",
+                            PasswordHash = "AQAAAAIAAYagAAAAEIMP42wej8d0fruJhRw0NhgcO5U1CZXicz8HJMiZjPyxoKmO3Z5ttizwhSTjdBR1Cw==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "5TWNFKMB5EONZ7CEQ5MDGB3MF5T2VYOQ",
+                            TwoFactorEnabled = false,
+                            UserName = "maximus"
                         });
                 });
 
@@ -173,12 +189,6 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 8,
                             RecipeId = 5,
-                            Url = "pizza.jfif"
-                        },
-                        new
-                        {
-                            Id = 9,
-                            RecipeId = 6,
                             Url = "pizza.jfif"
                         });
                 });
@@ -424,7 +434,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 1,
                             ActiveMinutes = 20,
-                            CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
+                            CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e643",
                             CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Description = "Quick and easy scrambled eggs for breakfast.",
                             ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
@@ -448,7 +458,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 3,
                             ActiveMinutes = 120,
-                            CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
+                            CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e643",
                             CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Description = "Classic tomato sauce for pizza and pasta.",
                             ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
@@ -460,7 +470,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 4,
                             ActiveMinutes = 30,
-                            CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
+                            CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e643",
                             CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Description = "Homemade pizza dough.",
                             ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
@@ -472,7 +482,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 5,
                             ActiveMinutes = 40,
-                            CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
+                            CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e643",
                             CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Description = "Homemade pizza with tomato sauce and cheese topping.",
                             ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),

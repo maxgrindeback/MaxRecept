@@ -9,6 +9,44 @@ public static class SeedRecipes
 {
     public static void Seed(ModelBuilder modelBuilder)
     {
+        // Create users
+        var user1 = new ApplicationUser
+        {
+            Id = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
+            UserName = "max.grindeback@outlook.com",
+            NormalizedUserName = "MAX.GRINDEBACK@OUTLOOK.COM",
+            Email = "max.grindeback@outlook.com",
+            NormalizedEmail = "MAX.GRINDEBACK@OUTLOOK.COM",
+            EmailConfirmed = false,
+            PasswordHash = "AQAAAAIAAYagAAAAEIMP42wej8d0fruJhRw0NhgcO5U1CZXicz8HJMiZjPyxoKmO3Z5ttizwhSTjdBR1Cw==",
+            SecurityStamp = "5TWNFKMB5EONZ7CEQ5MDGB3MF5T2VYOQ",
+            ConcurrencyStamp = "5c8279b9-b0db-4b2c-a21e-043aa59fa744",
+            PhoneNumber = null,
+            PhoneNumberConfirmed = false,
+            TwoFactorEnabled = false,
+            LockoutEnd = null,
+            LockoutEnabled = true,
+            AccessFailedCount = 0
+        };
+        var user2 = new ApplicationUser
+        {
+            Id = "769adaa3-8848-48e2-8a6b-cbe6d977e643",
+            UserName = "maximus",
+            NormalizedUserName = "MAXIMUS",
+            Email = "max.grindeback1@outlook.com",
+            NormalizedEmail = "MAX.GRINDEBACK1@OUTLOOK.COM",
+            EmailConfirmed = false,
+            PasswordHash = "AQAAAAIAAYagAAAAEIMP42wej8d0fruJhRw0NhgcO5U1CZXicz8HJMiZjPyxoKmO3Z5ttizwhSTjdBR1Cw==",
+            SecurityStamp = "5TWNFKMB5EONZ7CEQ5MDGB3MF5T2VYOQ",
+            ConcurrencyStamp = "5c8279b9-b0db-4b2c-a21e-043aa59fa744",
+            PhoneNumber = null,
+            PhoneNumberConfirmed = false,
+            TwoFactorEnabled = false,
+            LockoutEnd = null,
+            LockoutEnabled = true,
+            AccessFailedCount = 0
+        };
+
         // Create Ingredients
         var pasta = new Ingredient { Id = 1, Name = "pasta" };
         var egg = new Ingredient { Id = 2, Name = "egg" };
@@ -50,7 +88,7 @@ public static class SeedRecipes
             Name = "Scrambled Eggs",
             Description = "Quick and easy scrambled eggs for breakfast.",
             Servings = 2,
-            CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
+            CreatedByUserId = user2.Id,
             CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
             ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
             ActiveMinutes = 20,
@@ -100,7 +138,7 @@ public static class SeedRecipes
             Name = "Pasta Carbonara",
             Description = "A classic Italian pasta dish with creamy sauce.",
             Servings = 1,
-			CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
+			CreatedByUserId = user1.Id,
             CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
             ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
             ActiveMinutes = 15,
@@ -146,7 +184,7 @@ public static class SeedRecipes
             Name = "Tomato Sauce",
             Description = "Classic tomato sauce for pizza and pasta.",
             Servings = 2,
-			CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
+			CreatedByUserId = user2.Id,
             CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
             ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
             ActiveMinutes = 120,
@@ -194,7 +232,7 @@ public static class SeedRecipes
             Name = "Pizza Dough",
             Description = "Homemade pizza dough.",
             Servings = 2,
-			CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
+			CreatedByUserId = user2.Id,
             CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
             ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
             ActiveMinutes = 30,
@@ -248,7 +286,7 @@ public static class SeedRecipes
             Name = "Pizza",
             Description = "Homemade pizza with tomato sauce and cheese topping.",
             Servings = 2,
-			CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
+			CreatedByUserId = user2.Id,
             CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
             ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
             ActiveMinutes = 40,
@@ -288,15 +326,12 @@ public static class SeedRecipes
             Name = "Bruschetta & Garlic Bread",
             Description = "Two quick and delicious appetizers perfect for any occasion.",
             Servings = 2,
-            CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
+            CreatedByUserId = user1.Id,
             CreatedDate = new DateTime(2025, 3, 24, 15, 0, 0, DateTimeKind.Local),
             ModifiedDate = new DateTime(2025, 3, 24, 15, 0, 0, DateTimeKind.Local),
             ActiveMinutes = 60,
             TotalMinutes = 60
         };
-
-        // Bruschetta Images
-        var bruschettaGarlicBreadImage1 = new Image { Id = 9, Url = "pizza.jfif", RecipeId = bruschettaAndGarlicBread.Id };
 
         // Create Bruschetta ingredients
         var bruschettaIngredientSet1 = new RecipeIngredientSet { Id = 6, RecipeId = bruschettaAndGarlicBread.Id, Title = "Bruschetta" };
@@ -353,27 +388,9 @@ public static class SeedRecipes
         var garlicBreadStepIngredient3 = new StepRecipeIngredient { Id = 33, RecipeIngredientId = garlicBreadBread.Id, StepId = garlicBreadStep2.Id };
         var garlicBreadStepIngredient4 = new StepRecipeIngredient { Id = 34, RecipeIngredientId = garlicBreadCheese.Id, StepId = garlicBreadStep3.Id };
 
-        var user = new ApplicationUser
-        {
-            Id = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
-            UserName = "max.grindeback@outlook.com",
-            NormalizedUserName = "MAX.GRINDEBACK@OUTLOOK.COM",
-            Email = "max.grindeback@outlook.com",
-            NormalizedEmail = "MAX.GRINDEBACK@OUTLOOK.COM",
-            EmailConfirmed = false,
-            PasswordHash = "AQAAAAIAAYagAAAAEIMP42wej8d0fruJhRw0NhgcO5U1CZXicz8HJMiZjPyxoKmO3Z5ttizwhSTjdBR1Cw==",
-            SecurityStamp = "5TWNFKMB5EONZ7CEQ5MDGB3MF5T2VYOQ",
-            ConcurrencyStamp = "5c8279b9-b0db-4b2c-a21e-043aa59fa744",
-            PhoneNumber = null,
-            PhoneNumberConfirmed = false,
-            TwoFactorEnabled = false,
-            LockoutEnd = null,
-            LockoutEnabled = true,
-            AccessFailedCount = 0
-        };
 
         // Add to DbContext
-        modelBuilder.Entity<ApplicationUser>().HasData(user);
+        modelBuilder.Entity<ApplicationUser>().HasData(user1, user2);
 
         modelBuilder.Entity<RecipeTag>().HasData(tag1, tag2, tag3, tag4, tag5, tag6);
         modelBuilder.Entity<RecipeRecipeTag>().HasData(scrambledTag1, scrambledTag2, scrambledTag3, pizzaDoughTag1, pizzaDoughTag2, pizzaDoughTag3, pizzaDoughTag4, pizzaDoughTag5, pizzaDoughTag6);
@@ -407,8 +424,7 @@ public static class SeedRecipes
             scrambledEggsImage1, scrambledEggsImage2, scrambledEggsImage3,
             tomatoSauceImage1,
             pizzaDoughImage1,
-            pizzaImage1,
-            bruschettaGarlicBreadImage1
+            pizzaImage1
         );
         modelBuilder.Entity<Recipe>().HasData(scrambledEggs, pastaCarbonara, tomatoSauce, pizzaDough, pizza, bruschettaAndGarlicBread);
 

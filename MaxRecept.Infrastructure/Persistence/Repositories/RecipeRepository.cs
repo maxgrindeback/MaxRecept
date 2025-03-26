@@ -68,6 +68,28 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
         {
 			model.UserRating = entity.Ratings.FirstOrDefault(t => t.UserId == userId)?.Value ?? 0;
         }
+        if (model != null && entity != null)
+        {
+            var createdByUserId = entity.CreatedByUserId;
+
+            // Get all recipes created by the user
+            var userRecipes = await context.Recipes
+                .Where(r => r.CreatedByUserId == createdByUserId)
+                .ToListAsync();
+
+            model.CreatedByUser.NumberOfRecipes = userRecipes.Count;
+
+            // Get all ratings (1-5) for those recipes
+            var validRatings = await context.Rating
+                .Where(r => r.Recipe.CreatedByUserId == createdByUserId && r.Value >= 1 && r.Value <= 5)
+                .ToListAsync();
+
+            model.CreatedByUser.NumberOfRatings = validRatings.Count;
+            model.CreatedByUser.AverageRating = (decimal)(validRatings.Any()
+                ? validRatings.Average(r => r.Value)
+                : 0);
+        }
+
 
         return model;
     }

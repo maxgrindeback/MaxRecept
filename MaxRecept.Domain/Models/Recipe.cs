@@ -10,7 +10,7 @@ public class Recipe
     public List<Image> Images { get; set; } = new List<Image>();
     public DateTime CreatedDate { get; set; }
     public DateTime ModifiedDate { get; set; }
-	public ApplicationUser? CreatedByUser { get; set; }
+	public ApplicationUser CreatedByUser { get; set; }
 	public string CreatedByUserId { get; set; } = string.Empty;
 
     //public int Servings { get; set; }
