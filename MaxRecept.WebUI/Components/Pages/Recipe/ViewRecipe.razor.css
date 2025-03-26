@@ -6,3 +6,35 @@
         transform: scale(1.2);
     }
 */
+
+
+.responsive-layout {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.responsive-left {
+    flex-grow: 1;
+    max-width: calc(100% - 450px); /* Leave room for the right panel */
+}
+
+.responsive-right {
+    width: 430px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 1000px) {
+    .responsive-layout {
+        flex-direction: column;
+    }
+
+    .responsive-right {
+        width: 100%;
+    }
+
+    .responsive-left {
+        max-width: 100%;
+    }
+}

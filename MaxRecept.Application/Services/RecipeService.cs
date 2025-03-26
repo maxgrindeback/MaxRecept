@@ -87,6 +87,15 @@ public class RecipeService(IRecipeRepository recipeRepository) : IRecipeService
 	public async Task<IEnumerable<Recipe>> FilterRecipes(RecipeFilterParams recipeFilterParams)
 	{
 		var models = await _recipeRepository.FilterRecipesAsync(recipeFilterParams);
+
+		foreach(var model in models)
+		{
+            if (!model.Images.Any())
+            {
+                model.Images.Add(new Image { Id = -1, Url = "no-image.jpg" });
+            }
+        }
+
 		return models;
 	}
 	public async Task<IEnumerable<Unit>> GetUnitsWithUnitType(UnitType unitType)
