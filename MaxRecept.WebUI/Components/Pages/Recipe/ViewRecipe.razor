@@ -190,10 +190,10 @@ else
 			AreaRestricted="false">
 				<FluentLabel Typo="Typography.PaneHeader" Class="mb-4">Personliga anteckningar</FluentLabel>
 				<FluentTextArea Value="@Recipe.RecipeNote"
-								@onchange="SaveNote"
-								Placeholder="Något du vill komma ihåg till nästa gång?"
-								style="width:100%"
-								Rows="6"/>
+				@onchange="SaveNote"
+				Placeholder="Något du vill komma ihåg till nästa gång?"
+				style="width:100%"
+				Rows="6"/>
 			</FluentCard>
 		</div>
 	</div>
@@ -263,41 +263,21 @@ else
 	</FluentCard>
 	<FluentCard Style="width: 100%; height:fit-content;" Class="mb-4">
 		<FluentLabel Typo="Typography.PaneHeader" Class="mb-3">Kommentarer</FluentLabel>
-@* 		<FluentCheckbox @bind-Value="CommentAnonymous"
-						Label="Anonym kommentar" />
-
-		<FluentTextField Placeholder="@(commentAnonymous ? "Anonym" : "Namn")"
-						 Style="width:100%"
-						 @bind-Value="commentName"
-						 @oninput="e => commentName = e.Value?.ToString() ?? string.Empty"
-						 Disabled="userId != null || commentAnonymous" />
-
-		<FluentTextArea Placeholder="Lämna en kommentar"
-						Style="width:100%"
-						Rows="3"
-						@bind-Value="commentText"
-						@oninput="e => commentText = e.Value?.ToString() ?? string.Empty" />
-		<FluentButton OnClick="@AddComment"
-					  Disabled="commentText.Length == 0 || commentName.Length == 0">
-			Skicka
-		</FluentButton> *@
-
-@* 		<CommentInput RecipeId="Id" UserId="userId" UserName="userName" OnCommentAdded="@OnCommentAdded" />
-
-
-		@foreach (var comment in Recipe.Comments)
-		{
-			<CommentThread Comment="comment" />
-		} *@
-
 		<CommentInput RecipeId="Id"
 					  OnCommentAdded="OnCommentAdded" />
 
-		@foreach (var comment in Recipe.Comments)
+		@if (Recipe.Comments.Any())
 		{
-			<CommentThread Comment="comment"
-						   RecipeId="Id"
-						   OnAnyCommentAdded="OnCommentAdded" />
+			@foreach (var comment in Recipe.Comments)
+			{
+				<CommentThread Comment="comment"
+				RecipeId="Id"
+				OnAnyCommentAdded="OnCommentAdded" />
+			}
+		}
+		else
+		{
+			<FluentLabel Class="mt-4">Det finns inga kommentarer att visa</FluentLabel>
 		}
 	</FluentCard>
 }
