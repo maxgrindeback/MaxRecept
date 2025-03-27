@@ -332,39 +332,6 @@ public partial class ViewRecipe : ComponentBase
             );
         }
     }
-    private RenderFragment RenderComments(List<Domain.Models.Comment> comments, int indentLevel) => __builder =>
-    {
-        foreach (var comment in comments)
-        {
-            if(comment.IsDeleted && !comment.Replies.Any())
-            {
-                continue;
-            }
-            var margin = indentLevel * 40;
-
-            __builder.OpenElement(0, "div");
-            __builder.AddAttribute(1, "style", $"margin-left: {margin}px; margin-top: 10px; padding: 10px; border: 1px solid gray; background-color: #f8f8f8;");
-
-            __builder.OpenElement(2, "p");
-            __builder.AddContent(3, comment.IsDeleted ? "borttagen" : comment.DisplayName ?? "Anonym");
-            __builder.CloseElement();
-
-            __builder.OpenElement(4, "p");
-            __builder.AddContent(5, comment.IsDeleted ? "borttagen" : comment.Text);
-            __builder.CloseElement();
-
-            __builder.OpenElement(6, "p");
-            __builder.AddContent(7, comment.CreatedAtUtc);
-            __builder.CloseElement();
-
-            __builder.CloseElement();
-
-            if (comment.Replies.Any())
-            {
-                __builder.AddContent(8, RenderComments(comment.Replies, indentLevel + 1));
-            }
-        }
-    };
 
     private void SetAnonymous(bool anonymous)
     {

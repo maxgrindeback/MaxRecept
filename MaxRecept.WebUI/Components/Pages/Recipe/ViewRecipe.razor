@@ -282,9 +282,9 @@ else
 			Skicka
 		</FluentButton>
 
-		@if (Recipe.Comments.Any()) 
+		@foreach (var comment in Recipe.Comments)
 		{
-			@RenderComments(Recipe.Comments, 0)
+			<CommentThread Comment="comment" />
 		}
 	</FluentCard>
 }

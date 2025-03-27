@@ -1,0 +1,25 @@
+﻿
+@inherits CommentThreadBase
+
+@if (!Comment.IsDeleted || Comment.Replies.Any())
+{
+    <FluentCard Style="@($"margin-top: 10px; padding: 10px; {Margin}")">
+        <FluentLabel Typo="Typography.Body">
+            <b>@(Comment.IsDeleted ? "borttagen" : Comment.DisplayName ?? "Anonym")</b>
+        </FluentLabel>
+        <FluentLabel Typo="Typography.Body">
+            @((Comment.IsDeleted ? "borttagen" : Comment.Text))
+        </FluentLabel>
+        <FluentLabel Typo="Typography.Body">
+            <i>@Comment.CreatedAtUtc</i>
+        </FluentLabel>
+    </FluentCard>
+
+    @if (Comment.Replies?.Any() == true)
+    {
+        @foreach (var reply in Comment.Replies)
+        {
+            <CommentThread Comment="reply" IndentLevel="IndentLevel + 1" />
+        }
+    }
+}
