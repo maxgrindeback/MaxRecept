@@ -1,0 +1,29 @@
+﻿@inherits CommentInputBase
+
+@if (Visible)
+{
+	<FluentCard Style="margin-top: 10px; padding: 10px;">
+		<FluentStack Orientation="Orientation.Vertical">
+			<FluentTextField Placeholder="@(commentAnonymous ? "Anonym" : "Namn")"
+							 Style="width:100%"
+							 Value="@commentName"
+							 @oninput="e => commentName = e.Value?.ToString() ?? string.Empty"
+							 Disabled="userId != null || commentAnonymous" />
+
+			<FluentTextArea Placeholder="Lämna en kommentar"
+							Style="width:100%"
+							Rows="3"
+							Value="@commentText"
+							@oninput="e => commentText = e.Value?.ToString() ?? string.Empty" />
+
+			<FluentStack VerticalAlignment="VerticalAlignment.Center">
+				<FluentButton OnClick="@SubmitComment"
+							  Disabled="@IsSubmitDisabled">
+					Skicka
+				</FluentButton>
+				<FluentCheckbox @bind-Value="CommentAnonymous"
+								Label="Anonym kommentar" />
+			</FluentStack>
+		</FluentStack>
+	</FluentCard>
+}

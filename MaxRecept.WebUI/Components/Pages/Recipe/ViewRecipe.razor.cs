@@ -31,20 +31,20 @@ public partial class ViewRecipe : ComponentBase
     private int recipeRatingRounded;
     private bool editUnitMode;
     string? userId;
-    string? userName;
+    //string? userName;
     private bool _initialized = false;
-    private bool commentAnonymous = false;
-    private bool CommentAnonymous
-    {
-        get => commentAnonymous;
-        set
-        {
-            commentAnonymous = value;
-            SetAnonymous(value);
-        }
-    }
-    private string commentText = "";
-    private string commentName = "";
+    //private bool commentAnonymous = false;
+    //private bool CommentAnonymous
+    //{
+    //    get => commentAnonymous;
+    //    set
+    //    {
+    //        commentAnonymous = value;
+    //        SetAnonymous(value);
+    //    }
+    //}
+    //private string commentText = "";
+    //private string commentName = "";
 
     protected override async Task OnInitializedAsync()
     {
@@ -65,8 +65,8 @@ public partial class ViewRecipe : ComponentBase
     {
         Recipe = await RecipeService.GetRecipeByIdAsync(Id);
         userId = await IdentityService.GetUserIdAsync();
-        userName = await IdentityService.GetUserNameAsync();
-        commentName = userName ?? "";
+        //userName = await IdentityService.GetUserNameAsync();
+        //commentName = userName ?? "";
 
         if (userId != null)
         {
@@ -286,55 +286,65 @@ public partial class ViewRecipe : ComponentBase
             );
         }
     }
-    private async void AddComment()
+    //private async void AddComment()
+    //{
+    //    if(commentText.Length == 0 || commentName.Length == 0)
+    //    {
+    //        var infoText = CommentAnonymous ? "Kan inte skicka en tom kommentar" : "Fyll i namn och kommentar innan du skickar";
+    //        ToastService.ShowToast(
+    //            ToastIntent.Error,
+    //            infoText,
+    //            3000
+    //        );
+    //        return;
+    //    }
+
+    //    var newComment = new Comment
+    //    {
+    //        DisplayName = commentAnonymous ? "Anonym" : commentName,
+    //        CreatedAtUtc = DateTime.UtcNow,
+    //        IpAddress = HttpContextAccessor.HttpContext?.Connection.RemoteIpAddress?.ToString(),
+    //        ParentId = null,
+    //        Text = commentText,
+    //        UserId = userId
+    //    };
+
+    //    try
+    //    {
+    //        RecipeService.AddCommentToRecipe(newComment, Id);
+    //        ToastService.ShowToast(
+    //            ToastIntent.Success,
+    //            "Tack för din kommentar!",
+    //            3000
+    //        );
+
+    //        commentText = "";
+    //        await RefreshData();
+    //        await SetDataFromLocalStorage();
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        Logger.LogError(ex, "Failed to save comment for recipe {RecipeId} by user {UserId}", Id, userId);
+    //        ToastService.ShowToast(
+    //            ToastIntent.Error,
+    //            "Kunde inte spara kommentaren.",
+    //            4000
+    //        );
+    //    }
+    //}
+    //private async Task OnCommentAdded()
+    //{
+    //    await RefreshData();
+    //    StateHasChanged();
+    //}
+    private async Task OnCommentAdded()
     {
-        if(commentText.Length == 0 || commentName.Length == 0)
-        {
-            var infoText = CommentAnonymous ? "Kan inte skicka en tom kommentar" : "Fyll i namn och kommentar innan du skickar";
-            ToastService.ShowToast(
-                ToastIntent.Error,
-                infoText,
-                3000
-            );
-            return;
-        }
-
-        var newComment = new Comment
-        {
-            DisplayName = commentAnonymous ? "Anonym" : commentName,
-            CreatedAtUtc = DateTime.UtcNow,
-            IpAddress = HttpContextAccessor.HttpContext?.Connection.RemoteIpAddress?.ToString(),
-            ParentId = null,
-            Text = commentText,
-            UserId = userId
-        };
-
-        try
-        {
-            RecipeService.AddCommentToRecipe(newComment, Id);
-            ToastService.ShowToast(
-                ToastIntent.Success,
-                "Tack för din kommentar!",
-                3000
-            );
-
-            commentText = "";
-            await RefreshData();
-            await SetDataFromLocalStorage();
-        }
-        catch (Exception ex)
-        {
-            Logger.LogError(ex, "Failed to save comment for recipe {RecipeId} by user {UserId}", Id, userId);
-            ToastService.ShowToast(
-                ToastIntent.Error,
-                "Kunde inte spara kommentaren.",
-                4000
-            );
-        }
+        await RefreshData();
+        await SetDataFromLocalStorage();
+        StateHasChanged();
     }
-
-    private void SetAnonymous(bool anonymous)
-    {
-        commentName = anonymous ? "Anonym" : userName ?? "";
-    }
+    //private void SetAnonymous(bool anonymous)
+    //{
+    //    commentName = anonymous ? "Anonym" : userName ?? "";
+    //}
 }

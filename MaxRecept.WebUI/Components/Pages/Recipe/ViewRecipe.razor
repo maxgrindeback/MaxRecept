@@ -263,7 +263,7 @@ else
 	</FluentCard>
 	<FluentCard Style="width: 100%; height:fit-content;" Class="mb-4">
 		<FluentLabel Typo="Typography.PaneHeader" Class="mb-3">Kommentarer</FluentLabel>
-		<FluentCheckbox @bind-Value="CommentAnonymous"
+@* 		<FluentCheckbox @bind-Value="CommentAnonymous"
 						Label="Anonym kommentar" />
 
 		<FluentTextField Placeholder="@(commentAnonymous ? "Anonym" : "Namn")"
@@ -280,11 +280,24 @@ else
 		<FluentButton OnClick="@AddComment"
 					  Disabled="commentText.Length == 0 || commentName.Length == 0">
 			Skicka
-		</FluentButton>
+		</FluentButton> *@
+
+@* 		<CommentInput RecipeId="Id" UserId="userId" UserName="userName" OnCommentAdded="@OnCommentAdded" />
+
 
 		@foreach (var comment in Recipe.Comments)
 		{
 			<CommentThread Comment="comment" />
+		} *@
+
+		<CommentInput RecipeId="Id"
+					  OnCommentAdded="OnCommentAdded" />
+
+		@foreach (var comment in Recipe.Comments)
+		{
+			<CommentThread Comment="comment"
+						   RecipeId="Id"
+						   OnAnyCommentAdded="OnCommentAdded" />
 		}
 	</FluentCard>
 }
