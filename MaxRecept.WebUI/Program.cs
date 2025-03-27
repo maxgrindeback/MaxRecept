@@ -20,6 +20,7 @@ builder.Services.AddMapster();
 builder.Host.UseSerilog((context, configuration) =>
     configuration.ReadFrom.Configuration(context.Configuration));
 builder.Services.AddHttpClient();
+builder.Services.AddHttpContextAccessor();
 builder.Services.AddFluentUIComponents();
 builder.Services.AddBlazoredLocalStorage();
 

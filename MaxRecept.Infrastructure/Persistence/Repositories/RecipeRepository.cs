@@ -105,6 +105,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
             {
                 Id = c.Id,
                 ParentId = c.ParentId,
+                UserId = c.UserId,
                 CreatedAtUtc = c.CreatedAtUtc,
                 IsDeleted = c.IsDeleted,
                 Text = c.Text,
@@ -538,6 +539,17 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 
             context.RecipeNotes.Add(newNote);
         }
+
+        context.SaveChanges();
+    }
+
+    public void AddCommentToRecipe(Domain.Models.Comment comment, int recipeId)
+    {
+        using var context = contextFactory.CreateDbContext();
+
+        var newComment = comment.Adapt<Comment>();
+        newComment.RecipeId = recipeId;
+        context.Comments.Add(newComment);
 
         context.SaveChanges();
     }

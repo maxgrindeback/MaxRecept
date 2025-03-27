@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using Serilog;
 using Blazored.LocalStorage;
 using MaxRecept.WebUI.Components.Pages.Recipe.Shared;
+using MaxRecept.Domain.Models;
 
 namespace MaxRecept.WebUI.Components.Pages.Recipe;
 
@@ -19,6 +20,7 @@ public partial class ViewRecipe : ComponentBase
     [Inject] public required ILogger<ViewRecipe> Logger { get; set; }
     [Inject] public required ILocalStorageService LocalStorage { get; set; }
     [Inject] public required IDialogService DialogService { get; set; }
+    [Inject] public required IHttpContextAccessor HttpContextAccessor { get; set; }
 
     [Parameter] public int Id { get; set; }
 
@@ -29,18 +31,24 @@ public partial class ViewRecipe : ComponentBase
     private int recipeRatingRounded;
     private bool editUnitMode;
     string? userId;
+    string? userName;
     private bool _initialized = false;
+    private bool commentAnonymous = false;
+    private bool CommentAnonymous
+    {
+        get => commentAnonymous;
+        set
+        {
+            commentAnonymous = value;
+            SetAnonymous(value);
+        }
+    }
+    private string commentText = "";
+    private string commentName = "";
 
     protected override async Task OnInitializedAsync()
     {
-        Recipe = await RecipeService.GetRecipeByIdAsync(Id);
-        userId = await IdentityService.GetUserIdAsync();
-
-        if (userId != null)
-        {
-            hasLikedRecipe = await RecipeService.HasLikedRecipe(Id, userId);
-        }
-        recipeRatingRounded = (int)Math.Round(Recipe.Rating);
+        await RefreshData();
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -53,6 +61,19 @@ public partial class ViewRecipe : ComponentBase
         await SetDataFromLocalStorage();
     }
 
+    private async Task RefreshData()
+    {
+        Recipe = await RecipeService.GetRecipeByIdAsync(Id);
+        userId = await IdentityService.GetUserIdAsync();
+        userName = await IdentityService.GetUserNameAsync();
+        commentName = userName ?? "";
+
+        if (userId != null)
+        {
+            hasLikedRecipe = await RecipeService.HasLikedRecipe(Id, userId);
+        }
+        recipeRatingRounded = (int)Math.Round(Recipe.Rating);
+    }
     private async Task SetDataFromLocalStorage()
     {
         var localNote = await LocalStorage.GetItemAsync<string>($"recipe-note-{Id}");
@@ -198,8 +219,7 @@ public partial class ViewRecipe : ComponentBase
                 return;
             }
             RecipeService.RateRecipe(Id, data.UserRating, userId, Recipe?.UserRating);
-            Recipe = await RecipeService.GetRecipeByIdAsync(Id);
-            recipeRatingRounded = (int)Math.Round(Recipe.Rating);
+            await RefreshData();
 
             var toastText = "Tack för ditt betyg!";
             var toastLength = 3000;
@@ -266,6 +286,52 @@ public partial class ViewRecipe : ComponentBase
             );
         }
     }
+    private async void AddComment()
+    {
+        if(commentText.Length == 0 || commentName.Length == 0)
+        {
+            var infoText = CommentAnonymous ? "Kan inte skicka en tom kommentar" : "Fyll i namn och kommentar innan du skickar";
+            ToastService.ShowToast(
+                ToastIntent.Error,
+                infoText,
+                3000
+            );
+            return;
+        }
+
+        var newComment = new Comment
+        {
+            DisplayName = commentAnonymous ? "Anonym" : commentName,
+            CreatedAtUtc = DateTime.UtcNow,
+            IpAddress = HttpContextAccessor.HttpContext?.Connection.RemoteIpAddress?.ToString(),
+            ParentId = null,
+            Text = commentText,
+            UserId = userId
+        };
+
+        try
+        {
+            RecipeService.AddCommentToRecipe(newComment, Id);
+            ToastService.ShowToast(
+                ToastIntent.Success,
+                "Tack för din kommentar!",
+                3000
+            );
+
+            commentText = "";
+            await RefreshData();
+            await SetDataFromLocalStorage();
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Failed to save comment for recipe {RecipeId} by user {UserId}", Id, userId);
+            ToastService.ShowToast(
+                ToastIntent.Error,
+                "Kunde inte spara kommentaren.",
+                4000
+            );
+        }
+    }
     private RenderFragment RenderComments(List<Domain.Models.Comment> comments, int indentLevel) => __builder =>
     {
         foreach (var comment in comments)
@@ -299,4 +365,9 @@ public partial class ViewRecipe : ComponentBase
             }
         }
     };
+
+    private void SetAnonymous(bool anonymous)
+    {
+        commentName = anonymous ? "Anonym" : userName ?? "";
+    }
 }

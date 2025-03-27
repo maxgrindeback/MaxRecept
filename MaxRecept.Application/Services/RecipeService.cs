@@ -116,4 +116,9 @@ public class RecipeService(IRecipeRepository recipeRepository) : IRecipeService
     {
         _recipeRepository.AddNoteToRecipe(recipeId, note, userId);
 	}
+
+    public void AddCommentToRecipe(Comment comment, int recipeId)
+	{
+        _recipeRepository.AddCommentToRecipe(comment, recipeId);
+    }
 }
