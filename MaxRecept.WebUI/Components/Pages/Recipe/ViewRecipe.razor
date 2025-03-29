@@ -121,17 +121,14 @@ else
 						</FluentStack>
 					}
 				</FluentCard>
-				<div @onclick="@OpenRateDialogAsync" class="clickable-card">
-
-
+				<div @onclick="@OpenRateDialogAsync" class="clickable-card"> @* TODO ta bort klass om det inte behövs för att få den klickbar *@
 					<FluentCard Style="height:fit-content; margin-bottom: 10px; "
-					AreaRestricted="false">
+								AreaRestricted="false" >
 						<FluentStack VerticalAlignment="VerticalAlignment.Center">
 							<FluentRating Max="5"
 							Value="@recipeRatingRounded"
 							ReadOnly="true" />
 							<FluentLabel>@Recipe.Rating.ToString("0.0#") av 5 (@Recipe.NumberOfRatings betyg)</FluentLabel>
-							<FluentButton OnClick="@OpenRateDialogAsync">Sätt betyg</FluentButton>
 						</FluentStack>
 						@if (Recipe.UserRating > 0)
 						{
