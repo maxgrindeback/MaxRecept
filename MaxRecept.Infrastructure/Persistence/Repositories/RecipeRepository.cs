@@ -179,7 +179,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
     }
 
 
-    public async Task UpdateRecipeAsync(Domain.Models.ViewRecipe model)
+    public async Task UpdateRecipeAsync(Domain.Models.EditRecipe model)
     {
         await using var context = contextFactory.CreateDbContext();
 
@@ -264,7 +264,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 		await context.SaveChangesAsync();
     }
 
-	public async Task AddRecipeAsync(Domain.Models.ViewRecipe model)
+	public async Task AddRecipeAsync(Domain.Models.EditRecipe model)
 	{
 		await using var context = contextFactory.CreateDbContext();
 

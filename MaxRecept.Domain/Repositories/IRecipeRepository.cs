@@ -8,8 +8,8 @@ public interface IRecipeRepository
 {
     Task<ViewRecipe?> GetRecipeByIdAsync(int id);
     Task<EditRecipe?> GetEditRecipeByIdAsync(int id);
-    Task UpdateRecipeAsync(ViewRecipe model);
-    Task AddRecipeAsync(ViewRecipe model);
+    Task UpdateRecipeAsync(EditRecipe model);
+    Task AddRecipeAsync(EditRecipe model);
     Task<Unit?> GetUnitByIdAsync(int id);
     Task<Ingredient?> GetIngredientByIdAsync(int id);
 	Task<IEnumerable<AutocompleteOption>> IngredientAutocompleteAsync(string term);

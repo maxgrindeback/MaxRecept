@@ -14,46 +14,48 @@ public partial class EditRecipe : ComponentBase
 
     [Parameter] public int? Id { get; set; }
 
-    public Domain.Models.Recipe? Recipe { get; set; }
+    public Domain.Models.EditRecipe? Recipe { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
         if(Id == null)
         {
-            Recipe = new Domain.Models.Recipe()
+            // Default values for new recipe
+            Recipe = new Domain.Models.EditRecipe()
             {
                 //Instruction = new Instruction(),
-                Instructions = new List<Instruction> { new Instruction() },
+                Instructions = [new Instruction { Steps = [new Step { StepNumber = 1 }] }],
+                RecipeIngredientSets = [new()],
                 CreatedByUserId = await IdentityService.GetUserIdAsync() ?? ""
             };
+            AddRow(Recipe.RecipeIngredientSets.First(), false);
         }
         else
         {
-            Recipe = await RecipeService.GetRecipeByIdAsync(Id.Value);
+            Recipe = await RecipeService.GetEditRecipeByIdAsync(Id.Value);
         }
     }
 
     private async void SaveRecipe()
     {
-        if(Id > 0)
+        if (Id > 0)
         {
-            await RecipeService.UpdateRecipeAsync(Recipe);
+            await RecipeService.UpdateRecipeAsync(Recipe!);
         }
         else
         {
-            await RecipeService.AddRecipeAsync(Recipe);
+            await RecipeService.AddRecipeAsync(Recipe!);
         }
     }
 
 
-	private void AddRow(bool isRecipe = false)
+    private void AddRow(RecipeIngredientSet ingredientSet, bool isRecipe = false)
     {
         var newUnit = new Unit();
         if (isRecipe)
         {
-			var newRecipe = new Domain.Models.Recipe
+			var newRecipe = new Domain.Models.ViewRecipe
 			{
-                //Instruction = new Instruction()
                 Instructions = new List<Instruction> { new Instruction() }
 			};
 
@@ -62,7 +64,7 @@ public partial class EditRecipe : ComponentBase
 				Unit = newUnit,
 				UsedRecipe = newRecipe
 			};
-			Recipe!.RecipeIngredientSets.First().RecipeIngredients.Add(newIngredientAsIngredient); // TODO inte bara första
+            ingredientSet.RecipeIngredients.Add(newIngredientAsIngredient);
 		}
         else
         {
@@ -71,21 +73,32 @@ public partial class EditRecipe : ComponentBase
                 Unit = newUnit,
                 Ingredient = new Ingredient()
             };
-            Recipe!.RecipeIngredientSets.First().RecipeIngredients.Add(newIngredientAsIngredient); // TODO inte bara första
+            ingredientSet.RecipeIngredients.Add(newIngredientAsIngredient);
         }
     }
     
-    private void AddStep()
+    private void AddStep(Instruction instruction)
     {
-        // TODO: include all instructions
-        Recipe.Instructions.First().Steps.Add(new Step()
+        instruction.Steps.Add(new Step()
         {
-			StepNumber = Recipe.Instructions.First().Steps.Count() + 1
+			StepNumber = instruction.Steps.Count() + 1
 		});
+    }
+    
+    private void AddInstruction()
+    {
+        Recipe!.Instructions.Add(new Instruction()
+        {
+            Steps = [new Step { StepNumber = 1}]
+        });
+    }
+    private void AddIngredientSet()
+    {
+        Recipe!.RecipeIngredientSets.Add(new RecipeIngredientSet { RecipeIngredients = [new IngredientAsIngredient() ] });
     }
     private void AddImage()
     {
-        Recipe.Images.Add(new Image());
+        Recipe!.Images.Add(new Image());
     }
     private async Task OnIngredientSearchAsync(OptionsSearchEventArgs<AutocompleteOption> e)
     {
@@ -133,7 +146,7 @@ public partial class EditRecipe : ComponentBase
 	{
 		if (args.ingredient is RecipeAsIngredient recipeAsIngredient)
         {
-			recipeAsIngredient.UsedRecipe = new Domain.Models.Recipe() { Id = args.id, Name = args.label, Instructions = [new()] };
+			recipeAsIngredient.UsedRecipe = new Domain.Models.ViewRecipe() { Id = args.id, Name = args.label, Instructions = [new()] };
 			//TODO kolla att det är positivt när inga negativa värden finns i testdatan
 		}
 		else if (args.ingredient is IngredientAsIngredient ingredientAsIngredient)

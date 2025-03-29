@@ -20,64 +20,100 @@ else
 	<FluentTextArea @bind-Value=Recipe.Description Label="Beskrivning" Resize="TextAreaResize.Both" style="width: 50%;" />
 	<FluentNumberField @bind-Value="Recipe.Servings" Label="Portioner" Max="9999" Min="0 " />
 
-	<FluentButton IconStart="@(new Icons.Regular.Size16.Add())"
-				  OnClick="@(e => AddRow(isRecipe: false))">
-		Lägg till ingrediens
-	</FluentButton>
-	<FluentButton IconStart="@(new Icons.Regular.Size16.Add())"
-				  OnClick="@(e => AddRow(isRecipe: true))">
-		Lägg till recept som ingrediens
-	</FluentButton>
 	<FluentButton IconStart="@(new Icons.Regular.Size16.Save())"
-				  OnClick="@SaveRecipe">
+	OnClick="@SaveRecipe">
 		Spara
 	</FluentButton>
 
-	<FluentDataGrid id="defaultGrid" Items=Recipe.RecipeIngredientSets.First().RecipeIngredients.AsQueryable() GridTemplateColumns="1fr 1fr" TGridItem=RecipeIngredient> @* TODO inte bara första *@
-		<TemplateColumn Context="unitCol2" Title="Enhet">
-			<FluentNumberField @bind-Value="unitCol2.Quantity" Max="9999" Min="0 " />
-		</TemplateColumn>
-		<TemplateColumn Context="unitCol" Title="Enhet">
-			<CustomAutocomplete T="RecipeIngredient"
-								Item="unitCol"
-								OnOptionsSearch=@OnUnitSearchAsync
-								Placeholders=@(new List<string> { "kg", "dl", "msk", "st", "paket" } )
-								OnSelectItem=@OnSelectUnitAsync
-								InitialSelectedLabel=@(unitCol?.Unit?.Name)
-								InitialSelectedId=@(unitCol?.Unit?.Id) />
-		</TemplateColumn>
-		<TemplateColumn Context="ingredientCol" Title="Ingrediens">
-			<CustomAutocomplete T="RecipeIngredient"
-								Item="ingredientCol"
-								OnOptionsSearch=@GetIngredientSearchMethod(ingredientCol)
-								Placeholders=@(new List<string> { "Havregryn", "Socker", "Mjöl", "Potatis", "Bacon" } )
-								OnSelectItem=@OnSelectIngredientAsync
-								InitialSelectedLabel=@((ingredientCol is RecipeAsIngredient recipeAsIngredientLabel) 
-														? recipeAsIngredientLabel?.UsedRecipe?.Name 
-														: (ingredientCol is IngredientAsIngredient ingredientAsIngredientLabel)
-														? ingredientAsIngredientLabel?.Ingredient?.Name
-														: "Error")
-								InitialSelectedId=@((ingredientCol is RecipeAsIngredient recipeAsIngredientId) 
-														? recipeAsIngredientId?.UsedRecipe?.Id 
-														: (ingredientCol is IngredientAsIngredient ingredientAsIngredientId)
-														? ingredientAsIngredientId?.Ingredient?.Id
-														: 0) />
-		</TemplateColumn>
-	</FluentDataGrid>
+	<FluentLabel Typo="Typography.PaneHeader">Ingredienser</FluentLabel>
+
+	<FluentButton IconStart="@(new Icons.Regular.Size16.Add())"
+				  OnClick="@AddIngredientSet">
+		Lägg till Ingredienslista
+	</FluentButton>
+
+	foreach (var ingredientSet in Recipe.RecipeIngredientSets)
+	{
+		<FluentTextField @bind-Value="ingredientSet.Title" Placeholder="Namn" Label="Namn" />
+
+		<FluentButton IconStart="@(new Icons.Regular.Size16.Add())"
+					  OnClick="@(e => AddRow(ingredientSet, isRecipe: false))">
+			Lägg till ingrediens
+		</FluentButton>
+
+		<FluentButton IconStart="@(new Icons.Regular.Size16.Add())"
+					  OnClick="@(e => AddRow(ingredientSet, isRecipe: true))">
+			Lägg till recept som ingrediens
+		</FluentButton>
+
+		<FluentDataGrid id="defaultGrid" Items=ingredientSet.RecipeIngredients.AsQueryable() GridTemplateColumns="1fr 1fr" TGridItem=RecipeIngredient>
+			<TemplateColumn Context="unitCol2" Title="Kvantitet">
+				<FluentNumberField @bind-Value="unitCol2.Quantity" Max="9999" Min="0 " />
+			</TemplateColumn>
+			<TemplateColumn Context="unitCol" Title="Enhet">
+				<CustomAutocomplete T="RecipeIngredient"
+				Item="unitCol"
+				OnOptionsSearch=@OnUnitSearchAsync
+				Placeholders=@(new List<string> { "kg", "dl", "msk", "st", "paket" } )
+				OnSelectItem=@OnSelectUnitAsync
+				InitialSelectedLabel=@(unitCol?.Unit?.Name)
+				InitialSelectedId=@(unitCol?.Unit?.Id) />
+			</TemplateColumn>
+			<TemplateColumn Context="ingredientCol" Title="Ingrediens">
+				<CustomAutocomplete T="RecipeIngredient"
+				Item="ingredientCol"
+				OnOptionsSearch=@GetIngredientSearchMethod(ingredientCol)
+				Placeholders=@(new List<string> { "Havregryn", "Socker", "Mjöl", "Potatis", "Bacon" } )
+				OnSelectItem=@OnSelectIngredientAsync
+				InitialSelectedLabel=@((ingredientCol is RecipeAsIngredient recipeAsIngredientLabel) 
+															? recipeAsIngredientLabel?.UsedRecipe?.Name 
+															: (ingredientCol is IngredientAsIngredient ingredientAsIngredientLabel)
+															? ingredientAsIngredientLabel?.Ingredient?.Name
+															: "Error")
+				InitialSelectedId=@((ingredientCol is RecipeAsIngredient recipeAsIngredientId) 
+															? recipeAsIngredientId?.UsedRecipe?.Id 
+															: (ingredientCol is IngredientAsIngredient ingredientAsIngredientId)
+															? ingredientAsIngredientId?.Ingredient?.Id
+															: 0) />
+			</TemplateColumn>
+		</FluentDataGrid>
+	}
 
 	<FluentLabel Typo="Typography.PaneHeader">Instruktioner</FluentLabel>
 
 	<FluentButton IconStart="@(new Icons.Regular.Size16.Add())"
-				  OnClick="@AddStep">
-		Lägg till steg
+				  OnClick="@AddInstruction">
+		Lägg till Instruktion
 	</FluentButton>
-	<FluentDataGrid id="defaultGrid2" Items=Recipe.Instructions.First().Steps.AsQueryable() GridTemplateColumns="1fr 1fr" TGridItem=Step> @* TODO: include all instructions *@
-		<TemplateColumn Context="col" Title="text">
-			<h2>@col.StepNumber</h2>
-			<FluentTextArea @bind-Value=col.Text Resize="TextAreaResize.Both" />
-			<FluentTextField @bind-Value=col.ImageUrl></FluentTextField>
-		</TemplateColumn>
-	</FluentDataGrid>
+
+	foreach (var instruction in Recipe.Instructions)
+	{
+		<FluentTextField @bind-Value="instruction.Title" Placeholder="Namn" Label="Namn" />
+
+		<FluentButton IconStart="@(new Icons.Regular.Size16.Add())"
+					  OnClick="@(() => AddStep(instruction))">
+			Lägg till steg
+		</FluentButton>
+		<FluentDataGrid id="defaultGrid2"
+						Items="instruction.Steps.AsQueryable()"
+						GridTemplateColumns="80px 1fr 1fr"
+						TGridItem="Step"
+						RowSize="DataGridRowSize.Large">
+
+			<TemplateColumn Context="col" Title="Steg">
+				@col.StepNumber
+			</TemplateColumn>
+
+			<TemplateColumn Context="col" Title="Text">
+				<FluentTextArea @bind-Value="col.Text" Rows="2"/>
+			</TemplateColumn>
+
+			<TemplateColumn Context="col" Title="Bild-URL">
+				<FluentTextField @bind-Value="col.ImageUrl" />
+			</TemplateColumn>
+
+		</FluentDataGrid>
+	}
 
 	<FluentButton IconStart="@(new Icons.Regular.Size16.Add())"
 				  OnClick="@AddImage">

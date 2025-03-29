@@ -31,12 +31,12 @@ public class RecipeService(IRecipeRepository recipeRepository) : IRecipeService
         return model;
     }
 
-    public async Task UpdateRecipeAsync(ViewRecipe model)
+    public async Task UpdateRecipeAsync(EditRecipe model)
     {
         await _recipeRepository.UpdateRecipeAsync(model);
     }
 	
-	public async Task AddRecipeAsync(ViewRecipe model)
+	public async Task AddRecipeAsync(EditRecipe model)
     {
         await _recipeRepository.AddRecipeAsync(model);
     }
