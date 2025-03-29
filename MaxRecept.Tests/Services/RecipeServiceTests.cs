@@ -21,7 +21,7 @@ public class RecipeServiceTests
     {
         // Arrange
         var recipeId = 1;
-        var recipe = new Recipe { Id = recipeId, Name = "Pancakes" };
+        var recipe = new ViewRecipe { Id = recipeId, Name = "Pancakes" };
         _repositoryMock
             .Setup(repo => repo.GetRecipeByIdAsync(recipeId))
             .ReturnsAsync(recipe);

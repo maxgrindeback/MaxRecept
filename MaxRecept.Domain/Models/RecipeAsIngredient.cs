@@ -2,5 +2,5 @@
 
 public class RecipeAsIngredient : RecipeIngredient
 {
-    public Recipe? UsedRecipe { get; set; }
+    public ViewRecipe? UsedRecipe { get; set; }
 }

@@ -45,7 +45,7 @@ public partial class Search : ComponentBase
 
 
 
-    private IEnumerable<Domain.Models.Recipe> searchResults = [];
+    private IEnumerable<Domain.Models.ViewRecipe> searchResults = [];
 
     private readonly Dictionary<SortByValues, string> sortByOptions = new()
     {

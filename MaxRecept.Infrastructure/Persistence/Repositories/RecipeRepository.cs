@@ -11,7 +11,7 @@ namespace MaxRecept.Infrastructure.Persistence.Repositories;
 
 public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFactory, AuthenticationStateProvider authenticationStateProvider) : IRecipeRepository
 {
-    public async Task<Domain.Models.Recipe?> GetRecipeByIdAsync(int id)
+    public async Task<Domain.Models.ViewRecipe?> GetRecipeByIdAsync(int id)
     {
 		await using var context = contextFactory.CreateDbContext();
         var authState = await authenticationStateProvider.GetAuthenticationStateAsync();
@@ -62,7 +62,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
             }
         }
 
-        var model = entity == null ? null : entity.Adapt<Domain.Models.Recipe>();
+        var model = entity == null ? null : entity.Adapt<Domain.Models.ViewRecipe>();
 
 		// Add the users rating
         if (model != null && entity != null && userId != null)
@@ -96,6 +96,53 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 
         return model;
     }
+
+    public async Task<Domain.Models.EditRecipe?> GetEditRecipeByIdAsync(int id)
+    {
+        await using var context = contextFactory.CreateDbContext();
+        var authState = await authenticationStateProvider.GetAuthenticationStateAsync();
+        var userId = authState.User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+        var query = context.Recipes.Where(t => t.Id == id)
+            .Include(t => t.RecipeIngredientSets)
+                .ThenInclude(t => t.RecipeIngredients)
+                    .ThenInclude(t => t.Unit)
+            .Include(t => t.Instructions)
+                .ThenInclude(t => t.Steps.OrderBy(t => t.StepNumber))
+                    .ThenInclude(t => t.StepRecipeIngredients)
+            .Include(t => t.Images)
+            .Include(t => t.CreatedByUser)
+            .Include(t => t.RecipeRecipeTags)
+                .ThenInclude(t => t.RecipeTag)
+            .AsSplitQuery();
+
+        var entity = await query.FirstOrDefaultAsync();
+
+        // Loading derived entities
+        if (entity != null)
+        {
+            foreach (var ingredientSet in entity.RecipeIngredientSets)
+            {
+                context.Entry(ingredientSet)
+                    .Collection(t => t.RecipeIngredients)
+                    .Query()
+                    .OfType<IngredientAsIngredient>()
+                    .Include(t => t.Ingredient)
+                    .Load();
+
+                context.Entry(ingredientSet)
+                    .Collection(t => t.RecipeIngredients)
+                    .Query()
+                    .OfType<RecipeAsIngredient>()
+                    .Include(t => t.UsedRecipe)
+                    .Load();
+            }
+        }
+
+        var model = entity == null ? null : entity.Adapt<Domain.Models.EditRecipe>();
+        return model;
+    }
+
     private List<Domain.Models.Comment> BuildCommentTree(List<Comment> flatComments)
     {
         // Step 1: Manually map each entity to the domain model (no Replies filled yet)
@@ -132,7 +179,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
     }
 
 
-    public async Task UpdateRecipeAsync(Domain.Models.Recipe model)
+    public async Task UpdateRecipeAsync(Domain.Models.ViewRecipe model)
     {
         await using var context = contextFactory.CreateDbContext();
 
@@ -217,7 +264,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 		await context.SaveChangesAsync();
     }
 
-	public async Task AddRecipeAsync(Domain.Models.Recipe model)
+	public async Task AddRecipeAsync(Domain.Models.ViewRecipe model)
 	{
 		await using var context = contextFactory.CreateDbContext();
 
@@ -382,7 +429,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 		return res;
 	}
 
-	public async Task<IEnumerable<Domain.Models.Recipe>> FilterRecipesAsync(RecipeFilterParams recipeFilterParams)
+	public async Task<IEnumerable<Domain.Models.ViewRecipe>> FilterRecipesAsync(RecipeFilterParams recipeFilterParams)
 	{
 		await using var context = contextFactory.CreateDbContext();
 		var authState = await authenticationStateProvider.GetAuthenticationStateAsync();
@@ -458,7 +505,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
         }
 
 
-        return recipes.Adapt<IEnumerable<Domain.Models.Recipe>>();
+        return recipes.Adapt<IEnumerable<Domain.Models.ViewRecipe>>();
 	}
 	public async Task<IEnumerable<Domain.Models.Unit>> GetUnitsWithUnitTypeAsync(UnitType unitType)
 	{

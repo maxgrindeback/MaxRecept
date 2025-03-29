@@ -8,7 +8,7 @@ public class RecipeService(IRecipeRepository recipeRepository) : IRecipeService
 {
     private readonly IRecipeRepository _recipeRepository = recipeRepository;
 
-    public async Task<Recipe> GetRecipeByIdAsync(int id)
+    public async Task<ViewRecipe> GetRecipeByIdAsync(int id)
     {
         var model = await _recipeRepository.GetRecipeByIdAsync(id);
 		//if (model == null) kommer inte ihåg varför jag kommenterade bort det
@@ -24,13 +24,19 @@ public class RecipeService(IRecipeRepository recipeRepository) : IRecipeService
 
 		return model;
     }
-	
-	public async Task UpdateRecipeAsync(Recipe model)
+
+    public async Task<EditRecipe> GetEditRecipeByIdAsync(int id)
+    {
+        var model = await _recipeRepository.GetEditRecipeByIdAsync(id);
+        return model;
+    }
+
+    public async Task UpdateRecipeAsync(ViewRecipe model)
     {
         await _recipeRepository.UpdateRecipeAsync(model);
     }
 	
-	public async Task AddRecipeAsync(Recipe model)
+	public async Task AddRecipeAsync(ViewRecipe model)
     {
         await _recipeRepository.AddRecipeAsync(model);
     }
@@ -84,7 +90,7 @@ public class RecipeService(IRecipeRepository recipeRepository) : IRecipeService
 		var res = await _recipeRepository.HasLikedRecipeAsync(recipeId, userId);
 		return res;
 	}
-	public async Task<IEnumerable<Recipe>> FilterRecipes(RecipeFilterParams recipeFilterParams)
+	public async Task<IEnumerable<ViewRecipe>> FilterRecipes(RecipeFilterParams recipeFilterParams)
 	{
 		var models = await _recipeRepository.FilterRecipesAsync(recipeFilterParams);
 

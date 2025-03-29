@@ -6,9 +6,10 @@ namespace MaxRecept.Application.Services;
 
 public interface IRecipeService
 {
-    Task<Recipe> GetRecipeByIdAsync(int id);
-    Task UpdateRecipeAsync(Recipe model);
-    Task AddRecipeAsync(Recipe model);
+    Task<ViewRecipe> GetRecipeByIdAsync(int id);
+    Task<EditRecipe> GetEditRecipeByIdAsync(int id);
+    Task UpdateRecipeAsync(ViewRecipe model);
+    Task AddRecipeAsync(ViewRecipe model);
 	Task<Unit?> GetUnitByIdAsync(int id);
     Task<Ingredient?> GetIngredientByIdAsync(int id);
 	Task<IEnumerable<AutocompleteOption>> IngredientAutocomplete(string term);
@@ -18,7 +19,7 @@ public interface IRecipeService
 	void LikeRecipe(int recipeId, string userId);
 	void RemoveLikeFromRecipe(int recipeId, string userId);
 	Task<bool> HasLikedRecipe(int recipeId, string userId);
-	Task<IEnumerable<Recipe>> FilterRecipes(RecipeFilterParams recipeFilterParams);
+	Task<IEnumerable<ViewRecipe>> FilterRecipes(RecipeFilterParams recipeFilterParams);
 	Task<IEnumerable<Unit>> GetUnitsWithUnitType(UnitType unitType);
     void RateRecipe(int recipeId, int value, string? userId = null, int? ratingToReplace = null);
     void AddNoteToRecipe(int recipeId, string note, string? userId = null);

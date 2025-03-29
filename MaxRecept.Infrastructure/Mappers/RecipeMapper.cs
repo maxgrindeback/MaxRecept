@@ -23,7 +23,7 @@ public class RecipeMapper
             .Include<Infrastructure.Persistence.Entities.Recipe.IngredientAsIngredient, Domain.Models.IngredientAsIngredient>();
 
         // Map recipe
-        TypeAdapterConfig<Infrastructure.Persistence.Entities.Recipe.Recipe, Domain.Models.Recipe>
+        TypeAdapterConfig<Infrastructure.Persistence.Entities.Recipe.Recipe, Domain.Models.ViewRecipe>
             .NewConfig()
             .Map(dest => dest.Rating, // Calculate average rating 
                  src => src.Ratings
@@ -35,6 +35,13 @@ public class RecipeMapper
                  src => src.Ratings.Count(r => r.Value >= 1 && r.Value <= 5))
             .Map(dest => dest.RecipeNote,
                  src => src.RecipeNotes.OrderBy(x => x.Id).Select(x => x.Note).FirstOrDefault())
+            .Map(dest => dest.RecipeTags,
+                src => src.RecipeRecipeTags
+                    .Select(rrt => rrt.RecipeTag)
+                    .Where(rt => rt != null)); // just in case
+
+        TypeAdapterConfig<Infrastructure.Persistence.Entities.Recipe.Recipe, Domain.Models.EditRecipe>
+            .NewConfig()
             .Map(dest => dest.RecipeTags,
                 src => src.RecipeRecipeTags
                     .Select(rrt => rrt.RecipeTag)
@@ -59,7 +66,7 @@ public class RecipeMapper
             .Include<Domain.Models.IngredientAsIngredient, Infrastructure.Persistence.Entities.Recipe.IngredientAsIngredient>();
 
         // Map recipe
-        TypeAdapterConfig<Domain.Models.Recipe, Infrastructure.Persistence.Entities.Recipe.Recipe>
+        TypeAdapterConfig<Domain.Models.ViewRecipe, Infrastructure.Persistence.Entities.Recipe.Recipe>
             .NewConfig()
             .Map(dest => dest.RecipeRecipeTags,
                  src => src.RecipeTags
@@ -68,6 +75,14 @@ public class RecipeMapper
                                RecipeTagId = tag.Id
                            }));
 
+        TypeAdapterConfig<Domain.Models.EditRecipe, Infrastructure.Persistence.Entities.Recipe.Recipe>
+            .NewConfig()
+            .Map(dest => dest.RecipeRecipeTags,
+                 src => src.RecipeTags
+                           .Select(tag => new RecipeRecipeTag
+                           {
+                               RecipeTagId = tag.Id
+                           }));
 
         #endregion
     }
