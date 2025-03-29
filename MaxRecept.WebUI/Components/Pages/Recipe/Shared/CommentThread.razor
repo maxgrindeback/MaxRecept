@@ -5,9 +5,20 @@
 {
     <FluentCard Style="@($"margin-top: 10px; padding: 10px; {Margin}")">
 
-        <FluentLabel Typo="Typography.Body">
-            <b>@(Comment.IsDeleted ? "borttagen" : Comment.DisplayName ?? "Anonym")</b>
-        </FluentLabel>
+        @if (Comment.UserId != null && Comment.DisplayName != null && Comment.DisplayName != "Anonym" && !Comment.IsDeleted)
+        {
+            <a href="/User/@Comment.UserId" target="_blank">
+                <FluentLabel Typo="Typography.Body">
+                    <b>@(Comment.IsDeleted ? "borttagen" : Comment.DisplayName ?? "Anonym")</b>
+                </FluentLabel>
+            </a>
+        }
+        else
+        {            
+            <FluentLabel Typo="Typography.Body">
+                <b>@(Comment.IsDeleted ? "borttagen" : Comment.DisplayName ?? "Anonym")</b>
+            </FluentLabel>
+        }
         <FluentLabel Typo="Typography.Body">
             @((Comment.IsDeleted ? "borttagen" : Comment.Text))
         </FluentLabel>

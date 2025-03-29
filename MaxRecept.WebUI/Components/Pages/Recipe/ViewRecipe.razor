@@ -105,10 +105,10 @@ else
 						</div>
 					</FluentCard>
 				</FluentStack>
-				<FluentCard Style="height:fit-content; margin-bottom: 10px;"
-				AreaRestricted="false">
-					@if (Recipe.RecipeTags.Any())
-					{
+				@if (Recipe.RecipeTags.Any())
+				{
+					<FluentCard Style="height:fit-content; margin-bottom: 10px;"
+								AreaRestricted="false">
 						<FluentStack HorizontalGap="5" VerticalGap="5" Wrap=true>
 
 							@foreach (var tag in Recipe.RecipeTags)
@@ -119,8 +119,8 @@ else
 
 							}
 						</FluentStack>
-					}
-				</FluentCard>
+					</FluentCard>
+				}
 				<div @onclick="@OpenRateDialogAsync" class="clickable-card"> @* TODO ta bort klass om det inte behövs för att få den klickbar *@
 					<FluentCard Style="height:fit-content; margin-bottom: 10px; "
 								AreaRestricted="false" >
@@ -175,8 +175,8 @@ else
 						foreach (var ingredient in set.RecipeIngredients)
 						{
 							<IngredientRow Ingredient="ingredient"
-							UpdateQuantities="UpdateQuantities"
-							EditUnitMode="@editUnitMode" />
+										   UpdateQuantities="UpdateQuantities"
+										   EditUnitMode="@editUnitMode" />
 						}
 					}
 				</FluentStack>

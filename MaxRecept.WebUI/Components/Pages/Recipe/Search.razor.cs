@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.FluentUI.AspNetCore.Components;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 using System.Diagnostics.Metrics;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace MaxRecept.WebUI.Components.Pages.Recipe;
 
@@ -113,6 +114,11 @@ public partial class Search : ComponentBase
         // Build url with selected paramers and navigate to it
         var searchUrl = UrlBuilder.BuildSearchUrl("/Search", Query, OnlyLiked, SortBy, SortOrder, SelectedIngredients.Select(i => i.Id), MatchAllIngredients);
         NavigationManager.NavigateTo(searchUrl, true);
+    }
+
+    private void ClearFilters()
+    {
+        NavigationManager.NavigateTo($"/Search", true);
     }
 
     private async Task OnIngredientSearchAsync(OptionsSearchEventArgs<AutocompleteOption> e)
