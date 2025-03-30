@@ -4,5 +4,8 @@
             @onmouseover="OnMouseOver"
             @onmouseout="OnMouseOut"
             @onclick="HandleClick">
+    @if (HeaderText != null){
+        <FluentLabel Typo="Typography.PaneHeader">@HeaderText</FluentLabel>
+    }
     @ChildContent
 </FluentCard>

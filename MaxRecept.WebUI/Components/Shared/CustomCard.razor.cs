@@ -14,6 +14,7 @@ public partial class CustomCard : ComponentBase
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public CustomCardType Type { get; set; } = CustomCardType.Outer;
     [Parameter] public EventCallback OnClick { get; set; }
+    [Parameter] public string? HeaderText { get; set; }
 
 
     private string _baseStyle = string.Empty;

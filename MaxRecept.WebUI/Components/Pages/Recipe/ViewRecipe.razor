@@ -162,8 +162,8 @@ else
 			</CustomCard>
 		</div>
 		<div class="responsive-right">
-			<CustomCard Type="CustomCardType.Outer">
-				<FluentLabel Typo="Typography.PaneHeader">Personliga anteckningar</FluentLabel>
+            <CustomCard Type="CustomCardType.Outer" HeaderText="Personliga anteckningar">
+				<FluentLabel Typo="Typography.PaneHeader"></FluentLabel>
 				<FluentTextArea Value="@Recipe.RecipeNote"
 				@onchange="SaveNote"
 				Placeholder="Något du vill komma ihåg till nästa gång?"
@@ -172,8 +172,7 @@ else
 			</CustomCard>
 		</div>
 	</div>
-	<CustomCard Type="CustomCardType.Outer">
-		<FluentLabel Typo="Typography.PaneHeader">Instruktioner</FluentLabel>
+	<CustomCard Type="CustomCardType.Outer" HeaderText="Instruktioner">
 
 		@if (Recipe.Instructions.Any()) // TODO ska alltid finnas?
 		{
@@ -236,8 +235,7 @@ else
 			}
 		}
 	</CustomCard>
-	<CustomCard Type="CustomCardType.Outer">
-		<FluentLabel Typo="Typography.PaneHeader" Class="mb-3">Kommentarer</FluentLabel>
+    <CustomCard Type="CustomCardType.Outer" HeaderText="Kommentarer">
 		<CommentInput RecipeId="Id"
 					  OnCommentAdded="OnCommentAdded" />
 
