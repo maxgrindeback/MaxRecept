@@ -1,6 +1,6 @@
 ﻿@if (!Comment.IsDeleted || Comment.Replies.Any())
 {
-    <FluentCard Style="@($"margin-top: 10px; padding: 10px; {Margin}")">
+    <FluentCard Style="@($"margin-top: 10px; padding: 10px; {Margin}")"> @* TODO ändra till customcard *@
 
         @if (Comment.UserId != null && Comment.DisplayName != null && Comment.DisplayName != "Anonym" && !Comment.IsDeleted)
         {

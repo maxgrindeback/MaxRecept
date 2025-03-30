@@ -1,6 +1,6 @@
 ﻿@if (Visible)
 {
-	<FluentCard Style="margin-top: 10px; padding: 10px;">
+	<CustomCard>
 		<FluentStack Orientation="Orientation.Vertical">
 			<FluentTextField Placeholder="@(commentAnonymous ? "Anonym" : "Namn")"
 							 Style="width:100%"
@@ -23,5 +23,5 @@
 								Label="Anonym kommentar" />
 			</FluentStack>
 		</FluentStack>
-	</FluentCard>
+	</CustomCard>
 }

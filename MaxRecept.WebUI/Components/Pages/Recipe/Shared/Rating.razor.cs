@@ -20,7 +20,6 @@ public partial class Rating : ComponentBase
 
     protected string? userId;
     private bool _initialized = false;
-    private string cardStyle = "height:fit-content; margin-bottom: 10px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;";
     protected override async Task OnInitializedAsync()
     {
         await RefreshData();
@@ -40,18 +39,6 @@ public partial class Rating : ComponentBase
     {
         RecipeRating = await RecipeService.GetRecipeRating(RecipeId);
         userId = await IdentityService.GetUserIdAsync();
-    }
-
-    private void OnMouseOver()
-    {
-        cardStyle = "height:fit-content; margin-bottom: 10px; cursor: pointer; transform: scale(1.02); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); transition: transform 0.2s, box-shadow 0.2s;";
-        StateHasChanged();
-    }
-
-    private void OnMouseOut()
-    {
-        cardStyle = "height:fit-content; margin-bottom: 10px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;";
-        StateHasChanged();
     }
 
     private async Task OpenRateDialogAsync()

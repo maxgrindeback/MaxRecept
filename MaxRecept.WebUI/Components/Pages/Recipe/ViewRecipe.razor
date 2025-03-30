@@ -21,7 +21,7 @@ else
 		<FluentAnchor Href=@($"EditRecipe/{Id}") title="Redigera recept">Redigera</FluentAnchor>
 	}
 
-	<FluentCard Width="100%" Style="height:fit-content;" Class="mb-4">
+	<CustomCard Type="CustomCardType.Outer">
 		<div class="responsive-layout">
 
 			<!-- LEFT: Image carousel (flex-grow) -->
@@ -57,24 +57,20 @@ else
 
 			<!-- RIGHT: Fixed width details -->
 			<div class="responsive-right">
-
-				<FluentCard Style="height:fit-content; margin-bottom: 10px;"
-				AreaRestricted="false">
+				<CustomCard Type="CustomCardType.Inner">
 					<FluentLabel Typo="Typography.PageTitle">@Recipe?.Name</FluentLabel>
 					<FluentLabel Typo="Typography.Body" Class="mt-2 mb-2">@Recipe?.Description</FluentLabel>
-				</FluentCard>
+				</CustomCard>
 
-				<FluentCard Style="height:fit-content;  margin-bottom: 10px;"
-				AreaRestricted="false">
+				<CustomCard Type="CustomCardType.Inner">
 					<FluentPersona Name="@Recipe.CreatedByUser.UserName" ImageSize="50px">
 						<FluentLabel Color="Color.Neutral" Weight="FontWeight.Bold">@Recipe.CreatedByUser.UserName</FluentLabel>
 						<FluentLabel Color="Color.Info">@Recipe.CreatedByUser.NumberOfRecipes recept</FluentLabel>
 						<FluentLabel Color="Color.Info">@Recipe.CreatedByUser.AverageRating.ToString("0.0#") av 5 (@Recipe.CreatedByUser.NumberOfRatings röster)</FluentLabel>
 					</FluentPersona>
-				</FluentCard>
+				</CustomCard>
 				<FluentStack>
-					<FluentCard Style="height:fit-content; margin-bottom: 10px;"
-					AreaRestricted="false">
+					<CustomCard Type="CustomCardType.Inner">
 						<FluentStack VerticalAlignment="VerticalAlignment.Center">
 							<FluentIcon Value="@(new Icons.Regular.Size32.Timer())" Color="Color.Accent" />
 							@if (Recipe.TotalMinutes > Recipe.ActiveMinutes)
@@ -89,9 +85,8 @@ else
 								<FluentLabel Color="Color.Neutral">@Recipe.ActiveMinutes minuter</FluentLabel>
 							}
 						</FluentStack>
-					</FluentCard>
-					<FluentCard Style="margin-bottom: 10px;"
-					AreaRestricted="false">
+					</CustomCard>
+					<CustomCard Type="CustomCardType.Inner">
 						<div @onmouseover="OnMouseOverLike" @onmouseout="OnMouseLeavingLike">
 							@if (mouseOverLike || hasLikedRecipe)
 							{
@@ -103,12 +98,11 @@ else
 							}
 							<FluentIcon Value="@(new Icons.Regular.Size32.TextBulletListSquare())" Color="Color.Accent" />
 						</div>
-					</FluentCard>
+					</CustomCard>
 				</FluentStack>
 				@if (Recipe.RecipeTags.Any())
 				{
-					<FluentCard Style="height:fit-content; margin-bottom: 10px;"
-								AreaRestricted="false">
+					<CustomCard Type="CustomCardType.Inner">
 						<FluentStack HorizontalGap="5" VerticalGap="5" Wrap=true>
 
 							@foreach (var tag in Recipe.RecipeTags)
@@ -119,7 +113,7 @@ else
 
 							}
 						</FluentStack>
-					</FluentCard>
+					</CustomCard>
 				}
 
 				<Rating RecipeId="Id"></Rating>
@@ -131,13 +125,11 @@ else
 				}
 			</div>
 		</div>
-	</FluentCard>
+	</CustomCard>
 
-	<div class="responsive-layout mb-4">
+	<div class="responsive-layout">
 		<div class="responsive-left">
-			<FluentCard Style="width: 100%; height:fit-content;"
-			AreaRestricted="false">
-
+			<CustomCard Type="CustomCardType.Outer">
 				<FluentStack Style="justify-content: space-between; align-items: center; width: 100%;">
 					<FluentLabel Typo="Typography.PaneHeader">Ingredienser</FluentLabel>
 					<div class="d-flex flex-row gap-2">
@@ -167,21 +159,20 @@ else
 						}
 					}
 				</FluentStack>
-			</FluentCard>
+			</CustomCard>
 		</div>
 		<div class="responsive-right">
-			<FluentCard Style="width: 100%; height:fit-content;"
-			AreaRestricted="false">
-				<FluentLabel Typo="Typography.PaneHeader" Class="mb-4">Personliga anteckningar</FluentLabel>
+			<CustomCard Type="CustomCardType.Outer">
+				<FluentLabel Typo="Typography.PaneHeader">Personliga anteckningar</FluentLabel>
 				<FluentTextArea Value="@Recipe.RecipeNote"
 				@onchange="SaveNote"
 				Placeholder="Något du vill komma ihåg till nästa gång?"
 				style="width:100%"
 				Rows="6"/>
-			</FluentCard>
+			</CustomCard>
 		</div>
 	</div>
-	<FluentCard Style="width: 100%; height:fit-content;" Class="mb-4">
+	<CustomCard Type="CustomCardType.Outer">
 		<FluentLabel Typo="Typography.PaneHeader">Instruktioner</FluentLabel>
 
 		@if (Recipe.Instructions.Any()) // TODO ska alltid finnas?
@@ -244,8 +235,8 @@ else
 				}
 			}
 		}
-	</FluentCard>
-	<FluentCard Style="width: 100%; height:fit-content;" Class="mb-4">
+	</CustomCard>
+	<CustomCard Type="CustomCardType.Outer">
 		<FluentLabel Typo="Typography.PaneHeader" Class="mb-3">Kommentarer</FluentLabel>
 		<CommentInput RecipeId="Id"
 					  OnCommentAdded="OnCommentAdded" />
@@ -263,5 +254,5 @@ else
 		{
 			<FluentLabel Class="mt-4">Det finns inga kommentarer att visa</FluentLabel>
 		}
-	</FluentCard>
+	</CustomCard>
 }
