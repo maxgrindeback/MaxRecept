@@ -1,7 +1,4 @@
-﻿
-@inherits CommentThreadBase
-
-@if (!Comment.IsDeleted || Comment.Replies.Any())
+﻿@if (!Comment.IsDeleted || Comment.Replies.Any())
 {
     <FluentCard Style="@($"margin-top: 10px; padding: 10px; {Margin}")">
 

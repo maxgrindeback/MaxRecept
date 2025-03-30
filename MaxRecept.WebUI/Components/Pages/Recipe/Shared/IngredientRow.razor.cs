@@ -1,7 +1,6 @@
 ﻿using MaxRecept.Application.Services;
 using MaxRecept.Domain.Enums;
 using MaxRecept.Domain.Models;
-using MaxRecept.WebUI.Utilities;
 using Microsoft.AspNetCore.Components;
 
 namespace MaxRecept.WebUI.Components.Pages.Recipe.Shared;

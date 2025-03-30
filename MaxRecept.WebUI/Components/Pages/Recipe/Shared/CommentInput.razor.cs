@@ -4,7 +4,9 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.FluentUI.AspNetCore.Components;
 using Serilog;
 
-public class CommentInputBase : ComponentBase
+namespace MaxRecept.WebUI.Components.Pages.Recipe.Shared;
+
+public partial class CommentInput : ComponentBase
 {
     [Inject] public required IRecipeService RecipeService { get; set; }
     [Inject] public required IToastService ToastService { get; set; }

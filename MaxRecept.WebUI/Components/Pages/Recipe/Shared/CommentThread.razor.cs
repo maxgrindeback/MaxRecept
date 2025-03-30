@@ -1,7 +1,8 @@
 ﻿using MaxRecept.Domain.Models;
 using Microsoft.AspNetCore.Components;
 
-public class CommentThreadBase : ComponentBase
+namespace MaxRecept.WebUI.Components.Pages.Recipe.Shared;
+public partial class CommentThread : ComponentBase
 {
     [Parameter] public required Comment Comment { get; set; }
     [Parameter] public required int RecipeId { get; set; }

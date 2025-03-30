@@ -1,13 +1,9 @@
 ﻿using MaxRecept.Application.Services;
 using MaxRecept.Domain.DTOs;
 using MaxRecept.Domain.Enums;
-using MaxRecept.Infrastructure.Services;
 using MaxRecept.WebUI.Utilities;
 using Microsoft.AspNetCore.Components;
 using Microsoft.FluentUI.AspNetCore.Components;
-using static System.Runtime.InteropServices.JavaScript.JSType;
-using System.Diagnostics.Metrics;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace MaxRecept.WebUI.Components.Pages.Recipe;
 
