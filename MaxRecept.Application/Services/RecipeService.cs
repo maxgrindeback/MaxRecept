@@ -127,4 +127,9 @@ public class RecipeService(IRecipeRepository recipeRepository) : IRecipeService
 	{
         _recipeRepository.AddCommentToRecipe(comment, recipeId);
     }
+    public async Task<RecipeRating> GetRecipeRating(int recipeId)
+    {
+        var res = await _recipeRepository.GetRecipeRating(recipeId);
+        return res;
+    }
 }

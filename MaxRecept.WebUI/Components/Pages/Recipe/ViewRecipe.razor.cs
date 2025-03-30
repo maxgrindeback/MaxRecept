@@ -1,26 +1,19 @@
-﻿using MaxRecept.Application.Services;
+﻿using Blazored.LocalStorage;
+using MaxRecept.Application.Services;
 using MaxRecept.Domain.Enums;
 using MaxRecept.WebUI.Utilities;
 using Microsoft.AspNetCore.Components;
 using Microsoft.FluentUI.AspNetCore.Components;
-using System.Threading.Tasks;
-using Serilog;
-using Blazored.LocalStorage;
-using MaxRecept.WebUI.Components.Pages.Recipe.Shared;
-using MaxRecept.Domain.Models;
 
 namespace MaxRecept.WebUI.Components.Pages.Recipe;
 
 public partial class ViewRecipe : ComponentBase
 {
-
     [Inject] public required IRecipeService RecipeService { get; set; }
     [Inject] public required IIdentityService IdentityService { get; set; }
     [Inject] public required IToastService ToastService { get; set; }
     [Inject] public required ILogger<ViewRecipe> Logger { get; set; }
     [Inject] public required ILocalStorageService LocalStorage { get; set; }
-    [Inject] public required IDialogService DialogService { get; set; }
-    [Inject] public required IHttpContextAccessor HttpContextAccessor { get; set; }
 
     [Parameter] public int Id { get; set; }
 
@@ -28,23 +21,9 @@ public partial class ViewRecipe : ComponentBase
 
     private bool hasLikedRecipe;
     private bool mouseOverLike;
-    private int recipeRatingRounded;
     private bool editUnitMode;
     string? userId;
-    //string? userName;
     private bool _initialized = false;
-    //private bool commentAnonymous = false;
-    //private bool CommentAnonymous
-    //{
-    //    get => commentAnonymous;
-    //    set
-    //    {
-    //        commentAnonymous = value;
-    //        SetAnonymous(value);
-    //    }
-    //}
-    //private string commentText = "";
-    //private string commentName = "";
 
     protected override async Task OnInitializedAsync()
     {
@@ -65,37 +44,15 @@ public partial class ViewRecipe : ComponentBase
     {
         Recipe = await RecipeService.GetRecipeByIdAsync(Id);
         userId = await IdentityService.GetUserIdAsync();
-        //userName = await IdentityService.GetUserNameAsync();
-        //commentName = userName ?? "";
 
         if (userId != null)
         {
             hasLikedRecipe = await RecipeService.HasLikedRecipe(Id, userId);
         }
-        recipeRatingRounded = (int)Math.Round(Recipe.Rating);
     }
     private async Task SetDataFromLocalStorage()
     {
         var localNote = await LocalStorage.GetItemAsync<string>($"recipe-note-{Id}");
-
-        var localRating = await LocalStorage.GetItemAsync<string>($"recipe-rating-{Id}");
-
-        if (!string.IsNullOrEmpty(localRating))
-        {
-            if (userId == null)
-            {
-                Recipe!.UserRating = int.Parse(localRating);
-            }
-            else
-            {
-                // TODO: visa inte varje gång metoden anropas
-                ToastService.ShowToast(
-                    ToastIntent.Warning,
-                    "Detta recept har betygsatts av någon på denna enhet som inte var inloggad. Logga ut om du vill se det betyget.",
-                    7000
-                );
-            }
-        }
 
         if (!string.IsNullOrEmpty(localNote))
         {
@@ -173,83 +130,6 @@ public partial class ViewRecipe : ComponentBase
         }
         StateHasChanged();
 	}
-
-    private async Task OpenRateDialogAsync()
-    {
-        if(Recipe == null)
-        {
-            return;
-        }
-
-        var context = new RateRecipeDialogContext
-        {
-            UserRating = Recipe.UserRating,
-            RecipeId = Id,
-            UserId = userId
-        };
-
-        var parameters = new DialogParameters
-        {
-            Title = "Betygsätt receptet",
-            OnDialogResult = DialogService.CreateDialogCallback(this, HandleDialog),
-            PrimaryAction = "Spara",
-            PrimaryActionEnabled = /*context.UserRating > 0*/true,
-            SecondaryAction = "Avbryt",
-            Width = "400px",
-            Height = "400px",
-            TrapFocus = true,
-            Modal = true
-        };
-
-        await DialogService.ShowDialogAsync<RateRecipeDialog>(
-            context,
-            parameters);
-    }
-    private async Task HandleDialog(DialogResult result)
-    {
-        if (result.Cancelled)
-        {
-            return;
-        }
-
-        try
-        {
-            if (result.Data is not RateRecipeDialogContext data)
-            {
-                return;
-            }
-            RecipeService.RateRecipe(Id, data.UserRating, userId, Recipe?.UserRating);
-            await RefreshData();
-
-            var toastText = "Tack för ditt betyg!";
-            var toastLength = 3000;
-            var toastIntent = ToastIntent.Info;
-
-            if (userId == null)
-            {
-                await LocalStorage.SetItemAsync($"recipe-rating-{Id}", data.UserRating);
-                toastText = "Tack för ditt betyg! Det sparas i webbläsaren så att du inte glömmer det, men logga gärna in för att säkerställa att det inte försvinner.";
-                toastLength = 10000;
-                toastIntent = ToastIntent.Warning;
-            }
-            await SetDataFromLocalStorage();
-
-            ToastService.ShowToast(
-                toastIntent,
-                toastText,
-                toastLength
-            );
-        }
-        catch (ArgumentException)
-        {
-            //errorMessage = ex.Message;
-        }
-        catch (Exception ex)
-        {
-            //errorMessage = "An error occurred while submitting your rating.";
-            Logger.LogError(ex, "Failed to rate recipe {RecipeId} by user {UserId}", Id, userId);
-        }
-    }
 
     private async void SaveNote(ChangeEventArgs e)
     {

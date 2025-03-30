@@ -121,21 +121,8 @@ else
 						</FluentStack>
 					</FluentCard>
 				}
-				<div @onclick="@OpenRateDialogAsync" class="clickable-card"> @* TODO ta bort klass om det inte behövs för att få den klickbar *@
-					<FluentCard Style="height:fit-content; margin-bottom: 10px; "
-								AreaRestricted="false" >
-						<FluentStack VerticalAlignment="VerticalAlignment.Center">
-							<FluentRating Max="5"
-							Value="@recipeRatingRounded"
-							ReadOnly="true" />
-							<FluentLabel>@Recipe.Rating.ToString("0.0#") av 5 (@Recipe.NumberOfRatings betyg)</FluentLabel>
-						</FluentStack>
-						@if (Recipe.UserRating > 0)
-						{
-							<FluentLabel Color="Color.Info">Du har gett receptet @Recipe.UserRating av 5</FluentLabel>
-						}
-					</FluentCard>
-				</div>
+
+				<Rating RecipeId="Id"></Rating>
 
 				<FluentLabel Typo="Typography.Body">Skapat: @Recipe.CreatedDate.ToString("yyyy-MM-dd HH:mm")</FluentLabel>
 				@if(Recipe.ModifiedDate != Recipe.CreatedDate)

@@ -64,11 +64,6 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 
         var model = entity == null ? null : entity.Adapt<Domain.Models.ViewRecipe>();
 
-		// Add the users rating
-        if (model != null && entity != null && userId != null)
-        {
-			model.UserRating = entity.Ratings.FirstOrDefault(t => t.UserId == userId)?.Value ?? 0;
-        }
         if (model != null && entity != null)
         {
             var createdByUserId = entity.CreatedByUserId;
@@ -599,5 +594,32 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
         context.Comments.Add(newComment);
 
         context.SaveChanges();
+    }
+
+    public async Task<RecipeRating> GetRecipeRating(int recipeId)
+    {
+        using var context = contextFactory.CreateDbContext();
+        var authState = await authenticationStateProvider.GetAuthenticationStateAsync();
+        var userId = authState.User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+        var query = context.Rating
+            .Where(t => t.RecipeId == recipeId && t.Value >= 1 && t.Value <= 5)
+            .GroupBy(t => t.RecipeId)
+            .Select(g => new
+            {
+                Rating = g.Average(t => t.Value),
+                NumberOfRatings = g.Count(),
+                UserRating = g.Where(t => t.UserId == userId).Select(t => t.Value).FirstOrDefault()
+            })
+            .FirstOrDefault();
+
+        var recipeRating = new RecipeRating
+        {
+            Rating = query?.Rating ?? 0,
+            NumberOfRatings = query?.NumberOfRatings ?? 0,
+            UserRating = query?.UserRating ?? 0
+        };
+
+        return recipeRating;
     }
 }
