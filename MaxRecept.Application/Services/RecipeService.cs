@@ -90,15 +90,15 @@ public class RecipeService(IRecipeRepository recipeRepository) : IRecipeService
 		var res = await _recipeRepository.HasLikedRecipeAsync(recipeId, userId);
 		return res;
 	}
-	public async Task<IEnumerable<ViewRecipe>> FilterRecipes(RecipeFilterParams recipeFilterParams)
+	public async Task<IEnumerable<RecipeSearchResult>> FilterRecipes(RecipeFilterParams recipeFilterParams)
 	{
 		var models = await _recipeRepository.FilterRecipesAsync(recipeFilterParams);
 
 		foreach(var model in models)
 		{
-            if (!model.Images.Any())
+            if (model.Image == null)
             {
-                model.Images.Add(new Image { Id = -1, Url = "no-image.jpg" });
+                model.Image = new Image { Id = -1, Url = "no-image.jpg" };
             }
         }
 

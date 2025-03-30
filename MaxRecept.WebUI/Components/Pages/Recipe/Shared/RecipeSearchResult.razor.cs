@@ -4,6 +4,5 @@ namespace MaxRecept.WebUI.Components.Pages.Recipe.Shared;
 
 public partial class RecipeSearchResult : ComponentBase
 {
-    [Parameter] public required Domain.Models.ViewRecipe Recipe { get; set; }
-    private int RoundedRating => 1; // TODO fixa
+    [Parameter] public required Domain.Models.RecipeSearchResult Recipe { get; set; }
 }

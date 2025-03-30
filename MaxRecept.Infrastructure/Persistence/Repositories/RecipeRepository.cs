@@ -424,7 +424,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 		return res;
 	}
 
-	public async Task<IEnumerable<Domain.Models.ViewRecipe>> FilterRecipesAsync(RecipeFilterParams recipeFilterParams)
+	public async Task<IEnumerable<Domain.Models.RecipeSearchResult>> FilterRecipesAsync(RecipeFilterParams recipeFilterParams)
 	{
 		await using var context = contextFactory.CreateDbContext();
 		var authState = await authenticationStateProvider.GetAuthenticationStateAsync();
@@ -434,15 +434,6 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
         IQueryable<Recipe> recipes = context.Recipes
             .Where(r => string.IsNullOrWhiteSpace(recipeFilterParams.Query) || r.Name.ToLower().Contains(recipeFilterParams.Query.ToLower()))
             .Where(r => !recipeFilterParams.OnlyLiked || context.UserRecipes.Any(ur => ur.UserId == userId && ur.RecipeId == r.Id))
-            //        .Where(r => !recipeFilterParams.IngredientIds.Any() ||
-            //(recipeFilterParams.MatchAllIngredients
-            //	? recipeFilterParams.IngredientIds
-            //		.All(selectedId => r.RecipeIngredients
-            //			.OfType<IngredientAsIngredient>()
-            //			.Any(ri => ri.IngredientId == selectedId))
-            //	: r.RecipeIngredients
-            //		.OfType<IngredientAsIngredient>()
-            //		.Any(ri => recipeFilterParams.IngredientIds.Contains(ri.IngredientId))))
             .Where(r => !recipeFilterParams.IngredientIds.Any()
                     || (recipeFilterParams.MatchAllIngredients
                         ? recipeFilterParams.IngredientIds.All(selectedId =>
@@ -455,10 +446,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
                             .OfType<IngredientAsIngredient>()
                             .Any(ri => recipeFilterParams.IngredientIds.Contains(ri.IngredientId))))
             .Include(t => t.Images)
-            .Include(t => t.Ratings)
-			.Include(t => t.RecipeRecipeTags)
-                .ThenInclude(t => t.RecipeTag)
-            .Include(t => t.Comments);
+            .Include(t => t.Ratings);
 
 
         // Sorting
@@ -500,7 +488,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
         }
 
 
-        return recipes.Adapt<IEnumerable<Domain.Models.ViewRecipe>>();
+        return recipes.Adapt<IEnumerable<Domain.Models.RecipeSearchResult>>();
 	}
 	public async Task<IEnumerable<Domain.Models.Unit>> GetUnitsWithUnitTypeAsync(UnitType unitType)
 	{

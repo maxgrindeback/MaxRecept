@@ -39,6 +39,19 @@ public class RecipeMapper
                     .Select(rrt => rrt.RecipeTag)
                     .Where(rt => rt != null)); // just in case
 
+        TypeAdapterConfig<Infrastructure.Persistence.Entities.Recipe.Recipe, Domain.Models.RecipeSearchResult>
+            .NewConfig()
+            .Map(dest => dest.Image,
+                src => src.Images.FirstOrDefault())
+                        .Map(dest => dest.Rating, // Calculate average rating 
+                 src => src.Ratings
+                           .Where(r => r.Value >= 1 && r.Value <= 5)
+                           .Any()
+                      ? src.Ratings.Where(r => r.Value >= 1 && r.Value <= 5).Average(r => r.Value)
+                      : 0)
+            .Map(dest => dest.NumberOfRatings,
+                 src => src.Ratings.Count(r => r.Value >= 1 && r.Value <= 5));
+
         //TypeAdapterConfig<Infrastructure.Persistence.Entities.Recipe.Comment, Comment>.NewConfig()
         //    .Ignore(dest => dest); // We’ll handle that manually
         #endregion

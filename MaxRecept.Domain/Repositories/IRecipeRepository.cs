@@ -19,7 +19,7 @@ public interface IRecipeRepository
     void LikeRecipe(int recipeId, string userId);
 	void RemoveLikeFromRecipe(int recipeId, string userId);
 	Task<bool> HasLikedRecipeAsync(int recipeId, string userId);
-	Task<IEnumerable<ViewRecipe>> FilterRecipesAsync(RecipeFilterParams recipeFilterParams);
+	Task<IEnumerable<RecipeSearchResult>> FilterRecipesAsync(RecipeFilterParams recipeFilterParams);
 	Task<IEnumerable<Unit>> GetUnitsWithUnitTypeAsync(UnitType unitType);
 	void RateRecipe(int recipeId, int value, string? userId = null, int? ratingToReplace = null);
 	void AddNoteToRecipe(int recipeId, string note, string? userId = null);
