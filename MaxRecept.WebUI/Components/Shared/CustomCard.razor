@@ -4,8 +4,34 @@
             @onmouseover="OnMouseOver"
             @onmouseout="OnMouseOut"
             @onclick="HandleClick">
-    @if (HeaderText != null){
-        <FluentLabel Typo="Typography.PaneHeader">@HeaderText</FluentLabel>
+    @if (HeaderText != null || CustomHeaderContent != null || InfoText != null)
+    {
+        <FluentStack Orientation="Orientation.Horizontal"
+                     HorizontalAlignment="HorizontalAlignment.SpaceBetween"
+                     VerticalAlignment="VerticalAlignment.Center"
+                     Class="mb-4">
+            @if (HeaderText != null)
+            {
+                <FluentLabel Typo="Typography.PaneHeader">@HeaderText</FluentLabel>
+            }
+            <FluentStack Orientation="Orientation.Horizontal"
+                         HorizontalAlignment="HorizontalAlignment.Right"
+                         VerticalAlignment="VerticalAlignment.Center"
+                         Style="width:fit-content;">
+                @if (CustomHeaderContent != null)
+                {
+                    @CustomHeaderContent
+                }
+                @if(InfoText != null)
+                {
+                    <FluentIcon Id="@($"info-{guid}")" Value="@(new Icons.Regular.Size32.QuestionCircle())"
+                                Color="Color.Accent" />
+                    <FluentTooltip Anchor="@($"info-{guid}")">
+                        @InfoText
+                    </FluentTooltip>
+                }
+            </FluentStack>
+        </FluentStack>
     }
     @ChildContent
 </FluentCard>

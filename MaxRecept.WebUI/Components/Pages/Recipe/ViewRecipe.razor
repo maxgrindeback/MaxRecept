@@ -127,23 +127,25 @@ else
 		</div>
 	</CustomCard>
 
+	@code {
+		// Custom header for the ingredient card
+		private RenderFragment HeaderContentFragment => @<FluentStack Orientation="Orientation.Horizontal" HorizontalAlignment="HorizontalAlignment.End" VerticalAlignment="VerticalAlignment.Center">
+			<FluentCheckbox @bind-Value="@editUnitMode" Label="Ändra enheter" />
+			<FluentSelect Items="@Enumerable.Range(1, 10).ToArray()"
+						  TOption="int"
+						  OptionText="@(i => i.ToString() + " portioner")"
+						  OptionValue="@(i => i.ToString())"
+						  SelectedOption="Recipe!.Servings"
+						  ValueChanged="@(value => UpdateServings(value))" />
+		</FluentStack>;
+	}
+
 	<div class="responsive-layout">
 		<div class="responsive-left">
-			<CustomCard Type="CustomCardType.Outer">
-				<FluentStack Style="justify-content: space-between; align-items: center; width: 100%;">
-					<FluentLabel Typo="Typography.PaneHeader">Ingredienser</FluentLabel>
-					<div class="d-flex flex-row gap-2">
-						<FluentCheckbox @bind-Value="@editUnitMode" Label="Ändra enheter" />
-						<div class="d-flex flex-row">
-							<FluentSelect Items="@Enumerable.Range(1, 10).ToArray()"
-							TOption="int"
-							OptionText="@(i => i.ToString()+ " portioner")"
-							OptionValue="@(i => i.ToString())"
-							SelectedOption="Recipe.Servings"
-							ValueChanged="@(value => UpdateServings(value))"/>
-						</div>
-					</div>
-				</FluentStack>
+			<CustomCard Type="CustomCardType.Outer"
+						HeaderText="Ingredienser"
+						CustomHeaderContent="HeaderContentFragment"
+						InfoText="Här kan du lägga in dina ingredienser">
 				<FluentStack Orientation="Orientation.Vertical">
 					@foreach (var set in Recipe.RecipeIngredientSets!)
 					{
@@ -162,8 +164,10 @@ else
 			</CustomCard>
 		</div>
 		<div class="responsive-right">
-            <CustomCard Type="CustomCardType.Outer" HeaderText="Personliga anteckningar">
-				<FluentLabel Typo="Typography.PaneHeader"></FluentLabel>
+            <CustomCard Type="CustomCardType.Outer"
+						HeaderText="Personliga anteckningar"
+						InfoText="Här kan du spara anteckningar till senare. Om du inte är inloggad sparas dem i din webbläsare.
+								  Om du är inloggad så kopplas dem till ditt konto, då finns det ingen risk att anteckningarna blir borttagna och du kan även se dem om du loggar in på andra enheter">
 				<FluentTextArea Value="@Recipe.RecipeNote"
 				@onchange="SaveNote"
 				Placeholder="Något du vill komma ihåg till nästa gång?"
