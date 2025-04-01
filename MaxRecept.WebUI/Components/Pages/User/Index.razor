@@ -1,0 +1,14 @@
+﻿@page "/User/{id:int}"
+
+@rendermode InteractiveServer
+
+<PageTitle>Recipe</PageTitle>
+
+@if(PublicUserInfo == null)
+{
+    <p>inget att visa</p>
+}
+else
+{
+    <p>@PublicUserInfo.UserName</p>
+}
