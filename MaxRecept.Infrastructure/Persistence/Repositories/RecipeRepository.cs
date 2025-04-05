@@ -340,6 +340,18 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 		return options;
 	}
     
+    public async Task<IEnumerable<AutocompleteOption>> RecipeTagAutocompleteAsync(string term)
+	{
+		await using var context = contextFactory.CreateDbContext();
+		var options = await context.RecipeTags
+			.Where(t => t.TagName != null)
+			.Where(t => t.TagName!.ToLower().Contains(term))
+			.Select(t => new AutocompleteOption(t.Id.ToString(), t.TagName!))
+			.ToListAsync();
+
+		return options;
+	}
+    
     public async Task<IEnumerable<AutocompleteOption>> RecipeAutocompleteAsync(string term)
 	{
 		await using var context = contextFactory.CreateDbContext();
@@ -369,6 +381,18 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
         var options = await context.Ingredients
             .Where(t => ingredientIds.Contains(t.Id))
             .Select(t => new AutocompleteOption(t.Id.ToString(), t.Name))
+            .ToListAsync();
+
+        return options;
+    }
+    
+    public async Task<IEnumerable<AutocompleteOption>> GetRecipeTagAutocompleteOptionsFromRecipeTagIds(IEnumerable<int> recipeTagIds)
+    {
+        await using var context = contextFactory.CreateDbContext();
+
+        var options = await context.RecipeTags
+            .Where(t => recipeTagIds.Contains(t.Id))
+            .Select(t => new AutocompleteOption(t.Id.ToString(), t.TagName ?? ""))
             .ToListAsync();
 
         return options;
@@ -434,6 +458,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
         IQueryable<Recipe> recipes = context.Recipes
             .Where(r => string.IsNullOrWhiteSpace(recipeFilterParams.Query) || r.Name.ToLower().Contains(recipeFilterParams.Query.ToLower()))
             .Where(r => !recipeFilterParams.OnlyLiked || context.UserRecipes.Any(ur => ur.UserId == userId && ur.RecipeId == r.Id))
+            .Where(t => !recipeFilterParams.RecipeTagIds.Any() || t.RecipeRecipeTags.Any(t => recipeFilterParams.RecipeTagIds.Contains(t.RecipeTagId)))
             .Where(r => !recipeFilterParams.IngredientIds.Any()
                     || (recipeFilterParams.MatchAllIngredients
                         ? recipeFilterParams.IngredientIds.All(selectedId =>

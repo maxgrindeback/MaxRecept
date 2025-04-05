@@ -28,6 +28,9 @@ public partial class Search : ComponentBase
     public string SortOrder { get; set; } = string.Empty;
 
     [Parameter, SupplyParameterFromQuery]
+    public string Tags { get; set; } = string.Empty;
+    
+    [Parameter, SupplyParameterFromQuery]
     public string Ingredients { get; set; } = string.Empty;
     
     [Parameter, SupplyParameterFromQuery]
@@ -37,6 +40,7 @@ public partial class Search : ComponentBase
     // Filter values for when the parameter isn't enough
     private SortByValues SelectedSortBy { get; set; }
     private SortOrderValues SelectedSortOrder { get; set; }
+    private IEnumerable<AutocompleteOption> SelectedTags { get; set; } = [];
     private IEnumerable<AutocompleteOption> SelectedIngredients { get; set; } = [];
 
 
@@ -60,9 +64,19 @@ public partial class Search : ComponentBase
 
     protected override async Task OnInitializedAsync()
 	{
+        Tags ??= string.Empty;
         Ingredients ??= string.Empty;
+        List<int> recipeTagIds = [];
         List<int> ingredientIds = [];
 
+        if (Tags.Length > 0)
+        {
+            recipeTagIds = Tags
+                .Split(',', StringSplitOptions.RemoveEmptyEntries)
+                .Select(id => int.TryParse(id, out var parsedId) ? parsedId : (int?)null)
+                .OfType<int>()
+                .ToList();
+        }
         if (Ingredients.Length > 0)
         {
             ingredientIds = Ingredients
@@ -80,6 +94,10 @@ public partial class Search : ComponentBase
         {
             SelectedIngredients = await RecipeService.GetIngredientAutocompleteOptionsFromIngredientIds(ingredientIds);
         }
+        if (recipeTagIds.Any())
+        {
+            SelectedTags = await RecipeService.GetRecipeTagAutocompleteOptionsFromRecipeTagIds(recipeTagIds);
+        }
 
         // Don't limit to only liked recipes if user is not logged in
         if (!await IdentityService.IsSignedInAsync())
@@ -94,6 +112,7 @@ public partial class Search : ComponentBase
             OnlyLiked = OnlyLiked,
             SortBy = (int)(Enum.TryParse<SortByValues>(SortBy, true, out var sb) ? sb : 0),
             SortOrder = (int)(Enum.TryParse<SortOrderValues>(SortOrder, true, out var so) ? so : 0),
+            RecipeTagIds = recipeTagIds,
             IngredientIds = ingredientIds,
             MatchAllIngredients = MatchAllIngredients
         };
@@ -108,7 +127,7 @@ public partial class Search : ComponentBase
         SortOrder = SelectedSortOrder.ToString();
 
         // Build url with selected paramers and navigate to it
-        var searchUrl = UrlBuilder.BuildSearchUrl("/Search", Query, OnlyLiked, SortBy, SortOrder, SelectedIngredients.Select(i => i.Id), MatchAllIngredients);
+        var searchUrl = UrlBuilder.BuildSearchUrl("/Search", Query, OnlyLiked, SortBy, SortOrder, SelectedTags.Select(i => i.Id), SelectedIngredients.Select(i => i.Id), MatchAllIngredients);
         NavigationManager.NavigateTo(searchUrl, true);
     }
 
@@ -125,5 +144,15 @@ public partial class Search : ComponentBase
             return;
         }
         e.Items = await RecipeService.IngredientAutocomplete(e.Text);
+    }
+    
+    private async Task OnRecipeTagSearchAsync(OptionsSearchEventArgs<AutocompleteOption> e)
+    {
+        if (e.Text.Length < 1)
+        {
+            e.Items = null;
+            return;
+        }
+        e.Items = await RecipeService.RecipeTagAutocomplete(e.Text);
     }
 }

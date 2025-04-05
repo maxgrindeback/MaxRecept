@@ -58,6 +58,11 @@ public class RecipeService(IRecipeRepository recipeRepository) : IRecipeService
         var dto = await _recipeRepository.IngredientAutocompleteAsync(term);
         return dto;
     }
+    public async Task<IEnumerable<AutocompleteOption>> RecipeTagAutocomplete(string term)
+    {
+        var dto = await _recipeRepository.RecipeTagAutocompleteAsync(term);
+        return dto;
+    }
     
     public async Task<IEnumerable<AutocompleteOption>> RecipeAutocomplete(string term)
     {
@@ -74,6 +79,12 @@ public class RecipeService(IRecipeRepository recipeRepository) : IRecipeService
     public async Task<IEnumerable<AutocompleteOption>> GetIngredientAutocompleteOptionsFromIngredientIds(IEnumerable<int> ingredientIds)
     {
         var dto = await _recipeRepository.GetIngredientAutocompleteOptionsFromIngredientIds(ingredientIds);
+        return dto;
+    }
+    
+    public async Task<IEnumerable<AutocompleteOption>> GetRecipeTagAutocompleteOptionsFromRecipeTagIds(IEnumerable<int> recipeTagIds)
+    {
+        var dto = await _recipeRepository.GetRecipeTagAutocompleteOptionsFromRecipeTagIds(recipeTagIds);
         return dto;
     }
 
