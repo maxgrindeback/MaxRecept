@@ -107,11 +107,12 @@ else
 						<FluentStack HorizontalGap="5" VerticalGap="5" Wrap=true>
 
 							@foreach (var tag in Recipe.RecipeTags)
-							{
-								<FluentBadge Appearance="Appearance.Accent">
-									@tag.TagName
-								</FluentBadge>
-
+							{	
+								<a href="@("/Search?tags=" + tag.Id)" target="_blank">
+									<FluentBadge Appearance="Appearance.Accent">
+										@tag.TagName
+									</FluentBadge>
+								</a>
 							}
 						</FluentStack>
 					</CustomCard>
