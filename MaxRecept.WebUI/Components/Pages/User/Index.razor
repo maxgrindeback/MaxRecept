@@ -1,0 +1,20 @@
+﻿@page "/User/{id}"
+
+@rendermode InteractiveServer
+
+<PageTitle>Recipe</PageTitle>
+
+@if(PublicUserInfo == null)
+{
+    <p>inget att visa</p>
+}
+else
+{
+    <h2>@PublicUserInfo.UserName</h2>
+    <strong>Recept av användaren:</strong>
+
+    @foreach(var recipe in PublicUserInfo.UserRecipes)
+    {
+        <p>@recipe.Name</p>
+    }
+}
