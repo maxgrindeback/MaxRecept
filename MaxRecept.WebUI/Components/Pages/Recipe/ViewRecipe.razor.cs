@@ -14,6 +14,7 @@ public partial class ViewRecipe : ComponentBase
     [Inject] public required IToastService ToastService { get; set; }
     [Inject] public required ILogger<ViewRecipe> Logger { get; set; }
     [Inject] public required ILocalStorageService LocalStorage { get; set; }
+    [Inject] public required NavigationManager NavigationManager { get; set; }
 
     [Parameter] public int Id { get; set; }
 
@@ -109,27 +110,27 @@ public partial class ViewRecipe : ComponentBase
         }
     }
 
-	private void UpdateServings(string selectedValue)
-	{
-		Recipe!.SelectedServings = selectedValue;
-        UpdateQuantities();
-	}
-
-	private void UpdateQuantities()
+    private void UpdateServings(string selectedValue)
     {
-        foreach(var ingredient in Recipe!.RecipeIngredientSets.SelectMany(set => set.RecipeIngredients))
+        Recipe!.SelectedServings = selectedValue;
+        UpdateQuantities();
+    }
+
+    private void UpdateQuantities()
+    {
+        foreach (var ingredient in Recipe!.RecipeIngredientSets.SelectMany(set => set.RecipeIngredients))
         {
-            if(ingredient.Unit!.Type != UnitType.Other && ingredient.Unit.ConversionFactor > 0)
+            if (ingredient.Unit!.Type != UnitType.Other && ingredient.Unit.ConversionFactor > 0)
             {
-			    ingredient.SelectedQuantity = (UnitConvert.ConvertBetweenUnits(ingredient.Quantity, ingredient.Unit!, ingredient.SelectedUnit!) / Recipe.Servings) * double.Parse(Recipe.SelectedServings);
+                ingredient.SelectedQuantity = (UnitConvert.ConvertBetweenUnits(ingredient.Quantity, ingredient.Unit!, ingredient.SelectedUnit!) / Recipe.Servings) * double.Parse(Recipe.SelectedServings);
             }
             else
             {
-			    ingredient.SelectedQuantity = (ingredient.Quantity / Recipe.Servings) * double.Parse(Recipe.SelectedServings);
+                ingredient.SelectedQuantity = (ingredient.Quantity / Recipe.Servings) * double.Parse(Recipe.SelectedServings);
             }
         }
         StateHasChanged();
-	}
+    }
 
     private async void SaveNote(ChangeEventArgs e)
     {
@@ -171,5 +172,9 @@ public partial class ViewRecipe : ComponentBase
         await RefreshData();
         await SetDataFromLocalStorage();
         StateHasChanged();
+    }
+    private void OnUserCardClick()
+    {
+        NavigationManager.NavigateTo($"/User/{Recipe!.CreatedByUserId}");
     }
 }

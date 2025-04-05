@@ -62,7 +62,8 @@ else
 					<FluentLabel Typo="Typography.Body" Class="mt-2 mb-2">@Recipe?.Description</FluentLabel>
 				</CustomCard>
 
-				<CustomCard Type="CustomCardType.Inner">
+				<CustomCard Type="CustomCardType.Inner"
+							OnClick="OnUserCardClick">
 					<FluentPersona Name="@Recipe.CreatedByUser.UserName" ImageSize="50px">
 						<FluentLabel Color="Color.Neutral" Weight="FontWeight.Bold">@Recipe.CreatedByUser.UserName</FluentLabel>
 						<FluentLabel Color="Color.Info">@Recipe.CreatedByUser.NumberOfRecipes recept</FluentLabel>
