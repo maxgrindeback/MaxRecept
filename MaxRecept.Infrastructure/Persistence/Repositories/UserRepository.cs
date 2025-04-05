@@ -1,25 +1,38 @@
-﻿using Mapster;
-using MaxRecept.Domain.DTOs;
-using MaxRecept.Domain.Enums;
+﻿using MaxRecept.Domain.DTOs;
 using MaxRecept.Domain.Repositories;
 using MaxRecept.Infrastructure.Persistence.Entities.Recipe;
-using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.EntityFrameworkCore;
-using System.Security.Claims;
+using Microsoft.Extensions.Logging;
+using Mapster;
 
 namespace MaxRecept.Infrastructure.Persistence.Repositories;
 
-public class UserRepository(IDbContextFactory<ApplicationDbContext> contextFactory, AuthenticationStateProvider authenticationStateProvider) : IUserRepository
+public class UserRepository(IDbContextFactory<ApplicationDbContext> contextFactory, ILogger<UserRepository> logger) : IUserRepository
 {
     public async Task<PublicUserInfo?> GetPublicUserInfo(string userId)
 	{
-		await using var context = contextFactory.CreateDbContext();
+        try
+        {
+            await using var context = contextFactory.CreateDbContext();
 
-		var entity = await context.Users
-			.FirstOrDefaultAsync(t => t.Id == userId);
+            var entity = await context.Users.FirstOrDefaultAsync(t => t.Id == userId);
 
-		var test = new PublicUserInfo { UserName = entity.UserName, UserRecipes  = [] };
+            if (entity == null) return null;
 
-        return null;
-	}
+            var userRecipes = context.Recipes
+                                     .Where(t => t.CreatedByUserId == userId)
+                                     .Adapt<IEnumerable<Domain.Models.RecipeSearchResult>>();
+
+            return new PublicUserInfo
+            {
+                UserName = entity.UserName ?? string.Empty,
+                UserRecipes = userRecipes
+            };
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "Error while retrieving public user info for ID '{UserId}'.", userId);
+            return null;
+        }
+    }
 }

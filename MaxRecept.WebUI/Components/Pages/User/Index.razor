@@ -1,4 +1,4 @@
-﻿@page "/User/{id:int}"
+﻿@page "/User/{id}"
 
 @rendermode InteractiveServer
 
@@ -10,5 +10,11 @@
 }
 else
 {
-    <p>@PublicUserInfo.UserName</p>
+    <h2>@PublicUserInfo.UserName</h2>
+    <strong>Recept av användaren:</strong>
+
+    @foreach(var recipe in PublicUserInfo.UserRecipes)
+    {
+        <p>@recipe.Name</p>
+    }
 }
