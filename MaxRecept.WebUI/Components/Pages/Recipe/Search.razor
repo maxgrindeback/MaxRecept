@@ -8,69 +8,82 @@
 
 <PageTitle>Recipe</PageTitle>
 
-<FluentSearch @bind-Value="@Query"
-              @bind-Value:after=GetRecipes
-              Placeholder="Sök efter recept"
-              AutoComplete="off"
-              Maxlength="100" />
-
-<FluentSelect Width="150px"
-              Items="sortByOptions.Keys"
-              Label="Sortera efter"
-              @bind-SelectedOption="SelectedSortBy">
-    <OptionTemplate>
-        @sortByOptions[context]
-    </OptionTemplate>
-</FluentSelect>
-
-<FluentSelect Width="150px"
-              Items="sortOrderOptions.Keys"
-              Label="Sorteringsordning"
-              @bind-SelectedOption="SelectedSortOrder">
-    <OptionTemplate>
-        @sortOrderOptions[context]
-    </OptionTemplate>
-</FluentSelect>
-
-<AuthorizeView>
-    <Authorized>
-        <FluentCheckbox @bind-Value="@OnlyLiked" Label="Gillade" />
-    </Authorized>
-</AuthorizeView>
-
-<FluentAutocomplete TOption="AutocompleteOption"
-                    AutoComplete="off"
-                    Autofocus="false"
-                    Label="Taggar"
-                    Width="250px"
-                    Placeholder="Taggar"
-                    OnOptionsSearch="@OnRecipeTagSearchAsync"
-                    MaximumSelectedOptions="50"
-                    OptionText="@(item => item.Label)"
-                    @bind-SelectedOptions="@SelectedTags" />
-
-<FluentAutocomplete TOption="AutocompleteOption"
-                    AutoComplete="off"
-                    Autofocus="false"
-                    Label="Ingredienser"
-                    Width="250px"
-                    Placeholder="Ingredienser"
-                    OnOptionsSearch="@OnIngredientSearchAsync"
-                    MaximumSelectedOptions="50"
-                    OptionText="@(item => item.Label)"
-                    @bind-SelectedOptions="@SelectedIngredients" />
-
-<FluentCheckbox @bind-Value="@MatchAllIngredients" Label="Endast recept med alla valda ingredienser" />
-
-
-<FluentButton OnClick="ClearFilters">Rensa filter</FluentButton>
-<FluentButton OnClick="GetRecipes">Sök</FluentButton>
-
 <div class="row">
-    @foreach (var recipe in searchResults)
-    {
-        <div class="col-sm-6 col-md-4 col-lg-3 mb-4">
-            <RecipeSearchResult Recipe=@recipe></RecipeSearchResult>
+    <div class="col-md-4 mb-4">
+        <CustomCard>
+            <FluentStack Orientation="Orientation.Vertical">
+                <FluentSearch style="width: 100%;" 
+                              @bind-Value="@Query"
+                              @bind-Value:after=GetRecipes
+                              Placeholder="Sök efter recept"
+                              AutoComplete="off"
+                              Maxlength="100" />
+
+                <FluentSelect Width="100%"
+                              Items="sortByOptions.Keys"
+                              Label="Sortera efter"
+                              @bind-SelectedOption="SelectedSortBy">
+                    <OptionTemplate>
+                        @sortByOptions[context]
+                    </OptionTemplate>
+                </FluentSelect>
+
+                <FluentSelect Width="100%"
+                              Items="sortOrderOptions.Keys"
+                              Label="Sorteringsordning"
+                              @bind-SelectedOption="SelectedSortOrder">
+                    <OptionTemplate>
+                        @sortOrderOptions[context]
+                    </OptionTemplate>
+                </FluentSelect>
+
+                <AuthorizeView>
+                    <Authorized>
+                        <FluentCheckbox @bind-Value="@OnlyLiked" Label="Gillade" />
+                    </Authorized>
+                </AuthorizeView>
+
+                <FluentAutocomplete TOption="AutocompleteOption"
+                                    AutoComplete="off"
+                                    Autofocus="false"
+                                    Label="Taggar"
+                                    Width="100%"
+                                    Placeholder="Taggar"
+                                    OnOptionsSearch="@OnRecipeTagSearchAsync"
+                                    MaximumSelectedOptions="50"
+                                    OptionText="@(item => item.Label)"
+                                    @bind-SelectedOptions="@SelectedTags" />
+
+                <FluentAutocomplete TOption="AutocompleteOption"
+                                    AutoComplete="off"
+                                    Autofocus="false"
+                                    Label="Ingredienser"
+                                    Width="100%"
+                                    Placeholder="Ingredienser"
+                                    OnOptionsSearch="@OnIngredientSearchAsync"
+                                    MaximumSelectedOptions="50"
+                                    OptionText="@(item => item.Label)"
+                                    @bind-SelectedOptions="@SelectedIngredients" />
+
+                <FluentCheckbox @bind-Value="@MatchAllIngredients"
+                                Label="Endast recept med alla valda ingredienser"
+                                Class="mt-3" />
+
+
+                <FluentButton OnClick="ClearFilters">Rensa filter</FluentButton>
+                <FluentButton OnClick="GetRecipes">Sök</FluentButton>
+            </FluentStack>
+        </CustomCard>
+    </div>
+
+    <div class="col-md-8">
+        <div class="row gx-2 gx-md-3 gy-2 gy-md-3">
+            @foreach (var recipe in searchResults)
+            {
+                <div class="col-6 col-xl-4">
+                    <RecipeSearchResult Recipe=@recipe></RecipeSearchResult>
+                </div>
+            }
         </div>
-    }
+    </div>
 </div>

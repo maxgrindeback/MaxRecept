@@ -1,20 +1,25 @@
 ﻿<a href="/ViewRecipe/@Recipe.Id" style="text-decoration: none; color: inherit;">
-	<FluentCard Height="300px" style="padding-left: 0; padding-right: 0; padding-top: 0;">
+	<FluentCard style="padding-left: 0; padding-right: 0; padding-top: 0;">
 		@if (Recipe.Image != null)
 		{
-			<img src="/Images/@Recipe.Image.Url" alt="Recipe Image" style="width: 100%; height: 220px; object-fit: cover;" />
+			<div class="recipe-image-container">
+				<img src="/Images/@Recipe.Image.Url" alt="Recipe Image" />
+			</div>
+			@* <img src="/Images/@Recipe.Image.Url" alt="Recipe Image" style="width: 100%; height: 220px; object-fit: cover;" /> *@
 		}
-		<div class="mt-2" style="padding-left: 20px; padding-right: 20px;">
-			<FluentLabel Typo="Typography.Header">@Recipe.Name</FluentLabel>
-			<div class="d-flex flex-row gap-2">
+		<div class="mt-2" style="padding-left: 15px; padding-right: 15px;">
+
+			<FluentLabel Typo="Typography.Subject">@Recipe.Name</FluentLabel>
+			<FluentLabel Typo="Typography.Body">@Recipe.ActiveMinutes min</FluentLabel>
+			<FluentStack Orientation="Orientation.Horizontal"
+						 HorizontalGap="5">
 				<FluentRating Max="5"
 							  Value="(int)Math.Round(Recipe.Rating)"
-							  IconWidth="20px"
+							  IconWidth="18px"
 							  ReadOnly="true"
 							  IconColor="Color.Accent" />
-				<FluentLabel>@Recipe.Rating.ToString("0.0#") av 5 (@Recipe.NumberOfRatings röster)</FluentLabel>
-			</div>
-			<FluentLabel Typo="Typography.Body">@Recipe.ActiveMinutes minuter</FluentLabel>
+				<FluentLabel>@Recipe.NumberOfRatings</FluentLabel>
+			</FluentStack>
 		</div>
 	</FluentCard>
 </a>
