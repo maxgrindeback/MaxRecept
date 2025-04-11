@@ -25,6 +25,18 @@ else
 		<FluentNumberField @bind-Value="Recipe.Servings" Label="Portioner" Max="9999" Min="0 " />
 		<FluentNumberField @bind-Value="Recipe.ActiveMinutes" Label="Aktiv tid (min)" Max="9999" Min="0 " />
 		<FluentNumberField @bind-Value="Recipe.TotalMinutes" Label="Total tid (min)" Max="9999" Min="0 " />
+		<FluentAutocomplete TOption="AutocompleteOption"
+							AutoComplete="off"
+							Autofocus="false"
+							Label="Taggar"
+							Width="100%"
+							Placeholder="Taggar"
+							OnOptionsSearch="@OnRecipeTagSearchAsync"
+							MaximumSelectedOptions="50"
+							OptionText="@(item => item.Label)"
+							SelectedOptions="@SelectedRecipeTags"
+							SelectedOptionsChanged="@OnRecipeTagsChanged" />
+
 	</CustomCard>
 
 	<CustomCard>
@@ -55,29 +67,29 @@ else
 					</TemplateColumn>
 					<TemplateColumn Context="unitCol" Title="Enhet">
 						<CustomAutocomplete T="RecipeIngredient"
-						Item="unitCol"
-						OnOptionsSearch=@OnUnitSearchAsync
-						Placeholders=@(new List<string> { "kg", "dl", "msk", "st", "paket" } )
-						OnSelectItem=@OnSelectUnitAsync
-						InitialSelectedLabel=@(unitCol?.Unit?.Name)
-						InitialSelectedId=@(unitCol?.Unit?.Id) />
+							Item="unitCol"
+							OnOptionsSearch=@OnUnitSearchAsync
+							Placeholders=@(new List<string> { "kg", "dl", "msk", "st", "paket" } )
+							OnSelectItem=@OnSelectUnitAsync
+							InitialSelectedLabel=@(unitCol?.Unit?.Name)
+							InitialSelectedId=@(unitCol?.Unit?.Id) />
 					</TemplateColumn>
 					<TemplateColumn Context="ingredientCol" Title="Ingrediens">
 						<CustomAutocomplete T="RecipeIngredient"
-						Item="ingredientCol"
-						OnOptionsSearch=@GetIngredientSearchMethod(ingredientCol)
-						Placeholders=@(new List<string> { "Havregryn", "Socker", "Mjöl", "Potatis", "Bacon" } )
-						OnSelectItem=@OnSelectIngredientAsync
-						InitialSelectedLabel=@((ingredientCol is RecipeAsIngredient recipeAsIngredientLabel) 
-																	? recipeAsIngredientLabel?.UsedRecipe?.Name 
-																	: (ingredientCol is IngredientAsIngredient ingredientAsIngredientLabel)
-																	? ingredientAsIngredientLabel?.Ingredient?.Name
-																	: "Error")
-						InitialSelectedId=@((ingredientCol is RecipeAsIngredient recipeAsIngredientId) 
-																	? recipeAsIngredientId?.UsedRecipe?.Id 
-																	: (ingredientCol is IngredientAsIngredient ingredientAsIngredientId)
-																	? ingredientAsIngredientId?.Ingredient?.Id
-																	: 0) />
+							Item="ingredientCol"
+							OnOptionsSearch=@GetIngredientSearchMethod(ingredientCol)
+							Placeholders=@(new List<string> { "Havregryn", "Socker", "Mjöl", "Potatis", "Bacon" } )
+							OnSelectItem=@OnSelectIngredientAsync
+							InitialSelectedLabel=@((ingredientCol is RecipeAsIngredient recipeAsIngredientLabel) 
+																		? recipeAsIngredientLabel?.UsedRecipe?.Name 
+																		: (ingredientCol is IngredientAsIngredient ingredientAsIngredientLabel)
+																		? ingredientAsIngredientLabel?.Ingredient?.Name
+																		: "Error")
+							InitialSelectedId=@((ingredientCol is RecipeAsIngredient recipeAsIngredientId) 
+																		? recipeAsIngredientId?.UsedRecipe?.Id 
+																		: (ingredientCol is IngredientAsIngredient ingredientAsIngredientId)
+																		? ingredientAsIngredientId?.Ingredient?.Id
+																		: 0) />
 					</TemplateColumn>
 				</FluentDataGrid>
 			</CustomCard>

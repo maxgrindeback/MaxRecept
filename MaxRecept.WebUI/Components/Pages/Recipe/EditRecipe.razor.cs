@@ -15,6 +15,20 @@ public partial class EditRecipe : ComponentBase
     [Parameter] public int? Id { get; set; }
 
     public Domain.Models.EditRecipe? Recipe { get; set; }
+    private IEnumerable<AutocompleteOption> SelectedRecipeTags
+    {
+        get => Recipe!.RecipeTags.Select(tag => new AutocompleteOption(tag.Id.ToString(), tag.TagName ?? ""));
+    }
+
+    private Task OnRecipeTagsChanged(IEnumerable<AutocompleteOption> selectedOptions)
+    {
+        Recipe!.RecipeTags = selectedOptions
+            .Select(opt => new RecipeTag { Id = int.Parse(opt.Id), TagName = opt.Label })
+            .ToList();
+
+        return Task.CompletedTask;
+    }
+
 
     protected override async Task OnInitializedAsync()
     {
@@ -155,4 +169,13 @@ public partial class EditRecipe : ComponentBase
 			//TODO kolla att det är positivt när inga negativa värden finns i testdatan
 		}
 	}
+    private async Task OnRecipeTagSearchAsync(OptionsSearchEventArgs<AutocompleteOption> e)
+    {
+        if (e.Text.Length < 1)
+        {
+            e.Items = null;
+            return;
+        }
+        e.Items = await RecipeService.RecipeTagAutocomplete(e.Text);
+    }
 }
