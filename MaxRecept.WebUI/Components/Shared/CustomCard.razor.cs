@@ -34,9 +34,13 @@ public partial class CustomCard : ComponentBase
 
     protected async override Task OnAfterRenderAsync(bool firstRender)
     {
-        ResizeListener.OnResized += WindowResized;
-        var browser = await ResizeListener.GetBrowserWindowSize();
-        await SetStyleForWidth(browser.Width);
+        if (firstRender)
+        {
+            ResizeListener.OnResized += WindowResized;
+            var browserSize = await ResizeListener.GetBrowserWindowSize();
+            await SetStyleForWidth(browserSize.Width);
+            StateHasChanged();
+        }
     }
 
     private async void WindowResized(object? sender, BrowserWindowSize window)
