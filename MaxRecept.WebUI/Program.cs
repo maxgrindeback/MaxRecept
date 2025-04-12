@@ -1,4 +1,5 @@
 using Blazored.LocalStorage;
+using BlazorPro.BlazorSize;
 using Mapster;
 using MaxRecept.Application;
 using MaxRecept.Application.Mappers;
@@ -23,6 +24,7 @@ builder.Services.AddHttpClient();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddFluentUIComponents();
 builder.Services.AddBlazoredLocalStorage();
+builder.Services.AddResizeListener();
 
 var app = builder.Build();
 

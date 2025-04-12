@@ -39,7 +39,9 @@ else
 							@for (var i = 0; i < Recipe.Images.Count(); i++)
 							{
 								<div class="carousel-item @(i == 0 ? "active" : "")">
-									<img src="/Images/@Recipe.Images[i].Url" alt="Recipe Image" style="width: 100%; height: 500px; object-fit: cover; border-radius: 15px;" />
+									<img src="/Images/@Recipe.Images[i].Url"
+										 alt="Recipe Image"
+										 class="carousel-image" />
 								</div>
 							}
 						</div>
@@ -187,8 +189,9 @@ else
 				{
 					<FluentLabel Typo="Typography.PaneHeader" Class="mt-4 mb-2">@instruction.Title</FluentLabel>
 				}
-
-				foreach (var step in instruction.Steps.OrderBy(s => s.StepNumber))
+				var steps = instruction.Steps.OrderBy(s => s.StepNumber);
+				var lastStepNumber = steps.Last().StepNumber;
+				foreach (var step in steps)
 				{
 					<FluentLabel Typo="Typography.Header" Class="mb-2">Steg @step.StepNumber</FluentLabel>
 					<div class="row">
@@ -234,9 +237,12 @@ else
 							}
 						</div>
 					</div>
-					<div class="step-divider-wrapper">
-						<FluentDivider Role="DividerRole.Presentation" />
-					</div>
+					if(step.StepNumber < lastStepNumber)
+					{						
+						<div class="step-divider-wrapper">
+							<FluentDivider Role="DividerRole.Presentation" />
+						</div>
+					}
 				}
 			}
 		}

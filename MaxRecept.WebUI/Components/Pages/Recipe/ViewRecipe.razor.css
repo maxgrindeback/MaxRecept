@@ -39,6 +39,34 @@
     }
 }
 
+
+.carousel-image {
+    width: 100%;
+    object-fit: cover;
+    border-radius: 15px;
+    height: 500px;
+}
+
+@media (max-width: 600px) {
+    .carousel-image {
+        height: 400px;
+        aspect-ratio: auto;
+    }
+}
+@media (max-width: 500px) {
+    .carousel-image {
+        height: 300px;
+        aspect-ratio: auto;
+    }
+}
+@media (max-width: 400px) {
+    .carousel-image {
+        height: 200px;
+        aspect-ratio: auto;
+    }
+}
+
+
 .step-image {
     width: 100%;
     height: auto;
