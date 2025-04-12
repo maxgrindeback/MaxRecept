@@ -1,40 +1,41 @@
 ﻿@if (!Comment.IsDeleted || Comment.Replies.Any())
 {
-    <FluentCard Style="@($"margin-top: 10px; padding: 10px; {Margin}")"> @* TODO ändra till customcard *@
-
-        @if (Comment.UserId != null && Comment.DisplayName != null && Comment.DisplayName != "Anonym" && !Comment.IsDeleted)
-        {
-            <a href="/User/@Comment.UserId" target="_blank">
+    <div style="@Margin">
+        <CustomCard Type="CustomCardType.Inner">
+            @if (Comment.UserId != null && Comment.DisplayName != null && Comment.DisplayName != "Anonym" && !Comment.IsDeleted)
+            {
+                <a href="/User/@Comment.UserId" target="_blank">
+                    <FluentLabel Typo="Typography.Body">
+                        <b>@(Comment.IsDeleted ? "borttagen" : Comment.DisplayName ?? "Anonym")</b>
+                    </FluentLabel>
+                </a>
+            }
+            else
+            {
                 <FluentLabel Typo="Typography.Body">
                     <b>@(Comment.IsDeleted ? "borttagen" : Comment.DisplayName ?? "Anonym")</b>
                 </FluentLabel>
-            </a>
-        }
-        else
-        {            
+            }
             <FluentLabel Typo="Typography.Body">
-                <b>@(Comment.IsDeleted ? "borttagen" : Comment.DisplayName ?? "Anonym")</b>
+                @((Comment.IsDeleted ? "borttagen" : Comment.Text))
             </FluentLabel>
-        }
-        <FluentLabel Typo="Typography.Body">
-            @((Comment.IsDeleted ? "borttagen" : Comment.Text))
-        </FluentLabel>
-        <FluentLabel Typo="Typography.Body">
-            <i>@Comment.CreatedAtUtc</i>
-        </FluentLabel>
+            <FluentLabel Typo="Typography.Body">
+                <i>@Comment.CreatedAtUtc</i>
+            </FluentLabel>
 
-        @if (!Comment.IsDeleted)
-        {
-            <FluentButton OnClick="ToggleReplyInput" Class="mt-2">Svara</FluentButton>
-        }
+            @if (!Comment.IsDeleted)
+            {
+                <FluentButton OnClick="ToggleReplyInput" Class="mt-2">Svara</FluentButton>
+            }
 
-        @if (ShowReplyInput)
-        {
-            <CommentInput RecipeId="RecipeId"
-                          ParentId="Comment.Id"
-                          OnCommentAdded="HandleReplyAdded" />
-        }
-    </FluentCard>
+            @if (ShowReplyInput)
+            {
+                <CommentInput RecipeId="RecipeId"
+                              ParentId="Comment.Id"
+                              OnCommentAdded="HandleReplyAdded" />
+            }
+        </CustomCard>
+    </div>
 
     @if (Comment.Replies?.Any() == true)
     {

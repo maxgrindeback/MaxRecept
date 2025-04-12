@@ -43,7 +43,23 @@ app.UseSerilogRequestLogging();
 
 app.UseHttpsRedirection();
 
-app.UseStaticFiles();
+// No cache in development
+if (app.Environment.IsDevelopment())
+{
+    app.UseStaticFiles(new StaticFileOptions
+    {
+        OnPrepareResponse = ctx =>
+        {
+            ctx.Context.Response.Headers.Append("Cache-Control", "no-cache, no-store");
+            ctx.Context.Response.Headers.Append("Expires", "-1");
+        }
+    });
+}
+else
+{
+    app.UseStaticFiles();
+}
+
 app.UseAntiforgery();
 
 app.MapRazorComponents<App>()

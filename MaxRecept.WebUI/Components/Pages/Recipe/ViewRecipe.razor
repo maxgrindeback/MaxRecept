@@ -146,8 +146,7 @@ else
 		<div class="responsive-left">
 			<CustomCard Type="CustomCardType.Outer"
 						HeaderText="Ingredienser"
-						CustomHeaderContent="HeaderContentFragment"
-						InfoText="Här kan du lägga in dina ingredienser">
+						CustomHeaderContent="HeaderContentFragment">
 				<FluentStack Orientation="Orientation.Vertical">
 					@foreach (var set in Recipe.RecipeIngredientSets!)
 					{
@@ -191,18 +190,17 @@ else
 
 				foreach (var step in instruction.Steps.OrderBy(s => s.StepNumber))
 				{
-					<FluentLabel Typo="Typography.H5">Steg @step.StepNumber</FluentLabel>
+					<FluentLabel Typo="Typography.Header" Class="mb-2">Steg @step.StepNumber</FluentLabel>
 					<div class="row">
-						<div class="col-12 col-md-6">
+						<div class="col-12 col-md-6 mb-2">
 							<FluentLabel>@step.Text</FluentLabel>
 
 							@if (step.StepRecipeIngredientIds.Any())
 							{
 								var matchingIngredients = Recipe.RecipeIngredientSets
-								.SelectMany(set => set.RecipeIngredients)
-								.Where(ingredient => step.StepRecipeIngredientIds.Contains(ingredient.Id))
-								.ToList();
-
+									.SelectMany(set => set.RecipeIngredients)
+									.Where(ingredient => step.StepRecipeIngredientIds.Contains(ingredient.Id))
+									.ToList();
 
 								<ul>
 									@foreach (var ingredient in matchingIngredients)
@@ -232,11 +230,13 @@ else
 						<div class="col-12 col-md-6">
 							@if (step.ImageUrl.Length > 0)
 							{
-								<img src="/Images/@step.ImageUrl" style="width: 600px; height: 400px; object-fit: cover;" />
+								<img src="/Images/@step.ImageUrl" alt="Bild för instruktion" class="step-image" />
 							}
 						</div>
 					</div>
-					<FluentDivider Style="width: 100%;" Role="DividerRole.Presentation"></FluentDivider>
+					<div class="step-divider-wrapper">
+						<FluentDivider Role="DividerRole.Presentation" />
+					</div>
 				}
 			}
 		}

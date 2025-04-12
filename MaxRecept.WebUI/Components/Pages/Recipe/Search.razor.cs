@@ -148,7 +148,7 @@ public partial class Search : ComponentBase
     
     private async Task OnRecipeTagSearchAsync(OptionsSearchEventArgs<AutocompleteOption> e)
     {
-        if (e.Text.Length < 1)
+        if (e.Text.Length < 0)
         {
             e.Items = null;
             return;

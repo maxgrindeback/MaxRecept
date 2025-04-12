@@ -57,10 +57,10 @@ public partial class Rating : ComponentBase
             PrimaryAction = "Spara",
             PrimaryActionEnabled = /*context.UserRating > 0*/true,
             SecondaryAction = "Avbryt",
-            Width = "400px",
-            Height = "400px",
+            Width = "350px",
             TrapFocus = true,
-            Modal = true
+            Modal = true,
+            DismissTitle= "Stäng"
         };
 
         await DialogService.ShowDialogAsync<RateRecipeDialog>(
