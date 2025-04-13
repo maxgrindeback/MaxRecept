@@ -1,9 +1,9 @@
 ﻿<FluentCard Width="100%"
-            Style="@CardStyle"
-            AreaRestricted="false"
-            @onmouseover="OnMouseOver"
-            @onmouseout="OnMouseOut"
-            @onclick="HandleClick">
+Style="@CardStyle"
+AreaRestricted="false"
+@onmouseenter="OnMouseOver"
+@onmouseleave="OnMouseOut"
+@onclick="HandleClick">
     @if (HeaderText != null || CustomHeaderContent != null || InfoText != null)
     {
         <FluentStack Orientation="Orientation.Horizontal"
@@ -34,5 +34,20 @@
             </FluentStack>
         </FluentStack>
     }
-    @ChildContent
+    @if (OnClick.HasDelegate)
+    {
+        <FluentStack Orientation="Orientation.Horizontal"
+                     HorizontalAlignment="HorizontalAlignment.SpaceBetween"
+                     VerticalAlignment="VerticalAlignment.Top"
+                     Wrap="true">
+            <div>
+                @ChildContent
+            </div>
+            <FluentIcon Value="@(new Icons.Regular.Size16.ChevronRight())" />
+        </FluentStack>
+    }
+    else
+    {
+        @ChildContent
+    }
 </FluentCard>

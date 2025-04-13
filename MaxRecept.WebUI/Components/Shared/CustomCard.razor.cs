@@ -54,24 +54,15 @@ public partial class CustomCard : ComponentBase
         var paddingOuter = width < 575 ? "15px" : "20px";
         var paddingInner = width < 575 ? "10px" : "15px";
 
-        var common = "height:fit-content; border-radius:6px; background-color:var(--neutral-layer-1); border: 1px solid var(--neutral-stroke-rest);";
-        //var common = "height:fit-content; border-radius:6px; background-color:#fdfdfd; border:1px solid #e0e0e0;";
-        //var common = "height:fit-content; border-radius:6px; background-color: #fdfdfd; border:1px solid rgba(0,0,0,0.05);";
-        var commonInner = "height:fit-content; border-radius:4px; background-color:var(--neutral-layer-1); border: 1px solid var(--neutral-stroke-rest);";
+        var common = "height:fit-content; background-color:var(--neutral-layer-1); border: 1px solid var(--neutral-stroke-rest);";
 
         _baseStyle = Type switch
         {
-            CustomCardType.Outer => $"{common} padding:{paddingOuter}; margin-bottom:15px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);",
-            CustomCardType.Inner => $"{commonInner} padding:{paddingInner}; margin-bottom:10px; box-shadow: none;",
-            //CustomCardType.Inner => $"{common} background-color:#fafbfc; padding:{paddingInner}; margin-bottom:10px; box-shadow: none;",
-            // Om det ska vara annan bakgrundsfärg
+            CustomCardType.Outer => $"{common} padding:{paddingOuter}; margin-bottom:15px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04); border-radius:6px;",
+            CustomCardType.Inner => $"{common} padding:{paddingInner}; margin-bottom:10px; box-shadow: none; border-radius:4px;",
             _ => "height:fit-content;"
         };
-
-        _hoverStyle = "cursor: pointer; transform: scale(1.02); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); transition: transform 0.2s, box-shadow 0.2s;";
-        //_hoverStyle = "cursor: pointer; transform: scale(1.01); box-shadow: 0 2px 4px rgba(0,0,0,0.08); transition: transform 0.2s, box-shadow 0.2s;"; chatgpt v1
-        //_hoverStyle = "cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.06); transition: box-shadow 0.2s, border-color 0.2s;";
-
+         _hoverStyle = "cursor: pointer; transform: scale(1.02); border-color: var(--accent-stroke-control-hover); box-shadow: 0 4px 10px rgba(0,0,0,0.06); transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;";
         _currentStyle = _baseStyle;
 
         return Task.CompletedTask;

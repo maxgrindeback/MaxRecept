@@ -25,7 +25,8 @@
                 <div class="d-flex flex-row align-items-center gap-1">
                     <FluentSelect Width="150px"
                                   Items="themeModeNames.Keys"
-                                  @bind-SelectedOption="@Mode">
+                                  @bind-SelectedOption="@Mode"
+                                  @bind-SelectedOption:after="OnThemeChanged">
                         <OptionTemplate>
                             @themeModeNames[context]
                         </OptionTemplate>
