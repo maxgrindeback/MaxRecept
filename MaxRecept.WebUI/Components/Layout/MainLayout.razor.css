@@ -9,10 +9,11 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    background-color: var(--neutral-fill-layer-rest);
     min-height: 100vh;
     color: var(--neutral-foreground-rest);
     min-width: 320px;
+    background-color: var( --neutral-layer-2);
+    /*background-image: url("/Images/grunge_wall.png");*/
 }
 
 main {

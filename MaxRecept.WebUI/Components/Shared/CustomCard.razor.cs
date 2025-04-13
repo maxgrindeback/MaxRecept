@@ -53,16 +53,25 @@ public partial class CustomCard : ComponentBase
     {
         var paddingOuter = width < 575 ? "15px" : "20px";
         var paddingInner = width < 575 ? "10px" : "15px";
-        //var paddingOuter ="20px"; // TODO kanske inte ska ändra padding alls?
-        //var paddingInner ="15px";
+
+        var common = "height:fit-content; border-radius:6px; background-color:var(--neutral-layer-1); border: 1px solid var(--neutral-stroke-rest);";
+        //var common = "height:fit-content; border-radius:6px; background-color:#fdfdfd; border:1px solid #e0e0e0;";
+        //var common = "height:fit-content; border-radius:6px; background-color: #fdfdfd; border:1px solid rgba(0,0,0,0.05);";
+        var commonInner = "height:fit-content; border-radius:4px; background-color:var(--neutral-layer-1); border: 1px solid var(--neutral-stroke-rest);";
+
         _baseStyle = Type switch
         {
-            CustomCardType.Outer => $"height:fit-content; padding: {paddingOuter}; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);",
-            CustomCardType.Inner => $"height:fit-content; padding: {paddingInner}; margin-bottom: 10px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);",
+            CustomCardType.Outer => $"{common} padding:{paddingOuter}; margin-bottom:15px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);",
+            CustomCardType.Inner => $"{commonInner} padding:{paddingInner}; margin-bottom:10px; box-shadow: none;",
+            //CustomCardType.Inner => $"{common} background-color:#fafbfc; padding:{paddingInner}; margin-bottom:10px; box-shadow: none;",
+            // Om det ska vara annan bakgrundsfärg
             _ => "height:fit-content;"
         };
 
-        _hoverStyle = "cursor: pointer; transform: scale(1.02); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); transition: transform 0.2s, box-shadow 0.2s;";
+        //_hoverStyle = "cursor: pointer; transform: scale(1.02); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); transition: transform 0.2s, box-shadow 0.2s;"; original
+        //_hoverStyle = "cursor: pointer; transform: scale(1.01); box-shadow: 0 2px 4px rgba(0,0,0,0.08); transition: transform 0.2s, box-shadow 0.2s;"; chatgpt v1
+        _hoverStyle = "cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.06); transition: box-shadow 0.2s, border-color 0.2s;";
+
         _currentStyle = _baseStyle;
 
         return Task.CompletedTask;

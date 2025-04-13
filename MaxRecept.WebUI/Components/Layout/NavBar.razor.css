@@ -2,8 +2,7 @@
     position: sticky;
     top: 0;
     z-index: 1000;
-    background-color: var(--neutral-fill-layer-rest);
-    color: var(--neutral-foreground-rest);
+    background-color: var(--neutral-layer-1);
     height: 3.5rem;
     width: 100%;
     box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.05);
@@ -11,6 +10,7 @@
 
 .navbar-brand {
     font-size: 1.1rem;
+    background-color: var(--neutral-layer-1);
 }
 
 .nav-link {
@@ -18,16 +18,16 @@
 }
 
     .nav-link:hover {
-        color: #5f7375;
+        color: var(--neutral-foreground-hint);
     }
 
 .navbar-toggler {
     border: none;
-    color: #2d3738;
+    color: var(--neutral-foreground-hint);
 }
 
 .navbar-collapse {
-    background-color: var(--neutral-fill-layer-rest);
+    background-color: var(--neutral-layer-1);
     color: var(--neutral-foreground-rest);
 }
 

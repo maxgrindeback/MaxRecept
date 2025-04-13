@@ -28,7 +28,7 @@ else
 			<div class="responsive-left">
 				@if (Recipe.Images.Any())
 				{
-					<div id="imageCarousel" class="carousel slide" style="height: auto; border: 2px solid lightgray; border-radius: 15px;">
+					<div id="imageCarousel" class="carousel slide">
 						<div class="carousel-indicators">
 							@for (var i = 0; i < Recipe.Images.Count(); i++)
 							{
@@ -150,19 +150,21 @@ else
 						HeaderText="Ingredienser"
 						CustomHeaderContent="HeaderContentFragment">
 				<FluentStack Orientation="Orientation.Vertical">
-					@foreach (var set in Recipe.RecipeIngredientSets!)
-					{
-						if (!string.IsNullOrEmpty(set.Title))
+					<div style="min-height:134px">
+						@foreach (var set in Recipe.RecipeIngredientSets!)
 						{
-							<FluentLabel Typo="Typography.PaneHeader" Class="mt-4 mb-2">@set.Title</FluentLabel>
+							if (!string.IsNullOrEmpty(set.Title))
+							{
+								<FluentLabel Typo="Typography.PaneHeader" Class="mt-4 mb-2">@set.Title</FluentLabel>
+							}
+							foreach (var ingredient in set.RecipeIngredients)
+							{
+								<IngredientRow Ingredient="ingredient"
+											   UpdateQuantities="UpdateQuantities"
+											   EditUnitMode="@editUnitMode" />
+							}
 						}
-						foreach (var ingredient in set.RecipeIngredients)
-						{
-							<IngredientRow Ingredient="ingredient"
-										   UpdateQuantities="UpdateQuantities"
-										   EditUnitMode="@editUnitMode" />
-						}
-					}
+					</div>
 				</FluentStack>
 			</CustomCard>
 		</div>
@@ -172,10 +174,10 @@ else
 						InfoText="Här kan du spara anteckningar till senare. Om du inte är inloggad sparas dem i din webbläsare.
 								  Om du är inloggad så kopplas dem till ditt konto, då finns det ingen risk att anteckningarna blir borttagna och du kan även se dem om du loggar in på andra enheter">
 				<FluentTextArea Value="@Recipe.RecipeNote"
-				@onchange="SaveNote"
-				Placeholder="Något du vill komma ihåg till nästa gång?"
-				style="width:100%"
-				Rows="6"/>
+								@onchange="SaveNote"
+								Placeholder="Något du vill komma ihåg till nästa gång?"
+								style="width:100%"
+								Rows="6"/>
 			</CustomCard>
 		</div>
 	</div>
