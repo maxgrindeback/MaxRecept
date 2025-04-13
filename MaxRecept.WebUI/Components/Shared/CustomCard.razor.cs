@@ -68,9 +68,9 @@ public partial class CustomCard : ComponentBase
             _ => "height:fit-content;"
         };
 
-        //_hoverStyle = "cursor: pointer; transform: scale(1.02); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); transition: transform 0.2s, box-shadow 0.2s;"; original
+        _hoverStyle = "cursor: pointer; transform: scale(1.02); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); transition: transform 0.2s, box-shadow 0.2s;";
         //_hoverStyle = "cursor: pointer; transform: scale(1.01); box-shadow: 0 2px 4px rgba(0,0,0,0.08); transition: transform 0.2s, box-shadow 0.2s;"; chatgpt v1
-        _hoverStyle = "cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.06); transition: box-shadow 0.2s, border-color 0.2s;";
+        //_hoverStyle = "cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.06); transition: box-shadow 0.2s, border-color 0.2s;";
 
         _currentStyle = _baseStyle;
 

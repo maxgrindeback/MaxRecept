@@ -45,6 +45,12 @@ public partial class NavBar : ComponentBase, IDisposable
     {
         NavigationManager.LocationChanged -= OnLocationChanged;
     }
+    
+    public void OnThemeChanged()
+    {
+        // Refreshing the page to force theme of entire app to change
+        NavigationManager.NavigateTo(NavigationManager.Uri, true);
+    }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
