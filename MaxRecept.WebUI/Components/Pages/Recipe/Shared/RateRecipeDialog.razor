@@ -2,8 +2,16 @@
 
 @implements IDialogContentComponent<RateRecipeDialogContext>
 
-<FluentStack VerticalAlignment="VerticalAlignment.Center" HorizontalAlignment="HorizontalAlignment.Center" Style="padding: 1rem;">
-    @* <FluentLabel>Tack för att du vill betygsätta detta recept!</FluentLabel> *@
+<FluentStack Orientation="Orientation.Vertical"
+             HorizontalAlignment="HorizontalAlignment.Center"
+             VerticalGap="15" >
+    @if (Content.UserId == null){
+        <FluentMessageBar Intent="MessageIntent.Info"
+                          AllowDismiss="false"
+                          FadeIn="false" >
+            Betyget räknas – men logga gärna in så sparas det på ditt konto!
+        </FluentMessageBar>
+    }
 
     <FluentRating Max="5"
                   @bind-Value="Content.UserRating" />

@@ -83,23 +83,16 @@ public partial class Rating : ComponentBase
             RecipeService.RateRecipe(RecipeId, data.UserRating, userId, RecipeRating?.UserRating);
             await RefreshData();
 
-            var toastText = "Tack för ditt betyg!";
-            var toastLength = 3000;
-            var toastIntent = ToastIntent.Info;
-
             if (userId == null)
             {
                 await LocalStorage.SetItemAsync($"recipe-rating-{RecipeId}", data.UserRating);
-                toastText = "Tack för ditt betyg! Det sparas i webbläsaren så att du inte glömmer det, men logga gärna in för att säkerställa att det inte försvinner.";
-                toastLength = 10000;
-                toastIntent = ToastIntent.Warning;
             }
             await SetDataFromLocalStorage();
 
             ToastService.ShowToast(
-                toastIntent,
-                toastText,
-                toastLength
+                ToastIntent.Info,
+                "Tack för ditt betyg!",
+                3000
             );
         }
         catch (ArgumentException)

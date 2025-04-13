@@ -9,7 +9,8 @@
         <FluentStack Orientation="Orientation.Horizontal"
                      HorizontalAlignment="HorizontalAlignment.SpaceBetween"
                      VerticalAlignment="VerticalAlignment.Center"
-                     Class="mb-4">
+                     Class="mb-4"
+                     Wrap="true" >
             @if (HeaderText != null)
             {
                 <FluentLabel Typo="Typography.PaneHeader">@HeaderText</FluentLabel>
@@ -17,7 +18,7 @@
             <FluentStack Orientation="Orientation.Horizontal"
                          HorizontalAlignment="HorizontalAlignment.Right"
                          VerticalAlignment="VerticalAlignment.Center"
-                         Style="width:fit-content;">
+                         Style="width:fit-content;" >
                 @if (CustomHeaderContent != null)
                 {
                     @CustomHeaderContent
