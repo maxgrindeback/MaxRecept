@@ -1,15 +1,15 @@
 ﻿@if (!Comment.IsDeleted || Comment.Replies.Any())
 {
-    <div style="@Margin">
-        <CustomCard Type="CustomCardType.Inner">
+    <div style="@Padding">
+        <div class="mb-3">
             <FluentStack Orientation="Orientation.Horizontal"
-                         Wrap="true"
-                         HorizontalAlignment="HorizontalAlignment.SpaceBetween">
-                <FluentPersona Name="@(Comment.IsDeleted ? "?" : Comment.DisplayName ?? "Anonym")" ImageSize="35px">
+                            Wrap="true"
+                            HorizontalAlignment="HorizontalAlignment.Left">
+                <FluentPersona Name="@(Comment.IsDeleted ? "?" : Comment.DisplayName ?? "Anonym")" ImageSize="40px">
 
-                    @* User DisplayName *@
                     <div class="d-flex gap-2">
 
+                        @* User DisplayName *@
                         @if (Comment.IsDeleted || IsAnonymous)
                         {
                             <FluentLabel Typo="Typography.Body"
@@ -36,20 +36,19 @@
                         }
                     </div>
 
+                    @* ReplyTo *@
+                    <div class="d-flex gap-2">
+                        @if (ReplyTo != null)
+                        {
+                            <FluentIcon Value="@(new Icons.Regular.Size16.ArrowReply())" Color="Color.Neutral" />
+                            <FluentLabel Typo="Typography.Body" Color="Color.Info">@ReplyTo</FluentLabel>
+                        }
+                    </div>
                     @* Comment date *@
                     <FluentLabel Typo="Typography.Body" Color="Color.Info">
                         <i>@Comment.CreatedAtUtc</i>
                     </FluentLabel>
                 </FluentPersona>
-
-                @* ReplyTo *@
-                <div class="d-flex gap-2">
-                    @if(ReplyTo != null)
-                    {
-                        <FluentIcon Value="@(new Icons.Regular.Size16.ArrowReply())" Color="Color.Neutral" />
-                        <FluentLabel Typo="Typography.Body" Color="Color.Info">@ReplyTo</FluentLabel>
-                    }
-                </div>
             </FluentStack>
 
 
@@ -84,21 +83,21 @@
             @if (ShowReplyInput)
             {
                 <CommentInput RecipeId="RecipeId"
-                              ParentId="Comment.Id"
-                              OnCommentAdded="HandleReplyAdded" />
+                                ParentId="Comment.Id"
+                                OnCommentAdded="HandleReplyAdded" />
             }
-        </CustomCard>
-    </div>
+        </div>
 
-    @if (Comment.Replies?.Any() == true)
-    {
-        @foreach (var reply in Comment.Replies)
+        @if (Comment.Replies?.Any() == true)
         {
-            <CommentThread Comment="reply"
-                           RecipeId="@RecipeId"
-                           IndentLevel="IndentLevel + 1"
-                           OnAnyCommentAdded="OnAnyCommentAdded"
-                           ReplyTo="@(Comment.IsDeleted ? "borttagen" : Comment.DisplayName ?? "Anonym")"/>
+            @foreach (var reply in Comment.Replies)
+            {
+                <CommentThread Comment="reply"
+                               RecipeId="@RecipeId"
+                               IndentLevel="IndentLevel + 1"
+                               OnAnyCommentAdded="OnAnyCommentAdded"
+                               ReplyTo="@(Comment.IsDeleted ? "borttagen" : Comment.DisplayName ?? "Anonym")"/>
+            }
         }
-    }
+    </div>
 }
