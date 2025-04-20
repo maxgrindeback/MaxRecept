@@ -20,6 +20,7 @@ public partial class CustomCard : ComponentBase
     [Parameter] public EventCallback OnClick { get; set; }
     [Parameter] public string? HeaderText { get; set; }
     [Parameter] public string? InfoText { get; set; }
+    [Parameter] public string? Width { get; set; }
 
     /// <summary>
     /// Custom content shown in the top of the card. If a title is provided then this content will be aligned to the right with the title on the left.
@@ -54,7 +55,7 @@ public partial class CustomCard : ComponentBase
         var paddingOuter = width < 575 ? "15px" : "20px";
         var paddingInner = width < 575 ? "10px" : "15px";
 
-        var common = "height:fit-content; background-color:var(--neutral-layer-1); border: 1px solid var(--neutral-stroke-rest);";
+        var common = $"height:fit-content; background-color:var(--neutral-layer-1); border: 1px solid var(--neutral-stroke-rest); width: {Width ?? "100%"};";
 
         _baseStyle = Type switch
         {
@@ -62,7 +63,8 @@ public partial class CustomCard : ComponentBase
             CustomCardType.Inner => $"{common} padding:{paddingInner}; margin-bottom:10px; box-shadow: none; border-radius:4px;",
             _ => "height:fit-content;"
         };
-         _hoverStyle = "cursor: pointer; transform: scale(1.02); border-color: var(--accent-stroke-control-hover); box-shadow: 0 4px 10px rgba(0,0,0,0.06); transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;";
+
+         _hoverStyle = "cursor: pointer; transform: scale(1.01); border-color: var(--accent-stroke-control-hover); box-shadow: 0 4px 10px rgba(0,0,0,0.06); transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;";
         _currentStyle = _baseStyle;
 
         return Task.CompletedTask;

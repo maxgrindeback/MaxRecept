@@ -3,39 +3,83 @@
     <div style="@Margin">
         <CustomCard Type="CustomCardType.Inner">
             <FluentStack Orientation="Orientation.Horizontal"
-                         Wrap=true>
-                @if (Comment.UserId != null && Comment.DisplayName != null && Comment.DisplayName != "Anonym" && !Comment.IsDeleted)
-                {
-                    <a href="/User/@Comment.UserId" target="_blank">
-                        <FluentLabel Typo="Typography.Body">
-                            <b>@(Comment.IsDeleted ? "borttagen" : Comment.DisplayName ?? "Anonym")</b>
-                        </FluentLabel>
-                    </a>
-                }
-                else
-                {
-                    <FluentLabel Typo="Typography.Body">
-                        <b>@(Comment.IsDeleted ? "borttagen" : Comment.DisplayName ?? "Anonym")</b>
+                         Wrap="true"
+                         HorizontalAlignment="HorizontalAlignment.SpaceBetween">
+                <FluentPersona Name="@(Comment.IsDeleted ? "?" : Comment.DisplayName ?? "Anonym")" ImageSize="35px">
+
+                    @* User DisplayName *@
+                    <div class="d-flex gap-2">
+
+                        @if (Comment.IsDeleted || IsAnonymous)
+                        {
+                            <FluentLabel Typo="Typography.Body"
+                            Color="Color.Info"
+                            Style="font-style: italic;"
+                            Weight="FontWeight.Bold"
+                            Class="mt-2">
+                                @(Comment.IsDeleted ? "Borttagen" : "Anonym")
+                            </FluentLabel>
+                        }
+                        else
+                        {
+                            <FluentLabel Color="Color.Neutral"
+                            Weight="FontWeight.Bold">
+                                @Comment.DisplayName
+                            </FluentLabel>
+                        }
+
+                        @if (Comment.UserId == null && !IsAnonymous)
+                        {
+                            <FluentLabel Typo="Typography.Body" Color="Color.Info">
+                                (gästanvändare)
+                            </FluentLabel>
+                        }
+                    </div>
+
+                    @* Comment date *@
+                    <FluentLabel Typo="Typography.Body" Color="Color.Info">
+                        <i>@Comment.CreatedAtUtc</i>
                     </FluentLabel>
-                }
-                @if (ReplyTo != null)
+                </FluentPersona>
+
+                @* ReplyTo *@
+                <div class="d-flex gap-2">
+                    @if(ReplyTo != null)
+                    {
+                        <FluentIcon Value="@(new Icons.Regular.Size16.ArrowReply())" Color="Color.Neutral" />
+                        <FluentLabel Typo="Typography.Body" Color="Color.Info">@ReplyTo</FluentLabel>
+                    }
+                </div>
+            </FluentStack>
+
+
+            @* Comment text *@
+            @if (Comment.IsDeleted)
+            {
+                <FluentLabel Typo="Typography.Body" Color="Color.Info" Style="font-style: italic;" Class="mt-3">
+                    Kommentaren har tagits bort
+                </FluentLabel>
+            }
+            else
+            {
+                <FluentLabel Typo="Typography.Body" Color="Color.Neutral" Class="mt-3">
+                    @Comment.Text
+                </FluentLabel>
+            }
+
+            <FluentStack Orientation="Orientation.Horizontal" HorizontalGap="15">
+                @if (!Comment.IsDeleted)
                 {
-                    <FluentLabel Typo="Typography.Body" Class="text-muted mb-1">
-                        <FluentIcon Value="@(new Icons.Regular.Size16.ArrowReply())" Color="Color.Neutral" /> @ReplyTo
-                    </FluentLabel>
+                    @* Reply button *@
+                    <span class="mt-2 text-button" @onclick="ToggleReplyInput">Svara</span>
+
+                    @* Link to profile *@
+                    @if (!IsAnonymous && Comment.UserId != null)
+                    {
+                        <span class="mt-2 text-button" @onclick="OnUserCardClick">Besök profil</span>
+                    }
                 }
             </FluentStack>
-            <FluentLabel Typo="Typography.Body">
-                @((Comment.IsDeleted ? "borttagen" : Comment.Text))
-            </FluentLabel>
-            <FluentLabel Typo="Typography.Body">
-                <i>@Comment.CreatedAtUtc</i>
-            </FluentLabel>
-
-            @if (!Comment.IsDeleted)
-            {
-                <FluentButton OnClick="ToggleReplyInput" Class="mt-2">Svara</FluentButton>
-            }
 
             @if (ShowReplyInput)
             {

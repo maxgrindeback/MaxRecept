@@ -12,10 +12,12 @@ public partial class CommentThread : ComponentBase
     [Parameter] public EventCallback OnAnyCommentAdded { get; set; }
     [Parameter] public string? ReplyTo { get; set; }
     [Inject] public required IResizeListener ResizeListener { get; set; }
+    [Inject] public required NavigationManager NavigationManager { get; set; }
 
     protected bool ShowReplyInput { get; set; } = false;
     private int indentPixels = 40;
     private int maxIndentLevel = 6;
+    private bool IsAnonymous => !Comment.IsDeleted && (string.IsNullOrEmpty(Comment.DisplayName) || Comment.DisplayName.Equals("Anonym", StringComparison.CurrentCultureIgnoreCase));
     protected string Margin => IndentLevel <= maxIndentLevel
         ? $"margin-left: {IndentLevel * indentPixels}px;"
         : $"margin-left: {maxIndentLevel * indentPixels}px;";
@@ -29,6 +31,11 @@ public partial class CommentThread : ComponentBase
             await SetStyleForWidth(browserSize.Width);
             StateHasChanged();
         }
+    }
+
+    private void OnUserCardClick()
+    {
+        NavigationManager.NavigateTo($"/User/{Comment.UserId}");
     }
 
     private async void WindowResized(object? sender, BrowserWindowSize window)
