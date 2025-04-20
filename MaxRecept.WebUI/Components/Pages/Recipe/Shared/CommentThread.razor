@@ -3,8 +3,8 @@
     <div style="@Padding">
         <div class="mb-3">
             <FluentStack Orientation="Orientation.Horizontal"
-                            Wrap="true"
-                            HorizontalAlignment="HorizontalAlignment.Left">
+                         Wrap="true"
+                         HorizontalAlignment="HorizontalAlignment.Left">
                 <FluentPersona Name="@(Comment.IsDeleted ? "?" : Comment.DisplayName ?? "Anonym")" ImageSize="40px">
 
                     <div class="d-flex gap-2">
@@ -66,16 +66,29 @@
                 </FluentLabel>
             }
 
-            <FluentStack Orientation="Orientation.Horizontal" HorizontalGap="15">
+            <FluentStack Orientation="Orientation.Horizontal" HorizontalGap="15" Class="mt-2">
                 @if (!Comment.IsDeleted)
                 {
                     @* Reply button *@
-                    <span class="mt-2 text-button" @onclick="ToggleReplyInput">Svara</span>
+                    <span class="text-button" @onclick="ToggleReplyInput">Svara</span>
 
                     @* Link to profile *@
                     @if (!IsAnonymous && Comment.UserId != null)
                     {
-                        <span class="mt-2 text-button" @onclick="OnUserCardClick">Besök profil</span>
+                        <span class="text-button" @onclick="OnUserCardClick">Besök profil</span>
+                    }
+
+                }
+                @* Toggle show replies *@
+                @if (Comment.Replies?.Any() ?? false)
+                {
+                    @if (RepliesAreVisible)
+                    {
+                        <span class="text-button" @onclick="ToggleShowReplies">Dölj svar</span>
+                    }
+                    else
+                    {
+                        <span class="text-button" @onclick="ToggleShowReplies">Visa svar</span>
                     }
                 }
             </FluentStack>
@@ -83,20 +96,24 @@
             @if (ShowReplyInput)
             {
                 <CommentInput RecipeId="RecipeId"
-                                ParentId="Comment.Id"
-                                OnCommentAdded="HandleReplyAdded" />
+                              ParentId="Comment.Id"
+                              OnCommentAdded="HandleReplyAdded" />
             }
         </div>
 
-        @if (Comment.Replies?.Any() == true)
+
+        @if (Comment.Replies?.Any() ?? false)
         {
-            @foreach (var reply in Comment.Replies)
-            {
-                <CommentThread Comment="reply"
-                               RecipeId="@RecipeId"
-                               IndentLevel="IndentLevel + 1"
-                               OnAnyCommentAdded="OnAnyCommentAdded"
-                               ReplyTo="@(Comment.IsDeleted ? "borttagen" : Comment.DisplayName ?? "Anonym")"/>
+            @if (RepliesAreVisible)
+            {                
+                @foreach (var reply in Comment.Replies)
+                {
+                    <CommentThread Comment="reply"
+                                   RecipeId="@RecipeId"
+                                   IndentLevel="IndentLevel + 1"
+                                   OnAnyCommentAdded="OnAnyCommentAdded"
+                                   ReplyTo="@(Comment.IsDeleted ? "borttagen" : Comment.DisplayName ?? "Anonym")"/>
+                }
             }
         }
     </div>

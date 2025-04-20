@@ -14,6 +14,7 @@ public partial class CommentThread : ComponentBase
     [Inject] public required IResizeListener ResizeListener { get; set; }
     [Inject] public required NavigationManager NavigationManager { get; set; }
 
+    private bool RepliesAreVisible { get; set; } = true;
     protected bool ShowReplyInput { get; set; } = false;
     private int indentPixels = 30;
     private int maxIndentLevel = 10;
@@ -59,6 +60,11 @@ public partial class CommentThread : ComponentBase
     protected void ToggleReplyInput()
     {
         ShowReplyInput = !ShowReplyInput;
+    }
+
+    private void ToggleShowReplies()
+    {
+        RepliesAreVisible = !RepliesAreVisible;
     }
 
     protected async Task HandleReplyAdded()
