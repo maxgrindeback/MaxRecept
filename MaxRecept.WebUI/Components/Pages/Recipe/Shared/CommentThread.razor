@@ -2,20 +2,29 @@
 {
     <div style="@Margin">
         <CustomCard Type="CustomCardType.Inner">
-            @if (Comment.UserId != null && Comment.DisplayName != null && Comment.DisplayName != "Anonym" && !Comment.IsDeleted)
-            {
-                <a href="/User/@Comment.UserId" target="_blank">
+            <FluentStack Orientation="Orientation.Horizontal"
+                         Wrap=true>
+                @if (Comment.UserId != null && Comment.DisplayName != null && Comment.DisplayName != "Anonym" && !Comment.IsDeleted)
+                {
+                    <a href="/User/@Comment.UserId" target="_blank">
+                        <FluentLabel Typo="Typography.Body">
+                            <b>@(Comment.IsDeleted ? "borttagen" : Comment.DisplayName ?? "Anonym")</b>
+                        </FluentLabel>
+                    </a>
+                }
+                else
+                {
                     <FluentLabel Typo="Typography.Body">
                         <b>@(Comment.IsDeleted ? "borttagen" : Comment.DisplayName ?? "Anonym")</b>
                     </FluentLabel>
-                </a>
-            }
-            else
-            {
-                <FluentLabel Typo="Typography.Body">
-                    <b>@(Comment.IsDeleted ? "borttagen" : Comment.DisplayName ?? "Anonym")</b>
-                </FluentLabel>
-            }
+                }
+                @if (ReplyTo != null)
+                {
+                    <FluentLabel Typo="Typography.Body" Class="text-muted mb-1">
+                        <FluentIcon Value="@(new Icons.Regular.Size16.ArrowReply())" Color="Color.Neutral" /> @ReplyTo
+                    </FluentLabel>
+                }
+            </FluentStack>
             <FluentLabel Typo="Typography.Body">
                 @((Comment.IsDeleted ? "borttagen" : Comment.Text))
             </FluentLabel>
@@ -44,7 +53,8 @@
             <CommentThread Comment="reply"
                            RecipeId="@RecipeId"
                            IndentLevel="IndentLevel + 1"
-                           OnAnyCommentAdded="OnAnyCommentAdded" />
+                           OnAnyCommentAdded="OnAnyCommentAdded"
+                           ReplyTo="@(Comment.IsDeleted ? "borttagen" : Comment.DisplayName ?? "Anonym")"/>
         }
     }
 }
