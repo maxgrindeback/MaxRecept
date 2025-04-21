@@ -67,10 +67,23 @@
             }
 
             <FluentStack Orientation="Orientation.Horizontal" HorizontalGap="15" Class="mt-2">
+                @* Toggle show replies *@
+                @if (Comment.Replies?.Any() ?? false)
+                {
+                    <div class="text-button d-flex align-items-center gap-1" @onclick="ToggleShowReplies">
+                        <FluentIcon Value="@(RepliesAreVisible ? (Icon)new Icons.Regular.Size16.ChevronUp() : new Icons.Regular.Size16.ChevronDown())"
+                                    Color="Color.Neutral" />
+                        @(RepliesAreVisible ? "Dölj svar" : "Visa svar")
+                    </div>
+                }
                 @if (!Comment.IsDeleted)
                 {
                     @* Reply button *@
-                    <span class="text-button" @onclick="ToggleReplyInput">Svara</span>
+                    <div class="text-button d-flex align-items-center gap-1" @onclick="ToggleReplyInput">
+                        <FluentIcon Value="@(ShowReplyInput ? (Icon)new Icons.Regular.Size16.ChevronUp() : new Icons.Regular.Size16.ChevronDown())"
+                                    Color="Color.Neutral" />
+                         Svara
+                    </div>
 
                     @* Link to profile *@
                     @if (!IsAnonymous && Comment.UserId != null)
@@ -79,25 +92,15 @@
                     }
 
                 }
-                @* Toggle show replies *@
-                @if (Comment.Replies?.Any() ?? false)
-                {
-                    @if (RepliesAreVisible)
-                    {
-                        <span class="text-button" @onclick="ToggleShowReplies">Dölj svar</span>
-                    }
-                    else
-                    {
-                        <span class="text-button" @onclick="ToggleShowReplies">Visa svar</span>
-                    }
-                }
             </FluentStack>
 
             @if (ShowReplyInput)
             {
-                <CommentInput RecipeId="RecipeId"
-                              ParentId="Comment.Id"
-                              OnCommentAdded="HandleReplyAdded" />
+                <div class="mt-2">
+                    <CommentInput RecipeId="RecipeId"
+                                  ParentId="Comment.Id"
+                                  OnCommentAdded="HandleReplyAdded" />
+                </div>
             }
         </div>
 
