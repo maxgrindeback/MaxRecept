@@ -41,7 +41,40 @@ public partial class Search : ComponentBase
     private SortByValues SelectedSortBy { get; set; }
     private SortOrderValues SelectedSortOrder { get; set; }
     private IEnumerable<AutocompleteOption> SelectedTags { get; set; } = [];
-    private IEnumerable<AutocompleteOption> SelectedIngredients { get; set; } = [];
+    private List<AutocompleteOption> _selectedIngredients = new();
+
+    private IEnumerable<AutocompleteOption> SelectedIngredients
+    {
+        get => _selectedIngredients;
+        set
+        {
+            // figure out what the user just clicked
+            var incoming = value?.ToList() ?? new();
+
+            // find the difference between the new list and the current one
+            var newlySelected = incoming.Except(_selectedIngredients).ToList();
+            var removed = _selectedIngredients.Except(incoming).ToList();
+
+            if (newlySelected.Count == 1 && _selectedIngredients.Any(x => x.Id == newlySelected[0].Id))
+            {
+                // toggled same item: remove it
+                _selectedIngredients = _selectedIngredients
+                    .Where(i => i.Id != newlySelected[0].Id)
+                    .ToList();
+            }
+            else
+            {
+                // default behavior (add or remove as needed)
+                _selectedIngredients = incoming
+                    .Where(i => !i.IsGroupHeader)
+                    .DistinctBy(i => i.Id)
+                    .ToList();
+            }
+        }
+    }
+
+
+
 
     private IEnumerable<Domain.Models.RecipeSearchResult> searchResults = [];
 
