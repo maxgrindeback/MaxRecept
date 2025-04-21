@@ -41,7 +41,7 @@ public partial class Search : ComponentBase
     private SortByValues SelectedSortBy { get; set; }
     private SortOrderValues SelectedSortOrder { get; set; }
     private IEnumerable<AutocompleteOption> SelectedTags { get; set; } = [];
-    private List<AutocompleteOption> _selectedIngredients = new();
+    private List<AutocompleteOption> _selectedIngredients = [];
 
     private IEnumerable<AutocompleteOption> SelectedIngredients
     {
@@ -168,32 +168,28 @@ public partial class Search : ComponentBase
 
     private async Task OnIngredientSearchAsync(OptionsSearchEventArgs<AutocompleteOption> e)
     {
-        if (e.Text.Length < /*TODO 1*/0)
+        if (e.Text.Length < 1)
         {
             e.Items = null;
             return;
         }
-        var allItems = await RecipeService.IngredientAutocomplete(e.Text);
 
-        // Group items by category
-        var groupedItems = allItems
-            .GroupBy(item => item.Category)
-            .SelectMany(group =>
-            {
-                var header = new AutocompleteOption("", "", group.Key) { IsGroupHeader = true };
-                var items = group.Select(item => item);
-                return new[] { header }.Concat(items);
-            })
-            .ToList();
+        var items = await RecipeService.IngredientAutocomplete(e.Text);
 
-        //var visibleItemCount = groupedItems.Count(i => !i.IsGroupHeader);
-        //if (visibleItemCount > 10)
-        //{
-        //    var infoRow = new AutocompleteOption("", "", $"Visar 10 av {visibleItemCount} rader") { IsGroupHeader = true};
-        //    groupedItems.Add(infoRow);
-        //}
+        if (items.FirstOrDefault()?.Category != null)
+        {
+            // Group items by category
+            items = items
+                .GroupBy(item => item.Category)
+                .SelectMany(group =>
+                {
+                    var header = new AutocompleteOption("", "", group.Key) { IsGroupHeader = true };
+                    var items = group.Select(item => item);
+                    return new[] { header }.Concat(items);
+                });
+        }
 
-        e.Items = groupedItems;
+        e.Items = items;
     }
     
     private async Task OnRecipeTagSearchAsync(OptionsSearchEventArgs<AutocompleteOption> e)

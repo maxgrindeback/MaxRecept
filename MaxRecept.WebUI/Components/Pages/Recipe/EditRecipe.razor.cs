@@ -121,8 +121,23 @@ public partial class EditRecipe : ComponentBase
             e.Items = null;
             return;
         }
-        e.Items = await RecipeService.IngredientAutocomplete(e.Text);
 
+        var items = await RecipeService.IngredientAutocomplete(e.Text);
+
+        if (items.FirstOrDefault()?.Category != null)
+        {
+            // Group items by category
+            items = items
+                .GroupBy(item => item.Category)
+                .SelectMany(group =>
+                {
+                    var header = new AutocompleteOption("", "", group.Key) { IsGroupHeader = true };
+                    var items = group.Select(item => item);
+                    return new[] { header }.Concat(items);
+                });
+        }
+
+        e.Items = items;
     }
     private async Task OnRecipeSearchAsync(OptionsSearchEventArgs<AutocompleteOption> e)
     {
@@ -131,12 +146,42 @@ public partial class EditRecipe : ComponentBase
             e.Items = null;
             return;
         }
-        e.Items = await RecipeService.RecipeAutocomplete(e.Text);
 
+        var items = await RecipeService.RecipeAutocomplete(e.Text);
+
+        if (items.FirstOrDefault()?.Category != null)
+        {
+            // Group items by category
+            items = items
+                .GroupBy(item => item.Category)
+                .SelectMany(group =>
+                {
+                    var header = new AutocompleteOption("", "", group.Key) { IsGroupHeader = true };
+                    var items = group.Select(item => item);
+                    return new[] { header }.Concat(items);
+                });
+        }
+
+        e.Items = items;
     }
     private async Task OnUnitSearchAsync(OptionsSearchEventArgs<AutocompleteOption> e)
     {
-        e.Items = await RecipeService.UnitAutocomplete(e.Text);
+        var items = await RecipeService.UnitAutocomplete(e.Text);
+
+        if(items.FirstOrDefault()?.Category != null)
+        {
+            // Group items by category
+            items = items
+                .GroupBy(item => item.Category)
+                .SelectMany(group =>
+                {
+                    var header = new AutocompleteOption("", "", group.Key) { IsGroupHeader = true };
+                    var items = group.Select(item => item);
+                    return new[] { header }.Concat(items);
+                });
+        }
+
+        e.Items = items;
     }
     private Func<OptionsSearchEventArgs<AutocompleteOption>, Task> GetIngredientSearchMethod(object ingredientCol)
     {

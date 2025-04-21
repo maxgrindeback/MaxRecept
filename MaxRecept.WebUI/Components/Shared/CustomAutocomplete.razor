@@ -13,14 +13,29 @@
 					Placeholder="@GetPlaceholder()"
 					OnOptionsSearch="@(async e => await OnOptionsSearch.Invoke(e))"
 					MaximumSelectedOptions="1"
+					MaximumOptionsSearch="99999"
 					OptionText="@(item => item.Label.ToString())"
 					SelectedOptionsChanged=@OnValueChanged
-					SelectedOptions="@SelectedItems">
+					SelectedOptions="@SelectedItems"
+					OptionDisabled="@(item => item.IsGroupHeader)">
 
 	<SelectedOptionTemplate>
 		<FluentLabel>@context.Label</FluentLabel>
 	</SelectedOptionTemplate>
-
+	<OptionTemplate Context="item">
+		@if (item.Category == null)
+		{
+			@item.Label
+		}
+		else if (item.IsGroupHeader)
+		{
+			<span style="font-weight: bold;">@item.Category</span>
+		}
+		else
+		{
+			<span style="padding-left: 10px">@item.Label</span>
+		}
+	</OptionTemplate>
 	<FooterContent>
 		@if (!context.Any())
 		{

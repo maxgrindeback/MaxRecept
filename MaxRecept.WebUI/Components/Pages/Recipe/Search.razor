@@ -52,6 +52,8 @@
                                     OnOptionsSearch="@OnRecipeTagSearchAsync"
                                     MaximumSelectedOptions="50"
                                     OptionText="@(item => item.Label)"
+                                    OptionDisabled="@(item => item.IsGroupHeader)"
+                                    MaximumOptionsSearch="99999"
                                     @bind-SelectedOptions="@SelectedTags" />
 
                 <FluentAutocomplete TOption="AutocompleteOption"
@@ -72,7 +74,7 @@
                         }
                         else if (item.IsGroupHeader)
                         {
-                            <span style="font-weight: bold; pointer-events: none;" role="presentation">@item.Category</span>
+                            <span style="font-weight: bold;">@item.Category</span>
                         }
                         else
                         {
