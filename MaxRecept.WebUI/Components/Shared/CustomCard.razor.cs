@@ -20,7 +20,6 @@ public partial class CustomCard : ComponentBase
     [Parameter] public EventCallback OnClick { get; set; }
     [Parameter] public string? HeaderText { get; set; }
     [Parameter] public string? InfoText { get; set; }
-    [Parameter] public string? Width { get; set; }
 
     /// <summary>
     /// Custom content shown in the top of the card. If a title is provided then this content will be aligned to the right with the title on the left.
@@ -55,7 +54,7 @@ public partial class CustomCard : ComponentBase
         var paddingOuter = width < 575 ? "15px" : "20px";
         var paddingInner = width < 575 ? "10px" : "15px";
 
-        var common = $"height:fit-content; background-color:var(--neutral-layer-1); border: 1px solid var(--neutral-stroke-rest); width: {Width ?? "100%"};";
+        var common = $"height:fit-content; background-color:var(--neutral-layer-1); border: 1px solid var(--neutral-stroke-rest);";
 
         _baseStyle = Type switch
         {

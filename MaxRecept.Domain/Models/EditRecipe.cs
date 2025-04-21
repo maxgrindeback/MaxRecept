@@ -8,8 +8,8 @@ public class EditRecipe
     public List<RecipeIngredientSet> RecipeIngredientSets { get; set; } = new List<RecipeIngredientSet>();
     public List<Instruction> Instructions { get; set; } = new List<Instruction>();
     public List<Image> Images { get; set; } = new List<Image>();
-    public DateTime CreatedDate { get; set; }
-    public DateTime ModifiedDate { get; set; }
+    public DateTime CreatedDateUtc { get; set; }
+    public DateTime ModifiedDateUtc { get; set; }
 	public ApplicationUser CreatedByUser { get; set; }
 	public string CreatedByUserId { get; set; } = string.Empty;
 	public int Servings { get; set; }

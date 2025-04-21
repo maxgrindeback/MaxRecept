@@ -33,11 +33,13 @@ public class RecipeService(IRecipeRepository recipeRepository) : IRecipeService
 
     public async Task UpdateRecipeAsync(EditRecipe model)
     {
+        model.ModifiedDateUtc = DateTime.UtcNow;
         await _recipeRepository.UpdateRecipeAsync(model);
     }
 	
 	public async Task AddRecipeAsync(EditRecipe model)
     {
+        model.CreatedDateUtc = DateTime.UtcNow;
         await _recipeRepository.AddRecipeAsync(model);
     }
 

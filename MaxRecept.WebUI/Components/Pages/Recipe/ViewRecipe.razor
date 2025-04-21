@@ -122,10 +122,10 @@ else
 
 				<Rating RecipeId="Id"></Rating>
 
-				<FluentLabel Typo="Typography.Body">Skapat: @Recipe.CreatedDate.ToString("yyyy-MM-dd HH:mm")</FluentLabel>
-				@if(Recipe.ModifiedDate != Recipe.CreatedDate)
+				<FluentLabel Typo="Typography.Body">Skapat: @Recipe.CreatedDateUtc.ToString("yyyy-MM-dd HH:mm")</FluentLabel>
+				@if(Recipe.ModifiedDateUtc != Recipe.CreatedDateUtc)
 				{
-					<FluentLabel Typo="Typography.Body">Ändrat: @Recipe.ModifiedDate.ToString("yyyy-MM-dd HH:mm")</FluentLabel>
+					<FluentLabel Typo="Typography.Body">Ändrat: @Recipe.ModifiedDateUtc.ToString("yyyy-MM-dd HH:mm")</FluentLabel>
 				}
 			</div>
 		</div>
