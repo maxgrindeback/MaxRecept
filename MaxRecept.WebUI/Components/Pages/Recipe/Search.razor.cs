@@ -43,9 +43,6 @@ public partial class Search : ComponentBase
     private IEnumerable<AutocompleteOption> SelectedTags { get; set; } = [];
     private IEnumerable<AutocompleteOption> SelectedIngredients { get; set; } = [];
 
-
-
-
     private IEnumerable<Domain.Models.RecipeSearchResult> searchResults = [];
 
     private readonly Dictionary<SortByValues, string> sortByOptions = new()
@@ -138,12 +135,32 @@ public partial class Search : ComponentBase
 
     private async Task OnIngredientSearchAsync(OptionsSearchEventArgs<AutocompleteOption> e)
     {
-        if (e.Text.Length < 1)
+        if (e.Text.Length < /*TODO 1*/0)
         {
             e.Items = null;
             return;
         }
-        e.Items = await RecipeService.IngredientAutocomplete(e.Text);
+        var allItems = await RecipeService.IngredientAutocomplete(e.Text);
+
+        // Group items by category
+        var groupedItems = allItems
+            .GroupBy(item => item.Category)
+            .SelectMany(group =>
+            {
+                var header = new AutocompleteOption("", "", group.Key) { IsGroupHeader = true };
+                var items = group.Select(item => item);
+                return new[] { header }.Concat(items);
+            })
+            .ToList();
+
+        //var visibleItemCount = groupedItems.Count(i => !i.IsGroupHeader);
+        //if (visibleItemCount > 10)
+        //{
+        //    var infoRow = new AutocompleteOption("", "", $"Visar 10 av {visibleItemCount} rader") { IsGroupHeader = true};
+        //    groupedItems.Add(infoRow);
+        //}
+
+        e.Items = groupedItems;
     }
     
     private async Task OnRecipeTagSearchAsync(OptionsSearchEventArgs<AutocompleteOption> e)

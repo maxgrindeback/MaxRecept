@@ -17,7 +17,7 @@ public partial class EditRecipe : ComponentBase
     public Domain.Models.EditRecipe? Recipe { get; set; }
     private IEnumerable<AutocompleteOption> SelectedRecipeTags
     {
-        get => Recipe!.RecipeTags.Select(tag => new AutocompleteOption(tag.Id.ToString(), tag.TagName ?? ""));
+        get => Recipe!.RecipeTags.Select(tag => new AutocompleteOption(tag.Id.ToString(), tag.TagName ?? "", null));
     }
 
     private Task OnRecipeTagsChanged(IEnumerable<AutocompleteOption> selectedOptions)

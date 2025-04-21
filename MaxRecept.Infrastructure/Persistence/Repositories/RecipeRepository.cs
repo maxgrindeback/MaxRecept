@@ -332,12 +332,21 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 	public async Task<IEnumerable<AutocompleteOption>> IngredientAutocompleteAsync(string term)
 	{
 		await using var context = contextFactory.CreateDbContext();
-		var options = await context.Ingredients
-			.Where(t => t.Name.ToLower().Contains(term.ToLower()))
-			.Select(t => new AutocompleteOption(t.Id.ToString(), t.Name))
-			.ToListAsync();
+        //var options = await context.Ingredients
+        //	.Where(t => t.Name.ToLower().Contains(term.ToLower()))
+        //	.Select(t => new AutocompleteOption(t.Id.ToString(), t.Name, null))
+        //	.ToListAsync();
 
-		return options;
+        var options = await context.Ingredients
+    .Where(t => t.Name.ToLower().Contains(term.ToLower()))
+    .Select(t => new AutocompleteOption(
+        t.Id.ToString(),
+        t.Name,
+        t.Name.ToLower().Contains("bacon") || t.Name.ToLower().Contains("egg") || t.Name.ToLower().Contains("flour") || t.Name.ToLower().Contains("sugar") ? "Meat" : "Dairy"
+    ))
+    .ToListAsync();
+
+        return options;
 	}
     
     public async Task<IEnumerable<AutocompleteOption>> RecipeTagAutocompleteAsync(string term)
@@ -346,7 +355,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 		var options = await context.RecipeTags
 			.Where(t => t.TagName != null)
 			.Where(t => t.TagName!.ToLower().Contains(term))
-			.Select(t => new AutocompleteOption(t.Id.ToString(), t.TagName!))
+			.Select(t => new AutocompleteOption(t.Id.ToString(), t.TagName!, null))
 			.ToListAsync();
 
 		return options;
@@ -357,7 +366,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 		await using var context = contextFactory.CreateDbContext();
 		var options = await context.Recipes
 			.Where(t => t.Name.ToLower().Contains(term.ToLower()))
-			.Select(t => new AutocompleteOption(t.Id.ToString(), t.Name))
+			.Select(t => new AutocompleteOption(t.Id.ToString(), t.Name, null))
 			.ToListAsync();
 
 		return options;
@@ -368,7 +377,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 		await using var context = contextFactory.CreateDbContext();
 		var options = await context.Units
 			.Where(t => t.Name.ToLower().Contains(term.ToLower()))
-			.Select(t => new AutocompleteOption(t.Id.ToString(), t.Name))
+			.Select(t => new AutocompleteOption(t.Id.ToString(), t.Name, null))
 			.ToListAsync();
 
 		return options;
@@ -380,7 +389,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 
         var options = await context.Ingredients
             .Where(t => ingredientIds.Contains(t.Id))
-            .Select(t => new AutocompleteOption(t.Id.ToString(), t.Name))
+            .Select(t => new AutocompleteOption(t.Id.ToString(), t.Name, null))
             .ToListAsync();
 
         return options;
@@ -392,7 +401,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 
         var options = await context.RecipeTags
             .Where(t => recipeTagIds.Contains(t.Id))
-            .Select(t => new AutocompleteOption(t.Id.ToString(), t.TagName ?? ""))
+            .Select(t => new AutocompleteOption(t.Id.ToString(), t.TagName ?? "", null))
             .ToListAsync();
 
         return options;

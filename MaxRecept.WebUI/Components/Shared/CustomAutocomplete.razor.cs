@@ -45,7 +45,7 @@ public partial class CustomAutocomplete<T> : ComponentBase
 		{
 			SelectedItems = new List<AutocompleteOption>
 			{
-				new AutocompleteOption(InitialSelectedId.ToString()!, InitialSelectedLabel)
+				new AutocompleteOption(InitialSelectedId.ToString()!, InitialSelectedLabel, null)
 			};
 		}
 	}

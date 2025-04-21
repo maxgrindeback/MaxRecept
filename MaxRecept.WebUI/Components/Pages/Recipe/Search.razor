@@ -63,7 +63,23 @@
                                     OnOptionsSearch="@OnIngredientSearchAsync"
                                     MaximumSelectedOptions="50"
                                     OptionText="@(item => item.Label)"
-                                    @bind-SelectedOptions="@SelectedIngredients" />
+                                    OptionDisabled="@(item => item.IsGroupHeader)"
+                                    MaximumOptionsSearch="99999"
+                                    @bind-SelectedOptions="@SelectedIngredients" >
+                    <OptionTemplate Context="item">
+                        @if(item.Category == null){
+                            @item.Label
+                        }
+                        else if (item.IsGroupHeader)
+                        {
+                            <span style="font-weight: bold; pointer-events: none;" role="presentation">@item.Category</span>
+                        }
+                        else
+                        {
+                            <span style="padding-left: 10px">@item.Label</span>
+                        }
+                    </OptionTemplate>
+                </FluentAutocomplete>
 
                 <FluentCheckbox @bind-Value="@MatchAllIngredients"
                                 Label="Endast recept med alla valda ingredienser"
