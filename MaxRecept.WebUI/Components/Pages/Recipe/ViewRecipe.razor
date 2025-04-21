@@ -122,11 +122,17 @@ else
 
 				<Rating RecipeId="Id"></Rating>
 
-				<FluentLabel Typo="Typography.Body">Skapat: @Recipe.CreatedDateUtc.ToString("yyyy-MM-dd HH:mm")</FluentLabel>
-				@if(Recipe.ModifiedDateUtc != Recipe.CreatedDateUtc)
-				{
-					<FluentLabel Typo="Typography.Body">Ändrat: @Recipe.ModifiedDateUtc.ToString("yyyy-MM-dd HH:mm")</FluentLabel>
-				}
+				<FluentStack Orientation="Orientation.Horizontal">
+					<CustomCard Type="CustomCardType.Inner">
+						<FluentLabel Typo="Typography.Body" Color="Color.Info">Skapat: @Recipe.CreatedDateUtc.ToString("yyyy-MM-dd HH:mm")</FluentLabel>
+					</CustomCard>
+					@if(Recipe.ModifiedDateUtc != Recipe.CreatedDateUtc)
+					{
+						<CustomCard Type="CustomCardType.Inner">
+							<FluentLabel Typo="Typography.Body" Color="Color.Info">Ändrat: @Recipe.ModifiedDateUtc.ToString("yyyy-MM-dd HH:mm")</FluentLabel>
+						</CustomCard>
+					}
+				</FluentStack>
 			</div>
 		</div>
 	</CustomCard>
