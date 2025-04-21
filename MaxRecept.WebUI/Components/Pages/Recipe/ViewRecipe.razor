@@ -146,6 +146,7 @@ else
 						  OptionText="@(i => i.ToString() + " portioner")"
 						  OptionValue="@(i => i.ToString())"
 						  SelectedOption="Recipe!.Servings"
+						  Width="150px"
 						  ValueChanged="@(value => UpdateServings(value))" />
 		</FluentStack>;
 	}
