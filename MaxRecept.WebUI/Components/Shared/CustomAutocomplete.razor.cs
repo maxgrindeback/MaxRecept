@@ -49,6 +49,33 @@ public partial class CustomAutocomplete<T> : ComponentBase
 			};
 		}
 	}
+
+    private async Task HandleSearchWithPostProcessing(OptionsSearchEventArgs<AutocompleteOption> e)
+    {
+        if (OnOptionsSearch is not null)
+            await OnOptionsSearch.Invoke(e);
+
+        if (e.Items != null)
+            e.Items = CustomAutocomplete<T>.AddGroupHeaders(e.Items);
+    }
+
+    private static IEnumerable<AutocompleteOption> AddGroupHeaders(IEnumerable<AutocompleteOption> items)
+    {
+		// Add category headers if any exist
+		// Checking only the first one and assuming all or none have categories
+        if (items.FirstOrDefault()?.Category != null)
+        {
+            return items
+                .GroupBy(item => item.Category)
+                .SelectMany(group =>
+                {
+                    var header = new AutocompleteOption("", "", group.Key) { IsGroupHeader = true };
+                    return new[] { header }.Concat(group);
+                });
+        }
+
+        return items;
+    }
 }
 
 //Workaround for https://github.com/dotnet/razor/issues/9683

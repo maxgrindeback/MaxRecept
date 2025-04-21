@@ -11,7 +11,7 @@
 					Autofocus="true"
 					Width="250px"
 					Placeholder="@GetPlaceholder()"
-					OnOptionsSearch="@(async e => await OnOptionsSearch.Invoke(e))"
+					OnOptionsSearch="@(async e => await HandleSearchWithPostProcessing(e))"
 					MaximumSelectedOptions="1"
 					MaximumOptionsSearch="99999"
 					OptionText="@(item => item.Label.ToString())"
