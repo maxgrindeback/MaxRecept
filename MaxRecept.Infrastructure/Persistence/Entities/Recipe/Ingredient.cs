@@ -7,4 +7,7 @@ public class Ingredient
 
     [MaxLength(100)]
     public string Name { get; set; } = string.Empty;
+
+    public int IngredientCategoryId { get; set; }
+    public IngredientCategory IngredientCategory { get; set; } = null!;
 }

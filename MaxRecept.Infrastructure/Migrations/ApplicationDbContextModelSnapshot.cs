@@ -151,8 +151,8 @@ namespace MaxRecept.Infrastructure.Migrations
 
                     b.Property<string>("Text")
                         .IsRequired()
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
 
                     b.Property<string>("UserId")
                         .HasColumnType("nvarchar(max)");
@@ -346,6 +346,9 @@ namespace MaxRecept.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("IngredientCategoryId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -353,88 +356,211 @@ namespace MaxRecept.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("IngredientCategoryId");
+
                     b.ToTable("Ingredients");
 
                     b.HasData(
                         new
                         {
                             Id = 1,
+                            IngredientCategoryId = 5,
                             Name = "pasta"
                         },
                         new
                         {
                             Id = 2,
-                            Name = "egg"
+                            IngredientCategoryId = 1,
+                            Name = "ägg"
                         },
                         new
                         {
                             Id = 3,
-                            Name = "cheese"
+                            IngredientCategoryId = 1,
+                            Name = "ost"
                         },
                         new
                         {
                             Id = 4,
+                            IngredientCategoryId = 2,
                             Name = "bacon"
                         },
                         new
                         {
                             Id = 5,
-                            Name = "butter"
+                            IngredientCategoryId = 1,
+                            Name = "smör"
                         },
                         new
                         {
                             Id = 6,
+                            IngredientCategoryId = 3,
                             Name = "salt"
                         },
                         new
                         {
                             Id = 7,
-                            Name = "pepper"
+                            IngredientCategoryId = 3,
+                            Name = "svartpeppar"
                         },
                         new
                         {
                             Id = 8,
-                            Name = "tomatoes"
+                            IngredientCategoryId = 4,
+                            Name = "tomater"
                         },
                         new
                         {
                             Id = 9,
-                            Name = "olive oil"
+                            IngredientCategoryId = 5,
+                            Name = "olivolja"
                         },
                         new
                         {
                             Id = 10,
-                            Name = "garlic"
+                            IngredientCategoryId = 4,
+                            Name = "vitlök"
                         },
                         new
                         {
                             Id = 11,
-                            Name = "dried basil"
+                            IngredientCategoryId = 3,
+                            Name = "torkad basilika"
                         },
                         new
                         {
                             Id = 12,
-                            Name = "dried oregano"
+                            IngredientCategoryId = 3,
+                            Name = "torkad oregano"
                         },
                         new
                         {
                             Id = 13,
-                            Name = "flour"
+                            IngredientCategoryId = 5,
+                            Name = "mjöl"
                         },
                         new
                         {
                             Id = 14,
-                            Name = "water"
+                            IngredientCategoryId = 5,
+                            Name = "vatten"
                         },
                         new
                         {
                             Id = 15,
-                            Name = "yeast"
+                            IngredientCategoryId = 5,
+                            Name = "jäst"
                         },
                         new
                         {
                             Id = 16,
-                            Name = "sugar"
+                            IngredientCategoryId = 5,
+                            Name = "socker"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            IngredientCategoryId = 2,
+                            Name = "kycklingfilé"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            IngredientCategoryId = 2,
+                            Name = "nötfärs"
+                        },
+                        new
+                        {
+                            Id = 19,
+                            IngredientCategoryId = 1,
+                            Name = "vispgrädde"
+                        },
+                        new
+                        {
+                            Id = 20,
+                            IngredientCategoryId = 1,
+                            Name = "parmesan"
+                        },
+                        new
+                        {
+                            Id = 21,
+                            IngredientCategoryId = 3,
+                            Name = "chiliflakes"
+                        },
+                        new
+                        {
+                            Id = 22,
+                            IngredientCategoryId = 3,
+                            Name = "paprikapulver"
+                        },
+                        new
+                        {
+                            Id = 23,
+                            IngredientCategoryId = 4,
+                            Name = "gul lök"
+                        },
+                        new
+                        {
+                            Id = 24,
+                            IngredientCategoryId = 4,
+                            Name = "röd paprika"
+                        },
+                        new
+                        {
+                            Id = 25,
+                            IngredientCategoryId = 5,
+                            Name = "sojasås"
+                        },
+                        new
+                        {
+                            Id = 26,
+                            IngredientCategoryId = 5,
+                            Name = "ris"
+                        });
+                });
+
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.IngredientCategory", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("IngredientCategories");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Mejeri"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Kött"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Kryddor"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Grönsaker"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "Övrigt"
                         });
                 });
 
@@ -528,7 +654,7 @@ namespace MaxRecept.Infrastructure.Migrations
 
                     b.HasIndex("RecipeId");
 
-                    b.ToTable("Rating");
+                    b.ToTable("Ratings");
                 });
 
             modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Recipe", b =>
@@ -1433,43 +1559,78 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 1,
                             ConversionFactor = 0.23999999999999999,
-                            Name = "cup",
+                            Name = "kopp",
                             Type = 1
                         },
                         new
                         {
                             Id = 2,
                             ConversionFactor = 0.014999999999999999,
-                            Name = "tablespoon",
+                            Name = "msk",
                             Type = 1
                         },
                         new
                         {
                             Id = 3,
                             ConversionFactor = 0.0050000000000000001,
-                            Name = "teaspoon",
+                            Name = "tsk",
                             Type = 1
                         },
                         new
                         {
                             Id = 4,
                             ConversionFactor = 0.0,
-                            Name = "slice",
+                            Name = "skiva",
                             Type = 2
                         },
                         new
                         {
                             Id = 5,
                             ConversionFactor = 0.0,
-                            Name = "pinch",
+                            Name = "nypa",
                             Type = 2
                         },
                         new
                         {
                             Id = 6,
                             ConversionFactor = 0.0,
-                            Name = "pcs",
+                            Name = "st",
                             Type = 2
+                        },
+                        new
+                        {
+                            Id = 7,
+                            ConversionFactor = 0.001,
+                            Name = "krm",
+                            Type = 1
+                        },
+                        new
+                        {
+                            Id = 8,
+                            ConversionFactor = 0.10000000000000001,
+                            Name = "dl",
+                            Type = 1
+                        },
+                        new
+                        {
+                            Id = 9,
+                            ConversionFactor = 1.0,
+                            Name = "l",
+                            Type = 1
+                        },
+                        new
+                        {
+                            Id = 10,
+                            ConversionFactor = 1.0,
+                            Name = "g",
+                            Type = 0
+                        },
+                        new
+                        {
+                            Id = 11,
+                            ConversionFactor = 1000.0,
+                            Name = "kg",
+                            Type = 0
                         });
                 });
 
@@ -1950,6 +2111,17 @@ namespace MaxRecept.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("Recipe");
+                });
+
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Ingredient", b =>
+                {
+                    b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Recipe.IngredientCategory", "IngredientCategory")
+                        .WithMany()
+                        .HasForeignKey("IngredientCategoryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("IngredientCategory");
                 });
 
             modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Instruction", b =>

@@ -76,7 +76,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
             model.CreatedByUser.NumberOfRecipes = userRecipes.Count;
 
             // Get all ratings (1-5) for those recipes
-            var validRatings = await context.Rating
+            var validRatings = await context.Ratings
                 .Where(r => r.Recipe.CreatedByUserId == createdByUserId && r.Value >= 1 && r.Value <= 5)
                 .ToListAsync();
 
@@ -332,19 +332,10 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 	public async Task<IEnumerable<AutocompleteOption>> IngredientAutocompleteAsync(string term)
 	{
 		await using var context = contextFactory.CreateDbContext();
-        //var options = await context.Ingredients
-        //	.Where(t => t.Name.ToLower().Contains(term.ToLower()))
-        //	.Select(t => new AutocompleteOption(t.Id.ToString(), t.Name, null))
-        //	.ToListAsync();
-
         var options = await context.Ingredients
-    .Where(t => t.Name.ToLower().Contains(term.ToLower()))
-    .Select(t => new AutocompleteOption(
-        t.Id.ToString(),
-        t.Name,
-        t.Name.ToLower().Contains("bacon") || t.Name.ToLower().Contains("egg") || t.Name.ToLower().Contains("flour") || t.Name.ToLower().Contains("sugar") ? "Meat" : "Dairy"
-    ))
-    .ToListAsync();
+            .Where(t => t.Name.ToLower().Contains(term.ToLower()))
+            .Select(t => new AutocompleteOption(t.Id.ToString(), t.Name, t.IngredientCategory.Name))
+            .ToListAsync();
 
         return options;
 	}
@@ -544,13 +535,13 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 			if (ratingToReplace != null && ratingToReplace >= 1 && ratingToReplace <= 5)
 			{
 				// Not logged in and user has changed a previous rating. We'll just grab the first matching rating and change it
-				existingRating = context.Rating.FirstOrDefault(r => r.RecipeId == recipeId && r.UserId == null && r.Value == ratingToReplace);
+				existingRating = context.Ratings.FirstOrDefault(r => r.RecipeId == recipeId && r.UserId == null && r.Value == ratingToReplace);
 			}
 		}
 		else
 		{
 			// Logged in
-			existingRating = context.Rating.FirstOrDefault(r => r.RecipeId == recipeId && r.UserId == userId);
+			existingRating = context.Ratings.FirstOrDefault(r => r.RecipeId == recipeId && r.UserId == userId);
 		}
 
         if (existingRating != null)
@@ -566,7 +557,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
                 Value = value
             };
 
-            context.Rating.Add(entity);
+            context.Ratings.Add(entity);
         }
         context.SaveChanges();
     }
@@ -624,7 +615,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
         var authState = await authenticationStateProvider.GetAuthenticationStateAsync();
         var userId = authState.User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-        var query = context.Rating
+        var query = context.Ratings
             .Where(t => t.RecipeId == recipeId && t.Value >= 1 && t.Value <= 5)
             .GroupBy(t => t.RecipeId)
             .Select(g => new

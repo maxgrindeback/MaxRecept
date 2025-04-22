@@ -47,31 +47,53 @@ public static class SeedRecipes
             AccessFailedCount = 0
         };
 
-        // Create Ingredients
-        var pasta = new Ingredient { Id = 1, Name = "pasta" };
-        var egg = new Ingredient { Id = 2, Name = "egg" };
-        var cheese = new Ingredient { Id = 3, Name = "cheese" };
-        var bacon = new Ingredient { Id = 4, Name = "bacon" };
-        var butter = new Ingredient { Id = 5, Name = "butter" };
-        var salt = new Ingredient { Id = 6, Name = "salt" };
-        var pepper = new Ingredient { Id = 7, Name = "pepper" };
-        var tomatoes = new Ingredient { Id = 8, Name = "tomatoes" };
-        var oliveOil = new Ingredient { Id = 9, Name = "olive oil" };
-        var garlic = new Ingredient { Id = 10, Name = "garlic" };
-        var driedBasil = new Ingredient { Id = 11, Name = "dried basil" };
-        var driedOregano = new Ingredient { Id = 12, Name = "dried oregano" };
-        var flour = new Ingredient { Id = 13, Name = "flour" };
-        var water = new Ingredient { Id = 14, Name = "water" };
-        var yeast = new Ingredient { Id = 15, Name = "yeast" };
-        var sugar = new Ingredient { Id = 16, Name = "sugar" };
+        // Create Ingredient categories
+        var dairy = new IngredientCategory { Id = 1, Name = "Mejeri" };
+        var meat = new IngredientCategory { Id = 2, Name = "Kött" };
+        var spices = new IngredientCategory { Id = 3, Name = "Kryddor" };
+        var vegetables = new IngredientCategory { Id = 4, Name = "Grönsaker" };
+        var other = new IngredientCategory { Id = 5, Name = "Övrigt" };
+
+        // Existing Ingredients (translated + assigned categories)
+        var pasta = new Ingredient { Id = 1, Name = "pasta", IngredientCategoryId = other.Id };
+        var egg = new Ingredient { Id = 2, Name = "ägg", IngredientCategoryId = dairy.Id };
+        var cheese = new Ingredient { Id = 3, Name = "ost", IngredientCategoryId = dairy.Id };
+        var bacon = new Ingredient { Id = 4, Name = "bacon", IngredientCategoryId = meat.Id };
+        var butter = new Ingredient { Id = 5, Name = "smör", IngredientCategoryId = dairy.Id };
+        var salt = new Ingredient { Id = 6, Name = "salt", IngredientCategoryId = spices.Id };
+        var pepper = new Ingredient { Id = 7, Name = "svartpeppar", IngredientCategoryId = spices.Id };
+        var tomatoes = new Ingredient { Id = 8, Name = "tomater", IngredientCategoryId = vegetables.Id };
+        var oliveOil = new Ingredient { Id = 9, Name = "olivolja", IngredientCategoryId = other.Id };
+        var garlic = new Ingredient { Id = 10, Name = "vitlök", IngredientCategoryId = vegetables.Id };
+        var driedBasil = new Ingredient { Id = 11, Name = "torkad basilika", IngredientCategoryId = spices.Id };
+        var driedOregano = new Ingredient { Id = 12, Name = "torkad oregano", IngredientCategoryId = spices.Id };
+        var flour = new Ingredient { Id = 13, Name = "mjöl", IngredientCategoryId = other.Id };
+        var water = new Ingredient { Id = 14, Name = "vatten", IngredientCategoryId = other.Id };
+        var yeast = new Ingredient { Id = 15, Name = "jäst", IngredientCategoryId = other.Id };
+        var sugar = new Ingredient { Id = 16, Name = "socker", IngredientCategoryId = other.Id };
+        var chicken = new Ingredient { Id = 17, Name = "kycklingfilé", IngredientCategoryId = meat.Id };
+        var groundBeef = new Ingredient { Id = 18, Name = "nötfärs", IngredientCategoryId = meat.Id };
+        var cream = new Ingredient { Id = 19, Name = "vispgrädde", IngredientCategoryId = dairy.Id };
+        var parmesan = new Ingredient { Id = 20, Name = "parmesan", IngredientCategoryId = dairy.Id };
+        var chiliFlakes = new Ingredient { Id = 21, Name = "chiliflakes", IngredientCategoryId = spices.Id };
+        var paprikaPowder = new Ingredient { Id = 22, Name = "paprikapulver", IngredientCategoryId = spices.Id };
+        var yellowOnion = new Ingredient { Id = 23, Name = "gul lök", IngredientCategoryId = vegetables.Id };
+        var redBellPepper = new Ingredient { Id = 24, Name = "röd paprika", IngredientCategoryId = vegetables.Id };
+        var soySauce = new Ingredient { Id = 25, Name = "sojasås", IngredientCategoryId = other.Id };
+        var rice = new Ingredient { Id = 26, Name = "ris", IngredientCategoryId = other.Id };
 
         // Create Units
-        var cup = new Unit { Id = 1, Name = "cup", ConversionFactor = 240.0 / 1000.0, Type = UnitType.Volume };
-        var tablespoon = new Unit { Id = 2, Name = "tablespoon", ConversionFactor = 15.0 / 1000.0, Type = UnitType.Volume };
-        var teaspoon = new Unit { Id = 3, Name = "teaspoon", ConversionFactor = 5.0 / 1000.0, Type = UnitType.Volume };
-        var slice = new Unit { Id = 4, Name = "slice", Type = UnitType.Other };
-        var pinch = new Unit { Id = 5, Name = "pinch", Type = UnitType.Other };
-        var pcs = new Unit { Id = 6, Name = "pcs", Type = UnitType.Other };
+        var cup = new Unit { Id = 1, Name = "kopp", ConversionFactor = 240.0 / 1000.0, Type = UnitType.Volume };
+        var tablespoon = new Unit { Id = 2, Name = "msk", ConversionFactor = 15.0 / 1000.0, Type = UnitType.Volume };
+        var teaspoon = new Unit { Id = 3, Name = "tsk", ConversionFactor = 5.0 / 1000.0, Type = UnitType.Volume };
+        var slice = new Unit { Id = 4, Name = "skiva", Type = UnitType.Other };
+        var pinch = new Unit { Id = 5, Name = "nypa", Type = UnitType.Other };
+        var pcs = new Unit { Id = 6, Name = "st", Type = UnitType.Other };
+        var kryddmatt = new Unit { Id = 7, Name = "krm", ConversionFactor = 1.0 / 1000.0, Type = UnitType.Volume };
+        var deciliter = new Unit { Id = 8, Name = "dl", ConversionFactor = 100.0 / 1000.0, Type = UnitType.Volume };
+        var liter = new Unit { Id = 9, Name = "l", ConversionFactor = 1.0, Type = UnitType.Volume };
+        var gram = new Unit { Id = 10, Name = "g", ConversionFactor = 1.0, Type = UnitType.Weight };
+        var kilogram = new Unit { Id = 11, Name = "kg", ConversionFactor = 1000.0, Type = UnitType.Weight };
 
         // Create Tags
         var tag1 = new RecipeTag { Id = 1, TagName = "Fredagsmys" };
@@ -504,8 +526,19 @@ public static class SeedRecipes
         modelBuilder.Entity<RecipeTag>().HasData(tag1, tag2, tag3, tag4, tag5, tag6);
         modelBuilder.Entity<RecipeRecipeTag>().HasData(scrambledTag1, scrambledTag2, scrambledTag3, pizzaDoughTag1, pizzaDoughTag2, pizzaDoughTag3, pizzaDoughTag4, pizzaDoughTag5, pizzaDoughTag6);
 
-        modelBuilder.Entity<Unit>().HasData(cup, tablespoon, teaspoon, slice, pinch, pcs);
-        modelBuilder.Entity<Ingredient>().HasData(pasta, egg, cheese, bacon, butter, salt, pepper, tomatoes, oliveOil, garlic, driedBasil, driedOregano, flour, water, yeast, sugar);
+        modelBuilder.Entity<Unit>().HasData(
+            cup, tablespoon, teaspoon, slice, pinch, pcs,
+            kryddmatt, deciliter, liter, gram, kilogram
+        );
+        modelBuilder.Entity<Ingredient>().HasData(
+            pasta, egg, cheese, bacon, butter, salt, pepper, tomatoes, oliveOil, garlic,
+            driedBasil, driedOregano, flour, water, yeast, sugar,
+            chicken, groundBeef, cream, parmesan, chiliFlakes,
+            paprikaPowder, yellowOnion, redBellPepper, soySauce, rice
+        );
+        modelBuilder.Entity<IngredientCategory>().HasData(
+            dairy, meat, spices, vegetables, other
+        );
         modelBuilder.Entity<Step>().HasData(
             scrambledEggsStep1, scrambledEggsStep2, scrambledEggsStep3, scrambledEggsStep4, scrambledEggsStep5,
             carbonaraStep1, carbonaraStep2, carbonaraStep3, carbonaraStep4,
