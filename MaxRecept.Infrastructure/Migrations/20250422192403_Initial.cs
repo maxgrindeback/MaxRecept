@@ -53,16 +53,29 @@ namespace MaxRecept.Infrastructure.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Ingredients",
+                name: "IngredientCategories",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false)
+                    Name = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Ingredients", x => x.Id);
+                    table.PrimaryKey("PK_IngredientCategories", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "RecipeTags",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    TagName = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_RecipeTags", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -194,10 +207,12 @@ namespace MaxRecept.Infrastructure.Migrations
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                     Description = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: false),
-                    CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    ModifiedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    CreatedDateUtc = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    ModifiedDateUtc = table.Column<DateTime>(type: "datetime2", nullable: false),
                     Servings = table.Column<int>(type: "int", nullable: false),
-                    CreatedByUserId = table.Column<string>(type: "nvarchar(450)", nullable: false)
+                    CreatedByUserId = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    ActiveMinutes = table.Column<int>(type: "int", nullable: false),
+                    TotalMinutes = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -207,6 +222,52 @@ namespace MaxRecept.Infrastructure.Migrations
                         column: x => x.CreatedByUserId,
                         principalTable: "AspNetUsers",
                         principalColumn: "Id");
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Ingredients",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
+                    IngredientCategoryId = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Ingredients", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Ingredients_IngredientCategories_IngredientCategoryId",
+                        column: x => x.IngredientCategoryId,
+                        principalTable: "IngredientCategories",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Comments",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    RecipeId = table.Column<int>(type: "int", nullable: false),
+                    UserId = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    CreatedAtUtc = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    ParentId = table.Column<int>(type: "int", nullable: true),
+                    IsDeleted = table.Column<bool>(type: "bit", nullable: false),
+                    Text = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: false),
+                    DisplayName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
+                    IpAddress = table.Column<string>(type: "nvarchar(45)", maxLength: 45, nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Comments", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Comments_Recipes_RecipeId",
+                        column: x => x.RecipeId,
+                        principalTable: "Recipes",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -250,7 +311,7 @@ namespace MaxRecept.Infrastructure.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Rating",
+                name: "Ratings",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
@@ -262,9 +323,9 @@ namespace MaxRecept.Infrastructure.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Rating", x => x.Id);
+                    table.PrimaryKey("PK_Ratings", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Rating_Recipes_RecipeId",
+                        name: "FK_Ratings_Recipes_RecipeId",
                         column: x => x.RecipeId,
                         principalTable: "Recipes",
                         principalColumn: "Id",
@@ -292,7 +353,7 @@ namespace MaxRecept.Infrastructure.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "RecipeNote",
+                name: "RecipeNotes",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
@@ -303,14 +364,40 @@ namespace MaxRecept.Infrastructure.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_RecipeNote", x => x.Id);
+                    table.PrimaryKey("PK_RecipeNotes", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_RecipeNote_AspNetUsers_UserId",
+                        name: "FK_RecipeNotes_AspNetUsers_UserId",
                         column: x => x.UserId,
                         principalTable: "AspNetUsers",
                         principalColumn: "Id");
                     table.ForeignKey(
-                        name: "FK_RecipeNote_Recipes_RecipeId",
+                        name: "FK_RecipeNotes_Recipes_RecipeId",
+                        column: x => x.RecipeId,
+                        principalTable: "Recipes",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "RecipeRecipeTag",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    RecipeId = table.Column<int>(type: "int", nullable: false),
+                    RecipeTagId = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_RecipeRecipeTag", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_RecipeRecipeTag_RecipeTags_RecipeTagId",
+                        column: x => x.RecipeTagId,
+                        principalTable: "RecipeTags",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_RecipeRecipeTag_Recipes_RecipeId",
                         column: x => x.RecipeId,
                         principalTable: "Recipes",
                         principalColumn: "Id",
@@ -428,29 +515,35 @@ namespace MaxRecept.Infrastructure.Migrations
             migrationBuilder.InsertData(
                 table: "AspNetUsers",
                 columns: new[] { "Id", "AccessFailedCount", "ConcurrencyStamp", "Email", "EmailConfirmed", "LockoutEnabled", "LockoutEnd", "NormalizedEmail", "NormalizedUserName", "PasswordHash", "PhoneNumber", "PhoneNumberConfirmed", "SecurityStamp", "TwoFactorEnabled", "UserName" },
-                values: new object[] { "769adaa3-8848-48e2-8a6b-cbe6d977e644", 0, "5c8279b9-b0db-4b2c-a21e-043aa59fa744", "max.grindeback@outlook.com", false, true, null, "MAX.GRINDEBACK@OUTLOOK.COM", "MAX.GRINDEBACK@OUTLOOK.COM", "AQAAAAIAAYagAAAAEIMP42wej8d0fruJhRw0NhgcO5U1CZXicz8HJMiZjPyxoKmO3Z5ttizwhSTjdBR1Cw==", null, false, "5TWNFKMB5EONZ7CEQ5MDGB3MF5T2VYOQ", false, "max.grindeback@outlook.com" });
+                values: new object[,]
+                {
+                    { "769adaa3-8848-48e2-8a6b-cbe6d977e643", 0, "5c8279b9-b0db-4b2c-a21e-043aa59fa744", "max.grindeback1@outlook.com", false, true, null, "MAX.GRINDEBACK1@OUTLOOK.COM", "MAXIMUS", "AQAAAAIAAYagAAAAEIMP42wej8d0fruJhRw0NhgcO5U1CZXicz8HJMiZjPyxoKmO3Z5ttizwhSTjdBR1Cw==", null, false, "5TWNFKMB5EONZ7CEQ5MDGB3MF5T2VYOQ", false, "maximus" },
+                    { "769adaa3-8848-48e2-8a6b-cbe6d977e644", 0, "5c8279b9-b0db-4b2c-a21e-043aa59fa744", "max.grindeback@outlook.com", false, true, null, "MAX.GRINDEBACK@OUTLOOK.COM", "MAX.GRINDEBACK@OUTLOOK.COM", "AQAAAAIAAYagAAAAEIMP42wej8d0fruJhRw0NhgcO5U1CZXicz8HJMiZjPyxoKmO3Z5ttizwhSTjdBR1Cw==", null, false, "5TWNFKMB5EONZ7CEQ5MDGB3MF5T2VYOQ", false, "max.grindeback@outlook.com" }
+                });
 
             migrationBuilder.InsertData(
-                table: "Ingredients",
+                table: "IngredientCategories",
                 columns: new[] { "Id", "Name" },
                 values: new object[,]
                 {
-                    { 1, "pasta" },
-                    { 2, "egg" },
-                    { 3, "cheese" },
-                    { 4, "bacon" },
-                    { 5, "butter" },
-                    { 6, "salt" },
-                    { 7, "pepper" },
-                    { 8, "tomatoes" },
-                    { 9, "olive oil" },
-                    { 10, "garlic" },
-                    { 11, "dried basil" },
-                    { 12, "dried oregano" },
-                    { 13, "flour" },
-                    { 14, "water" },
-                    { 15, "yeast" },
-                    { 16, "sugar" }
+                    { 1, "Mejeri" },
+                    { 2, "Kött" },
+                    { 3, "Kryddor" },
+                    { 4, "Grönsaker" },
+                    { 5, "Övrigt" }
+                });
+
+            migrationBuilder.InsertData(
+                table: "RecipeTags",
+                columns: new[] { "Id", "TagName" },
+                values: new object[,]
+                {
+                    { 1, "Fredagsmys" },
+                    { 2, "Laktosfritt" },
+                    { 3, "Glutenfritt" },
+                    { 4, "Lunch" },
+                    { 5, "Julmat" },
+                    { 6, "Frukost" }
                 });
 
             migrationBuilder.InsertData(
@@ -458,25 +551,91 @@ namespace MaxRecept.Infrastructure.Migrations
                 columns: new[] { "Id", "ConversionFactor", "Name", "Type" },
                 values: new object[,]
                 {
-                    { 1, 0.23999999999999999, "cup", 1 },
-                    { 2, 0.014999999999999999, "tablespoon", 1 },
-                    { 3, 0.0050000000000000001, "teaspoon", 1 },
-                    { 4, 0.0, "slice", 2 },
-                    { 5, 0.0, "pinch", 2 },
-                    { 6, 0.0, "pcs", 2 }
+                    { 1, 0.23999999999999999, "kopp", 1 },
+                    { 2, 0.014999999999999999, "msk", 1 },
+                    { 3, 0.0050000000000000001, "tsk", 1 },
+                    { 4, 0.0, "skiva", 2 },
+                    { 5, 0.0, "nypa", 2 },
+                    { 6, 0.0, "st", 2 },
+                    { 7, 0.001, "krm", 1 },
+                    { 8, 0.10000000000000001, "dl", 1 },
+                    { 9, 1.0, "l", 1 },
+                    { 10, 1.0, "g", 0 },
+                    { 11, 1000.0, "kg", 0 }
+                });
+
+            migrationBuilder.InsertData(
+                table: "Ingredients",
+                columns: new[] { "Id", "IngredientCategoryId", "Name" },
+                values: new object[,]
+                {
+                    { 1, 5, "pasta" },
+                    { 2, 1, "ägg" },
+                    { 3, 1, "ost" },
+                    { 4, 2, "bacon" },
+                    { 5, 1, "smör" },
+                    { 6, 3, "salt" },
+                    { 7, 3, "svartpeppar" },
+                    { 8, 4, "tomater" },
+                    { 9, 5, "olivolja" },
+                    { 10, 4, "vitlök" },
+                    { 11, 3, "torkad basilika" },
+                    { 12, 3, "torkad oregano" },
+                    { 13, 5, "mjöl" },
+                    { 14, 5, "vatten" },
+                    { 15, 5, "jäst" },
+                    { 16, 5, "socker" },
+                    { 17, 2, "kycklingfilé" },
+                    { 18, 2, "nötfärs" },
+                    { 19, 1, "vispgrädde" },
+                    { 20, 1, "parmesan" },
+                    { 21, 3, "chiliflakes" },
+                    { 22, 3, "paprikapulver" },
+                    { 23, 4, "gul lök" },
+                    { 24, 4, "röd paprika" },
+                    { 25, 5, "sojasås" },
+                    { 26, 5, "ris" },
+                    { 27, 5, "lasagneplattor" },
+                    { 28, 1, "mjölk" },
+                    { 29, 3, "muskotnöt" },
+                    { 30, 3, "lagerblad" },
+                    { 31, 4, "morot" },
+                    { 32, 4, "selleri" },
+                    { 33, 4, "krossade tomater" }
                 });
 
             migrationBuilder.InsertData(
                 table: "Recipes",
-                columns: new[] { "Id", "CreatedByUserId", "CreatedDate", "Description", "ModifiedDate", "Name", "Servings" },
+                columns: new[] { "Id", "ActiveMinutes", "CreatedByUserId", "CreatedDateUtc", "Description", "ModifiedDateUtc", "Name", "Servings", "TotalMinutes" },
                 values: new object[,]
                 {
-                    { 1, "769adaa3-8848-48e2-8a6b-cbe6d977e644", new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864), "Quick and easy scrambled eggs for breakfast.", new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864), "Scrambled Eggs", 2 },
-                    { 2, "769adaa3-8848-48e2-8a6b-cbe6d977e644", new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864), "A classic Italian pasta dish with creamy sauce.", new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864), "Pasta Carbonara", 1 },
-                    { 3, "769adaa3-8848-48e2-8a6b-cbe6d977e644", new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864), "Classic tomato sauce for pizza and pasta.", new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864), "Tomato Sauce", 2 },
-                    { 4, "769adaa3-8848-48e2-8a6b-cbe6d977e644", new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864), "Homemade pizza dough.", new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864), "Pizza Dough", 2 },
-                    { 5, "769adaa3-8848-48e2-8a6b-cbe6d977e644", new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864), "Homemade pizza with tomato sauce and cheese topping.", new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864), "Pizza", 2 },
-                    { 6, "769adaa3-8848-48e2-8a6b-cbe6d977e644", new DateTime(2025, 3, 24, 15, 0, 0, 0, DateTimeKind.Local), "Two quick and delicious appetizers perfect for any occasion.", new DateTime(2025, 3, 24, 15, 0, 0, 0, DateTimeKind.Local), "Bruschetta & Garlic Bread", 2 }
+                    { 1, 20, "769adaa3-8848-48e2-8a6b-cbe6d977e643", new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864), "Quick and easy scrambled eggs for breakfast.", new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864), "Scrambled Eggs", 2, 20 },
+                    { 2, 15, "769adaa3-8848-48e2-8a6b-cbe6d977e644", new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864), "A classic Italian pasta dish with creamy sauce.", new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864), "Pasta Carbonara", 1, 15 },
+                    { 3, 120, "769adaa3-8848-48e2-8a6b-cbe6d977e643", new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864), "Classic tomato sauce for pizza and pasta.", new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864), "Tomato Sauce", 2, 120 },
+                    { 4, 30, "769adaa3-8848-48e2-8a6b-cbe6d977e643", new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864), "Homemade pizza dough.", new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864), "Pizza Dough", 2, 120 },
+                    { 5, 40, "769adaa3-8848-48e2-8a6b-cbe6d977e643", new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864), "Homemade pizza with tomato sauce and cheese topping.", new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864), "Pizza", 2, 40 },
+                    { 6, 60, "769adaa3-8848-48e2-8a6b-cbe6d977e644", new DateTime(2025, 3, 24, 15, 0, 0, 0, DateTimeKind.Local), "Two quick and delicious appetizers perfect for any occasion.", new DateTime(2025, 3, 24, 15, 0, 0, 0, DateTimeKind.Local), "Bruschetta & Garlic Bread", 2, 60 },
+                    { 7, 60, "769adaa3-8848-48e2-8a6b-cbe6d977e643", new DateTime(2025, 4, 21, 12, 0, 0, 0, DateTimeKind.Utc), "En klassisk italiensk lasagne med köttfärssås, béchamelsås och gratinerad ost. Perfekt till helgmiddag. Går utmärkt att både värma i micron och att lägga i frysen.", new DateTime(2025, 4, 21, 12, 0, 0, 0, DateTimeKind.Utc), "Klassisk Lasagne", 4, 90 }
+                });
+
+            migrationBuilder.InsertData(
+                table: "Comments",
+                columns: new[] { "Id", "CreatedAtUtc", "DisplayName", "IpAddress", "IsDeleted", "ParentId", "RecipeId", "Text", "UserId" },
+                values: new object[,]
+                {
+                    { 1, new DateTime(2025, 3, 26, 15, 12, 44, 0, DateTimeKind.Utc), "Carl Åkersson", "185.212.45.98", false, null, 1, "Ja vad ska man säga, det är ägg", null },
+                    { 2, new DateTime(2025, 3, 26, 15, 13, 44, 0, DateTimeKind.Utc), "maximus", "185.212.66.55", false, 1, 1, "Värt att kommentera bara för att säga det?", "769adaa3-8848-48e2-8a6b-cbe6d977e643" },
+                    { 3, new DateTime(2025, 3, 26, 15, 13, 44, 0, DateTimeKind.Utc), "max.grindeback@outlook.com", "444.555.22.33", false, null, 1, "Det var bra och enkelt att laga men det var alldeles för lite salt. Jag älskar salt. Allså på riktigt ääälskar! Så om du är som jag och älskar salt så skulle jag rekommendera att du har mer salt än vad som står i receptet. Speciellt ifall du ska äta í vardagsrummet och inte har salt där inne så kan det vara bra att salta tillräckligt i förväg.", "769adaa3-8848-48e2-8a6b-cbe6d977e644" },
+                    { 4, new DateTime(2025, 3, 27, 11, 15, 1, 0, DateTimeKind.Utc), "maximus", "185.212.66.55", false, 3, 1, "Vänta borde jag ha mer eller mindre salt än vad som står?", "769adaa3-8848-48e2-8a6b-cbe6d977e643" },
+                    { 5, new DateTime(2025, 3, 27, 19, 55, 12, 0, DateTimeKind.Utc), "max.grindeback@outlook.com", "444.555.22.33", false, 4, 1, "Mer salt. Kan du inte läsa eller?", "769adaa3-8848-48e2-8a6b-cbe6d977e644" },
+                    { 6, new DateTime(2025, 3, 27, 19, 55, 12, 0, DateTimeKind.Utc), "max.grindeback@outlook.com", "444.555.22.33", true, null, 1, "Denna kommentar är borttagen", "769adaa3-8848-48e2-8a6b-cbe6d977e644" },
+                    { 7, new DateTime(2025, 3, 27, 19, 55, 12, 0, DateTimeKind.Utc), "max.grindeback@outlook.com", "444.555.22.33", true, null, 1, "Här skriver jag något dumt så kommentaren kommer bli borttagen", "769adaa3-8848-48e2-8a6b-cbe6d977e644" },
+                    { 8, new DateTime(2025, 3, 28, 19, 55, 12, 0, DateTimeKind.Utc), null, "444.555.22.39", false, 7, 1, "Oj det var väl lite onödigt att säga så", "769adaa3-8848-48e2-8a6b-cbe6d977e644" },
+                    { 9, new DateTime(2025, 3, 26, 15, 12, 44, 0, DateTimeKind.Utc), "Carl Åkersson", "185.212.45.98", false, null, 6, "Woooow det var såå gott", null },
+                    { 10, new DateTime(2025, 4, 21, 18, 22, 12, 0, DateTimeKind.Utc), "Anonym", "82.101.45.88", false, null, 7, "Tog lite extra ost på toppen. Blev så sjukt gott!", null },
+                    { 11, new DateTime(2025, 4, 21, 18, 30, 40, 0, DateTimeKind.Utc), "maximus", "185.212.44.44", false, 10, 7, "Ost är aldrig fel! Jag brukar också köra med mozzarella ibland.", "769adaa3-8848-48e2-8a6b-cbe6d977e643" },
+                    { 12, new DateTime(2025, 4, 21, 18, 35, 21, 0, DateTimeKind.Utc), "max.grindeback@outlook.com", "185.212.11.33", false, null, 7, "Béchamelen blev lite rinnig för mig, tror jag kokade den för lite 😅", "769adaa3-8848-48e2-8a6b-cbe6d977e644" },
+                    { 13, new DateTime(2025, 4, 21, 18, 36, 12, 0, DateTimeKind.Utc), "Anonym", "92.44.102.10", false, 12, 7, "Kanske behövde du mer mjöl? Eller mindre mjölk?", null }
                 });
 
             migrationBuilder.InsertData(
@@ -492,7 +651,7 @@ namespace MaxRecept.Infrastructure.Migrations
                     { 6, 3, "tomatosauce.jpg" },
                     { 7, 4, "pizzaadoucg.jpg" },
                     { 8, 5, "pizza.jfif" },
-                    { 9, 6, "pizza.jfif" }
+                    { 9, 7, "lasagna_done.jpg" }
                 });
 
             migrationBuilder.InsertData(
@@ -506,7 +665,10 @@ namespace MaxRecept.Infrastructure.Migrations
                     { 4, 4, "" },
                     { 5, 5, "" },
                     { 6, 6, "Bruschetta" },
-                    { 7, 6, "Garlic Bread" }
+                    { 7, 6, "Garlic Bread" },
+                    { 8, 7, "Köttfärssås" },
+                    { 9, 7, "Béchamelsås" },
+                    { 10, 7, "Montering & Gratinering" }
                 });
 
             migrationBuilder.InsertData(
@@ -520,7 +682,26 @@ namespace MaxRecept.Infrastructure.Migrations
                     { 4, 4, "" },
                     { 5, 5, "" },
                     { 6, 6, "Bruschetta" },
-                    { 7, 6, "Garlic bread" }
+                    { 7, 6, "Garlic bread" },
+                    { 8, 7, "Köttfärssås" },
+                    { 9, 7, "Béchamelsås" },
+                    { 10, 7, "Montering" }
+                });
+
+            migrationBuilder.InsertData(
+                table: "RecipeRecipeTag",
+                columns: new[] { "Id", "RecipeId", "RecipeTagId" },
+                values: new object[,]
+                {
+                    { 1, 1, 4 },
+                    { 2, 1, 6 },
+                    { 3, 1, 3 },
+                    { 4, 4, 1 },
+                    { 5, 4, 2 },
+                    { 6, 4, 3 },
+                    { 7, 4, 4 },
+                    { 8, 4, 5 },
+                    { 9, 4, 6 }
                 });
 
             migrationBuilder.InsertData(
@@ -575,7 +756,22 @@ namespace MaxRecept.Infrastructure.Migrations
                     { 31, 13, 4.0, 7, "IngredientAsIngredient", 4 },
                     { 32, 10, 2.0, 7, "IngredientAsIngredient", 6 },
                     { 33, 5, 2.0, 7, "IngredientAsIngredient", 2 },
-                    { 34, 3, 1.0, 7, "IngredientAsIngredient", 1 }
+                    { 34, 3, 1.0, 7, "IngredientAsIngredient", 1 },
+                    { 35, 18, 400.0, 8, "IngredientAsIngredient", 10 },
+                    { 36, 23, 1.0, 8, "IngredientAsIngredient", 6 },
+                    { 37, 31, 1.0, 8, "IngredientAsIngredient", 6 },
+                    { 38, 32, 1.0, 8, "IngredientAsIngredient", 6 },
+                    { 39, 10, 2.0, 8, "IngredientAsIngredient", 6 },
+                    { 40, 33, 400.0, 8, "IngredientAsIngredient", 10 },
+                    { 41, 6, 1.0, 8, "IngredientAsIngredient", 3 },
+                    { 42, 7, 1.0, 8, "IngredientAsIngredient", 3 },
+                    { 43, 30, 1.0, 8, "IngredientAsIngredient", 6 },
+                    { 44, 5, 50.0, 9, "IngredientAsIngredient", 10 },
+                    { 45, 13, 2.0, 9, "IngredientAsIngredient", 2 },
+                    { 46, 28, 5.0, 9, "IngredientAsIngredient", 8 },
+                    { 47, 29, 0.5, 9, "IngredientAsIngredient", 3 },
+                    { 48, 27, 12.0, 10, "IngredientAsIngredient", 6 },
+                    { 49, 3, 2.0, 10, "IngredientAsIngredient", 8 }
                 });
 
             migrationBuilder.InsertData(
@@ -612,7 +808,15 @@ namespace MaxRecept.Infrastructure.Migrations
                     { 27, "", 7, 1, "Mix softened butter with minced garlic." },
                     { 28, "", 7, 2, "Spread garlic butter on each slice of bread." },
                     { 29, "", 7, 3, "Sprinkle grated cheese on top of the bread slices." },
-                    { 30, "", 7, 4, "Bake in the oven at 180°C for 10 minutes or until golden and crispy." }
+                    { 30, "", 7, 4, "Bake in the oven at 180°C for 10 minutes or until golden and crispy." },
+                    { 31, "lasagna_vegprep.jpg", 8, 1, "Hacka lök, morot, selleri och vitlök fint. Fräs i olivolja tills det mjuknar." },
+                    { 32, "lasagna_meat.jpg", 8, 2, "Tillsätt köttfärs och bryn tills den får färg." },
+                    { 33, "lasagna_sauce.jpg", 8, 3, "Häll i krossade tomater, lagerblad, salt och peppar. Låt småputtra i minst 20 minuter." },
+                    { 34, "lasagna_butter.jpg", 9, 1, "Smält smör i en kastrull. Tillsätt mjölet och vispa till en slät pasta." },
+                    { 35, "lasagna_milk.jpg", 9, 2, "Tillsätt mjölken successivt under vispning. Låt sjuda tills såsen tjocknat." },
+                    { 36, "", 9, 3, "Krydda med muskot, salt och peppar. Ställ åt sidan." },
+                    { 37, "lasagna_layers.jpg", 10, 1, "Varva köttfärssås, béchamelsås och lasagneplattor i en ugnsform. Avsluta med sås och riven ost." },
+                    { 38, "lasagna_done.jpg", 10, 2, "Grädda i mitten av ugnen på 200°C i ca 30 minuter. Låt svalna 10 minuter innan servering." }
                 });
 
             migrationBuilder.InsertData(
@@ -653,7 +857,24 @@ namespace MaxRecept.Infrastructure.Migrations
                     { 31, 32, 27 },
                     { 32, 33, 27 },
                     { 33, 31, 28 },
-                    { 34, 34, 29 }
+                    { 34, 34, 29 },
+                    { 35, 36, 31 },
+                    { 36, 37, 31 },
+                    { 37, 38, 31 },
+                    { 38, 39, 31 },
+                    { 39, 35, 32 },
+                    { 40, 40, 33 },
+                    { 41, 41, 33 },
+                    { 42, 42, 33 },
+                    { 43, 43, 33 },
+                    { 44, 44, 34 },
+                    { 45, 45, 34 },
+                    { 46, 46, 35 },
+                    { 47, 47, 36 },
+                    { 48, 41, 36 },
+                    { 49, 42, 36 },
+                    { 50, 27, 37 },
+                    { 51, 49, 37 }
                 });
 
             migrationBuilder.CreateIndex(
@@ -696,9 +917,19 @@ namespace MaxRecept.Infrastructure.Migrations
                 filter: "[NormalizedUserName] IS NOT NULL");
 
             migrationBuilder.CreateIndex(
+                name: "IX_Comments_RecipeId",
+                table: "Comments",
+                column: "RecipeId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Image_RecipeId",
                 table: "Image",
                 column: "RecipeId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Ingredients_IngredientCategoryId",
+                table: "Ingredients",
+                column: "IngredientCategoryId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Instructions_RecipeId",
@@ -706,8 +937,8 @@ namespace MaxRecept.Infrastructure.Migrations
                 column: "RecipeId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Rating_RecipeId",
-                table: "Rating",
+                name: "IX_Ratings_RecipeId",
+                table: "Ratings",
                 column: "RecipeId");
 
             migrationBuilder.CreateIndex(
@@ -736,14 +967,24 @@ namespace MaxRecept.Infrastructure.Migrations
                 column: "RecipeId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_RecipeNote_RecipeId",
-                table: "RecipeNote",
+                name: "IX_RecipeNotes_RecipeId",
+                table: "RecipeNotes",
                 column: "RecipeId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_RecipeNote_UserId",
-                table: "RecipeNote",
+                name: "IX_RecipeNotes_UserId",
+                table: "RecipeNotes",
                 column: "UserId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_RecipeRecipeTag_RecipeId",
+                table: "RecipeRecipeTag",
+                column: "RecipeId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_RecipeRecipeTag_RecipeTagId",
+                table: "RecipeRecipeTag",
+                column: "RecipeTagId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Recipes_CreatedByUserId",
@@ -790,16 +1031,22 @@ namespace MaxRecept.Infrastructure.Migrations
                 name: "AspNetUserTokens");
 
             migrationBuilder.DropTable(
+                name: "Comments");
+
+            migrationBuilder.DropTable(
                 name: "Image");
 
             migrationBuilder.DropTable(
-                name: "Rating");
+                name: "Ratings");
 
             migrationBuilder.DropTable(
                 name: "RecipeIngredients");
 
             migrationBuilder.DropTable(
-                name: "RecipeNote");
+                name: "RecipeNotes");
+
+            migrationBuilder.DropTable(
+                name: "RecipeRecipeTag");
 
             migrationBuilder.DropTable(
                 name: "StepRecipeIngredient");
@@ -820,7 +1067,13 @@ namespace MaxRecept.Infrastructure.Migrations
                 name: "Units");
 
             migrationBuilder.DropTable(
+                name: "RecipeTags");
+
+            migrationBuilder.DropTable(
                 name: "Steps");
+
+            migrationBuilder.DropTable(
+                name: "IngredientCategories");
 
             migrationBuilder.DropTable(
                 name: "Instructions");

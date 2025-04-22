@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace MaxRecept.Infrastructure.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250325130935_RecipeTime")]
-    partial class RecipeTime
+    [Migration("20250422192403_Initial")]
+    partial class Initial
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -105,6 +105,211 @@ namespace MaxRecept.Infrastructure.Migrations
                             SecurityStamp = "5TWNFKMB5EONZ7CEQ5MDGB3MF5T2VYOQ",
                             TwoFactorEnabled = false,
                             UserName = "max.grindeback@outlook.com"
+                        },
+                        new
+                        {
+                            Id = "769adaa3-8848-48e2-8a6b-cbe6d977e643",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "5c8279b9-b0db-4b2c-a21e-043aa59fa744",
+                            Email = "max.grindeback1@outlook.com",
+                            EmailConfirmed = false,
+                            LockoutEnabled = true,
+                            NormalizedEmail = "MAX.GRINDEBACK1@OUTLOOK.COM",
+                            NormalizedUserName = "MAXIMUS",
+                            PasswordHash = "AQAAAAIAAYagAAAAEIMP42wej8d0fruJhRw0NhgcO5U1CZXicz8HJMiZjPyxoKmO3Z5ttizwhSTjdBR1Cw==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "5TWNFKMB5EONZ7CEQ5MDGB3MF5T2VYOQ",
+                            TwoFactorEnabled = false,
+                            UserName = "maximus"
+                        });
+                });
+
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Comment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("DisplayName")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("IpAddress")
+                        .HasMaxLength(45)
+                        .HasColumnType("nvarchar(45)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<int?>("ParentId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RecipeId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RecipeId");
+
+                    b.ToTable("Comments");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAtUtc = new DateTime(2025, 3, 26, 15, 12, 44, 0, DateTimeKind.Utc),
+                            DisplayName = "Carl Åkersson",
+                            IpAddress = "185.212.45.98",
+                            IsDeleted = false,
+                            RecipeId = 1,
+                            Text = "Ja vad ska man säga, det är ägg"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedAtUtc = new DateTime(2025, 3, 26, 15, 13, 44, 0, DateTimeKind.Utc),
+                            DisplayName = "maximus",
+                            IpAddress = "185.212.66.55",
+                            IsDeleted = false,
+                            ParentId = 1,
+                            RecipeId = 1,
+                            Text = "Värt att kommentera bara för att säga det?",
+                            UserId = "769adaa3-8848-48e2-8a6b-cbe6d977e643"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedAtUtc = new DateTime(2025, 3, 26, 15, 13, 44, 0, DateTimeKind.Utc),
+                            DisplayName = "max.grindeback@outlook.com",
+                            IpAddress = "444.555.22.33",
+                            IsDeleted = false,
+                            RecipeId = 1,
+                            Text = "Det var bra och enkelt att laga men det var alldeles för lite salt. Jag älskar salt. Allså på riktigt ääälskar! Så om du är som jag och älskar salt så skulle jag rekommendera att du har mer salt än vad som står i receptet. Speciellt ifall du ska äta í vardagsrummet och inte har salt där inne så kan det vara bra att salta tillräckligt i förväg.",
+                            UserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CreatedAtUtc = new DateTime(2025, 3, 27, 11, 15, 1, 0, DateTimeKind.Utc),
+                            DisplayName = "maximus",
+                            IpAddress = "185.212.66.55",
+                            IsDeleted = false,
+                            ParentId = 3,
+                            RecipeId = 1,
+                            Text = "Vänta borde jag ha mer eller mindre salt än vad som står?",
+                            UserId = "769adaa3-8848-48e2-8a6b-cbe6d977e643"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CreatedAtUtc = new DateTime(2025, 3, 27, 19, 55, 12, 0, DateTimeKind.Utc),
+                            DisplayName = "max.grindeback@outlook.com",
+                            IpAddress = "444.555.22.33",
+                            IsDeleted = false,
+                            ParentId = 4,
+                            RecipeId = 1,
+                            Text = "Mer salt. Kan du inte läsa eller?",
+                            UserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CreatedAtUtc = new DateTime(2025, 3, 27, 19, 55, 12, 0, DateTimeKind.Utc),
+                            DisplayName = "max.grindeback@outlook.com",
+                            IpAddress = "444.555.22.33",
+                            IsDeleted = true,
+                            RecipeId = 1,
+                            Text = "Denna kommentar är borttagen",
+                            UserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CreatedAtUtc = new DateTime(2025, 3, 27, 19, 55, 12, 0, DateTimeKind.Utc),
+                            DisplayName = "max.grindeback@outlook.com",
+                            IpAddress = "444.555.22.33",
+                            IsDeleted = true,
+                            RecipeId = 1,
+                            Text = "Här skriver jag något dumt så kommentaren kommer bli borttagen",
+                            UserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CreatedAtUtc = new DateTime(2025, 3, 28, 19, 55, 12, 0, DateTimeKind.Utc),
+                            IpAddress = "444.555.22.39",
+                            IsDeleted = false,
+                            ParentId = 7,
+                            RecipeId = 1,
+                            Text = "Oj det var väl lite onödigt att säga så",
+                            UserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            CreatedAtUtc = new DateTime(2025, 3, 26, 15, 12, 44, 0, DateTimeKind.Utc),
+                            DisplayName = "Carl Åkersson",
+                            IpAddress = "185.212.45.98",
+                            IsDeleted = false,
+                            RecipeId = 6,
+                            Text = "Woooow det var såå gott"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            CreatedAtUtc = new DateTime(2025, 4, 21, 18, 22, 12, 0, DateTimeKind.Utc),
+                            DisplayName = "Anonym",
+                            IpAddress = "82.101.45.88",
+                            IsDeleted = false,
+                            RecipeId = 7,
+                            Text = "Tog lite extra ost på toppen. Blev så sjukt gott!"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            CreatedAtUtc = new DateTime(2025, 4, 21, 18, 30, 40, 0, DateTimeKind.Utc),
+                            DisplayName = "maximus",
+                            IpAddress = "185.212.44.44",
+                            IsDeleted = false,
+                            ParentId = 10,
+                            RecipeId = 7,
+                            Text = "Ost är aldrig fel! Jag brukar också köra med mozzarella ibland.",
+                            UserId = "769adaa3-8848-48e2-8a6b-cbe6d977e643"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            CreatedAtUtc = new DateTime(2025, 4, 21, 18, 35, 21, 0, DateTimeKind.Utc),
+                            DisplayName = "max.grindeback@outlook.com",
+                            IpAddress = "185.212.11.33",
+                            IsDeleted = false,
+                            RecipeId = 7,
+                            Text = "Béchamelen blev lite rinnig för mig, tror jag kokade den för lite 😅",
+                            UserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            CreatedAtUtc = new DateTime(2025, 4, 21, 18, 36, 12, 0, DateTimeKind.Utc),
+                            DisplayName = "Anonym",
+                            IpAddress = "92.44.102.10",
+                            IsDeleted = false,
+                            ParentId = 12,
+                            RecipeId = 7,
+                            Text = "Kanske behövde du mer mjöl? Eller mindre mjölk?"
                         });
                 });
 
@@ -181,8 +386,8 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = 9,
-                            RecipeId = 6,
-                            Url = "pizza.jfif"
+                            RecipeId = 7,
+                            Url = "lasagna_done.jpg"
                         });
                 });
 
@@ -194,6 +399,9 @@ namespace MaxRecept.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("IngredientCategoryId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -201,88 +409,253 @@ namespace MaxRecept.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("IngredientCategoryId");
+
                     b.ToTable("Ingredients");
 
                     b.HasData(
                         new
                         {
                             Id = 1,
+                            IngredientCategoryId = 5,
                             Name = "pasta"
                         },
                         new
                         {
                             Id = 2,
-                            Name = "egg"
+                            IngredientCategoryId = 1,
+                            Name = "ägg"
                         },
                         new
                         {
                             Id = 3,
-                            Name = "cheese"
+                            IngredientCategoryId = 1,
+                            Name = "ost"
                         },
                         new
                         {
                             Id = 4,
+                            IngredientCategoryId = 2,
                             Name = "bacon"
                         },
                         new
                         {
                             Id = 5,
-                            Name = "butter"
+                            IngredientCategoryId = 1,
+                            Name = "smör"
                         },
                         new
                         {
                             Id = 6,
+                            IngredientCategoryId = 3,
                             Name = "salt"
                         },
                         new
                         {
                             Id = 7,
-                            Name = "pepper"
+                            IngredientCategoryId = 3,
+                            Name = "svartpeppar"
                         },
                         new
                         {
                             Id = 8,
-                            Name = "tomatoes"
+                            IngredientCategoryId = 4,
+                            Name = "tomater"
                         },
                         new
                         {
                             Id = 9,
-                            Name = "olive oil"
+                            IngredientCategoryId = 5,
+                            Name = "olivolja"
                         },
                         new
                         {
                             Id = 10,
-                            Name = "garlic"
+                            IngredientCategoryId = 4,
+                            Name = "vitlök"
                         },
                         new
                         {
                             Id = 11,
-                            Name = "dried basil"
+                            IngredientCategoryId = 3,
+                            Name = "torkad basilika"
                         },
                         new
                         {
                             Id = 12,
-                            Name = "dried oregano"
+                            IngredientCategoryId = 3,
+                            Name = "torkad oregano"
                         },
                         new
                         {
                             Id = 13,
-                            Name = "flour"
+                            IngredientCategoryId = 5,
+                            Name = "mjöl"
                         },
                         new
                         {
                             Id = 14,
-                            Name = "water"
+                            IngredientCategoryId = 5,
+                            Name = "vatten"
                         },
                         new
                         {
                             Id = 15,
-                            Name = "yeast"
+                            IngredientCategoryId = 5,
+                            Name = "jäst"
                         },
                         new
                         {
                             Id = 16,
-                            Name = "sugar"
+                            IngredientCategoryId = 5,
+                            Name = "socker"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            IngredientCategoryId = 2,
+                            Name = "kycklingfilé"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            IngredientCategoryId = 2,
+                            Name = "nötfärs"
+                        },
+                        new
+                        {
+                            Id = 19,
+                            IngredientCategoryId = 1,
+                            Name = "vispgrädde"
+                        },
+                        new
+                        {
+                            Id = 20,
+                            IngredientCategoryId = 1,
+                            Name = "parmesan"
+                        },
+                        new
+                        {
+                            Id = 21,
+                            IngredientCategoryId = 3,
+                            Name = "chiliflakes"
+                        },
+                        new
+                        {
+                            Id = 22,
+                            IngredientCategoryId = 3,
+                            Name = "paprikapulver"
+                        },
+                        new
+                        {
+                            Id = 23,
+                            IngredientCategoryId = 4,
+                            Name = "gul lök"
+                        },
+                        new
+                        {
+                            Id = 24,
+                            IngredientCategoryId = 4,
+                            Name = "röd paprika"
+                        },
+                        new
+                        {
+                            Id = 25,
+                            IngredientCategoryId = 5,
+                            Name = "sojasås"
+                        },
+                        new
+                        {
+                            Id = 26,
+                            IngredientCategoryId = 5,
+                            Name = "ris"
+                        },
+                        new
+                        {
+                            Id = 27,
+                            IngredientCategoryId = 5,
+                            Name = "lasagneplattor"
+                        },
+                        new
+                        {
+                            Id = 28,
+                            IngredientCategoryId = 1,
+                            Name = "mjölk"
+                        },
+                        new
+                        {
+                            Id = 29,
+                            IngredientCategoryId = 3,
+                            Name = "muskotnöt"
+                        },
+                        new
+                        {
+                            Id = 30,
+                            IngredientCategoryId = 3,
+                            Name = "lagerblad"
+                        },
+                        new
+                        {
+                            Id = 31,
+                            IngredientCategoryId = 4,
+                            Name = "morot"
+                        },
+                        new
+                        {
+                            Id = 32,
+                            IngredientCategoryId = 4,
+                            Name = "selleri"
+                        },
+                        new
+                        {
+                            Id = 33,
+                            IngredientCategoryId = 4,
+                            Name = "krossade tomater"
+                        });
+                });
+
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.IngredientCategory", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("IngredientCategories");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Mejeri"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Kött"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Kryddor"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Grönsaker"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "Övrigt"
                         });
                 });
 
@@ -349,6 +722,24 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 7,
                             RecipeId = 6,
                             Title = "Garlic Bread"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            RecipeId = 7,
+                            Title = "Köttfärssås"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            RecipeId = 7,
+                            Title = "Béchamelsås"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            RecipeId = 7,
+                            Title = "Montering & Gratinering"
                         });
                 });
 
@@ -376,7 +767,7 @@ namespace MaxRecept.Infrastructure.Migrations
 
                     b.HasIndex("RecipeId");
 
-                    b.ToTable("Rating");
+                    b.ToTable("Ratings");
                 });
 
             modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Recipe", b =>
@@ -394,7 +785,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
-                    b.Property<DateTime>("CreatedDate")
+                    b.Property<DateTime>("CreatedDateUtc")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Description")
@@ -402,7 +793,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
-                    b.Property<DateTime>("ModifiedDate")
+                    b.Property<DateTime>("ModifiedDateUtc")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Name")
@@ -413,7 +804,7 @@ namespace MaxRecept.Infrastructure.Migrations
                     b.Property<int>("Servings")
                         .HasColumnType("int");
 
-                    b.Property<int?>("TotalMinutes")
+                    b.Property<int>("TotalMinutes")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
@@ -427,43 +818,46 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 1,
                             ActiveMinutes = 20,
-                            CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
-                            CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
+                            CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e643",
+                            CreatedDateUtc = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Description = "Quick and easy scrambled eggs for breakfast.",
-                            ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
+                            ModifiedDateUtc = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Name = "Scrambled Eggs",
-                            Servings = 2
+                            Servings = 2,
+                            TotalMinutes = 20
                         },
                         new
                         {
                             Id = 2,
                             ActiveMinutes = 15,
                             CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
-                            CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
+                            CreatedDateUtc = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Description = "A classic Italian pasta dish with creamy sauce.",
-                            ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
+                            ModifiedDateUtc = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Name = "Pasta Carbonara",
-                            Servings = 1
+                            Servings = 1,
+                            TotalMinutes = 15
                         },
                         new
                         {
                             Id = 3,
                             ActiveMinutes = 120,
-                            CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
-                            CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
+                            CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e643",
+                            CreatedDateUtc = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Description = "Classic tomato sauce for pizza and pasta.",
-                            ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
+                            ModifiedDateUtc = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Name = "Tomato Sauce",
-                            Servings = 2
+                            Servings = 2,
+                            TotalMinutes = 120
                         },
                         new
                         {
                             Id = 4,
                             ActiveMinutes = 30,
-                            CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
-                            CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
+                            CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e643",
+                            CreatedDateUtc = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Description = "Homemade pizza dough.",
-                            ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
+                            ModifiedDateUtc = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Name = "Pizza Dough",
                             Servings = 2,
                             TotalMinutes = 120
@@ -472,23 +866,37 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 5,
                             ActiveMinutes = 40,
-                            CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
-                            CreatedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
+                            CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e643",
+                            CreatedDateUtc = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Description = "Homemade pizza with tomato sauce and cheese topping.",
-                            ModifiedDate = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
+                            ModifiedDateUtc = new DateTime(2025, 3, 8, 15, 22, 38, 247, DateTimeKind.Local).AddTicks(6864),
                             Name = "Pizza",
-                            Servings = 2
+                            Servings = 2,
+                            TotalMinutes = 40
                         },
                         new
                         {
                             Id = 6,
                             ActiveMinutes = 60,
                             CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644",
-                            CreatedDate = new DateTime(2025, 3, 24, 15, 0, 0, 0, DateTimeKind.Local),
+                            CreatedDateUtc = new DateTime(2025, 3, 24, 15, 0, 0, 0, DateTimeKind.Local),
                             Description = "Two quick and delicious appetizers perfect for any occasion.",
-                            ModifiedDate = new DateTime(2025, 3, 24, 15, 0, 0, 0, DateTimeKind.Local),
+                            ModifiedDateUtc = new DateTime(2025, 3, 24, 15, 0, 0, 0, DateTimeKind.Local),
                             Name = "Bruschetta & Garlic Bread",
-                            Servings = 2
+                            Servings = 2,
+                            TotalMinutes = 60
+                        },
+                        new
+                        {
+                            Id = 7,
+                            ActiveMinutes = 60,
+                            CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e643",
+                            CreatedDateUtc = new DateTime(2025, 4, 21, 12, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "En klassisk italiensk lasagne med köttfärssås, béchamelsås och gratinerad ost. Perfekt till helgmiddag. Går utmärkt att både värma i micron och att lägga i frysen.",
+                            ModifiedDateUtc = new DateTime(2025, 4, 21, 12, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Klassisk Lasagne",
+                            Servings = 4,
+                            TotalMinutes = 90
                         });
                 });
 
@@ -590,6 +998,24 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 7,
                             RecipeId = 6,
                             Title = "Garlic bread"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            RecipeId = 7,
+                            Title = "Köttfärssås"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            RecipeId = 7,
+                            Title = "Béchamelsås"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            RecipeId = 7,
+                            Title = "Montering"
                         });
                 });
 
@@ -617,7 +1043,135 @@ namespace MaxRecept.Infrastructure.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("RecipeNote");
+                    b.ToTable("RecipeNotes");
+                });
+
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.RecipeRecipeTag", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("RecipeId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RecipeTagId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RecipeId");
+
+                    b.HasIndex("RecipeTagId");
+
+                    b.ToTable("RecipeRecipeTag");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            RecipeId = 1,
+                            RecipeTagId = 4
+                        },
+                        new
+                        {
+                            Id = 2,
+                            RecipeId = 1,
+                            RecipeTagId = 6
+                        },
+                        new
+                        {
+                            Id = 3,
+                            RecipeId = 1,
+                            RecipeTagId = 3
+                        },
+                        new
+                        {
+                            Id = 4,
+                            RecipeId = 4,
+                            RecipeTagId = 1
+                        },
+                        new
+                        {
+                            Id = 5,
+                            RecipeId = 4,
+                            RecipeTagId = 2
+                        },
+                        new
+                        {
+                            Id = 6,
+                            RecipeId = 4,
+                            RecipeTagId = 3
+                        },
+                        new
+                        {
+                            Id = 7,
+                            RecipeId = 4,
+                            RecipeTagId = 4
+                        },
+                        new
+                        {
+                            Id = 8,
+                            RecipeId = 4,
+                            RecipeTagId = 5
+                        },
+                        new
+                        {
+                            Id = 9,
+                            RecipeId = 4,
+                            RecipeTagId = 6
+                        });
+                });
+
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.RecipeTag", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("TagName")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("RecipeTags");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            TagName = "Fredagsmys"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            TagName = "Laktosfritt"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            TagName = "Glutenfritt"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            TagName = "Lunch"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            TagName = "Julmat"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            TagName = "Frukost"
+                        });
                 });
 
             modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Step", b =>
@@ -890,6 +1444,70 @@ namespace MaxRecept.Infrastructure.Migrations
                             InstructionId = 7,
                             StepNumber = 4,
                             Text = "Bake in the oven at 180°C for 10 minutes or until golden and crispy."
+                        },
+                        new
+                        {
+                            Id = 31,
+                            ImageUrl = "lasagna_vegprep.jpg",
+                            InstructionId = 8,
+                            StepNumber = 1,
+                            Text = "Hacka lök, morot, selleri och vitlök fint. Fräs i olivolja tills det mjuknar."
+                        },
+                        new
+                        {
+                            Id = 32,
+                            ImageUrl = "lasagna_meat.jpg",
+                            InstructionId = 8,
+                            StepNumber = 2,
+                            Text = "Tillsätt köttfärs och bryn tills den får färg."
+                        },
+                        new
+                        {
+                            Id = 33,
+                            ImageUrl = "lasagna_sauce.jpg",
+                            InstructionId = 8,
+                            StepNumber = 3,
+                            Text = "Häll i krossade tomater, lagerblad, salt och peppar. Låt småputtra i minst 20 minuter."
+                        },
+                        new
+                        {
+                            Id = 34,
+                            ImageUrl = "lasagna_butter.jpg",
+                            InstructionId = 9,
+                            StepNumber = 1,
+                            Text = "Smält smör i en kastrull. Tillsätt mjölet och vispa till en slät pasta."
+                        },
+                        new
+                        {
+                            Id = 35,
+                            ImageUrl = "lasagna_milk.jpg",
+                            InstructionId = 9,
+                            StepNumber = 2,
+                            Text = "Tillsätt mjölken successivt under vispning. Låt sjuda tills såsen tjocknat."
+                        },
+                        new
+                        {
+                            Id = 36,
+                            ImageUrl = "",
+                            InstructionId = 9,
+                            StepNumber = 3,
+                            Text = "Krydda med muskot, salt och peppar. Ställ åt sidan."
+                        },
+                        new
+                        {
+                            Id = 37,
+                            ImageUrl = "lasagna_layers.jpg",
+                            InstructionId = 10,
+                            StepNumber = 1,
+                            Text = "Varva köttfärssås, béchamelsås och lasagneplattor i en ugnsform. Avsluta med sås och riven ost."
+                        },
+                        new
+                        {
+                            Id = 38,
+                            ImageUrl = "lasagna_done.jpg",
+                            InstructionId = 10,
+                            StepNumber = 2,
+                            Text = "Grädda i mitten av ugnen på 200°C i ca 30 minuter. Låt svalna 10 minuter innan servering."
                         });
                 });
 
@@ -1117,6 +1735,108 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 34,
                             RecipeIngredientId = 34,
                             StepId = 29
+                        },
+                        new
+                        {
+                            Id = 35,
+                            RecipeIngredientId = 36,
+                            StepId = 31
+                        },
+                        new
+                        {
+                            Id = 36,
+                            RecipeIngredientId = 37,
+                            StepId = 31
+                        },
+                        new
+                        {
+                            Id = 37,
+                            RecipeIngredientId = 38,
+                            StepId = 31
+                        },
+                        new
+                        {
+                            Id = 38,
+                            RecipeIngredientId = 39,
+                            StepId = 31
+                        },
+                        new
+                        {
+                            Id = 39,
+                            RecipeIngredientId = 35,
+                            StepId = 32
+                        },
+                        new
+                        {
+                            Id = 40,
+                            RecipeIngredientId = 40,
+                            StepId = 33
+                        },
+                        new
+                        {
+                            Id = 41,
+                            RecipeIngredientId = 41,
+                            StepId = 33
+                        },
+                        new
+                        {
+                            Id = 42,
+                            RecipeIngredientId = 42,
+                            StepId = 33
+                        },
+                        new
+                        {
+                            Id = 43,
+                            RecipeIngredientId = 43,
+                            StepId = 33
+                        },
+                        new
+                        {
+                            Id = 44,
+                            RecipeIngredientId = 44,
+                            StepId = 34
+                        },
+                        new
+                        {
+                            Id = 45,
+                            RecipeIngredientId = 45,
+                            StepId = 34
+                        },
+                        new
+                        {
+                            Id = 46,
+                            RecipeIngredientId = 46,
+                            StepId = 35
+                        },
+                        new
+                        {
+                            Id = 47,
+                            RecipeIngredientId = 47,
+                            StepId = 36
+                        },
+                        new
+                        {
+                            Id = 48,
+                            RecipeIngredientId = 41,
+                            StepId = 36
+                        },
+                        new
+                        {
+                            Id = 49,
+                            RecipeIngredientId = 42,
+                            StepId = 36
+                        },
+                        new
+                        {
+                            Id = 50,
+                            RecipeIngredientId = 27,
+                            StepId = 37
+                        },
+                        new
+                        {
+                            Id = 51,
+                            RecipeIngredientId = 49,
+                            StepId = 37
                         });
                 });
 
@@ -1148,43 +1868,78 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 1,
                             ConversionFactor = 0.23999999999999999,
-                            Name = "cup",
+                            Name = "kopp",
                             Type = 1
                         },
                         new
                         {
                             Id = 2,
                             ConversionFactor = 0.014999999999999999,
-                            Name = "tablespoon",
+                            Name = "msk",
                             Type = 1
                         },
                         new
                         {
                             Id = 3,
                             ConversionFactor = 0.0050000000000000001,
-                            Name = "teaspoon",
+                            Name = "tsk",
                             Type = 1
                         },
                         new
                         {
                             Id = 4,
                             ConversionFactor = 0.0,
-                            Name = "slice",
+                            Name = "skiva",
                             Type = 2
                         },
                         new
                         {
                             Id = 5,
                             ConversionFactor = 0.0,
-                            Name = "pinch",
+                            Name = "nypa",
                             Type = 2
                         },
                         new
                         {
                             Id = 6,
                             ConversionFactor = 0.0,
-                            Name = "pcs",
+                            Name = "st",
                             Type = 2
+                        },
+                        new
+                        {
+                            Id = 7,
+                            ConversionFactor = 0.001,
+                            Name = "krm",
+                            Type = 1
+                        },
+                        new
+                        {
+                            Id = 8,
+                            ConversionFactor = 0.10000000000000001,
+                            Name = "dl",
+                            Type = 1
+                        },
+                        new
+                        {
+                            Id = 9,
+                            ConversionFactor = 1.0,
+                            Name = "l",
+                            Type = 1
+                        },
+                        new
+                        {
+                            Id = 10,
+                            ConversionFactor = 1.0,
+                            Name = "g",
+                            Type = 0
+                        },
+                        new
+                        {
+                            Id = 11,
+                            ConversionFactor = 1000.0,
+                            Name = "kg",
+                            Type = 0
                         });
                 });
 
@@ -1612,6 +2367,126 @@ namespace MaxRecept.Infrastructure.Migrations
                             RecipeIngredientSetId = 7,
                             UnitId = 1,
                             IngredientId = 3
+                        },
+                        new
+                        {
+                            Id = 35,
+                            Quantity = 400.0,
+                            RecipeIngredientSetId = 8,
+                            UnitId = 10,
+                            IngredientId = 18
+                        },
+                        new
+                        {
+                            Id = 36,
+                            Quantity = 1.0,
+                            RecipeIngredientSetId = 8,
+                            UnitId = 6,
+                            IngredientId = 23
+                        },
+                        new
+                        {
+                            Id = 37,
+                            Quantity = 1.0,
+                            RecipeIngredientSetId = 8,
+                            UnitId = 6,
+                            IngredientId = 31
+                        },
+                        new
+                        {
+                            Id = 38,
+                            Quantity = 1.0,
+                            RecipeIngredientSetId = 8,
+                            UnitId = 6,
+                            IngredientId = 32
+                        },
+                        new
+                        {
+                            Id = 39,
+                            Quantity = 2.0,
+                            RecipeIngredientSetId = 8,
+                            UnitId = 6,
+                            IngredientId = 10
+                        },
+                        new
+                        {
+                            Id = 40,
+                            Quantity = 400.0,
+                            RecipeIngredientSetId = 8,
+                            UnitId = 10,
+                            IngredientId = 33
+                        },
+                        new
+                        {
+                            Id = 41,
+                            Quantity = 1.0,
+                            RecipeIngredientSetId = 8,
+                            UnitId = 3,
+                            IngredientId = 6
+                        },
+                        new
+                        {
+                            Id = 42,
+                            Quantity = 1.0,
+                            RecipeIngredientSetId = 8,
+                            UnitId = 3,
+                            IngredientId = 7
+                        },
+                        new
+                        {
+                            Id = 43,
+                            Quantity = 1.0,
+                            RecipeIngredientSetId = 8,
+                            UnitId = 6,
+                            IngredientId = 30
+                        },
+                        new
+                        {
+                            Id = 44,
+                            Quantity = 50.0,
+                            RecipeIngredientSetId = 9,
+                            UnitId = 10,
+                            IngredientId = 5
+                        },
+                        new
+                        {
+                            Id = 45,
+                            Quantity = 2.0,
+                            RecipeIngredientSetId = 9,
+                            UnitId = 2,
+                            IngredientId = 13
+                        },
+                        new
+                        {
+                            Id = 46,
+                            Quantity = 5.0,
+                            RecipeIngredientSetId = 9,
+                            UnitId = 8,
+                            IngredientId = 28
+                        },
+                        new
+                        {
+                            Id = 47,
+                            Quantity = 0.5,
+                            RecipeIngredientSetId = 9,
+                            UnitId = 3,
+                            IngredientId = 29
+                        },
+                        new
+                        {
+                            Id = 48,
+                            Quantity = 12.0,
+                            RecipeIngredientSetId = 10,
+                            UnitId = 6,
+                            IngredientId = 27
+                        },
+                        new
+                        {
+                            Id = 49,
+                            Quantity = 2.0,
+                            RecipeIngredientSetId = 10,
+                            UnitId = 8,
+                            IngredientId = 3
                         });
                 });
 
@@ -1645,6 +2520,17 @@ namespace MaxRecept.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Comment", b =>
+                {
+                    b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Recipe", "Recipe")
+                        .WithMany("Comments")
+                        .HasForeignKey("RecipeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Recipe");
+                });
+
             modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Image", b =>
                 {
                     b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Recipe", "Recipe")
@@ -1654,6 +2540,17 @@ namespace MaxRecept.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("Recipe");
+                });
+
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Ingredient", b =>
+                {
+                    b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Recipe.IngredientCategory", "IngredientCategory")
+                        .WithMany()
+                        .HasForeignKey("IngredientCategoryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("IngredientCategory");
                 });
 
             modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Instruction", b =>
@@ -1734,6 +2631,25 @@ namespace MaxRecept.Infrastructure.Migrations
                     b.Navigation("Recipe");
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.RecipeRecipeTag", b =>
+                {
+                    b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Recipe", "Recipe")
+                        .WithMany("RecipeRecipeTags")
+                        .HasForeignKey("RecipeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Recipe.RecipeTag", "RecipeTag")
+                        .WithMany()
+                        .HasForeignKey("RecipeTagId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Recipe");
+
+                    b.Navigation("RecipeTag");
                 });
 
             modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Step", b =>
@@ -1857,6 +2773,8 @@ namespace MaxRecept.Infrastructure.Migrations
 
             modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Recipe", b =>
                 {
+                    b.Navigation("Comments");
+
                     b.Navigation("Images");
 
                     b.Navigation("Instructions");
@@ -1866,6 +2784,8 @@ namespace MaxRecept.Infrastructure.Migrations
                     b.Navigation("RecipeIngredientSets");
 
                     b.Navigation("RecipeNotes");
+
+                    b.Navigation("RecipeRecipeTags");
                 });
 
             modelBuilder.Entity("MaxRecept.Infrastructure.Persistence.Entities.Recipe.RecipeIngredientSet", b =>

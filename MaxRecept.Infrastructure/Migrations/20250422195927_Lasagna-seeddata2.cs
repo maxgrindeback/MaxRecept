@@ -5,24 +5,24 @@
 namespace MaxRecept.Infrastructure.Migrations
 {
     /// <inheritdoc />
-    public partial class SeedDataremoveimage : Migration
+    public partial class Lasagnaseeddata2 : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DeleteData(
+            migrationBuilder.InsertData(
                 table: "Image",
-                keyColumn: "Id",
-                keyValue: 9);
+                columns: new[] { "Id", "RecipeId", "Url" },
+                values: new object[] { 10, 7, "lasagna_done2.png" });
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.InsertData(
+            migrationBuilder.DeleteData(
                 table: "Image",
-                columns: new[] { "Id", "RecipeId", "Url" },
-                values: new object[] { 9, 6, "pizza.jfif" });
+                keyColumn: "Id",
+                keyValue: 10);
         }
     }
 }

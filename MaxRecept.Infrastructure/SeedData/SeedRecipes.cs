@@ -81,6 +81,13 @@ public static class SeedRecipes
         var redBellPepper = new Ingredient { Id = 24, Name = "röd paprika", IngredientCategoryId = vegetables.Id };
         var soySauce = new Ingredient { Id = 25, Name = "sojasås", IngredientCategoryId = other.Id };
         var rice = new Ingredient { Id = 26, Name = "ris", IngredientCategoryId = other.Id };
+        var lasagnaSheets = new Ingredient { Id = 27, Name = "lasagneplattor", IngredientCategoryId = other.Id };
+        var milk = new Ingredient { Id = 28, Name = "mjölk", IngredientCategoryId = dairy.Id };
+        var nutmeg = new Ingredient { Id = 29, Name = "muskotnöt", IngredientCategoryId = spices.Id };
+        var bayLeaf = new Ingredient { Id = 30, Name = "lagerblad", IngredientCategoryId = spices.Id };
+        var carrot = new Ingredient { Id = 31, Name = "morot", IngredientCategoryId = vegetables.Id };
+        var celery = new Ingredient { Id = 32, Name = "selleri", IngredientCategoryId = vegetables.Id };
+        var crushedTomatoes = new Ingredient { Id = 33, Name = "krossade tomater", IngredientCategoryId = vegetables.Id };
 
         // Create Units
         var cup = new Unit { Id = 1, Name = "kopp", ConversionFactor = 240.0 / 1000.0, Type = UnitType.Volume };
@@ -102,6 +109,19 @@ public static class SeedRecipes
         var tag4 = new RecipeTag { Id = 4, TagName = "Lunch" };
         var tag5 = new RecipeTag { Id = 5, TagName = "Julmat" };
         var tag6 = new RecipeTag { Id = 6, TagName = "Frukost" };
+        var tag7 = new RecipeTag { Id = 7, TagName = "Vegetariskt" };
+        var tag8 = new RecipeTag { Id = 8, TagName = "Veganskt" };
+        var tag9 = new RecipeTag { Id = 9, TagName = "Snabbt & enkelt" };
+        var tag10 = new RecipeTag { Id = 10, TagName = "Billigt" };
+        var tag11 = new RecipeTag { Id = 11, TagName = "Lyxigt" };
+        var tag12 = new RecipeTag { Id = 12, TagName = "Italienskt" };
+        var tag13 = new RecipeTag { Id = 13, TagName = "Stark mat" };
+        var tag14 = new RecipeTag { Id = 14, TagName = "Barnvänligt" };
+        var tag15 = new RecipeTag { Id = 15, TagName = "Middag" };
+        var tag16 = new RecipeTag { Id = 16, TagName = "Grillat" };
+        var tag17 = new RecipeTag { Id = 17, TagName = "Picknick" };
+        var tag18 = new RecipeTag { Id = 18, TagName = "Sockerfritt" };
+        var tag19 = new RecipeTag { Id = 19, TagName = "Pasta" };
 
         // Create Scrambled Eggs recipe
         var scrambledEggs = new Recipe
@@ -520,11 +540,210 @@ public static class SeedRecipes
             Text = "Woooow det var såå gott"
         };
 
+        // Create Lasagna recipe
+        var lasagna = new Recipe
+        {
+            Id = 7,
+            Name = "Klassisk Lasagne",
+            Description = "En klassisk italiensk lasagne med köttfärssås, béchamelsås och gratinerad ost. Perfekt till helgmiddag. Går utmärkt att både värma i micron och att lägga i frysen.",
+            Servings = 4,
+            CreatedByUserId = user2.Id,
+            CreatedDateUtc = new DateTime(2025, 4, 21, 12, 0, 0, DateTimeKind.Utc),
+            ModifiedDateUtc = new DateTime(2025, 4, 21, 12, 0, 0, DateTimeKind.Utc),
+            ActiveMinutes = 60,
+            TotalMinutes = 90
+        };
+
+        // Tags
+        var lasagnaTag1 = new RecipeRecipeTag { Id = 10, RecipeTagId = tag11.Id, RecipeId = lasagna.Id };
+        var lasagnaTag2 = new RecipeRecipeTag { Id = 11, RecipeTagId = tag12.Id, RecipeId = lasagna.Id };
+        var lasagnaTag3 = new RecipeRecipeTag { Id = 12, RecipeTagId = tag15.Id, RecipeId = lasagna.Id };
+
+        // Lasagna image
+        var lasagnaImage1 = new Image { Id = 9, Url = "lasagna_done.png", RecipeId = lasagna.Id };
+        var lasagnaImage2 = new Image { Id = 10, Url = "lasagna_done2.png", RecipeId = lasagna.Id };
+
+        // Lasagna IngredientSets
+        var lasagnaMeatSauceSet = new RecipeIngredientSet { Id = 8, RecipeId = lasagna.Id, Title = "Köttfärssås" };
+        var lasagnaBechamelSet = new RecipeIngredientSet { Id = 9, RecipeId = lasagna.Id, Title = "Béchamelsås" };
+        var lasagnaAssemblySet = new RecipeIngredientSet { Id = 10, RecipeId = lasagna.Id, Title = "Montering" };
+
+        // Lasagna ingredients
+        var lasagnaGroundBeef = new IngredientAsIngredient { Id = 35, Quantity = 400, UnitId = gram.Id, IngredientId = groundBeef.Id, RecipeIngredientSetId = lasagnaMeatSauceSet.Id };
+        var lasagnaOnion = new IngredientAsIngredient { Id = 36, Quantity = 1, UnitId = pcs.Id, IngredientId = yellowOnion.Id, RecipeIngredientSetId = lasagnaMeatSauceSet.Id };
+        var lasagnaCarrot = new IngredientAsIngredient { Id = 37, Quantity = 1, UnitId = pcs.Id, IngredientId = carrot.Id, RecipeIngredientSetId = lasagnaMeatSauceSet.Id };
+        var lasagnaCelery = new IngredientAsIngredient { Id = 38, Quantity = 1, UnitId = pcs.Id, IngredientId = celery.Id, RecipeIngredientSetId = lasagnaMeatSauceSet.Id };
+        var lasagnaGarlic = new IngredientAsIngredient { Id = 39, Quantity = 2, UnitId = pcs.Id, IngredientId = garlic.Id, RecipeIngredientSetId = lasagnaMeatSauceSet.Id };
+        var lasagnaCrushedTomatoes = new IngredientAsIngredient { Id = 40, Quantity = 400, UnitId = gram.Id, IngredientId = crushedTomatoes.Id, RecipeIngredientSetId = lasagnaMeatSauceSet.Id };
+        var lasagnaSalt = new IngredientAsIngredient { Id = 41, Quantity = 1, UnitId = teaspoon.Id, IngredientId = salt.Id, RecipeIngredientSetId = lasagnaMeatSauceSet.Id };
+        var lasagnaPepper = new IngredientAsIngredient { Id = 42, Quantity = 1, UnitId = teaspoon.Id, IngredientId = pepper.Id, RecipeIngredientSetId = lasagnaMeatSauceSet.Id };
+        var lasagnaBayLeaf = new IngredientAsIngredient { Id = 43, Quantity = 1, UnitId = pcs.Id, IngredientId = bayLeaf.Id, RecipeIngredientSetId = lasagnaMeatSauceSet.Id };
+
+        var lasagnaButter = new IngredientAsIngredient { Id = 44, Quantity = 50, UnitId = gram.Id, IngredientId = butter.Id, RecipeIngredientSetId = lasagnaBechamelSet.Id };
+        var lasagnaFlour = new IngredientAsIngredient { Id = 45, Quantity = 2, UnitId = tablespoon.Id, IngredientId = flour.Id, RecipeIngredientSetId = lasagnaBechamelSet.Id };
+        var lasagnaMilk = new IngredientAsIngredient { Id = 46, Quantity = 5, UnitId = deciliter.Id, IngredientId = milk.Id, RecipeIngredientSetId = lasagnaBechamelSet.Id };
+        var lasagnaNutmeg = new IngredientAsIngredient { Id = 47, Quantity = 0.5, UnitId = teaspoon.Id, IngredientId = nutmeg.Id, RecipeIngredientSetId = lasagnaBechamelSet.Id };
+
+        var lasagnaSheets2 = new IngredientAsIngredient { Id = 48, Quantity = 12, UnitId = pcs.Id, IngredientId = lasagnaSheets.Id, RecipeIngredientSetId = lasagnaAssemblySet.Id };
+        var lasagnaCheese = new IngredientAsIngredient { Id = 49, Quantity = 2, UnitId = deciliter.Id, IngredientId = cheese.Id, RecipeIngredientSetId = lasagnaAssemblySet.Id };
+
+        // Lasagna instructions
+        var lasagnaMeatInstruction = new Instruction { Id = 8, RecipeId = lasagna.Id, Title = "Köttfärssås" };
+        var lasagnaStep1 = new Step { Id = 31, InstructionId = lasagnaMeatInstruction.Id, StepNumber = 1, Text = "Hacka lök, morot, selleri och vitlök så fint du kan. Hetta upp olivolja i en stor stekpanna eller kastrull och fräs grönsakerna på medelvärme tills de blir mjuka och glansiga, cirka 5–7 minuter. Rör om då och då så att inget bränns vid.", ImageUrl = "lasagna_vegprep.png" };
+        var lasagnaStep2 = new Step { Id = 32, InstructionId = lasagnaMeatInstruction.Id, StepNumber = 2, Text = "Tillsätt köttfärs och bryn tills den får färg.", ImageUrl = "lasagna_meat.png" };
+        var lasagnaStep3 = new Step { Id = 33, InstructionId = lasagnaMeatInstruction.Id, StepNumber = 3, Text = "Häll i krossade tomater tillsammans med lagerblad, salt och peppar. Sänk värmen och låt såsen småputtra utan lock i minst 20 minuter, gärna längre om du har tid, så att smakerna får utvecklas ordentligt. Rör om då och då och tillsätt lite vatten om såsen blir för tjock.", ImageUrl = "lasagna_sauce.png" };
+
+        var lasagnaBechamelInstruction = new Instruction { Id = 9, RecipeId = lasagna.Id, Title = "Béchamelsås" };
+        var lasagnaStep4 = new Step { Id = 34, InstructionId = lasagnaBechamelInstruction.Id, StepNumber = 1, Text = "Smält smör i en kastrull. Tillsätt mjölet och vispa till en slät pasta.", ImageUrl = "lasagna_butter.png" };
+        var lasagnaStep5 = new Step { Id = 35, InstructionId = lasagnaBechamelInstruction.Id, StepNumber = 2, Text = "Tillsätt mjölken lite i taget under konstant vispning för att undvika klumpar. Fortsätt vispa medan såsen sjuder på låg värme tills den tjocknar till en krämig konsistens, vilket brukar ta cirka 5–10 minuter. Ha tålamod – det är värt det.", ImageUrl = "lasagna_milk.png" };
+        var lasagnaStep6 = new Step { Id = 36, InstructionId = lasagnaBechamelInstruction.Id, StepNumber = 3, Text = "Krydda med muskot, salt och peppar. Ställ åt sidan." };
+
+        var lasagnaAssemblyInstruction = new Instruction { Id = 10, RecipeId = lasagna.Id, Title = "Montering & Gratinering" };
+        var lasagnaStep7 = new Step { Id = 37, InstructionId = lasagnaAssemblyInstruction.Id, StepNumber = 1, Text = "Börja med ett tunt lager köttfärssås i botten av en ugnsform för att undvika att pastan fastnar. Fortsätt med ett lager lasagneplattor, sedan ett lager béchamelsås, och upprepa tills alla ingredienser är slut. Avsluta med ett generöst lager béchamelsås och toppa med rikligt med riven ost, gärna en blandning av mozzarella och parmesan för extra smak och gratinering.", ImageUrl = "lasagna_layers.png" };
+        var lasagnaStep8 = new Step { Id = 38, InstructionId = lasagnaAssemblyInstruction.Id, StepNumber = 2, Text = "Grädda i mitten av ugnen på 200°C i ca 30 minuter. Låt svalna 10 minuter innan servering.", ImageUrl = "lasagna_done.png" };
+
+        // Lasagna step ingredients
+        var lasagnaStepIngredient1 = new StepRecipeIngredient { Id = 35, StepId = lasagnaStep1.Id, RecipeIngredientId = lasagnaOnion.Id };
+        var lasagnaStepIngredient2 = new StepRecipeIngredient { Id = 36, StepId = lasagnaStep1.Id, RecipeIngredientId = lasagnaCarrot.Id };
+        var lasagnaStepIngredient3 = new StepRecipeIngredient { Id = 37, StepId = lasagnaStep1.Id, RecipeIngredientId = lasagnaCelery.Id };
+        var lasagnaStepIngredient4 = new StepRecipeIngredient { Id = 38, StepId = lasagnaStep1.Id, RecipeIngredientId = lasagnaGarlic.Id };
+
+        var lasagnaStepIngredient5 = new StepRecipeIngredient { Id = 39, StepId = lasagnaStep2.Id, RecipeIngredientId = lasagnaGroundBeef.Id };
+
+        var lasagnaStepIngredient6 = new StepRecipeIngredient { Id = 40, StepId = lasagnaStep3.Id, RecipeIngredientId = lasagnaCrushedTomatoes.Id };
+        var lasagnaStepIngredient7 = new StepRecipeIngredient { Id = 41, StepId = lasagnaStep3.Id, RecipeIngredientId = lasagnaSalt.Id };
+        var lasagnaStepIngredient8 = new StepRecipeIngredient { Id = 42, StepId = lasagnaStep3.Id, RecipeIngredientId = lasagnaPepper.Id };
+        var lasagnaStepIngredient9 = new StepRecipeIngredient { Id = 43, StepId = lasagnaStep3.Id, RecipeIngredientId = lasagnaBayLeaf.Id };
+
+        var lasagnaStepIngredient10 = new StepRecipeIngredient { Id = 44, StepId = lasagnaStep4.Id, RecipeIngredientId = lasagnaButter.Id };
+        var lasagnaStepIngredient11 = new StepRecipeIngredient { Id = 45, StepId = lasagnaStep4.Id, RecipeIngredientId = lasagnaFlour.Id };
+
+        var lasagnaStepIngredient12 = new StepRecipeIngredient { Id = 46, StepId = lasagnaStep5.Id, RecipeIngredientId = lasagnaMilk.Id };
+
+        var lasagnaStepIngredient13 = new StepRecipeIngredient { Id = 47, StepId = lasagnaStep6.Id, RecipeIngredientId = lasagnaNutmeg.Id };
+        var lasagnaStepIngredient14 = new StepRecipeIngredient { Id = 48, StepId = lasagnaStep6.Id, RecipeIngredientId = lasagnaSalt.Id };
+        var lasagnaStepIngredient15 = new StepRecipeIngredient { Id = 49, StepId = lasagnaStep6.Id, RecipeIngredientId = lasagnaPepper.Id };
+
+        var lasagnaStepIngredient16 = new StepRecipeIngredient { Id = 50, StepId = lasagnaStep7.Id, RecipeIngredientId = lasagnaSheets.Id };
+        var lasagnaStepIngredient17 = new StepRecipeIngredient { Id = 51, StepId = lasagnaStep7.Id, RecipeIngredientId = lasagnaCheese.Id };
+
+        // Lasagna comments
+        var lasagnaComment1 = new Comment
+        {
+            Id = 10,
+            DisplayName = "Anonym",
+            UserId = null,
+            IpAddress = "82.101.45.88",
+            CreatedAtUtc = new DateTime(2025, 4, 21, 18, 22, 12, DateTimeKind.Utc),
+            IsDeleted = false,
+            ParentId = null,
+            RecipeId = lasagna.Id,
+            Text = "Tog lite extra ost på toppen. Blev så sjukt gott!"
+        };
+        var lasagnaComment2 = new Comment
+        {
+            Id = 11,
+            DisplayName = user2.UserName,
+            UserId = user2.Id,
+            IpAddress = "185.212.44.44",
+            CreatedAtUtc = new DateTime(2025, 4, 21, 18, 30, 40, DateTimeKind.Utc),
+            IsDeleted = false,
+            ParentId = 10,
+            RecipeId = lasagna.Id,
+            Text = "Ost är aldrig fel! Jag brukar också köra med mozzarella ibland."
+        };
+        var lasagnaComment3 = new Comment
+        {
+            Id = 12,
+            DisplayName = user1.UserName,
+            UserId = user1.Id,
+            IpAddress = "185.212.11.33",
+            CreatedAtUtc = new DateTime(2025, 4, 21, 18, 35, 21, DateTimeKind.Utc),
+            IsDeleted = false,
+            ParentId = null,
+            RecipeId = lasagna.Id,
+            Text = "Béchamelen blev lite rinnig för mig, tror jag kokade den för lite 😅"
+        };
+        var lasagnaComment4 = new Comment
+        {
+            Id = 13,
+            DisplayName = "Anonym",
+            UserId = null,
+            IpAddress = "92.44.102.10",
+            CreatedAtUtc = new DateTime(2025, 4, 21, 18, 36, 12, DateTimeKind.Utc),
+            IsDeleted = false,
+            ParentId = 12,
+            RecipeId = lasagna.Id,
+            Text = "Kanske behövde du mer mjöl? Eller mindre mjölk?"
+        };
+        var lasagnaComment5 = new Comment
+        {
+            Id = 14,
+            DisplayName = "Stefan",
+            UserId = null,
+            IpAddress = "92.44.102.11",
+            CreatedAtUtc = new DateTime(2025, 4, 22, 18, 01, 10, DateTimeKind.Utc),
+            IsDeleted = false,
+            ParentId = null,
+            RecipeId = lasagna.Id,
+            Text = "Brände mjölken som vanligt..."
+        };
+        var lasagnaComment6 = new Comment
+        {
+            Id = 15,
+            DisplayName = "Anna-Karin Ingvarsson",
+            UserId = null,
+            IpAddress = "91.22.101.13",
+            CreatedAtUtc = new DateTime(2025, 4, 22, 11, 11, 45, DateTimeKind.Utc),
+            IsDeleted = false,
+            ParentId = 11,
+            RecipeId = lasagna.Id,
+            Text = "Använder du färsk eller riven mozzarella?"
+        };
+        var lasagnaComment7 = new Comment
+        {
+            Id = 16,
+            DisplayName = "Lasse från Lomma",
+            UserId = null,
+            IpAddress = "83.233.122.199",
+            CreatedAtUtc = new DateTime(2025, 4, 22, 13, 42, 08, DateTimeKind.Utc),
+            IsDeleted = false,
+            ParentId = null,
+            RecipeId = lasagna.Id,
+            Text = "Gjorde den här lasagnen till söndagsmiddag med familjen – alla blev helt tysta när de åt, vilket ALDRIG händer annars. Jag bytte ut hälften av köttfärsen mot linser, smög i lite chili, och körde en extra långsam bechamel med muskot. Tio av tio, kommer laga igen!"
+        };
+
+        var lasagnaComment8 = new Comment
+        {
+            Id = 17,
+            DisplayName = "Matvraket92",
+            UserId = null,
+            IpAddress = "188.114.199.201",
+            CreatedAtUtc = new DateTime(2025, 4, 22, 14, 18, 59, DateTimeKind.Utc),
+            IsDeleted = false,
+            ParentId = null,
+            RecipeId = lasagna.Id,
+            Text = "Min katt åt upp en bit jag tappade på golvet och spann i 20 minuter efteråt. Det är betyg nog för mig."
+        };
+        var lasagnaComment9 = new Comment
+        {
+            Id = 18,
+            DisplayName = user2.UserName,
+            UserId = user2.Id,
+            IpAddress = "185.212.44.44",
+            CreatedAtUtc = new DateTime(2025, 4, 22, 15, 19, 05, DateTimeKind.Utc),
+            IsDeleted = false,
+            ParentId = 17,
+            RecipeId = lasagna.Id,
+            Text = "Tolkar det som 6 av 5 stjärnor"
+        };
         // Add to DbContext
         modelBuilder.Entity<ApplicationUser>().HasData(user1, user2);
 
-        modelBuilder.Entity<RecipeTag>().HasData(tag1, tag2, tag3, tag4, tag5, tag6);
-        modelBuilder.Entity<RecipeRecipeTag>().HasData(scrambledTag1, scrambledTag2, scrambledTag3, pizzaDoughTag1, pizzaDoughTag2, pizzaDoughTag3, pizzaDoughTag4, pizzaDoughTag5, pizzaDoughTag6);
+        modelBuilder.Entity<RecipeTag>().HasData(tag1, tag2, tag3, tag4, tag5, tag6, tag7, tag8, tag9, tag10, tag11, tag12, tag13, tag14, tag15, tag16, tag17, tag18, tag19);
+        modelBuilder.Entity<RecipeRecipeTag>().HasData(scrambledTag1, scrambledTag2, scrambledTag3,
+            pizzaDoughTag1, pizzaDoughTag2, pizzaDoughTag3, pizzaDoughTag4, pizzaDoughTag5, pizzaDoughTag6,
+            lasagnaTag1, lasagnaTag2, lasagnaTag3);
 
         modelBuilder.Entity<Unit>().HasData(
             cup, tablespoon, teaspoon, slice, pinch, pcs,
@@ -534,7 +753,8 @@ public static class SeedRecipes
             pasta, egg, cheese, bacon, butter, salt, pepper, tomatoes, oliveOil, garlic,
             driedBasil, driedOregano, flour, water, yeast, sugar,
             chicken, groundBeef, cream, parmesan, chiliFlakes,
-            paprikaPowder, yellowOnion, redBellPepper, soySauce, rice
+            paprikaPowder, yellowOnion, redBellPepper, soySauce, rice,
+            lasagnaSheets, milk, nutmeg, bayLeaf, carrot, celery, crushedTomatoes
         );
         modelBuilder.Entity<IngredientCategory>().HasData(
             dairy, meat, spices, vegetables, other
@@ -546,17 +766,24 @@ public static class SeedRecipes
             pizzaDoughStep1, pizzaDoughStep2, pizzaDoughStep3, pizzaDoughStep4,
             pizzaStep1, pizzaStep2, pizzaStep3, pizzaStep4, pizzaStep5,
             bruschettaStep1, bruschettaStep2, bruschettaStep3, bruschettaStep4,
-            garlicBreadStep1, garlicBreadStep2, garlicBreadStep3, garlicBreadStep4
+            garlicBreadStep1, garlicBreadStep2, garlicBreadStep3, garlicBreadStep4,
+            lasagnaStep1, lasagnaStep2, lasagnaStep3,
+            lasagnaStep4, lasagnaStep5, lasagnaStep6,
+            lasagnaStep7, lasagnaStep8
         );
-        modelBuilder.Entity<Instruction>().HasData(scrambledEggsInstructions, carbonaraInstructions, pizzaDoughInstructions, tomatoSauceInstructions, pizzaInstructions, bruschettaInstruction, garlicBreadInstruction);
-        modelBuilder.Entity<RecipeIngredientSet>().HasData(scrambledIngredientSet, carbonaraIngredientSet, pizzaDoughIngredientSet, tomatoSauceIngredientSet, pizzaIngredientSet, bruschettaIngredientSet1, bruschettaIngredientSet2);
+        modelBuilder.Entity<Instruction>().HasData(scrambledEggsInstructions, carbonaraInstructions, pizzaDoughInstructions, tomatoSauceInstructions, pizzaInstructions, bruschettaInstruction, garlicBreadInstruction, lasagnaMeatInstruction, lasagnaBechamelInstruction, lasagnaAssemblyInstruction);
+        modelBuilder.Entity<RecipeIngredientSet>().HasData(scrambledIngredientSet, carbonaraIngredientSet, pizzaDoughIngredientSet, tomatoSauceIngredientSet, pizzaIngredientSet, bruschettaIngredientSet1, bruschettaIngredientSet2, lasagnaMeatSauceSet, lasagnaBechamelSet, lasagnaAssemblySet);
         modelBuilder.Entity<IngredientAsIngredient>().HasData(
             scrambledButter, scrambledEgg, scrambledPepper, scrambledSalt,
             carbonaraBacon, carbonaraCheese, carbonaraEgg, carbonaraPasta, carbonaraPepper,
             tomatoSauceDriedBasil, tomatoSauceDriedOregano, tomatoSauceTomatoes, tomatoSauceGarlic, tomatoSauceOliveOil, tomatoSauceSalt, tomatoSauceSugar,
             pizzaDoughFlour, pizzaDoughOliveOil, pizzaDoughSalt, pizzaDoughSugar, pizzaDoughYeast, pizzaDoughWater, pizzaCheese,
             bruschettaBread, bruschettaTomatoes, bruschettaGarlic, bruschettaOliveOil, bruschettaBasil,
-            garlicBreadBread, garlicBreadGarlic, garlicBreadButter, garlicBreadCheese
+            garlicBreadBread, garlicBreadGarlic, garlicBreadButter, garlicBreadCheese,
+            lasagnaGroundBeef, lasagnaOnion, lasagnaCarrot, lasagnaCelery, lasagnaGarlic, lasagnaCrushedTomatoes,
+            lasagnaSalt, lasagnaPepper, lasagnaBayLeaf,
+            lasagnaButter, lasagnaFlour, lasagnaMilk, lasagnaNutmeg,
+            lasagnaSheets2, lasagnaCheese
         );
         modelBuilder.Entity<RecipeAsIngredient>().HasData(
             pizzaTomatoSauce, pizzaPizzaDough
@@ -566,9 +793,10 @@ public static class SeedRecipes
             scrambledEggsImage1, scrambledEggsImage2, scrambledEggsImage3,
             tomatoSauceImage1,
             pizzaDoughImage1,
-            pizzaImage1
+            pizzaImage1,
+            lasagnaImage1, lasagnaImage2
         );
-        modelBuilder.Entity<Recipe>().HasData(scrambledEggs, pastaCarbonara, tomatoSauce, pizzaDough, pizza, bruschettaAndGarlicBread);
+        modelBuilder.Entity<Recipe>().HasData(scrambledEggs, pastaCarbonara, tomatoSauce, pizzaDough, pizza, bruschettaAndGarlicBread, lasagna);
 
         modelBuilder.Entity<StepRecipeIngredient>().HasData(
             scrambledEggsStepIngredient1, scrambledEggsStepIngredient2, scrambledEggsStepIngredient3, scrambledEggsStepIngredient4,
@@ -577,11 +805,16 @@ public static class SeedRecipes
             pizzaDoughStepIngredient1, pizzaDoughStepIngredient2, pizzaDoughStepIngredient3, pizzaDoughStepIngredient4, pizzaDoughStepIngredient5, pizzaDoughStepIngredient6,
             pizzaStepIngredient1, pizzaStepIngredient2, pizzaStepIngredient3,
             bruschettaStepIngredient1, bruschettaStepIngredient2, bruschettaStepIngredient3, bruschettaStepIngredient4, bruschettaStepIngredient5,
-            garlicBreadStepIngredient1, garlicBreadStepIngredient2, garlicBreadStepIngredient3, garlicBreadStepIngredient4
+            garlicBreadStepIngredient1, garlicBreadStepIngredient2, garlicBreadStepIngredient3, garlicBreadStepIngredient4,
+            lasagnaStepIngredient1, lasagnaStepIngredient2, lasagnaStepIngredient3, lasagnaStepIngredient4,
+            lasagnaStepIngredient5, lasagnaStepIngredient6, lasagnaStepIngredient7, lasagnaStepIngredient8, lasagnaStepIngredient9,
+            lasagnaStepIngredient10, lasagnaStepIngredient11, lasagnaStepIngredient12, lasagnaStepIngredient13, lasagnaStepIngredient14, lasagnaStepIngredient15,
+            lasagnaStepIngredient16, lasagnaStepIngredient17
         );
         modelBuilder.Entity<Comment>().HasData(
             scrambledEggsComment1,
-            scrambledEggsComment2, scrambledEggsComment3, scrambledEggsComment4, scrambledEggsComment5, scrambledEggsComment6, scrambledEggsComment7, scrambledEggsComment8, bruschettaComment1
+            scrambledEggsComment2, scrambledEggsComment3, scrambledEggsComment4, scrambledEggsComment5, scrambledEggsComment6, scrambledEggsComment7, scrambledEggsComment8, bruschettaComment1,
+            lasagnaComment1, lasagnaComment2, lasagnaComment3, lasagnaComment4, lasagnaComment5, lasagnaComment6, lasagnaComment7, lasagnaComment8, lasagnaComment9
         );
     }
 }

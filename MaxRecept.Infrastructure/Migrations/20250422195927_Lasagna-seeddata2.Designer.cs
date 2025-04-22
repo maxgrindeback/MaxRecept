@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace MaxRecept.Infrastructure.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250422181316_Ingredient-categories")]
-    partial class Ingredientcategories
+    [Migration("20250422195927_Lasagna-seeddata2")]
+    partial class Lasagnaseeddata2
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -266,6 +266,103 @@ namespace MaxRecept.Infrastructure.Migrations
                             IsDeleted = false,
                             RecipeId = 6,
                             Text = "Woooow det var såå gott"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            CreatedAtUtc = new DateTime(2025, 4, 21, 18, 22, 12, 0, DateTimeKind.Utc),
+                            DisplayName = "Anonym",
+                            IpAddress = "82.101.45.88",
+                            IsDeleted = false,
+                            RecipeId = 7,
+                            Text = "Tog lite extra ost på toppen. Blev så sjukt gott!"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            CreatedAtUtc = new DateTime(2025, 4, 21, 18, 30, 40, 0, DateTimeKind.Utc),
+                            DisplayName = "maximus",
+                            IpAddress = "185.212.44.44",
+                            IsDeleted = false,
+                            ParentId = 10,
+                            RecipeId = 7,
+                            Text = "Ost är aldrig fel! Jag brukar också köra med mozzarella ibland.",
+                            UserId = "769adaa3-8848-48e2-8a6b-cbe6d977e643"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            CreatedAtUtc = new DateTime(2025, 4, 21, 18, 35, 21, 0, DateTimeKind.Utc),
+                            DisplayName = "max.grindeback@outlook.com",
+                            IpAddress = "185.212.11.33",
+                            IsDeleted = false,
+                            RecipeId = 7,
+                            Text = "Béchamelen blev lite rinnig för mig, tror jag kokade den för lite 😅",
+                            UserId = "769adaa3-8848-48e2-8a6b-cbe6d977e644"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            CreatedAtUtc = new DateTime(2025, 4, 21, 18, 36, 12, 0, DateTimeKind.Utc),
+                            DisplayName = "Anonym",
+                            IpAddress = "92.44.102.10",
+                            IsDeleted = false,
+                            ParentId = 12,
+                            RecipeId = 7,
+                            Text = "Kanske behövde du mer mjöl? Eller mindre mjölk?"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            CreatedAtUtc = new DateTime(2025, 4, 22, 18, 1, 10, 0, DateTimeKind.Utc),
+                            DisplayName = "Stefan",
+                            IpAddress = "92.44.102.11",
+                            IsDeleted = false,
+                            RecipeId = 7,
+                            Text = "Brände mjölken som vanligt..."
+                        },
+                        new
+                        {
+                            Id = 15,
+                            CreatedAtUtc = new DateTime(2025, 4, 22, 11, 11, 45, 0, DateTimeKind.Utc),
+                            DisplayName = "Anna-Karin Ingvarsson",
+                            IpAddress = "91.22.101.13",
+                            IsDeleted = false,
+                            ParentId = 11,
+                            RecipeId = 7,
+                            Text = "Använder du färsk eller riven mozzarella?"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            CreatedAtUtc = new DateTime(2025, 4, 22, 13, 42, 8, 0, DateTimeKind.Utc),
+                            DisplayName = "Lasse från Lomma",
+                            IpAddress = "83.233.122.199",
+                            IsDeleted = false,
+                            RecipeId = 7,
+                            Text = "Gjorde den här lasagnen till söndagsmiddag med familjen – alla blev helt tysta när de åt, vilket ALDRIG händer annars. Jag bytte ut hälften av köttfärsen mot linser, smög i lite chili, och körde en extra långsam bechamel med muskot. Tio av tio, kommer laga igen!"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            CreatedAtUtc = new DateTime(2025, 4, 22, 14, 18, 59, 0, DateTimeKind.Utc),
+                            DisplayName = "Matvraket92",
+                            IpAddress = "188.114.199.201",
+                            IsDeleted = false,
+                            RecipeId = 7,
+                            Text = "Min katt åt upp en bit jag tappade på golvet och spann i 20 minuter efteråt. Det är betyg nog för mig."
+                        },
+                        new
+                        {
+                            Id = 18,
+                            CreatedAtUtc = new DateTime(2025, 4, 22, 15, 19, 5, 0, DateTimeKind.Utc),
+                            DisplayName = "maximus",
+                            IpAddress = "185.212.44.44",
+                            IsDeleted = false,
+                            ParentId = 17,
+                            RecipeId = 7,
+                            Text = "Tolkar det som 6 av 5 stjärnor",
+                            UserId = "769adaa3-8848-48e2-8a6b-cbe6d977e643"
                         });
                 });
 
@@ -338,6 +435,18 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 8,
                             RecipeId = 5,
                             Url = "pizza.jfif"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            RecipeId = 7,
+                            Url = "lasagna_done.png"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            RecipeId = 7,
+                            Url = "lasagna_done2.png"
                         });
                 });
 
@@ -519,6 +628,48 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 26,
                             IngredientCategoryId = 5,
                             Name = "ris"
+                        },
+                        new
+                        {
+                            Id = 27,
+                            IngredientCategoryId = 5,
+                            Name = "lasagneplattor"
+                        },
+                        new
+                        {
+                            Id = 28,
+                            IngredientCategoryId = 1,
+                            Name = "mjölk"
+                        },
+                        new
+                        {
+                            Id = 29,
+                            IngredientCategoryId = 3,
+                            Name = "muskotnöt"
+                        },
+                        new
+                        {
+                            Id = 30,
+                            IngredientCategoryId = 3,
+                            Name = "lagerblad"
+                        },
+                        new
+                        {
+                            Id = 31,
+                            IngredientCategoryId = 4,
+                            Name = "morot"
+                        },
+                        new
+                        {
+                            Id = 32,
+                            IngredientCategoryId = 4,
+                            Name = "selleri"
+                        },
+                        new
+                        {
+                            Id = 33,
+                            IngredientCategoryId = 4,
+                            Name = "krossade tomater"
                         });
                 });
 
@@ -630,6 +781,24 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 7,
                             RecipeId = 6,
                             Title = "Garlic Bread"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            RecipeId = 7,
+                            Title = "Köttfärssås"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            RecipeId = 7,
+                            Title = "Béchamelsås"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            RecipeId = 7,
+                            Title = "Montering & Gratinering"
                         });
                 });
 
@@ -775,6 +944,18 @@ namespace MaxRecept.Infrastructure.Migrations
                             Name = "Bruschetta & Garlic Bread",
                             Servings = 2,
                             TotalMinutes = 60
+                        },
+                        new
+                        {
+                            Id = 7,
+                            ActiveMinutes = 60,
+                            CreatedByUserId = "769adaa3-8848-48e2-8a6b-cbe6d977e643",
+                            CreatedDateUtc = new DateTime(2025, 4, 21, 12, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "En klassisk italiensk lasagne med köttfärssås, béchamelsås och gratinerad ost. Perfekt till helgmiddag. Går utmärkt att både värma i micron och att lägga i frysen.",
+                            ModifiedDateUtc = new DateTime(2025, 4, 21, 12, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Klassisk Lasagne",
+                            Servings = 4,
+                            TotalMinutes = 90
                         });
                 });
 
@@ -876,6 +1057,24 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 7,
                             RecipeId = 6,
                             Title = "Garlic bread"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            RecipeId = 7,
+                            Title = "Köttfärssås"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            RecipeId = 7,
+                            Title = "Béchamelsås"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            RecipeId = 7,
+                            Title = "Montering"
                         });
                 });
 
@@ -982,6 +1181,24 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 9,
                             RecipeId = 4,
                             RecipeTagId = 6
+                        },
+                        new
+                        {
+                            Id = 10,
+                            RecipeId = 7,
+                            RecipeTagId = 11
+                        },
+                        new
+                        {
+                            Id = 11,
+                            RecipeId = 7,
+                            RecipeTagId = 12
+                        },
+                        new
+                        {
+                            Id = 12,
+                            RecipeId = 7,
+                            RecipeTagId = 15
                         });
                 });
 
@@ -1031,6 +1248,71 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 6,
                             TagName = "Frukost"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            TagName = "Vegetariskt"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            TagName = "Veganskt"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            TagName = "Snabbt & enkelt"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            TagName = "Billigt"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            TagName = "Lyxigt"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            TagName = "Italienskt"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            TagName = "Stark mat"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            TagName = "Barnvänligt"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            TagName = "Middag"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            TagName = "Grillat"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            TagName = "Picknick"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            TagName = "Sockerfritt"
+                        },
+                        new
+                        {
+                            Id = 19,
+                            TagName = "Pasta"
                         });
                 });
 
@@ -1304,6 +1586,70 @@ namespace MaxRecept.Infrastructure.Migrations
                             InstructionId = 7,
                             StepNumber = 4,
                             Text = "Bake in the oven at 180°C for 10 minutes or until golden and crispy."
+                        },
+                        new
+                        {
+                            Id = 31,
+                            ImageUrl = "lasagna_vegprep.jpg",
+                            InstructionId = 8,
+                            StepNumber = 1,
+                            Text = "Hacka lök, morot, selleri och vitlök så fint du kan. Hetta upp olivolja i en stor stekpanna eller kastrull och fräs grönsakerna på medelvärme tills de blir mjuka och glansiga, cirka 5–7 minuter. Rör om då och då så att inget bränns vid."
+                        },
+                        new
+                        {
+                            Id = 32,
+                            ImageUrl = "lasagna_meat.png",
+                            InstructionId = 8,
+                            StepNumber = 2,
+                            Text = "Tillsätt köttfärs och bryn tills den får färg."
+                        },
+                        new
+                        {
+                            Id = 33,
+                            ImageUrl = "lasagna_sauce.jpg",
+                            InstructionId = 8,
+                            StepNumber = 3,
+                            Text = "Häll i krossade tomater tillsammans med lagerblad, salt och peppar. Sänk värmen och låt såsen småputtra utan lock i minst 20 minuter, gärna längre om du har tid, så att smakerna får utvecklas ordentligt. Rör om då och då och tillsätt lite vatten om såsen blir för tjock."
+                        },
+                        new
+                        {
+                            Id = 34,
+                            ImageUrl = "lasagna_butter.png",
+                            InstructionId = 9,
+                            StepNumber = 1,
+                            Text = "Smält smör i en kastrull. Tillsätt mjölet och vispa till en slät pasta."
+                        },
+                        new
+                        {
+                            Id = 35,
+                            ImageUrl = "lasagna_milk.jpg",
+                            InstructionId = 9,
+                            StepNumber = 2,
+                            Text = "Tillsätt mjölken lite i taget under konstant vispning för att undvika klumpar. Fortsätt vispa medan såsen sjuder på låg värme tills den tjocknar till en krämig konsistens, vilket brukar ta cirka 5–10 minuter. Ha tålamod – det är värt det."
+                        },
+                        new
+                        {
+                            Id = 36,
+                            ImageUrl = "",
+                            InstructionId = 9,
+                            StepNumber = 3,
+                            Text = "Krydda med muskot, salt och peppar. Ställ åt sidan."
+                        },
+                        new
+                        {
+                            Id = 37,
+                            ImageUrl = "lasagna_layers.jpg",
+                            InstructionId = 10,
+                            StepNumber = 1,
+                            Text = "Börja med ett tunt lager köttfärssås i botten av en ugnsform för att undvika att pastan fastnar. Fortsätt med ett lager lasagneplattor, sedan ett lager béchamelsås, och upprepa tills alla ingredienser är slut. Avsluta med ett generöst lager béchamelsås och toppa med rikligt med riven ost, gärna en blandning av mozzarella och parmesan för extra smak och gratinering."
+                        },
+                        new
+                        {
+                            Id = 38,
+                            ImageUrl = "lasagna_done.png",
+                            InstructionId = 10,
+                            StepNumber = 2,
+                            Text = "Grädda i mitten av ugnen på 200°C i ca 30 minuter. Låt svalna 10 minuter innan servering."
                         });
                 });
 
@@ -1531,6 +1877,108 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 34,
                             RecipeIngredientId = 34,
                             StepId = 29
+                        },
+                        new
+                        {
+                            Id = 35,
+                            RecipeIngredientId = 36,
+                            StepId = 31
+                        },
+                        new
+                        {
+                            Id = 36,
+                            RecipeIngredientId = 37,
+                            StepId = 31
+                        },
+                        new
+                        {
+                            Id = 37,
+                            RecipeIngredientId = 38,
+                            StepId = 31
+                        },
+                        new
+                        {
+                            Id = 38,
+                            RecipeIngredientId = 39,
+                            StepId = 31
+                        },
+                        new
+                        {
+                            Id = 39,
+                            RecipeIngredientId = 35,
+                            StepId = 32
+                        },
+                        new
+                        {
+                            Id = 40,
+                            RecipeIngredientId = 40,
+                            StepId = 33
+                        },
+                        new
+                        {
+                            Id = 41,
+                            RecipeIngredientId = 41,
+                            StepId = 33
+                        },
+                        new
+                        {
+                            Id = 42,
+                            RecipeIngredientId = 42,
+                            StepId = 33
+                        },
+                        new
+                        {
+                            Id = 43,
+                            RecipeIngredientId = 43,
+                            StepId = 33
+                        },
+                        new
+                        {
+                            Id = 44,
+                            RecipeIngredientId = 44,
+                            StepId = 34
+                        },
+                        new
+                        {
+                            Id = 45,
+                            RecipeIngredientId = 45,
+                            StepId = 34
+                        },
+                        new
+                        {
+                            Id = 46,
+                            RecipeIngredientId = 46,
+                            StepId = 35
+                        },
+                        new
+                        {
+                            Id = 47,
+                            RecipeIngredientId = 47,
+                            StepId = 36
+                        },
+                        new
+                        {
+                            Id = 48,
+                            RecipeIngredientId = 41,
+                            StepId = 36
+                        },
+                        new
+                        {
+                            Id = 49,
+                            RecipeIngredientId = 42,
+                            StepId = 36
+                        },
+                        new
+                        {
+                            Id = 50,
+                            RecipeIngredientId = 27,
+                            StepId = 37
+                        },
+                        new
+                        {
+                            Id = 51,
+                            RecipeIngredientId = 49,
+                            StepId = 37
                         });
                 });
 
@@ -1562,43 +2010,78 @@ namespace MaxRecept.Infrastructure.Migrations
                         {
                             Id = 1,
                             ConversionFactor = 0.23999999999999999,
-                            Name = "cup",
+                            Name = "kopp",
                             Type = 1
                         },
                         new
                         {
                             Id = 2,
                             ConversionFactor = 0.014999999999999999,
-                            Name = "tablespoon",
+                            Name = "msk",
                             Type = 1
                         },
                         new
                         {
                             Id = 3,
                             ConversionFactor = 0.0050000000000000001,
-                            Name = "teaspoon",
+                            Name = "tsk",
                             Type = 1
                         },
                         new
                         {
                             Id = 4,
                             ConversionFactor = 0.0,
-                            Name = "slice",
+                            Name = "skiva",
                             Type = 2
                         },
                         new
                         {
                             Id = 5,
                             ConversionFactor = 0.0,
-                            Name = "pinch",
+                            Name = "nypa",
                             Type = 2
                         },
                         new
                         {
                             Id = 6,
                             ConversionFactor = 0.0,
-                            Name = "pcs",
+                            Name = "st",
                             Type = 2
+                        },
+                        new
+                        {
+                            Id = 7,
+                            ConversionFactor = 0.001,
+                            Name = "krm",
+                            Type = 1
+                        },
+                        new
+                        {
+                            Id = 8,
+                            ConversionFactor = 0.10000000000000001,
+                            Name = "dl",
+                            Type = 1
+                        },
+                        new
+                        {
+                            Id = 9,
+                            ConversionFactor = 1.0,
+                            Name = "l",
+                            Type = 1
+                        },
+                        new
+                        {
+                            Id = 10,
+                            ConversionFactor = 1.0,
+                            Name = "g",
+                            Type = 0
+                        },
+                        new
+                        {
+                            Id = 11,
+                            ConversionFactor = 1000.0,
+                            Name = "kg",
+                            Type = 0
                         });
                 });
 
@@ -2025,6 +2508,126 @@ namespace MaxRecept.Infrastructure.Migrations
                             Quantity = 1.0,
                             RecipeIngredientSetId = 7,
                             UnitId = 1,
+                            IngredientId = 3
+                        },
+                        new
+                        {
+                            Id = 35,
+                            Quantity = 400.0,
+                            RecipeIngredientSetId = 8,
+                            UnitId = 10,
+                            IngredientId = 18
+                        },
+                        new
+                        {
+                            Id = 36,
+                            Quantity = 1.0,
+                            RecipeIngredientSetId = 8,
+                            UnitId = 6,
+                            IngredientId = 23
+                        },
+                        new
+                        {
+                            Id = 37,
+                            Quantity = 1.0,
+                            RecipeIngredientSetId = 8,
+                            UnitId = 6,
+                            IngredientId = 31
+                        },
+                        new
+                        {
+                            Id = 38,
+                            Quantity = 1.0,
+                            RecipeIngredientSetId = 8,
+                            UnitId = 6,
+                            IngredientId = 32
+                        },
+                        new
+                        {
+                            Id = 39,
+                            Quantity = 2.0,
+                            RecipeIngredientSetId = 8,
+                            UnitId = 6,
+                            IngredientId = 10
+                        },
+                        new
+                        {
+                            Id = 40,
+                            Quantity = 400.0,
+                            RecipeIngredientSetId = 8,
+                            UnitId = 10,
+                            IngredientId = 33
+                        },
+                        new
+                        {
+                            Id = 41,
+                            Quantity = 1.0,
+                            RecipeIngredientSetId = 8,
+                            UnitId = 3,
+                            IngredientId = 6
+                        },
+                        new
+                        {
+                            Id = 42,
+                            Quantity = 1.0,
+                            RecipeIngredientSetId = 8,
+                            UnitId = 3,
+                            IngredientId = 7
+                        },
+                        new
+                        {
+                            Id = 43,
+                            Quantity = 1.0,
+                            RecipeIngredientSetId = 8,
+                            UnitId = 6,
+                            IngredientId = 30
+                        },
+                        new
+                        {
+                            Id = 44,
+                            Quantity = 50.0,
+                            RecipeIngredientSetId = 9,
+                            UnitId = 10,
+                            IngredientId = 5
+                        },
+                        new
+                        {
+                            Id = 45,
+                            Quantity = 2.0,
+                            RecipeIngredientSetId = 9,
+                            UnitId = 2,
+                            IngredientId = 13
+                        },
+                        new
+                        {
+                            Id = 46,
+                            Quantity = 5.0,
+                            RecipeIngredientSetId = 9,
+                            UnitId = 8,
+                            IngredientId = 28
+                        },
+                        new
+                        {
+                            Id = 47,
+                            Quantity = 0.5,
+                            RecipeIngredientSetId = 9,
+                            UnitId = 3,
+                            IngredientId = 29
+                        },
+                        new
+                        {
+                            Id = 48,
+                            Quantity = 12.0,
+                            RecipeIngredientSetId = 10,
+                            UnitId = 6,
+                            IngredientId = 27
+                        },
+                        new
+                        {
+                            Id = 49,
+                            Quantity = 2.0,
+                            RecipeIngredientSetId = 10,
+                            UnitId = 8,
                             IngredientId = 3
                         });
                 });
