@@ -1,4 +1,5 @@
-﻿using MaxRecept.Domain.DTOs;
+﻿using MaxRecept.Application.Common;
+using MaxRecept.Domain.DTOs;
 using MaxRecept.Domain.Enums;
 using MaxRecept.Domain.Models;
 

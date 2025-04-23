@@ -39,6 +39,7 @@ public static class DependencyInjection
 		services.AddTransient<IRecipeService, RecipeService>();
 		services.AddTransient<IIdentityService, IdentityService>();
 		services.AddTransient<IUserService, UserService>();
+		services.AddTransient<IIngredientService, IngredientService>();
         return services;
 	}
 
@@ -46,6 +47,7 @@ public static class DependencyInjection
 	{
 		services.AddTransient<IRecipeRepository, RecipeRepository>();
 		services.AddTransient<IUserRepository, UserRepository>();
+		services.AddTransient<IIngredientRepository, IngredientRepository>();
 		return services;
 	}
 

@@ -1,4 +1,5 @@
-﻿using MaxRecept.Domain.DTOs;
+﻿using MaxRecept.Application.Common;
+using MaxRecept.Domain.DTOs;
 using MaxRecept.Domain.Enums;
 using MaxRecept.Domain.Models;
 using MaxRecept.Domain.Repositories;
@@ -143,6 +144,12 @@ public class RecipeService(IRecipeRepository recipeRepository) : IRecipeService
     public async Task<RecipeRating> GetRecipeRating(int recipeId)
     {
         var res = await _recipeRepository.GetRecipeRating(recipeId);
+        return res;
+    }
+    
+    public async Task<PaginatedList<Ingredient>> GetIngredientsPagedAsync(int page, int pageSize)
+    {
+        var res = await _recipeRepository.GetIngredientsPagedAsync(page, pageSize);
         return res;
     }
 }
