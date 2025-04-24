@@ -17,9 +17,10 @@ public partial class Ingredients : ComponentBase
 
 	[Inject] public required IIngredientService IngredientService { get; set; }
 
+    private List<IngredientCategoryDto> categories;
     protected override async Task OnInitializedAsync() 
 	{
-        //ingredients = await RecipeService.GetAllIngredients();
+         = await IngredientService.GetAllCategories();
 
     }
 

@@ -12,11 +12,8 @@ public class IngredientService(IIngredientRepository ingredientRepository) : IIn
     public async Task<PaginatedList<Ingredient>> GetIngredientsPagedAsync(int page, int pageSize)
     {
         var skip = (page - 1) * pageSize;
-
-        var ingredients = await _ingredientRepository.GetIngredientsPagedAsync(skip, pageSize);
+        var ingredients = (await _ingredientRepository.GetIngredientsPagedAsync(skip, pageSize)).ToList();
         var total = await _ingredientRepository.GetTotalIngredientCountAsync();
-
-        //  TODO lägg till kategori i ingredient. 
 
         return new PaginatedList<Ingredient>(ingredients, total, page, pageSize);
     }
