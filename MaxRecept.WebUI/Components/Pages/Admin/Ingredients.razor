@@ -1,0 +1,17 @@
+﻿@page "/Admin/Ingredients"
+@using MaxRecept.Domain.Models
+@rendermode InteractiveServer
+
+<PageTitle>Ingredienser</PageTitle>
+
+<FluentDataGrid TItem="IngredientDto"
+                ItemsProvider="LoadIngredients"
+                ResizableColumns="true"
+                GridTemplateColumns="0.3fr 1fr 0.2fr"
+                Pagination="@pagination">
+
+    <TemplateColumn Context="ingredient" Title="Namn">
+        <FluentTextField @bind-Value="ingredient.Name" />
+    </TemplateColumn>
+
+</FluentDataGrid>
