@@ -1,6 +1,6 @@
 ﻿using MaxRecept.Domain.DTOs;
 
-namespace MaxRecept.Application.Services;
+namespace MaxRecept.Application.Services.Interfaces;
 
 public interface IUserService
 {

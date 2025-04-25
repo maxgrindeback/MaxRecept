@@ -1,8 +1,8 @@
 ﻿using MaxRecept.Domain.Models;
-using MaxRecept.Application.Services;
 using Microsoft.AspNetCore.Components;
 using Microsoft.FluentUI.AspNetCore.Components;
 using Serilog;
+using MaxRecept.Application.Services.Interfaces;
 
 namespace MaxRecept.WebUI.Components.Pages.Recipe.Shared;
 

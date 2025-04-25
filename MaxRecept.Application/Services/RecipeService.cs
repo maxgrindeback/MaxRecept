@@ -1,4 +1,5 @@
 ﻿using MaxRecept.Application.Common;
+using MaxRecept.Application.Services.Interfaces;
 using MaxRecept.Domain.DTOs;
 using MaxRecept.Domain.Enums;
 using MaxRecept.Domain.Models;
@@ -124,13 +125,6 @@ public class RecipeService(IRecipeRepository recipeRepository) : IRecipeService
 		return models;
 	}
 
-    public void RateRecipe(int recipeId, int value, string? userId = null, int? ratingToReplace = null)
-    {
-        if (value < 1 || value > 5)
-            throw new ArgumentException("Invalid rating. Must be between 1 and 5.");
-
-        _recipeRepository.RateRecipe(recipeId, value, userId, ratingToReplace);
-	}
     
     public void AddNoteToRecipe(int recipeId, string note, string? userId = null)
     {
@@ -140,11 +134,6 @@ public class RecipeService(IRecipeRepository recipeRepository) : IRecipeService
     public void AddCommentToRecipe(Comment comment, int recipeId)
 	{
         _recipeRepository.AddCommentToRecipe(comment, recipeId);
-    }
-    public async Task<RecipeRating> GetRecipeRating(int recipeId)
-    {
-        var res = await _recipeRepository.GetRecipeRating(recipeId);
-        return res;
     }
     
     public async Task<PaginatedList<Ingredient>> GetIngredientsPagedAsync(int page, int pageSize)

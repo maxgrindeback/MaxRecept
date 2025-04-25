@@ -1,5 +1,6 @@
 ﻿using Blazored.LocalStorage;
 using MaxRecept.Application.Services;
+using MaxRecept.Application.Services.Interfaces;
 using MaxRecept.Domain.Enums;
 using MaxRecept.WebUI.Utilities;
 using Microsoft.AspNetCore.Components;

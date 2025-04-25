@@ -1,4 +1,5 @@
 ﻿using MaxRecept.Application.Services;
+using MaxRecept.Application.Services.Interfaces;
 using MaxRecept.Domain.Repositories;
 using MaxRecept.Infrastructure.Components.Account;
 using MaxRecept.Infrastructure.Persistence;
@@ -40,6 +41,8 @@ public static class DependencyInjection
 		services.AddTransient<IIdentityService, IdentityService>();
 		services.AddTransient<IUserService, UserService>();
 		services.AddTransient<IIngredientService, IngredientService>();
+		services.AddTransient<ICommentService, CommentService>();
+		services.AddTransient<IRatingService, RatingService>();
         return services;
 	}
 
@@ -48,6 +51,9 @@ public static class DependencyInjection
 		services.AddTransient<IRecipeRepository, RecipeRepository>();
 		services.AddTransient<IUserRepository, UserRepository>();
 		services.AddTransient<IIngredientRepository, IngredientRepository>();
+		services.AddTransient<IInstructionRepository, InstructionRepository>();
+		services.AddTransient<ICommentRepository, CommentRepository>();
+		services.AddTransient<IRatingRepository, RatingRepository>();
 		return services;
 	}
 

@@ -1,4 +1,5 @@
 ﻿using Blazored.LocalStorage;
+using MaxRecept.Application.Services.Interfaces;
 using MaxRecept.Application.Services;
 using MaxRecept.Domain.DTOs;
 using Microsoft.AspNetCore.Components;
@@ -7,9 +8,9 @@ using Microsoft.FluentUI.AspNetCore.Components;
 namespace MaxRecept.WebUI.Components.Pages.Recipe.Shared;
 public partial class Rating : ComponentBase
 {
-    [Inject] public required IRecipeService RecipeService { get; set; }
     [Inject] public required IToastService ToastService { get; set; }
     [Inject] public required IIdentityService IdentityService { get; set; }
+    [Inject] public required IRatingService RatingService { get; set; }
     [Inject] public required ILogger<ViewRecipe> Logger { get; set; }
     [Inject] public required ILocalStorageService LocalStorage { get; set; }
     [Inject] public required IDialogService DialogService { get; set; }
@@ -37,7 +38,7 @@ public partial class Rating : ComponentBase
 
     private async Task RefreshData()
     {
-        RecipeRating = await RecipeService.GetRecipeRating(RecipeId);
+        RecipeRating = await RatingService.GetRecipeRating(RecipeId);
         userId = await IdentityService.GetUserIdAsync();
     }
 
@@ -80,7 +81,7 @@ public partial class Rating : ComponentBase
             {
                 return;
             }
-            RecipeService.RateRecipe(RecipeId, data.UserRating, userId, RecipeRating?.UserRating);
+            RatingService.RateRecipe(RecipeId, data.UserRating, userId, RecipeRating?.UserRating);
             await RefreshData();
 
             if (userId == null)

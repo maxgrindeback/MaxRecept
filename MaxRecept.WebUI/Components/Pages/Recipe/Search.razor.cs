@@ -1,4 +1,4 @@
-﻿using MaxRecept.Application.Services;
+﻿using MaxRecept.Application.Services.Interfaces;
 using MaxRecept.Domain.DTOs;
 using MaxRecept.Domain.Enums;
 using MaxRecept.WebUI.Utilities;

@@ -3,7 +3,7 @@ using MaxRecept.Domain.DTOs;
 using MaxRecept.Domain.Enums;
 using MaxRecept.Domain.Models;
 
-namespace MaxRecept.Application.Services;
+namespace MaxRecept.Application.Services.Interfaces;
 
 public interface IRecipeService
 {
@@ -24,8 +24,6 @@ public interface IRecipeService
 	Task<bool> HasLikedRecipe(int recipeId, string userId);
 	Task<IEnumerable<RecipeSearchResult>> FilterRecipes(RecipeFilterParams recipeFilterParams);
 	Task<IEnumerable<Unit>> GetUnitsWithUnitType(UnitType unitType);
-    void RateRecipe(int recipeId, int value, string? userId = null, int? ratingToReplace = null);
     void AddNoteToRecipe(int recipeId, string note, string? userId = null);
     void AddCommentToRecipe(Comment comment, int recipeId);
-    Task<RecipeRating> GetRecipeRating(int recipeId);
 }

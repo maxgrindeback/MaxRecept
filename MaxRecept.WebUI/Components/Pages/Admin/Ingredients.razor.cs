@@ -1,5 +1,4 @@
-﻿using MaxRecept.Application.Services;
-using MaxRecept.Domain.DTOs;
+﻿using MaxRecept.Domain.DTOs;
 using MaxRecept.Domain.Enums;
 using MaxRecept.WebUI.Utilities;
 using Microsoft.AspNetCore.Components;
@@ -9,6 +8,7 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 using System.Diagnostics.Metrics;
 using MaxRecept.Domain.Models;
 using Microsoft.AspNetCore.Components.Web.Virtualization;
+using MaxRecept.Application.Services.Interfaces;
 
 namespace MaxRecept.WebUI.Components.Pages.Admin;
 

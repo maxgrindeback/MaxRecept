@@ -1,7 +1,7 @@
 ﻿using MaxRecept.Application.Common;
 using MaxRecept.Domain.Models;
 
-namespace MaxRecept.Application.Services;
+namespace MaxRecept.Application.Services.Interfaces;
 
 public interface IIngredientService
 {

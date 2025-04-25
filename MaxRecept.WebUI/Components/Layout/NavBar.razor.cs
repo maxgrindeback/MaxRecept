@@ -1,6 +1,6 @@
 ﻿namespace MaxRecept.WebUI.Components.Layout;
 
-using MaxRecept.Application.Services;
+using MaxRecept.Application.Services.Interfaces;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Routing;
 using Microsoft.FluentUI.AspNetCore.Components;
