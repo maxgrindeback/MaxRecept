@@ -129,11 +129,6 @@ public class RecipeService(IRecipeRepository recipeRepository) : IRecipeService
     {
         _recipeRepository.AddNoteToRecipe(recipeId, note, userId);
 	}
-
-    public void AddCommentToRecipe(CommentDto comment, int recipeId)
-	{
-        _recipeRepository.AddCommentToRecipe(comment, recipeId);
-    }
     
     public async Task<PaginatedList<IngredientDto>> GetIngredientsPagedAsync(int page, int pageSize)
     {

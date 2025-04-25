@@ -23,5 +23,4 @@ public interface IRecipeRepository
 	Task<IEnumerable<RecipeSearchResultDto>> FilterRecipesAsync(RecipeFilterParamsDto recipeFilterParams);
 	Task<IEnumerable<UnitDto>> GetUnitsWithUnitTypeAsync(UnitType unitType);
 	void AddNoteToRecipe(int recipeId, string note, string? userId = null);
-	void AddCommentToRecipe(CommentDto comment, int recipeId);
 }

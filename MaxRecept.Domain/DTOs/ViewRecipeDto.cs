@@ -29,5 +29,4 @@ public class ViewRecipeDto
     public int ActiveMinutes { get; set; }
     public int TotalMinutes { get; set; }
     public List<RecipeTagDto> RecipeTags { get; set; } = new List<RecipeTagDto>();
-    public List<CommentDto> Comments { get; set; } = new List<CommentDto>();
 }

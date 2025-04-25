@@ -260,9 +260,9 @@ else
 		<CommentInput RecipeId="Id"
 					  OnCommentAdded="OnCommentAdded" />
 
-		@if (Recipe.Comments.Any())
+		@if (Comments != null && Comments.Any())
 		{
-			@foreach (var comment in Recipe.Comments)
+			@foreach (var comment in Comments)
 			{
 				<CommentThread Comment="comment"
 				RecipeId="Id"

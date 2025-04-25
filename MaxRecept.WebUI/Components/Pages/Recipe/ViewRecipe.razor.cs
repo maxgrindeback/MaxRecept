@@ -1,6 +1,7 @@
 ﻿using Blazored.LocalStorage;
 using MaxRecept.Application.Services;
 using MaxRecept.Application.Services.Interfaces;
+using MaxRecept.Domain.DTOs;
 using MaxRecept.Domain.Enums;
 using MaxRecept.WebUI.Utilities;
 using Microsoft.AspNetCore.Components;
@@ -12,6 +13,7 @@ public partial class ViewRecipe : ComponentBase
 {
     [Inject] public required IRecipeService RecipeService { get; set; }
     [Inject] public required IIdentityService IdentityService { get; set; }
+    [Inject] public required ICommentService CommentService { get; set; }
     [Inject] public required IToastService ToastService { get; set; }
     [Inject] public required ILogger<ViewRecipe> Logger { get; set; }
     [Inject] public required ILocalStorageService LocalStorage { get; set; }
@@ -19,7 +21,8 @@ public partial class ViewRecipe : ComponentBase
 
     [Parameter] public int Id { get; set; }
 
-    public Domain.DTOs.ViewRecipeDto? Recipe { get; set; }
+    public ViewRecipeDto? Recipe { get; set; }
+    public IEnumerable<CommentDto>? Comments { get; set; }
 
     private bool hasLikedRecipe;
     private bool mouseOverLike;
@@ -45,6 +48,7 @@ public partial class ViewRecipe : ComponentBase
     private async Task RefreshData()
     {
         Recipe = await RecipeService.GetRecipeByIdAsync(Id);
+        Comments = await CommentService.GetCommentsAsync(Id);
         userId = await IdentityService.GetUserIdAsync();
 
         if (userId != null)

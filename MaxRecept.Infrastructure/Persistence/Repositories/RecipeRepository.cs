@@ -84,8 +84,6 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
             model.CreatedByUser.AverageRating = (decimal)(validRatings.Any()
                 ? validRatings.Average(r => r.Value)
                 : 0);
-
-            model.Comments = BuildCommentTree(entity.Comments.ToList());
         }
 
 
@@ -136,41 +134,6 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 
         var model = entity == null ? null : entity.Adapt<EditRecipeDto>();
         return model;
-    }
-
-    private List<CommentDto> BuildCommentTree(List<Comment> flatComments)
-    {
-        // Step 1: Manually map each entity to the domain model (no Replies filled yet)
-        var domainLookup = flatComments.ToDictionary(
-            c => c.Id,
-            c => new Domain.DTOs.CommentDto
-            {
-                Id = c.Id,
-                ParentId = c.ParentId,
-                UserId = c.UserId,
-                CreatedAtUtc = c.CreatedAtUtc,
-                IsDeleted = c.IsDeleted,
-                Text = c.Text,
-                DisplayName = c.DisplayName,
-                Replies = new List<CommentDto>()
-            });
-
-        var topLevelComments = new List<CommentDto>();
-
-        // Step 2: Assign children to parents
-        foreach (var domainComment in domainLookup.Values)
-        {
-            if (domainComment.ParentId.HasValue && domainLookup.TryGetValue(domainComment.ParentId.Value, out var parent))
-            {
-                parent.Replies.Add(domainComment);
-            }
-            else
-            {
-                topLevelComments.Add(domainComment);
-            }
-        }
-
-        return topLevelComments;
     }
 
 
@@ -557,17 +520,6 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 
             context.RecipeNotes.Add(newNote);
         }
-
-        context.SaveChanges();
-    }
-
-    public void AddCommentToRecipe(Domain.DTOs.CommentDto comment, int recipeId)
-    {
-        using var context = contextFactory.CreateDbContext();
-
-        var newComment = comment.Adapt<Comment>();
-        newComment.RecipeId = recipeId;
-        context.Comments.Add(newComment);
 
         context.SaveChanges();
     }

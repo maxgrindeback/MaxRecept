@@ -9,7 +9,7 @@ namespace MaxRecept.WebUI.Components.Pages.Recipe.Shared;
 
 public partial class CommentInput : ComponentBase
 {
-    [Inject] public required IRecipeService RecipeService { get; set; }
+    [Inject] public required ICommentService CommentService { get; set; }
     [Inject] public required IToastService ToastService { get; set; }
     [Inject] public required IHttpContextAccessor HttpContextAccessor { get; set; }
     [Inject] public required IIdentityService IdentityService { get; set; }
@@ -63,7 +63,7 @@ public partial class CommentInput : ComponentBase
 
         try
         {
-            RecipeService.AddCommentToRecipe(newComment, RecipeId);
+            CommentService.AddCommentToRecipe(newComment, RecipeId);
             ToastService.ShowToast(ToastIntent.Success, "Tack för din kommentar!", 3000);
             commentText = "";
 
