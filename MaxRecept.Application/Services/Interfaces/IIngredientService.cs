@@ -1,9 +1,9 @@
 ﻿using MaxRecept.Application.Common;
-using MaxRecept.Domain.Models;
+using MaxRecept.Domain.DTOs;
 
 namespace MaxRecept.Application.Services.Interfaces;
 
 public interface IIngredientService
 {
-	Task<PaginatedList<Ingredient>> GetIngredientsPagedAsync(int page, int pageSize);
+	Task<PaginatedList<IngredientDto>> GetIngredientsPagedAsync(int page, int pageSize);
 }

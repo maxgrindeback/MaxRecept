@@ -1,6 +1,6 @@
-﻿namespace MaxRecept.Domain.Models;
+﻿namespace MaxRecept.Domain.DTOs;
 
-public class Step
+public class StepDto
 {
     public int Id { get; set; }
     public int StepNumber { get; set; }

@@ -1,5 +1,4 @@
 ﻿@page "/EditRecipe/{id:int?}"
-@using MaxRecept.Domain.Models
 @using MaxRecept.Domain.DTOs
 @using MaxRecept.WebUI.Components.Shared
 @using Microsoft.AspNetCore.Authorization
@@ -25,7 +24,7 @@ else
 		<FluentNumberField @bind-Value="Recipe.Servings" Label="Portioner" Max="9999" Min="0 " />
 		<FluentNumberField @bind-Value="Recipe.ActiveMinutes" Label="Aktiv tid (min)" Max="9999" Min="0 " />
 		<FluentNumberField @bind-Value="Recipe.TotalMinutes" Label="Total tid (min)" Max="9999" Min="0 " />
-		<FluentAutocomplete TOption="AutocompleteOption"
+		<FluentAutocomplete TOption="AutocompleteOptionDto"
 							AutoComplete="off"
 							Autofocus="false"
 							Label="Taggar"
@@ -61,12 +60,12 @@ else
 					Lägg till recept som ingrediens
 				</FluentButton>
 
-				<FluentDataGrid id="defaultGrid" Items=ingredientSet.RecipeIngredients.AsQueryable() GridTemplateColumns="1fr 1fr" TGridItem=RecipeIngredient RowSize="DataGridRowSize.Medium">
+				<FluentDataGrid id="defaultGrid" Items=ingredientSet.RecipeIngredients.AsQueryable() GridTemplateColumns="1fr 1fr" TGridItem=RecipeIngredientDto RowSize="DataGridRowSize.Medium">
 					<TemplateColumn Context="unitCol2" Title="Kvantitet">
 						<FluentNumberField @bind-Value="unitCol2.Quantity" Max="9999" Min="0 " />
 					</TemplateColumn>
 					<TemplateColumn Context="unitCol" Title="Enhet">
-						<CustomAutocomplete T="RecipeIngredient"
+						<CustomAutocomplete T="RecipeIngredientDto"
 							Item="unitCol"
 							OnOptionsSearch=@OnUnitSearchAsync
 							Placeholders=@(new List<string> { "kg", "dl", "msk", "st", "paket" } )
@@ -75,19 +74,19 @@ else
 							InitialSelectedId=@(unitCol?.Unit?.Id) />
 					</TemplateColumn>
 					<TemplateColumn Context="ingredientCol" Title="Ingrediens">
-						<CustomAutocomplete T="RecipeIngredient"
+						<CustomAutocomplete T="RecipeIngredientDto"
 							Item="ingredientCol"
 							OnOptionsSearch=@GetIngredientSearchMethod(ingredientCol)
 							Placeholders=@(new List<string> { "Havregryn", "Socker", "Mjöl", "Potatis", "Bacon" } )
 							OnSelectItem=@OnSelectIngredientAsync
-							InitialSelectedLabel=@((ingredientCol is RecipeAsIngredient recipeAsIngredientLabel) 
+							InitialSelectedLabel=@((ingredientCol is RecipeAsIngredientDto recipeAsIngredientLabel) 
 																		? recipeAsIngredientLabel?.UsedRecipe?.Name 
-																		: (ingredientCol is IngredientAsIngredient ingredientAsIngredientLabel)
+																		: (ingredientCol is IngredientAsIngredientDto ingredientAsIngredientLabel)
 																		? ingredientAsIngredientLabel?.Ingredient?.Name
 																		: "Error")
-							InitialSelectedId=@((ingredientCol is RecipeAsIngredient recipeAsIngredientId) 
+							InitialSelectedId=@((ingredientCol is RecipeAsIngredientDto recipeAsIngredientId) 
 																		? recipeAsIngredientId?.UsedRecipe?.Id 
-																		: (ingredientCol is IngredientAsIngredient ingredientAsIngredientId)
+																		: (ingredientCol is IngredientAsIngredientDto ingredientAsIngredientId)
 																		? ingredientAsIngredientId?.Ingredient?.Id
 																		: 0) />
 					</TemplateColumn>
@@ -116,7 +115,7 @@ else
 				<FluentDataGrid id="defaultGrid2"
 								Items="instruction.Steps.AsQueryable()"
 								GridTemplateColumns="80px 1fr 1fr"
-								TGridItem="Step"
+								TGridItem="StepDto"
 								RowSize="DataGridRowSize.Large">
 
 					<TemplateColumn Context="col" Title="Steg">
@@ -142,7 +141,7 @@ else
 						OnClick="@AddImage">
 			Lägg till bild
 		</FluentButton>
-		<FluentDataGrid id="defaultGrid3" Items=Recipe.Images.AsQueryable() GridTemplateColumns="1fr 1fr" TGridItem=Image>
+		<FluentDataGrid id="defaultGrid3" Items=Recipe.Images.AsQueryable() GridTemplateColumns="1fr 1fr" TGridItem=ImageDto>
 			<TemplateColumn Context="col" Title="url">
 				<FluentTextField @bind-Value=col.Url></FluentTextField>
 			</TemplateColumn>

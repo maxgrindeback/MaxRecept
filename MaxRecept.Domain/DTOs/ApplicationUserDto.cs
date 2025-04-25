@@ -1,6 +1,6 @@
-﻿namespace MaxRecept.Domain.Models;
+﻿namespace MaxRecept.Domain.DTOs;
 
-public class ApplicationUser
+public class ApplicationUserDto
 {
 	public string Id { get; set; } = string.Empty;
 	public string UserName { get; set; } = string.Empty;

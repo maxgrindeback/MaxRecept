@@ -1,6 +1,6 @@
 ﻿@page "/ViewRecipe/{id:int}"
 
-@using MaxRecept.Domain.Models
+@using MaxRecept.Domain.DTOs
 @using MaxRecept.WebUI.Components.Layout
 
 @rendermode InteractiveServer
@@ -218,13 +218,13 @@ else
 									@foreach (var ingredient in matchingIngredients)
 									{
 										<li>
-											@if (ingredient is RecipeAsIngredient recipeIngredient)
+											@if (ingredient is RecipeAsIngredientDto recipeIngredient)
 											{
 												<a href="/ViewRecipe/@recipeIngredient.UsedRecipe?.Id" target="_blank">
 													@($"{ingredient.SelectedQuantity} {recipeIngredient.SelectedUnit?.Name} {recipeIngredient.UsedRecipe?.Name}")
 												</a>
 											}
-											else if (ingredient is IngredientAsIngredient standardIngredient)
+											else if (ingredient is IngredientAsIngredientDto standardIngredient)
 											{
 												<FluentLabel>
 													@($"{ingredient.SelectedQuantity} {standardIngredient.SelectedUnit?.Name} {standardIngredient.Ingredient?.Name}")

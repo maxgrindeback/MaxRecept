@@ -1,5 +1,4 @@
 ﻿using Mapster;
-using MaxRecept.Domain.DTOs;
 using MaxRecept.Domain.Enums;
 using MaxRecept.Domain.Repositories;
 using MaxRecept.Infrastructure.Persistence.Entities.Recipe;
@@ -12,7 +11,7 @@ namespace MaxRecept.Infrastructure.Persistence.Repositories;
 
 public class IngredientRepository(IDbContextFactory<ApplicationDbContext> contextFactory, AuthenticationStateProvider authenticationStateProvider) : IIngredientRepository
 {
-    public async Task<IEnumerable<Domain.Models.Ingredient>> GetIngredientsPagedAsync(int skip, int take)
+    public async Task<IEnumerable<Domain.DTOs.IngredientDto>> GetIngredientsPagedAsync(int skip, int take)
     {
         await using var context = contextFactory.CreateDbContext();
 
@@ -23,7 +22,7 @@ public class IngredientRepository(IDbContextFactory<ApplicationDbContext> contex
             .Take(take)
             .ToListAsync();
 
-        return entities.Adapt<IEnumerable<Domain.Models.Ingredient>>();
+        return entities.Adapt<IEnumerable<Domain.DTOs.IngredientDto>>();
     }
 
     public async Task<int> GetTotalIngredientCountAsync()

@@ -1,6 +1,6 @@
-﻿namespace MaxRecept.Domain.Models;
+﻿namespace MaxRecept.Domain.DTOs;
 
-public abstract class RecipeIngredient
+public abstract class RecipeIngredientDto
 {
     public int Id { get; set; }
 
@@ -22,9 +22,9 @@ public abstract class RecipeIngredient
 
 	//public Unit? Unit { get; set; }
 
-	private Unit? _unit;
+	private UnitDto? _unit;
 
-	public Unit? Unit
+	public UnitDto? Unit
 	{
 		get => _unit;
 		set
@@ -33,5 +33,5 @@ public abstract class RecipeIngredient
 			SelectedUnit = _unit;
 		}
 	}
-	public Unit? SelectedUnit { get; set; }
+	public UnitDto? SelectedUnit { get; set; }
 }

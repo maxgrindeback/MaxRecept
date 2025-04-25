@@ -1,4 +1,5 @@
 ﻿using Mapster;
+using MaxRecept.Domain.DTOs;
 using MaxRecept.Infrastructure.Persistence.Entities.Recipe;
 
 namespace MaxRecept.Application.Mappers;
@@ -11,19 +12,19 @@ public class RecipeMapper
         #region Entity → Domain
 
         // Convert join table ids to list
-        TypeAdapterConfig<Infrastructure.Persistence.Entities.Recipe.Step, Domain.Models.Step>
+        TypeAdapterConfig<Step, StepDto>
             .NewConfig()
             .Map(dest => dest.StepRecipeIngredientIds,
                  src => src.StepRecipeIngredients.Select(sri => sri.RecipeIngredientId));
 
         // Map derived ingredients
-        TypeAdapterConfig<Infrastructure.Persistence.Entities.Recipe.RecipeIngredient, Domain.Models.RecipeIngredient>
+        TypeAdapterConfig<RecipeIngredient, RecipeIngredientDto>
             .NewConfig()
-            .Include<Infrastructure.Persistence.Entities.Recipe.RecipeAsIngredient, Domain.Models.RecipeAsIngredient>()
-            .Include<Infrastructure.Persistence.Entities.Recipe.IngredientAsIngredient, Domain.Models.IngredientAsIngredient>();
+            .Include<RecipeAsIngredient, RecipeAsIngredientDto>()
+            .Include<IngredientAsIngredient, IngredientAsIngredientDto>();
 
         // Map recipe
-        TypeAdapterConfig<Infrastructure.Persistence.Entities.Recipe.Recipe, Domain.Models.ViewRecipe>
+        TypeAdapterConfig<Recipe, ViewRecipeDto>
             .NewConfig()
             .Map(dest => dest.RecipeNote,
                  src => src.RecipeNotes.OrderBy(x => x.Id).Select(x => x.Note).FirstOrDefault())
@@ -32,14 +33,14 @@ public class RecipeMapper
                     .Select(rrt => rrt.RecipeTag)
                     .Where(rt => rt != null)); // just in case
 
-        TypeAdapterConfig<Infrastructure.Persistence.Entities.Recipe.Recipe, Domain.Models.EditRecipe>
+        TypeAdapterConfig<Recipe, EditRecipeDto>
             .NewConfig()
             .Map(dest => dest.RecipeTags,
                 src => src.RecipeRecipeTags
                     .Select(rrt => rrt.RecipeTag)
                     .Where(rt => rt != null)); // just in case
 
-        TypeAdapterConfig<Infrastructure.Persistence.Entities.Recipe.Recipe, Domain.Models.RecipeSearchResult>
+        TypeAdapterConfig<Recipe, RecipeSearchResultDto>
             .NewConfig()
             .Map(dest => dest.Image,
                 src => src.Images.FirstOrDefault())
@@ -59,19 +60,19 @@ public class RecipeMapper
 
         #region Domain → Entity
 
-        TypeAdapterConfig<Domain.Models.Step, Infrastructure.Persistence.Entities.Recipe.Step>
+        TypeAdapterConfig<StepDto, Step>
             .NewConfig()
             .Map(dest => dest.StepRecipeIngredients,
                  src => src.StepRecipeIngredientIds.Select(id => new StepRecipeIngredient { RecipeIngredientId = id }));
 
         // Map derived ingredients
-        TypeAdapterConfig<Domain.Models.RecipeIngredient, Infrastructure.Persistence.Entities.Recipe.RecipeIngredient>
+        TypeAdapterConfig<RecipeIngredientDto, RecipeIngredient>
             .NewConfig()
-            .Include<Domain.Models.RecipeAsIngredient, Infrastructure.Persistence.Entities.Recipe.RecipeAsIngredient>()
-            .Include<Domain.Models.IngredientAsIngredient, Infrastructure.Persistence.Entities.Recipe.IngredientAsIngredient>();
+            .Include<RecipeAsIngredientDto, RecipeAsIngredient>()
+            .Include<IngredientAsIngredientDto, IngredientAsIngredient>();
 
         // Map recipe
-        TypeAdapterConfig<Domain.Models.ViewRecipe, Infrastructure.Persistence.Entities.Recipe.Recipe>
+        TypeAdapterConfig<ViewRecipeDto, Recipe>
             .NewConfig()
             .Map(dest => dest.RecipeRecipeTags,
                  src => src.RecipeTags
@@ -80,7 +81,7 @@ public class RecipeMapper
                                RecipeTagId = tag.Id
                            }));
 
-        TypeAdapterConfig<Domain.Models.EditRecipe, Infrastructure.Persistence.Entities.Recipe.Recipe>
+        TypeAdapterConfig<EditRecipeDto, Recipe>
             .NewConfig()
             .Map(dest => dest.RecipeRecipeTags,
                  src => src.RecipeTags

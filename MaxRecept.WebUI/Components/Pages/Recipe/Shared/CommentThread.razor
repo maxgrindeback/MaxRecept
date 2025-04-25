@@ -1,4 +1,5 @@
-﻿@if (!Comment.IsDeleted || Comment.Replies.Any())
+﻿@using MaxRecept.Domain.DTOs
+@if (!Comment.IsDeleted || Comment.Replies.Any())
 {
     <div style="@Padding">
         <div class="mb-3">

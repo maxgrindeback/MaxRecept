@@ -1,6 +1,6 @@
 ﻿using MaxRecept.Application.Services.Interfaces;
+using MaxRecept.Domain.DTOs;
 using MaxRecept.Domain.Enums;
-using MaxRecept.Domain.Models;
 using Microsoft.AspNetCore.Components;
 
 namespace MaxRecept.WebUI.Components.Pages.Recipe.Shared;
@@ -8,11 +8,11 @@ namespace MaxRecept.WebUI.Components.Pages.Recipe.Shared;
 public partial class IngredientRow : ComponentBase
 {
 	[Inject] public required IRecipeService RecipeService { get; set; }
-	[Parameter] public required RecipeIngredient Ingredient { get; set; }
-	[Parameter] public EventCallback<RecipeIngredient> UpdateQuantities { get; set; }
+	[Parameter] public required RecipeIngredientDto Ingredient { get; set; }
+	[Parameter] public EventCallback<RecipeIngredientDto> UpdateQuantities { get; set; }
 	[Parameter] public bool EditUnitMode { get; set; }
 
-	private IEnumerable<Unit> availableUnits = [];
+	private IEnumerable<UnitDto> availableUnits = [];
 	private string selectedUnitId = string.Empty;
 
 	protected override async Task OnInitializedAsync()

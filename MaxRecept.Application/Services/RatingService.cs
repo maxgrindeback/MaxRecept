@@ -2,7 +2,6 @@
 using MaxRecept.Application.Services.Interfaces;
 using MaxRecept.Domain.DTOs;
 using MaxRecept.Domain.Enums;
-using MaxRecept.Domain.Models;
 using MaxRecept.Domain.Repositories;
 
 namespace MaxRecept.Application.Services;
@@ -17,7 +16,7 @@ public class RatingService(IRatingRepository ratingRepository) : IRatingService
 
         _ratingRepository.RateRecipe(recipeId, value, userId, ratingToReplace);
     }
-    public async Task<RecipeRating> GetRecipeRating(int recipeId)
+    public async Task<RecipeRatingDto> GetRecipeRating(int recipeId)
     {
         var res = await _ratingRepository.GetRecipeRating(recipeId);
         return res;

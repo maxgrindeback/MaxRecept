@@ -6,7 +6,6 @@ using Microsoft.AspNetCore.Components.Web;
 using Microsoft.FluentUI.AspNetCore.Components;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 using System.Diagnostics.Metrics;
-using MaxRecept.Domain.Models;
 using Microsoft.AspNetCore.Components.Web.Virtualization;
 using MaxRecept.Application.Services.Interfaces;
 
@@ -17,25 +16,25 @@ public partial class Ingredients : ComponentBase
 
 	[Inject] public required IIngredientService IngredientService { get; set; }
 
-    private List<IngredientCategoryDto> categories;
-    protected override async Task OnInitializedAsync() 
-	{
-         = await IngredientService.GetAllCategories();
+ //   private List<IngredientCategoryDto> categories;
+ //   protected override async Task OnInitializedAsync() 
+	//{
+ //        = await IngredientService.GetAllCategories();
 
-    }
+ //   }
 
-    FluentDataGrid<Ingredient>? grid;
-    IQueryable<Ingredient>? ingredients;
+    FluentDataGrid<IngredientDto>? grid;
+    IQueryable<IngredientDto>? ingredients;
     PaginationState pagination = new PaginationState { ItemsPerPage = 10 };
 
-    public async ValueTask<ItemsProviderResult<Ingredient>> LoadIngredients(ItemsProviderRequest request)
+    public async ValueTask<ItemsProviderResult<IngredientDto>> LoadIngredients(ItemsProviderRequest request)
     {
         var page = (request.StartIndex / request.Count) + 1;
         var pageSize = request.Count;
 
         var result = await IngredientService.GetIngredientsPagedAsync(page, pageSize);
 
-        return new ItemsProviderResult<Ingredient>(result.Items, result.TotalCount);
+        return new ItemsProviderResult<IngredientDto>(result.Items, result.TotalCount);
     }
 
 }

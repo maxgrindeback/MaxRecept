@@ -48,7 +48,7 @@ public class RatingRepository(IDbContextFactory<ApplicationDbContext> contextFac
         }
         context.SaveChanges();
     }
-    public async Task<RecipeRating> GetRecipeRating(int recipeId)
+    public async Task<RecipeRatingDto> GetRecipeRating(int recipeId)
     {
         using var context = contextFactory.CreateDbContext();
         var authState = await authenticationStateProvider.GetAuthenticationStateAsync();
@@ -65,7 +65,7 @@ public class RatingRepository(IDbContextFactory<ApplicationDbContext> contextFac
             })
             .FirstOrDefault();
 
-        var recipeRating = new RecipeRating
+        var recipeRating = new RecipeRatingDto
         {
             Rating = query?.Rating ?? 0,
             NumberOfRatings = query?.NumberOfRatings ?? 0,

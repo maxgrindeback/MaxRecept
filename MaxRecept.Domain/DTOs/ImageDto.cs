@@ -1,6 +1,6 @@
-﻿namespace MaxRecept.Domain.Models;
+﻿namespace MaxRecept.Domain.DTOs;
 
-public class Image
+public class ImageDto
 {
 	public int Id { get; set; }
 	public string Url { get; set; } = string.Empty;

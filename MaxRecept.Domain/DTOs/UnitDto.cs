@@ -1,8 +1,8 @@
 ﻿using MaxRecept.Domain.Enums;
 
-namespace MaxRecept.Domain.Models;
+namespace MaxRecept.Domain.DTOs;
 
-public class Unit
+public class UnitDto
 {
     public int Id { get; set; }
     public string Name { get; set; } = string.Empty;

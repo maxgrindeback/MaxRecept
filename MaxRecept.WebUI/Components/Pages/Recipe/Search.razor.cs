@@ -1,4 +1,5 @@
-﻿using MaxRecept.Application.Services.Interfaces;
+﻿using MaxRecept.Application.Services;
+using MaxRecept.Application.Services.Interfaces;
 using MaxRecept.Domain.DTOs;
 using MaxRecept.Domain.Enums;
 using MaxRecept.WebUI.Utilities;
@@ -40,10 +41,10 @@ public partial class Search : ComponentBase
     // Filter values for when the parameter isn't enough
     private SortByValues SelectedSortBy { get; set; }
     private SortOrderValues SelectedSortOrder { get; set; }
-    private IEnumerable<AutocompleteOption> SelectedTags { get; set; } = [];
-    private List<AutocompleteOption> _selectedIngredients = [];
+    private IEnumerable<AutocompleteOptionDto> SelectedTags { get; set; } = [];
+    private List<AutocompleteOptionDto> _selectedIngredients = [];
 
-    private IEnumerable<AutocompleteOption> SelectedIngredients
+    private IEnumerable<AutocompleteOptionDto> SelectedIngredients
     {
         get => _selectedIngredients;
         set
@@ -76,7 +77,7 @@ public partial class Search : ComponentBase
 
 
 
-    private IEnumerable<Domain.Models.RecipeSearchResult> searchResults = [];
+    private IEnumerable<RecipeSearchResultDto> searchResults = [];
 
     private readonly Dictionary<SortByValues, string> sortByOptions = new()
     {
@@ -136,7 +137,7 @@ public partial class Search : ComponentBase
         }
 
         // Filter list based on query parameters
-        RecipeFilterParams filters = new()
+        RecipeFilterParamsDto filters = new()
         {
             Query = Query,
             OnlyLiked = OnlyLiked,
@@ -166,7 +167,7 @@ public partial class Search : ComponentBase
         NavigationManager.NavigateTo($"/Search", true);
     }
 
-    private async Task OnIngredientSearchAsync(OptionsSearchEventArgs<AutocompleteOption> e)
+    private async Task OnIngredientSearchAsync(OptionsSearchEventArgs<AutocompleteOptionDto> e)
     {
         if (e.Text.Length < 1)
         {
@@ -183,7 +184,7 @@ public partial class Search : ComponentBase
                 .GroupBy(item => item.Category)
                 .SelectMany(group =>
                 {
-                    var header = new AutocompleteOption("", "", group.Key) { IsGroupHeader = true };
+                    var header = new AutocompleteOptionDto("", "", group.Key) { IsGroupHeader = true };
                     var items = group.Select(item => item);
                     return new[] { header }.Concat(items);
                 });
@@ -192,7 +193,7 @@ public partial class Search : ComponentBase
         e.Items = items;
     }
     
-    private async Task OnRecipeTagSearchAsync(OptionsSearchEventArgs<AutocompleteOption> e)
+    private async Task OnRecipeTagSearchAsync(OptionsSearchEventArgs<AutocompleteOptionDto> e)
     {
         if (e.Text.Length < 0)
         {

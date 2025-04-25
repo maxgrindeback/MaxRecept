@@ -1,6 +1,6 @@
 ﻿namespace MaxRecept.Domain.DTOs;
 
-public class RecipeFilterParams
+public class RecipeFilterParamsDto
 {
     public string Query { get; set; } = string.Empty;
     public bool OnlyLiked { get; set; } = false;

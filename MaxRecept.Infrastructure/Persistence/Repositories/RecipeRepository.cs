@@ -11,7 +11,7 @@ namespace MaxRecept.Infrastructure.Persistence.Repositories;
 
 public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFactory, AuthenticationStateProvider authenticationStateProvider) : IRecipeRepository
 {
-    public async Task<Domain.Models.ViewRecipe?> GetRecipeByIdAsync(int id)
+    public async Task<ViewRecipeDto?> GetRecipeByIdAsync(int id)
     {
 		await using var context = contextFactory.CreateDbContext();
         var authState = await authenticationStateProvider.GetAuthenticationStateAsync();
@@ -62,7 +62,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
             }
         }
 
-        var model = entity == null ? null : entity.Adapt<Domain.Models.ViewRecipe>();
+        var model = entity == null ? null : entity.Adapt<ViewRecipeDto>();
 
         if (model != null && entity != null)
         {
@@ -92,7 +92,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
         return model;
     }
 
-    public async Task<Domain.Models.EditRecipe?> GetEditRecipeByIdAsync(int id)
+    public async Task<EditRecipeDto?> GetEditRecipeByIdAsync(int id)
     {
         await using var context = contextFactory.CreateDbContext();
         var authState = await authenticationStateProvider.GetAuthenticationStateAsync();
@@ -134,16 +134,16 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
             }
         }
 
-        var model = entity == null ? null : entity.Adapt<Domain.Models.EditRecipe>();
+        var model = entity == null ? null : entity.Adapt<EditRecipeDto>();
         return model;
     }
 
-    private List<Domain.Models.Comment> BuildCommentTree(List<Comment> flatComments)
+    private List<CommentDto> BuildCommentTree(List<Comment> flatComments)
     {
         // Step 1: Manually map each entity to the domain model (no Replies filled yet)
         var domainLookup = flatComments.ToDictionary(
             c => c.Id,
-            c => new Domain.Models.Comment
+            c => new Domain.DTOs.CommentDto
             {
                 Id = c.Id,
                 ParentId = c.ParentId,
@@ -152,10 +152,10 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
                 IsDeleted = c.IsDeleted,
                 Text = c.Text,
                 DisplayName = c.DisplayName,
-                Replies = new List<Domain.Models.Comment>()
+                Replies = new List<CommentDto>()
             });
 
-        var topLevelComments = new List<Domain.Models.Comment>();
+        var topLevelComments = new List<CommentDto>();
 
         // Step 2: Assign children to parents
         foreach (var domainComment in domainLookup.Values)
@@ -174,7 +174,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
     }
 
 
-    public async Task UpdateRecipeAsync(Domain.Models.EditRecipe model)
+    public async Task UpdateRecipeAsync(EditRecipeDto model)
     {
         await using var context = contextFactory.CreateDbContext();
 
@@ -259,7 +259,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 		await context.SaveChangesAsync();
     }
 
-	public async Task AddRecipeAsync(Domain.Models.EditRecipe model)
+	public async Task AddRecipeAsync(EditRecipeDto model)
 	{
 		await using var context = contextFactory.CreateDbContext();
 
@@ -307,92 +307,92 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 		await context.SaveChangesAsync();
 	}
 
-	public async Task<Domain.Models.Unit?> GetUnitByIdAsync(int id)
+	public async Task<Domain.DTOs.UnitDto?> GetUnitByIdAsync(int id)
 	{
 		await using var context = contextFactory.CreateDbContext();
 
 		var entity = await context.Units
 			.FirstOrDefaultAsync(t => t.Id == id);
 
-		var model = entity == null ? null : entity.Adapt<Domain.Models.Unit>();
+		var model = entity == null ? null : entity.Adapt<Domain.DTOs.UnitDto>();
 		return model;
 	}
 	
-	public async Task<Domain.Models.Ingredient?> GetIngredientByIdAsync(int id)
+	public async Task<Domain.DTOs.IngredientDto?> GetIngredientByIdAsync(int id)
 	{
 		await using var context = contextFactory.CreateDbContext();
 
 		var entity = await context.Ingredients
 			.FirstOrDefaultAsync(t => t.Id == id);
 
-		var model = entity == null ? null : entity.Adapt<Domain.Models.Ingredient>();
+		var model = entity == null ? null : entity.Adapt<Domain.DTOs.IngredientDto>();
 		return model;
 	}
 
-	public async Task<IEnumerable<AutocompleteOption>> IngredientAutocompleteAsync(string term)
+	public async Task<IEnumerable<AutocompleteOptionDto>> IngredientAutocompleteAsync(string term)
 	{
 		await using var context = contextFactory.CreateDbContext();
         var options = await context.Ingredients
             .Where(t => t.Name.ToLower().Contains(term.ToLower()))
-            .Select(t => new AutocompleteOption(t.Id.ToString(), t.Name, t.IngredientCategory.Name))
+            .Select(t => new AutocompleteOptionDto(t.Id.ToString(), t.Name, t.IngredientCategory.Name))
             .ToListAsync();
 
         return options;
 	}
     
-    public async Task<IEnumerable<AutocompleteOption>> RecipeTagAutocompleteAsync(string term)
+    public async Task<IEnumerable<AutocompleteOptionDto>> RecipeTagAutocompleteAsync(string term)
 	{
 		await using var context = contextFactory.CreateDbContext();
 		var options = await context.RecipeTags
 			.Where(t => t.TagName != null)
 			.Where(t => t.TagName!.ToLower().Contains(term))
-			.Select(t => new AutocompleteOption(t.Id.ToString(), t.TagName!, null))
+			.Select(t => new AutocompleteOptionDto(t.Id.ToString(), t.TagName!, null))
 			.ToListAsync();
 
 		return options;
 	}
     
-    public async Task<IEnumerable<AutocompleteOption>> RecipeAutocompleteAsync(string term)
+    public async Task<IEnumerable<AutocompleteOptionDto>> RecipeAutocompleteAsync(string term)
 	{
 		await using var context = contextFactory.CreateDbContext();
 		var options = await context.Recipes
 			.Where(t => t.Name.ToLower().Contains(term.ToLower()))
-			.Select(t => new AutocompleteOption(t.Id.ToString(), t.Name, null))
+			.Select(t => new AutocompleteOptionDto(t.Id.ToString(), t.Name, null))
 			.ToListAsync();
 
 		return options;
 	}
     
-    public async Task<IEnumerable<AutocompleteOption>> UnitAutocompleteAsync(string term)
+    public async Task<IEnumerable<AutocompleteOptionDto>> UnitAutocompleteAsync(string term)
 	{
 		await using var context = contextFactory.CreateDbContext();
 		var options = await context.Units
 			.Where(t => t.Name.ToLower().Contains(term.ToLower()))
-			.Select(t => new AutocompleteOption(t.Id.ToString(), t.Name, null))
+			.Select(t => new AutocompleteOptionDto(t.Id.ToString(), t.Name, null))
 			.ToListAsync();
 
 		return options;
 	}
 
-    public async Task<IEnumerable<AutocompleteOption>> GetIngredientAutocompleteOptionsFromIngredientIds(IEnumerable<int> ingredientIds)
+    public async Task<IEnumerable<AutocompleteOptionDto>> GetIngredientAutocompleteOptionsFromIngredientIds(IEnumerable<int> ingredientIds)
     {
         await using var context = contextFactory.CreateDbContext();
 
         var options = await context.Ingredients
             .Where(t => ingredientIds.Contains(t.Id))
-            .Select(t => new AutocompleteOption(t.Id.ToString(), t.Name, null))
+            .Select(t => new AutocompleteOptionDto(t.Id.ToString(), t.Name, null))
             .ToListAsync();
 
         return options;
     }
     
-    public async Task<IEnumerable<AutocompleteOption>> GetRecipeTagAutocompleteOptionsFromRecipeTagIds(IEnumerable<int> recipeTagIds)
+    public async Task<IEnumerable<AutocompleteOptionDto>> GetRecipeTagAutocompleteOptionsFromRecipeTagIds(IEnumerable<int> recipeTagIds)
     {
         await using var context = contextFactory.CreateDbContext();
 
         var options = await context.RecipeTags
             .Where(t => recipeTagIds.Contains(t.Id))
-            .Select(t => new AutocompleteOption(t.Id.ToString(), t.TagName ?? "", null))
+            .Select(t => new AutocompleteOptionDto(t.Id.ToString(), t.TagName ?? "", null))
             .ToListAsync();
 
         return options;
@@ -448,7 +448,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 		return res;
 	}
 
-	public async Task<IEnumerable<Domain.Models.RecipeSearchResult>> FilterRecipesAsync(RecipeFilterParams recipeFilterParams)
+	public async Task<IEnumerable<RecipeSearchResultDto>> FilterRecipesAsync(RecipeFilterParamsDto recipeFilterParams)
 	{
 		await using var context = contextFactory.CreateDbContext();
 		var authState = await authenticationStateProvider.GetAuthenticationStateAsync();
@@ -513,15 +513,15 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
         }
 
 
-        return recipes.Adapt<IEnumerable<Domain.Models.RecipeSearchResult>>();
+        return recipes.Adapt<IEnumerable<RecipeSearchResultDto>>();
 	}
-	public async Task<IEnumerable<Domain.Models.Unit>> GetUnitsWithUnitTypeAsync(UnitType unitType)
+	public async Task<IEnumerable<Domain.DTOs.UnitDto>> GetUnitsWithUnitTypeAsync(UnitType unitType)
 	{
 		await using var context = contextFactory.CreateDbContext();
 		var entities = await context.Units.Where(t => t.Type == unitType)
 			.ToListAsync();
 
-		return entities.Adapt<IEnumerable<Domain.Models.Unit>>();
+		return entities.Adapt<IEnumerable<Domain.DTOs.UnitDto>>();
 	}
 
 	public void AddNoteToRecipe(int recipeId, string note, string? userId = null)
@@ -561,7 +561,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
         context.SaveChanges();
     }
 
-    public void AddCommentToRecipe(Domain.Models.Comment comment, int recipeId)
+    public void AddCommentToRecipe(Domain.DTOs.CommentDto comment, int recipeId)
     {
         using var context = contextFactory.CreateDbContext();
 

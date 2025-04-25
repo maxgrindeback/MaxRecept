@@ -1,28 +1,27 @@
 ﻿using MaxRecept.Domain.DTOs;
 using MaxRecept.Domain.Enums;
-using MaxRecept.Domain.Models;
 
 namespace MaxRecept.Domain.Repositories;
 
 public interface IRecipeRepository
 {
-    Task<ViewRecipe?> GetRecipeByIdAsync(int id);
-    Task<EditRecipe?> GetEditRecipeByIdAsync(int id);
-    Task UpdateRecipeAsync(EditRecipe model);
-    Task AddRecipeAsync(EditRecipe model);
-    Task<Unit?> GetUnitByIdAsync(int id);
-    Task<Ingredient?> GetIngredientByIdAsync(int id);
-	Task<IEnumerable<AutocompleteOption>> IngredientAutocompleteAsync(string term);
-	Task<IEnumerable<AutocompleteOption>> RecipeTagAutocompleteAsync(string term);
-    Task<IEnumerable<AutocompleteOption>> RecipeAutocompleteAsync(string term);
-    Task<IEnumerable<AutocompleteOption>> UnitAutocompleteAsync(string term);
-    Task<IEnumerable<AutocompleteOption>> GetIngredientAutocompleteOptionsFromIngredientIds(IEnumerable<int> ingredientIds);
-    Task<IEnumerable<AutocompleteOption>> GetRecipeTagAutocompleteOptionsFromRecipeTagIds(IEnumerable<int> recipeTagIds);
+    Task<ViewRecipeDto?> GetRecipeByIdAsync(int id);
+    Task<EditRecipeDto?> GetEditRecipeByIdAsync(int id);
+    Task UpdateRecipeAsync(EditRecipeDto model);
+    Task AddRecipeAsync(EditRecipeDto model);
+    Task<UnitDto?> GetUnitByIdAsync(int id);
+    Task<IngredientDto?> GetIngredientByIdAsync(int id);
+	Task<IEnumerable<AutocompleteOptionDto>> IngredientAutocompleteAsync(string term);
+	Task<IEnumerable<AutocompleteOptionDto>> RecipeTagAutocompleteAsync(string term);
+    Task<IEnumerable<AutocompleteOptionDto>> RecipeAutocompleteAsync(string term);
+    Task<IEnumerable<AutocompleteOptionDto>> UnitAutocompleteAsync(string term);
+    Task<IEnumerable<AutocompleteOptionDto>> GetIngredientAutocompleteOptionsFromIngredientIds(IEnumerable<int> ingredientIds);
+    Task<IEnumerable<AutocompleteOptionDto>> GetRecipeTagAutocompleteOptionsFromRecipeTagIds(IEnumerable<int> recipeTagIds);
     void LikeRecipe(int recipeId, string userId);
 	void RemoveLikeFromRecipe(int recipeId, string userId);
 	Task<bool> HasLikedRecipeAsync(int recipeId, string userId);
-	Task<IEnumerable<RecipeSearchResult>> FilterRecipesAsync(RecipeFilterParams recipeFilterParams);
-	Task<IEnumerable<Unit>> GetUnitsWithUnitTypeAsync(UnitType unitType);
+	Task<IEnumerable<RecipeSearchResultDto>> FilterRecipesAsync(RecipeFilterParamsDto recipeFilterParams);
+	Task<IEnumerable<UnitDto>> GetUnitsWithUnitTypeAsync(UnitType unitType);
 	void AddNoteToRecipe(int recipeId, string note, string? userId = null);
-	void AddCommentToRecipe(Comment comment, int recipeId);
+	void AddCommentToRecipe(CommentDto comment, int recipeId);
 }

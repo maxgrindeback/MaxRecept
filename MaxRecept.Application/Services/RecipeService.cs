@@ -2,7 +2,6 @@
 using MaxRecept.Application.Services.Interfaces;
 using MaxRecept.Domain.DTOs;
 using MaxRecept.Domain.Enums;
-using MaxRecept.Domain.Models;
 using MaxRecept.Domain.Repositories;
 
 namespace MaxRecept.Application.Services;
@@ -10,7 +9,7 @@ public class RecipeService(IRecipeRepository recipeRepository) : IRecipeService
 {
     private readonly IRecipeRepository _recipeRepository = recipeRepository;
 
-    public async Task<ViewRecipe> GetRecipeByIdAsync(int id)
+    public async Task<ViewRecipeDto> GetRecipeByIdAsync(int id)
     {
         var model = await _recipeRepository.GetRecipeByIdAsync(id);
 		//if (model == null) kommer inte ihåg varför jag kommenterade bort det
@@ -21,72 +20,72 @@ public class RecipeService(IRecipeRepository recipeRepository) : IRecipeService
 		// Placeholder image if no image has been uploaded
 		if (!model.Images.Any())
 		{
-			model.Images.Add(new Image { Id = -1, Url = "no-image.jpg" });
+			model.Images.Add(new ImageDto { Id = -1, Url = "no-image.jpg" });
 		}
 
 		return model;
     }
 
-    public async Task<EditRecipe> GetEditRecipeByIdAsync(int id)
+    public async Task<EditRecipeDto> GetEditRecipeByIdAsync(int id)
     {
         var model = await _recipeRepository.GetEditRecipeByIdAsync(id);
         return model;
     }
 
-    public async Task UpdateRecipeAsync(EditRecipe model)
+    public async Task UpdateRecipeAsync(EditRecipeDto model)
     {
         model.ModifiedDateUtc = DateTime.UtcNow;
         await _recipeRepository.UpdateRecipeAsync(model);
     }
 	
-	public async Task AddRecipeAsync(EditRecipe model)
+	public async Task AddRecipeAsync(EditRecipeDto model)
     {
         model.CreatedDateUtc = DateTime.UtcNow;
         await _recipeRepository.AddRecipeAsync(model);
     }
 
-	public async Task<Unit?> GetUnitByIdAsync(int id)
+	public async Task<UnitDto?> GetUnitByIdAsync(int id)
 	{
 		var model = await _recipeRepository.GetUnitByIdAsync(id);
 		return model;
 	}
 	
-	public async Task<Ingredient?> GetIngredientByIdAsync(int id)
+	public async Task<IngredientDto?> GetIngredientByIdAsync(int id)
 	{
 		var model = await _recipeRepository.GetIngredientByIdAsync(id);
 		return model;
 	}
 
-	public async Task<IEnumerable<AutocompleteOption>> IngredientAutocomplete(string term)
+	public async Task<IEnumerable<AutocompleteOptionDto>> IngredientAutocomplete(string term)
     {
         var dto = await _recipeRepository.IngredientAutocompleteAsync(term);
         return dto;
     }
-    public async Task<IEnumerable<AutocompleteOption>> RecipeTagAutocomplete(string term)
+    public async Task<IEnumerable<AutocompleteOptionDto>> RecipeTagAutocomplete(string term)
     {
         var dto = await _recipeRepository.RecipeTagAutocompleteAsync(term);
         return dto;
     }
     
-    public async Task<IEnumerable<AutocompleteOption>> RecipeAutocomplete(string term)
+    public async Task<IEnumerable<AutocompleteOptionDto>> RecipeAutocomplete(string term)
     {
         var dto = await _recipeRepository.RecipeAutocompleteAsync(term);
         return dto;
     }
     
-    public async Task<IEnumerable<AutocompleteOption>> UnitAutocomplete(string term)
+    public async Task<IEnumerable<AutocompleteOptionDto>> UnitAutocomplete(string term)
     {
         var dto = await _recipeRepository.UnitAutocompleteAsync(term);
         return dto;
     }
 
-    public async Task<IEnumerable<AutocompleteOption>> GetIngredientAutocompleteOptionsFromIngredientIds(IEnumerable<int> ingredientIds)
+    public async Task<IEnumerable<AutocompleteOptionDto>> GetIngredientAutocompleteOptionsFromIngredientIds(IEnumerable<int> ingredientIds)
     {
         var dto = await _recipeRepository.GetIngredientAutocompleteOptionsFromIngredientIds(ingredientIds);
         return dto;
     }
     
-    public async Task<IEnumerable<AutocompleteOption>> GetRecipeTagAutocompleteOptionsFromRecipeTagIds(IEnumerable<int> recipeTagIds)
+    public async Task<IEnumerable<AutocompleteOptionDto>> GetRecipeTagAutocompleteOptionsFromRecipeTagIds(IEnumerable<int> recipeTagIds)
     {
         var dto = await _recipeRepository.GetRecipeTagAutocompleteOptionsFromRecipeTagIds(recipeTagIds);
         return dto;
@@ -105,7 +104,7 @@ public class RecipeService(IRecipeRepository recipeRepository) : IRecipeService
 		var res = await _recipeRepository.HasLikedRecipeAsync(recipeId, userId);
 		return res;
 	}
-	public async Task<IEnumerable<RecipeSearchResult>> FilterRecipes(RecipeFilterParams recipeFilterParams)
+	public async Task<IEnumerable<RecipeSearchResultDto>> FilterRecipes(RecipeFilterParamsDto recipeFilterParams)
 	{
 		var models = await _recipeRepository.FilterRecipesAsync(recipeFilterParams);
 
@@ -113,13 +112,13 @@ public class RecipeService(IRecipeRepository recipeRepository) : IRecipeService
 		{
             if (model.Image == null)
             {
-                model.Image = new Image { Id = -1, Url = "no-image.jpg" };
+                model.Image = new ImageDto { Id = -1, Url = "no-image.jpg" };
             }
         }
 
 		return models;
 	}
-	public async Task<IEnumerable<Unit>> GetUnitsWithUnitType(UnitType unitType)
+	public async Task<IEnumerable<UnitDto>> GetUnitsWithUnitType(UnitType unitType)
     {
 		var models = await _recipeRepository.GetUnitsWithUnitTypeAsync(unitType);
 		return models;
@@ -131,14 +130,15 @@ public class RecipeService(IRecipeRepository recipeRepository) : IRecipeService
         _recipeRepository.AddNoteToRecipe(recipeId, note, userId);
 	}
 
-    public void AddCommentToRecipe(Comment comment, int recipeId)
+    public void AddCommentToRecipe(CommentDto comment, int recipeId)
 	{
         _recipeRepository.AddCommentToRecipe(comment, recipeId);
     }
     
-    public async Task<PaginatedList<Ingredient>> GetIngredientsPagedAsync(int page, int pageSize)
+    public async Task<PaginatedList<IngredientDto>> GetIngredientsPagedAsync(int page, int pageSize)
     {
-        var res = await _recipeRepository.GetIngredientsPagedAsync(page, pageSize);
-        return res;
+        return null;
+        //var res = await _recipeRepository.GetIngredientsPagedAsync(page, pageSize);
+        //return res;
     }
 }

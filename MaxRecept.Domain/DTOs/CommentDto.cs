@@ -1,6 +1,6 @@
-﻿namespace MaxRecept.Domain.Models;
+﻿namespace MaxRecept.Domain.DTOs;
 
-public class Comment
+public class CommentDto
 {
     public int Id { get; set; }
     public DateTime CreatedAtUtc { get; set; }
@@ -9,6 +9,6 @@ public class Comment
     public bool IsDeleted { get; set; }
     public string Text { get; set; } = string.Empty;
     public string? DisplayName { get; set; }
-    public List<Comment> Replies { get; set; } = [];
+    public List<CommentDto> Replies { get; set; } = [];
     public string? IpAddress { get; set; }
 }

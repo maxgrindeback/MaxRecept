@@ -4,5 +4,5 @@ namespace MaxRecept.Application.Services.Interfaces;
 
 public interface IUserService
 {
-    Task<PublicUserInfo?> GetPublicUserInfo(string userId);
+    Task<PublicUserInfoDto?> GetPublicUserInfo(string userId);
 }

@@ -4,5 +4,5 @@ namespace MaxRecept.Domain.Repositories;
 
 public interface IUserRepository
 {
-    Task<PublicUserInfo?> GetPublicUserInfo(string userId);
+    Task<PublicUserInfoDto?> GetPublicUserInfo(string userId);
 }

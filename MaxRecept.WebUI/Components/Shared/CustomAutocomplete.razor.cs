@@ -9,8 +9,8 @@ public partial class CustomAutocomplete<T> : ComponentBase
 {
 	[Parameter] public required T Item { get; set; }
 	[Parameter] public EventCallback<(T, int, string)> OnSelectItem { get; set; }
-	[Parameter] public IEnumerable<AutocompleteOption> SelectedItems { get; set; } = [];
-	[Parameter] public required Func<OptionsSearchEventArgs<AutocompleteOption>, Task> OnOptionsSearch { get; set; }
+	[Parameter] public IEnumerable<AutocompleteOptionDto> SelectedItems { get; set; } = [];
+	[Parameter] public required Func<OptionsSearchEventArgs<AutocompleteOptionDto>, Task> OnOptionsSearch { get; set; }
 	[Parameter] public IEnumerable<string>? Placeholders { get; set; }
 	[Parameter] public string? InitialSelectedLabel { get; set; }
 	[Parameter] public int? InitialSelectedId { get; set; }
@@ -26,7 +26,7 @@ public partial class CustomAutocomplete<T> : ComponentBase
 		return "";
 	}
 
-	private void OnValueChanged(IEnumerable<AutocompleteOption> selectedOptions)
+	private void OnValueChanged(IEnumerable<AutocompleteOptionDto> selectedOptions)
 	{
 		SelectedItems = selectedOptions;
 		var id = 0;
@@ -43,14 +43,14 @@ public partial class CustomAutocomplete<T> : ComponentBase
 	{
 		if (!string.IsNullOrEmpty(InitialSelectedLabel) && InitialSelectedId != null /*&& InitialSelectedId > 0 funkar inte med negativ testdata*/)
 		{
-			SelectedItems = new List<AutocompleteOption>
+			SelectedItems = new List<AutocompleteOptionDto>
 			{
-				new AutocompleteOption(InitialSelectedId.ToString()!, InitialSelectedLabel, null)
+				new AutocompleteOptionDto(InitialSelectedId.ToString()!, InitialSelectedLabel, null)
 			};
 		}
 	}
 
-    private async Task HandleSearchWithPostProcessing(OptionsSearchEventArgs<AutocompleteOption> e)
+    private async Task HandleSearchWithPostProcessing(OptionsSearchEventArgs<AutocompleteOptionDto> e)
     {
         if (OnOptionsSearch is not null)
             await OnOptionsSearch.Invoke(e);
@@ -59,7 +59,7 @@ public partial class CustomAutocomplete<T> : ComponentBase
             e.Items = CustomAutocomplete<T>.AddGroupHeaders(e.Items);
     }
 
-    private static IEnumerable<AutocompleteOption> AddGroupHeaders(IEnumerable<AutocompleteOption> items)
+    private static IEnumerable<AutocompleteOptionDto> AddGroupHeaders(IEnumerable<AutocompleteOptionDto> items)
     {
 		// Add category headers if any exist
 		// Checking only the first one and assuming all or none have categories
@@ -69,7 +69,7 @@ public partial class CustomAutocomplete<T> : ComponentBase
                 .GroupBy(item => item.Category)
                 .SelectMany(group =>
                 {
-                    var header = new AutocompleteOption("", "", group.Key) { IsGroupHeader = true };
+                    var header = new AutocompleteOptionDto("", "", group.Key) { IsGroupHeader = true };
                     return new[] { header }.Concat(group);
                 });
         }

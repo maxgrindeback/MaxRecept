@@ -1,14 +1,14 @@
-﻿@using MaxRecept.Domain.Models
-@using Domain.Enums
+﻿@using Domain.Enums
+@using MaxRecept.Domain.DTOs
 
-@if (Ingredient is RecipeAsIngredient recipeIngredient)
+@if (Ingredient is RecipeAsIngredientDto recipeIngredient)
 {
     <a href="/ViewRecipe/@recipeIngredient.UsedRecipe?.Id" target="_blank">
         @($"{Ingredient.SelectedQuantity} ")
         @if (EditUnitMode && Ingredient.Unit!.Type != UnitType.Other && Ingredient.Unit.ConversionFactor > 0)
         {
             <FluentSelect Items="availableUnits"
-                          TOption="Unit"
+                          TOption="UnitDto"
                           OptionText="@(i => i.Name)"
                           OptionValue="@(i => i.Id.ToString())"
                           @bind-Value="selectedUnitId"
@@ -22,14 +22,14 @@
         @($" {recipeIngredient.UsedRecipe?.Name}")
     </a>
 }
-else if (Ingredient is IngredientAsIngredient standardIngredient)
+else if (Ingredient is IngredientAsIngredientDto standardIngredient)
 {
     <FluentLabel>
         @($"{Ingredient.SelectedQuantity.ToString("#0.##")} ")
         @if (EditUnitMode && Ingredient.Unit!.Type != UnitType.Other && Ingredient.Unit.ConversionFactor > 0)
         {
             <FluentSelect Items="availableUnits"
-                          TOption="Unit"
+                          TOption="UnitDto"
                           OptionText="@(i => i.Name)"
                           OptionValue="@(i => i.Id.ToString())"
                           @bind-Value="selectedUnitId"

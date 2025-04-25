@@ -1,9 +1,9 @@
-﻿using MaxRecept.Domain.Models;
+﻿using MaxRecept.Domain.DTOs;
 
 namespace MaxRecept.Domain.Repositories;
 
 public interface IIngredientRepository
 {
-    Task<IEnumerable<Ingredient>> GetIngredientsPagedAsync(int skip, int take);
+    Task<IEnumerable<IngredientDto>> GetIngredientsPagedAsync(int skip, int take);
     Task<int> GetTotalIngredientCountAsync();
 }

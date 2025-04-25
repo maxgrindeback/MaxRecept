@@ -1,6 +1,6 @@
-﻿namespace MaxRecept.Domain.Models;
+﻿namespace MaxRecept.Domain.DTOs;
 
-public class Ingredient
+public class IngredientDto
 {
     public int Id { get; set; }
     public string Name { get; set; } = string.Empty;

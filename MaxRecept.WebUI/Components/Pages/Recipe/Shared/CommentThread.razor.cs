@@ -1,12 +1,12 @@
 ﻿using BlazorPro.BlazorSize;
-using MaxRecept.Domain.Models;
+using MaxRecept.Domain.DTOs;
 using MaxRecept.WebUI.Components.Shared;
 using Microsoft.AspNetCore.Components;
 
 namespace MaxRecept.WebUI.Components.Pages.Recipe.Shared;
 public partial class CommentThread : ComponentBase
 {
-    [Parameter] public required Comment Comment { get; set; }
+    [Parameter] public required CommentDto Comment { get; set; }
     [Parameter] public required int RecipeId { get; set; }
     [Parameter] public int IndentLevel { get; set; } = 0;
     [Parameter] public EventCallback OnAnyCommentAdded { get; set; }

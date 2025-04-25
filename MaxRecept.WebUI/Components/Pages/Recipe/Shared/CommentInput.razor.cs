@@ -1,8 +1,9 @@
-﻿using MaxRecept.Domain.Models;
+﻿using MaxRecept.Domain.DTOs;
 using Microsoft.AspNetCore.Components;
 using Microsoft.FluentUI.AspNetCore.Components;
 using Serilog;
 using MaxRecept.Application.Services.Interfaces;
+using MaxRecept.Application.Services;
 
 namespace MaxRecept.WebUI.Components.Pages.Recipe.Shared;
 
@@ -50,7 +51,7 @@ public partial class CommentInput : ComponentBase
             return;
         }
 
-        var newComment = new Comment
+        var newComment = new CommentDto
         {
             DisplayName = commentAnonymous ? "Anonym" : commentName,
             CreatedAtUtc = DateTime.UtcNow,

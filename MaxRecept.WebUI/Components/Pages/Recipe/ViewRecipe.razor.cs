@@ -19,7 +19,7 @@ public partial class ViewRecipe : ComponentBase
 
     [Parameter] public int Id { get; set; }
 
-    public Domain.Models.ViewRecipe? Recipe { get; set; }
+    public Domain.DTOs.ViewRecipeDto? Recipe { get; set; }
 
     private bool hasLikedRecipe;
     private bool mouseOverLike;

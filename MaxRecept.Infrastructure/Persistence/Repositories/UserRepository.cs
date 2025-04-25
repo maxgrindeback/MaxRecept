@@ -9,7 +9,7 @@ namespace MaxRecept.Infrastructure.Persistence.Repositories;
 
 public class UserRepository(IDbContextFactory<ApplicationDbContext> contextFactory, ILogger<UserRepository> logger) : IUserRepository
 {
-    public async Task<PublicUserInfo?> GetPublicUserInfo(string userId)
+    public async Task<PublicUserInfoDto?> GetPublicUserInfo(string userId)
 	{
         try
         {
@@ -21,9 +21,9 @@ public class UserRepository(IDbContextFactory<ApplicationDbContext> contextFacto
 
             var userRecipes = context.Recipes
                                      .Where(t => t.CreatedByUserId == userId)
-                                     .Adapt<IEnumerable<Domain.Models.RecipeSearchResult>>();
+                                     .Adapt<IEnumerable<RecipeSearchResultDto>>();
 
-            return new PublicUserInfo
+            return new PublicUserInfoDto
             {
                 UserName = entity.UserName ?? string.Empty,
                 UserRecipes = userRecipes

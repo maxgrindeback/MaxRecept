@@ -1,10 +1,10 @@
-﻿using MaxRecept.Domain.Models;
+﻿using MaxRecept.Domain.DTOs;
 
 namespace MaxRecept.WebUI.Utilities;
 
 public static class UnitConvert
 {
-	public static double ConvertBetweenUnits(double value, Unit unitFrom, Unit unitTo)
+	public static double ConvertBetweenUnits(double value, UnitDto unitFrom, UnitDto unitTo)
 	{
 		return (value * unitFrom.ConversionFactor) / unitTo.ConversionFactor;
 	}

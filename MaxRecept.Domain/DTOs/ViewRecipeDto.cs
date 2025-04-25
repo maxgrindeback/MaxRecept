@@ -1,16 +1,16 @@
-﻿namespace MaxRecept.Domain.Models;
+﻿namespace MaxRecept.Domain.DTOs;
 
-public class ViewRecipe
+public class ViewRecipeDto
 {
     public int Id { get; set; }
     public string Name { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
-    public List<RecipeIngredientSet> RecipeIngredientSets { get; set; } = new List<RecipeIngredientSet>();
-    public List<Instruction> Instructions { get; set; } = new List<Instruction>();
-    public List<Image> Images { get; set; } = new List<Image>();
+    public List<RecipeIngredientSetDto> RecipeIngredientSets { get; set; } = new List<RecipeIngredientSetDto>();
+    public List<InstructionDto> Instructions { get; set; } = new List<InstructionDto>();
+    public List<ImageDto> Images { get; set; } = new List<ImageDto>();
     public DateTime CreatedDateUtc { get; set; }
     public DateTime ModifiedDateUtc { get; set; }
-	public ApplicationUser CreatedByUser { get; set; }
+	public ApplicationUserDto CreatedByUser { get; set; }
 	public string CreatedByUserId { get; set; } = string.Empty;
 
     //public int Servings { get; set; }
@@ -28,6 +28,6 @@ public class ViewRecipe
 	public string RecipeNote { get; set; } = string.Empty;
     public int ActiveMinutes { get; set; }
     public int TotalMinutes { get; set; }
-    public List<RecipeTag> RecipeTags { get; set; } = new List<RecipeTag>();
-    public List<Comment> Comments { get; set; } = new List<Comment>();
+    public List<RecipeTagDto> RecipeTags { get; set; } = new List<RecipeTagDto>();
+    public List<CommentDto> Comments { get; set; } = new List<CommentDto>();
 }

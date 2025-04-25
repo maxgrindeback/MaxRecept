@@ -1,6 +1,6 @@
-﻿using MaxRecept.Application.Services.Interfaces;
+﻿using MaxRecept.Application.Services;
+using MaxRecept.Application.Services.Interfaces;
 using MaxRecept.Domain.DTOs;
-using MaxRecept.Domain.Models;
 using Microsoft.AspNetCore.Components;
 using Microsoft.FluentUI.AspNetCore.Components;
 
@@ -14,16 +14,16 @@ public partial class EditRecipe : ComponentBase
 
     [Parameter] public int? Id { get; set; }
 
-    public Domain.Models.EditRecipe? Recipe { get; set; }
-    private IEnumerable<AutocompleteOption> SelectedRecipeTags
+    public Domain.DTOs.EditRecipeDto? Recipe { get; set; }
+    private IEnumerable<AutocompleteOptionDto> SelectedRecipeTags
     {
-        get => Recipe!.RecipeTags.Select(tag => new AutocompleteOption(tag.Id.ToString(), tag.TagName ?? "", null));
+        get => Recipe!.RecipeTags.Select(tag => new AutocompleteOptionDto(tag.Id.ToString(), tag.TagName ?? "", null));
     }
 
-    private Task OnRecipeTagsChanged(IEnumerable<AutocompleteOption> selectedOptions)
+    private Task OnRecipeTagsChanged(IEnumerable<AutocompleteOptionDto> selectedOptions)
     {
         Recipe!.RecipeTags = selectedOptions
-            .Select(opt => new RecipeTag { Id = int.Parse(opt.Id), TagName = opt.Label })
+            .Select(opt => new RecipeTagDto { Id = int.Parse(opt.Id), TagName = opt.Label })
             .ToList();
 
         return Task.CompletedTask;
@@ -35,10 +35,10 @@ public partial class EditRecipe : ComponentBase
         if(Id == null)
         {
             // Default values for new recipe
-            Recipe = new Domain.Models.EditRecipe()
+            Recipe = new EditRecipeDto()
             {
                 //Instruction = new Instruction(),
-                Instructions = [new Instruction { Steps = [new Step { StepNumber = 1 }] }],
+                Instructions = [new InstructionDto { Steps = [new StepDto { StepNumber = 1 }] }],
                 RecipeIngredientSets = [new()],
                 CreatedByUserId = await IdentityService.GetUserIdAsync() ?? ""
             };
@@ -63,17 +63,17 @@ public partial class EditRecipe : ComponentBase
     }
 
 
-    private void AddRow(RecipeIngredientSet ingredientSet, bool isRecipe = false)
+    private void AddRow(RecipeIngredientSetDto ingredientSet, bool isRecipe = false)
     {
-        var newUnit = new Unit();
+        var newUnit = new UnitDto();
         if (isRecipe)
         {
-			var newRecipe = new Domain.Models.ViewRecipe
+			var newRecipe = new Domain.DTOs.ViewRecipeDto
 			{
-                Instructions = new List<Instruction> { new Instruction() }
+                Instructions = new List<InstructionDto> { new InstructionDto() }
 			};
 
-			var newIngredientAsIngredient = new RecipeAsIngredient
+			var newIngredientAsIngredient = new RecipeAsIngredientDto
 			{
 				Unit = newUnit,
 				UsedRecipe = newRecipe
@@ -82,18 +82,18 @@ public partial class EditRecipe : ComponentBase
 		}
         else
         {
-			var newIngredientAsIngredient = new IngredientAsIngredient
+			var newIngredientAsIngredient = new IngredientAsIngredientDto
             {
                 Unit = newUnit,
-                Ingredient = new Ingredient()
+                Ingredient = new IngredientDto()
             };
             ingredientSet.RecipeIngredients.Add(newIngredientAsIngredient);
         }
     }
     
-    private void AddStep(Instruction instruction)
+    private void AddStep(InstructionDto instruction)
     {
-        instruction.Steps.Add(new Step()
+        instruction.Steps.Add(new StepDto()
         {
 			StepNumber = instruction.Steps.Count() + 1
 		});
@@ -101,20 +101,20 @@ public partial class EditRecipe : ComponentBase
     
     private void AddInstruction()
     {
-        Recipe!.Instructions.Add(new Instruction()
+        Recipe!.Instructions.Add(new InstructionDto()
         {
-            Steps = [new Step { StepNumber = 1}]
+            Steps = [new StepDto { StepNumber = 1}]
         });
     }
     private void AddIngredientSet()
     {
-        Recipe!.RecipeIngredientSets.Add(new RecipeIngredientSet { RecipeIngredients = [new IngredientAsIngredient() ] });
+        Recipe!.RecipeIngredientSets.Add(new RecipeIngredientSetDto { RecipeIngredients = [new IngredientAsIngredientDto() ] });
     }
     private void AddImage()
     {
-        Recipe!.Images.Add(new Image());
+        Recipe!.Images.Add(new ImageDto());
     }
-    private async Task OnIngredientSearchAsync(OptionsSearchEventArgs<AutocompleteOption> e)
+    private async Task OnIngredientSearchAsync(OptionsSearchEventArgs<AutocompleteOptionDto> e)
     {
         if (e.Text.Length < 1)
         {
@@ -124,7 +124,7 @@ public partial class EditRecipe : ComponentBase
 
         e.Items = await RecipeService.IngredientAutocomplete(e.Text);
     }
-    private async Task OnRecipeSearchAsync(OptionsSearchEventArgs<AutocompleteOption> e)
+    private async Task OnRecipeSearchAsync(OptionsSearchEventArgs<AutocompleteOptionDto> e)
     {
         if (e.Text.Length < 1)
         {
@@ -134,42 +134,42 @@ public partial class EditRecipe : ComponentBase
 
         e.Items = await RecipeService.RecipeAutocomplete(e.Text);
     }
-    private async Task OnUnitSearchAsync(OptionsSearchEventArgs<AutocompleteOption> e)
+    private async Task OnUnitSearchAsync(OptionsSearchEventArgs<AutocompleteOptionDto> e)
     {
         e.Items = await RecipeService.UnitAutocomplete(e.Text);
     }
-    private Func<OptionsSearchEventArgs<AutocompleteOption>, Task> GetIngredientSearchMethod(object ingredientCol)
+    private Func<OptionsSearchEventArgs<AutocompleteOptionDto>, Task> GetIngredientSearchMethod(object ingredientCol)
     {
-        if (ingredientCol is RecipeAsIngredient)
+        if (ingredientCol is RecipeAsIngredientDto)
         {
             return OnRecipeSearchAsync;
         }
-        else if (ingredientCol is IngredientAsIngredient)
+        else if (ingredientCol is IngredientAsIngredientDto)
         {
             return OnIngredientSearchAsync;
         }
         else return null;
     }
-	private async Task OnSelectUnitAsync((RecipeIngredient unit, int id, string label) args)
+	private async Task OnSelectUnitAsync((RecipeIngredientDto unit, int id, string label) args)
     {
 		//args.Item.Unit = args.id > 0 ? await RecipeService.GetUnitByIdAsync(args.id) : null; TODO kolla att det är positivt när inga negativa värden finns i testdatan
 		args.unit.Unit = args.id !=  0 ? await RecipeService.GetUnitByIdAsync(args.id) : null;
 		StateHasChanged();
 	}
-	private async Task OnSelectIngredientAsync((RecipeIngredient ingredient, int id, string label) args)
+	private async Task OnSelectIngredientAsync((RecipeIngredientDto ingredient, int id, string label) args)
 	{
-		if (args.ingredient is RecipeAsIngredient recipeAsIngredient)
+		if (args.ingredient is RecipeAsIngredientDto recipeAsIngredient)
         {
-			recipeAsIngredient.UsedRecipe = new Domain.Models.ViewRecipe() { Id = args.id, Name = args.label, Instructions = [new()] };
+			recipeAsIngredient.UsedRecipe = new Domain.DTOs.ViewRecipeDto() { Id = args.id, Name = args.label, Instructions = [new()] };
 			//TODO kolla att det är positivt när inga negativa värden finns i testdatan
 		}
-		else if (args.ingredient is IngredientAsIngredient ingredientAsIngredient)
+		else if (args.ingredient is IngredientAsIngredientDto ingredientAsIngredient)
         {
 			ingredientAsIngredient.Ingredient = args.id != 0 ? await RecipeService.GetIngredientByIdAsync(args.id) : null;
 			//TODO kolla att det är positivt när inga negativa värden finns i testdatan
 		}
 	}
-    private async Task OnRecipeTagSearchAsync(OptionsSearchEventArgs<AutocompleteOption> e)
+    private async Task OnRecipeTagSearchAsync(OptionsSearchEventArgs<AutocompleteOptionDto> e)
     {
         if (e.Text.Length < 1)
         {

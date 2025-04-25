@@ -17,7 +17,7 @@ public partial class Rating : ComponentBase
 
     [Parameter] public required int RecipeId { get; set; }
 
-    public RecipeRating? RecipeRating { get; set; }
+    public RecipeRatingDto? RecipeRating { get; set; }
 
     protected string? userId;
     private bool _initialized = false;

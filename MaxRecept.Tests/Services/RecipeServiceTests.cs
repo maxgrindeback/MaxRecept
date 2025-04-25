@@ -1,6 +1,6 @@
 using FluentAssertions;
 using MaxRecept.Application.Services;
-using MaxRecept.Domain.Models;
+using MaxRecept.Domain.DTOs;
 using MaxRecept.Domain.Repositories;
 using Moq;
 
@@ -21,7 +21,7 @@ public class RecipeServiceTests
     {
         // Arrange
         var recipeId = 1;
-        var recipe = new ViewRecipe { Id = recipeId, Name = "Pancakes" };
+        var recipe = new ViewRecipeDto { Id = recipeId, Name = "Pancakes" };
         _repositoryMock
             .Setup(repo => repo.GetRecipeByIdAsync(recipeId))
             .ReturnsAsync(recipe);
