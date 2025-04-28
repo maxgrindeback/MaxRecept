@@ -5,20 +5,26 @@ using MaxRecept.Domain.Enums;
 using MaxRecept.Domain.Repositories;
 
 namespace MaxRecept.Application.Services;
-public class RecipeService(IRecipeRepository recipeRepository) : IRecipeService
+public class RecipeService(IRecipeRepository recipeRepository, IIngredientRepository ingredientRepository, IInstructionRepository instructionRepository) : IRecipeService
 {
     private readonly IRecipeRepository _recipeRepository = recipeRepository;
+    private readonly IIngredientRepository _ingredientRepository = ingredientRepository;
+    private readonly IInstructionRepository _instructionRepository = instructionRepository;
 
     public async Task<ViewRecipeDto> GetRecipeByIdAsync(int id)
     {
         var model = await _recipeRepository.GetRecipeByIdAsync(id);
-		//if (model == null) kommer inte ihåg varför jag kommenterade bort det
-		//{
-		//	throw new NotFoundException($"Recipe with ID {id} not found.");
-		//}
+        //if (model == null) kommer inte ihåg varför jag kommenterade bort det
+        //{
+        //	throw new NotFoundException($"Recipe with ID {id} not found.");
+        //}
 
-		// Placeholder image if no image has been uploaded
-		if (!model.Images.Any())
+
+        model.RecipeIngredientSets = (await _ingredientRepository.GetRecipeIngredientSetsByRecipeIdAsync(id)).ToList();
+        model.Instructions = (await _instructionRepository.GetInstructionsByRecipeIdAsync(id)).ToList();
+
+        // Placeholder image if no image has been uploaded
+        if (!model.Images.Any())
 		{
 			model.Images.Add(new ImageDto { Id = -1, Url = "no-image.jpg" });
 		}

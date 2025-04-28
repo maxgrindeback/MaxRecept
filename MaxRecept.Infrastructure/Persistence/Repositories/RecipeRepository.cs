@@ -18,12 +18,6 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
         var userId = authState.User.FindFirstValue(ClaimTypes.NameIdentifier);
 
 		var query = context.Recipes.Where(t => t.Id == id)
-			.Include(t => t.RecipeIngredientSets)
-				.ThenInclude(t => t.RecipeIngredients)
-					.ThenInclude(t => t.Unit)
-			.Include(t => t.Instructions)
-				.ThenInclude(t => t.Steps.OrderBy(t => t.StepNumber))
-					.ThenInclude(t => t.StepRecipeIngredients)
 			.Include(t => t.Images)
 			.Include(t => t.RecipeNotes.Where(t => t.UserId == userId))
             .Include(t => t.RecipeRecipeTags)
@@ -37,27 +31,6 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
         }
 
         var entity = await query.FirstOrDefaultAsync();
-
-        // Loading derived entities
-        if (entity != null)
-        {
-            foreach (var ingredientSet in entity.RecipeIngredientSets)
-            {
-                context.Entry(ingredientSet)
-                    .Collection(t => t.RecipeIngredients)
-                    .Query()
-                    .OfType<IngredientAsIngredient>()
-                    .Include(t => t.Ingredient)
-                    .Load();
-
-                context.Entry(ingredientSet)
-                    .Collection(t => t.RecipeIngredients)
-                    .Query()
-                    .OfType<RecipeAsIngredient>()
-                    .Include(t => t.UsedRecipe)
-                    .Load();
-            }
-        }
 
         var model = entity == null ? null : entity.Adapt<ViewRecipeDto>();
 

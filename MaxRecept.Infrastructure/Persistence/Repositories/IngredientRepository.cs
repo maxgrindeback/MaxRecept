@@ -1,17 +1,15 @@
 ﻿using Mapster;
-using MaxRecept.Domain.Enums;
+using MaxRecept.Domain.DTOs;
 using MaxRecept.Domain.Repositories;
 using MaxRecept.Infrastructure.Persistence.Entities.Recipe;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Internal;
-using System.Security.Claims;
 
 namespace MaxRecept.Infrastructure.Persistence.Repositories;
 
 public class IngredientRepository(IDbContextFactory<ApplicationDbContext> contextFactory, AuthenticationStateProvider authenticationStateProvider) : IIngredientRepository
 {
-    public async Task<IEnumerable<Domain.DTOs.IngredientDto>> GetIngredientsPagedAsync(int skip, int take)
+    public async Task<IEnumerable<IngredientDto>> GetIngredientsPagedAsync(int skip, int take)
     {
         await using var context = contextFactory.CreateDbContext();
 
@@ -22,12 +20,45 @@ public class IngredientRepository(IDbContextFactory<ApplicationDbContext> contex
             .Take(take)
             .ToListAsync();
 
-        return entities.Adapt<IEnumerable<Domain.DTOs.IngredientDto>>();
+        return entities.Adapt<IEnumerable<IngredientDto>>();
     }
-
     public async Task<int> GetTotalIngredientCountAsync()
     {
         await using var context = contextFactory.CreateDbContext();
         return await context.Ingredients.CountAsync();
+    }
+
+    public async Task<IEnumerable<RecipeIngredientSetDto>> GetRecipeIngredientSetsByRecipeIdAsync(int recipeId)
+    {
+        await using var context = contextFactory.CreateDbContext();
+
+        var entities = await context.RecipeIngredientSets
+            .Where(set => set.RecipeId == recipeId)
+            .Include(set => set.RecipeIngredients)
+                .ThenInclude(ri => ri.Unit)
+            .ToListAsync();
+
+        // Loading derived entities
+        if (entities != null)
+        {
+            foreach (var ingredientSet in entities)
+            {
+                context.Entry(ingredientSet)
+                    .Collection(t => t.RecipeIngredients)
+                    .Query()
+                    .OfType<IngredientAsIngredient>()
+                    .Include(t => t.Ingredient)
+                    .Load();
+
+                context.Entry(ingredientSet)
+                    .Collection(t => t.RecipeIngredients)
+                    .Query()
+                    .OfType<RecipeAsIngredient>()
+                    .Include(t => t.UsedRecipe)
+                    .Load();
+            }
+        }
+
+        return entities.Adapt<IEnumerable<RecipeIngredientSetDto>>();
     }
 }

@@ -6,4 +6,5 @@ public interface IIngredientRepository
 {
     Task<IEnumerable<IngredientDto>> GetIngredientsPagedAsync(int skip, int take);
     Task<int> GetTotalIngredientCountAsync();
+    Task<IEnumerable<RecipeIngredientSetDto>> GetRecipeIngredientSetsByRecipeIdAsync(int recipeId);
 }
