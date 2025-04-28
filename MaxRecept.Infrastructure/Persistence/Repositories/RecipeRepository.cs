@@ -25,12 +25,9 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 				.ThenInclude(t => t.Steps.OrderBy(t => t.StepNumber))
 					.ThenInclude(t => t.StepRecipeIngredients)
 			.Include(t => t.Images)
-			.Include(t => t.CreatedByUser)
-			.Include(t => t.Ratings)
 			.Include(t => t.RecipeNotes.Where(t => t.UserId == userId))
             .Include(t => t.RecipeRecipeTags)
                 .ThenInclude(t => t.RecipeTag)
-            .Include(t => t.Comments)
             .AsSplitQuery();
 
 		// Include notes if logged in
@@ -63,29 +60,6 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
         }
 
         var model = entity == null ? null : entity.Adapt<ViewRecipeDto>();
-
-        if (model != null && entity != null)
-        {
-            var createdByUserId = entity.CreatedByUserId;
-
-            // Get all recipes created by the user
-            var userRecipes = await context.Recipes
-                .Where(r => r.CreatedByUserId == createdByUserId)
-                .ToListAsync();
-
-            model.CreatedByUser.NumberOfRecipes = userRecipes.Count;
-
-            // Get all ratings (1-5) for those recipes
-            var validRatings = await context.Ratings
-                .Where(r => r.Recipe.CreatedByUserId == createdByUserId && r.Value >= 1 && r.Value <= 5)
-                .ToListAsync();
-
-            model.CreatedByUser.NumberOfRatings = validRatings.Count;
-            model.CreatedByUser.AverageRating = (decimal)(validRatings.Any()
-                ? validRatings.Average(r => r.Value)
-                : 0);
-        }
-
 
         return model;
     }

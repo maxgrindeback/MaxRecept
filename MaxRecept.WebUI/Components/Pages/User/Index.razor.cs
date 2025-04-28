@@ -13,7 +13,7 @@ namespace MaxRecept.WebUI.Components.Pages.User
         public PublicUserInfoDto? PublicUserInfo { get; set; }
         protected override async Task OnInitializedAsync()
         {
-            PublicUserInfo = await UserService.GetPublicUserInfo(Id);
+            PublicUserInfo = await UserService.GetPublicUserInfoAsync(Id);
         }
     }
 }

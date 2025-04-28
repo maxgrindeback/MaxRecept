@@ -40,8 +40,8 @@ else
 							{
 								<div class="carousel-item @(i == 0 ? "active" : "")">
 									<img src="/Images/@Recipe.Images[i].Url"
-										 alt="Recipe Image"
-										 class="carousel-image" />
+									alt="Recipe Image"
+									class="carousel-image" />
 								</div>
 							}
 						</div>
@@ -64,14 +64,9 @@ else
 					<FluentLabel Typo="Typography.Body" Class="mt-2 mb-2">@Recipe?.Description</FluentLabel>
 				</CustomCard>
 
-				<CustomCard Type="CustomCardType.Inner"
-							OnClick="OnUserCardClick">
-					<FluentPersona Name="@Recipe.CreatedByUser.UserName" ImageSize="50px">
-						<FluentLabel Color="Color.Neutral" Weight="FontWeight.Bold">@Recipe.CreatedByUser.UserName</FluentLabel>
-						<FluentLabel Color="Color.Info">@Recipe.CreatedByUser.NumberOfRecipes recept</FluentLabel>
-						<FluentLabel Color="Color.Info">@Recipe.CreatedByUser.AverageRating.ToString("0.0#") av 5 (@Recipe.CreatedByUser.NumberOfRatings röster)</FluentLabel>
-					</FluentPersona>
-				</CustomCard>
+				<!-- Created by user -->
+				<CreatedByUser RecipeId="Id"></CreatedByUser>
+
 				<FluentStack>
 					<CustomCard Type="CustomCardType.Inner">
 						<FluentStack VerticalAlignment="VerticalAlignment.Center">
@@ -265,8 +260,8 @@ else
 			@foreach (var comment in Comments)
 			{
 				<CommentThread Comment="comment"
-				RecipeId="Id"
-				OnAnyCommentAdded="OnCommentAdded" />
+							   RecipeId="Id"
+							   OnAnyCommentAdded="OnCommentAdded" />
 			}
 		}
 		else

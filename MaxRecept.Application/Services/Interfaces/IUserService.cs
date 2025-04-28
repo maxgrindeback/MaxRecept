@@ -4,5 +4,6 @@ namespace MaxRecept.Application.Services.Interfaces;
 
 public interface IUserService
 {
-    Task<PublicUserInfoDto?> GetPublicUserInfo(string userId);
+    Task<PublicUserInfoDto?> GetPublicUserInfoAsync(string userId);
+    Task<ApplicationUserDto?> GetCreatedByUserAsync(int recipeId);
 }

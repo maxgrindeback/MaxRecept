@@ -7,9 +7,15 @@ public class UserService(IUserRepository userRepository) : IUserService
 {
     private readonly IUserRepository _userRepository = userRepository;
 
-    public async Task<PublicUserInfoDto?> GetPublicUserInfo(string userId)
+    public async Task<ApplicationUserDto?> GetCreatedByUserAsync(int recipeId)
     {
-        var res = await _userRepository.GetPublicUserInfo(userId);
-        return res;
+        var dto = await _userRepository.GetCreatedByUserAsync(recipeId);
+        return dto;
+    }
+
+    public async Task<PublicUserInfoDto?> GetPublicUserInfoAsync(string userId)
+    {
+        var dto = await _userRepository.GetPublicUserInfoAsync(userId);
+        return dto;
     }
 }

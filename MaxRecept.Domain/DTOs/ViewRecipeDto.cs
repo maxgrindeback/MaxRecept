@@ -10,7 +10,6 @@ public class ViewRecipeDto
     public List<ImageDto> Images { get; set; } = new List<ImageDto>();
     public DateTime CreatedDateUtc { get; set; }
     public DateTime ModifiedDateUtc { get; set; }
-	public ApplicationUserDto CreatedByUser { get; set; }
 	public string CreatedByUserId { get; set; } = string.Empty;
 
     //public int Servings { get; set; }

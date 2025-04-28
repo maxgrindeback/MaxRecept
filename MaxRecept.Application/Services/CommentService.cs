@@ -1,7 +1,5 @@
-﻿using MaxRecept.Application.Common;
-using MaxRecept.Application.Services.Interfaces;
+﻿using MaxRecept.Application.Services.Interfaces;
 using MaxRecept.Domain.DTOs;
-using MaxRecept.Domain.Enums;
 using MaxRecept.Domain.Repositories;
 
 namespace MaxRecept.Application.Services;
@@ -15,9 +13,8 @@ public class CommentService(ICommentRepository commentRepository) : ICommentServ
         var commentTree = BuildCommentTree(flatComments.ToList());
         return commentTree;
     }
-    private List<CommentDto> BuildCommentTree(List<CommentDto> flatComments)
+    private static List<CommentDto> BuildCommentTree(List<CommentDto> flatComments)
     {
-        // TODO flytta metod någon annanstans?
         var domainLookup = flatComments.ToDictionary(
             c => c.Id,
             c => new CommentDto
@@ -30,7 +27,7 @@ public class CommentService(ICommentRepository commentRepository) : ICommentServ
                 Text = c.Text,
                 DisplayName = c.DisplayName,
                 IpAddress = c.IpAddress,
-                Replies = new List<CommentDto>()
+                Replies = []
             });
 
         var topLevelComments = new List<CommentDto>();

@@ -17,7 +17,6 @@ public partial class ViewRecipe : ComponentBase
     [Inject] public required IToastService ToastService { get; set; }
     [Inject] public required ILogger<ViewRecipe> Logger { get; set; }
     [Inject] public required ILocalStorageService LocalStorage { get; set; }
-    [Inject] public required NavigationManager NavigationManager { get; set; }
 
     [Parameter] public int Id { get; set; }
 
@@ -174,12 +173,9 @@ public partial class ViewRecipe : ComponentBase
     }
     private async Task OnCommentAdded()
     {
+        // TODO receptet ska inte behöva bry sig om kommentarerna
         await RefreshData();
         await SetDataFromLocalStorage();
         StateHasChanged();
-    }
-    private void OnUserCardClick()
-    {
-        NavigationManager.NavigateTo($"/User/{Recipe!.CreatedByUserId}");
     }
 }
