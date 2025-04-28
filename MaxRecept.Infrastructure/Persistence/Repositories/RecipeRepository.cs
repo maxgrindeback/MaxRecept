@@ -9,28 +9,18 @@ using System.Security.Claims;
 
 namespace MaxRecept.Infrastructure.Persistence.Repositories;
 
-public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFactory, AuthenticationStateProvider authenticationStateProvider) : IRecipeRepository
+public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFactory) : IRecipeRepository
 {
-    public async Task<ViewRecipeDto?> GetRecipeByIdAsync(int id)
+    public async Task<ViewRecipeDto?> GetRecipeByIdAsync(int id, string? userId)
     {
 		await using var context = contextFactory.CreateDbContext();
-        var authState = await authenticationStateProvider.GetAuthenticationStateAsync();
-        var userId = authState.User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-		var query = context.Recipes.Where(t => t.Id == id)
-			.Include(t => t.Images)
-			.Include(t => t.RecipeNotes.Where(t => t.UserId == userId))
+        var entity = await context.Recipes.Where(t => t.Id == id)
+            .Include(t => t.Images)
+            .Include(t => t.RecipeNotes.Where(t => userId != null && t.UserId == userId))
             .Include(t => t.RecipeRecipeTags)
                 .ThenInclude(t => t.RecipeTag)
-            .AsSplitQuery();
-
-		// Include notes if logged in
-        if (userId != null)
-        {
-            query = query.Include(t => t.RecipeNotes.Where(t => t.UserId == userId));
-        }
-
-        var entity = await query.FirstOrDefaultAsync();
+            .FirstOrDefaultAsync();
 
         var model = entity == null ? null : entity.Adapt<ViewRecipeDto>();
 
@@ -40,8 +30,6 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
     public async Task<EditRecipeDto?> GetEditRecipeByIdAsync(int id)
     {
         await using var context = contextFactory.CreateDbContext();
-        var authState = await authenticationStateProvider.GetAuthenticationStateAsync();
-        var userId = authState.User.FindFirstValue(ClaimTypes.NameIdentifier);
 
         var query = context.Recipes.Where(t => t.Id == id)
             .Include(t => t.RecipeIngredientSets)
@@ -358,11 +346,9 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 		return res;
 	}
 
-	public async Task<IEnumerable<RecipeSearchResultDto>> FilterRecipesAsync(RecipeFilterParamsDto recipeFilterParams)
+	public async Task<IEnumerable<RecipeSearchResultDto>> FilterRecipesAsync(RecipeFilterParamsDto recipeFilterParams, string? userId)
 	{
 		await using var context = contextFactory.CreateDbContext();
-		var authState = await authenticationStateProvider.GetAuthenticationStateAsync();
-		var userId = authState.User.FindFirstValue(ClaimTypes.NameIdentifier);
 
         // Filter Recipes
         IQueryable<Recipe> recipes = context.Recipes

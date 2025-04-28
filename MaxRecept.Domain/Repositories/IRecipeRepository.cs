@@ -5,7 +5,7 @@ namespace MaxRecept.Domain.Repositories;
 
 public interface IRecipeRepository
 {
-    Task<ViewRecipeDto?> GetRecipeByIdAsync(int id);
+    Task<ViewRecipeDto?> GetRecipeByIdAsync(int id, string? userId);
     Task<EditRecipeDto?> GetEditRecipeByIdAsync(int id);
     Task UpdateRecipeAsync(EditRecipeDto model);
     Task AddRecipeAsync(EditRecipeDto model);
@@ -20,7 +20,7 @@ public interface IRecipeRepository
     void LikeRecipe(int recipeId, string userId);
 	void RemoveLikeFromRecipe(int recipeId, string userId);
 	Task<bool> HasLikedRecipeAsync(int recipeId, string userId);
-	Task<IEnumerable<RecipeSearchResultDto>> FilterRecipesAsync(RecipeFilterParamsDto recipeFilterParams);
+	Task<IEnumerable<RecipeSearchResultDto>> FilterRecipesAsync(RecipeFilterParamsDto recipeFilterParams, string? userId);
 	Task<IEnumerable<UnitDto>> GetUnitsWithUnitTypeAsync(UnitType unitType);
 	void AddNoteToRecipe(int recipeId, string note, string? userId = null);
 }
