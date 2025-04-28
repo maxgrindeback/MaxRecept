@@ -11,7 +11,43 @@ public class CommentService(ICommentRepository commentRepository) : ICommentServ
 
     public async Task<IEnumerable<CommentDto>> GetCommentsAsync(int recipeId)
     {
-        return await _commentRepository.GetCommentsAsync(recipeId);
+        var flatComments = await _commentRepository.GetCommentsAsync(recipeId);
+        var commentTree = BuildCommentTree(flatComments.ToList());
+        return commentTree;
+    }
+    private List<CommentDto> BuildCommentTree(List<CommentDto> flatComments)
+    {
+        // TODO flytta metod någon annanstans?
+        var domainLookup = flatComments.ToDictionary(
+            c => c.Id,
+            c => new CommentDto
+            {
+                Id = c.Id,
+                ParentId = c.ParentId,
+                UserId = c.UserId,
+                CreatedAtUtc = c.CreatedAtUtc,
+                IsDeleted = c.IsDeleted,
+                Text = c.Text,
+                DisplayName = c.DisplayName,
+                IpAddress = c.IpAddress,
+                Replies = new List<CommentDto>()
+            });
+
+        var topLevelComments = new List<CommentDto>();
+
+        foreach (var domainComment in domainLookup.Values)
+        {
+            if (domainComment.ParentId.HasValue && domainLookup.TryGetValue(domainComment.ParentId.Value, out var parent))
+            {
+                parent.Replies.Add(domainComment);
+            }
+            else
+            {
+                topLevelComments.Add(domainComment);
+            }
+        }
+
+        return topLevelComments;
     }
 
     public void AddCommentToRecipe(CommentDto comment, int recipeId)
