@@ -1,5 +1,4 @@
-﻿using Blazored.LocalStorage;
-using MaxRecept.Application.Services;
+﻿using MaxRecept.Application.Services;
 using MaxRecept.Application.Services.Interfaces;
 using MaxRecept.Domain.DTOs;
 using MaxRecept.Domain.Enums;
@@ -12,93 +11,56 @@ namespace MaxRecept.WebUI.Components.Pages.Recipe;
 public partial class ViewRecipe : ComponentBase
 {
     [Inject] public required IRecipeService RecipeService { get; set; }
+    [Inject] public required ILikeService LikeService { get; set; }
     [Inject] public required IIdentityService IdentityService { get; set; }
     [Inject] public required IToastService ToastService { get; set; }
-    [Inject] public required ILogger<ViewRecipe> Logger { get; set; }
-    [Inject] public required ILocalStorageService LocalStorage { get; set; }
 
     [Parameter] public int Id { get; set; }
 
     public ViewRecipeDto? Recipe { get; set; }
-
-    private bool hasLikedRecipe;
-    private bool mouseOverLike;
-    private bool editUnitMode;
-    string? userId;
-    private bool _initialized = false;
+    private bool _hasLikedRecipe;
+    private bool _mouseOverLike;
+    private bool _editUnitMode;
+    private bool _isSignedIn;
 
     protected override async Task OnInitializedAsync()
     {
         await RefreshData();
     }
 
-    protected override async Task OnAfterRenderAsync(bool firstRender)
-    {
-        if (_initialized || Recipe == null)
-            return;
-
-        _initialized = true;
-
-        await SetDataFromLocalStorage();
-    }
-
     private async Task RefreshData()
     {
         Recipe = await RecipeService.GetRecipeByIdAsync(Id);
-        userId = await IdentityService.GetUserIdAsync();
+        _isSignedIn = await IdentityService.IsSignedInAsync();
 
-        if (userId != null)
+        if (_isSignedIn)
         {
-            hasLikedRecipe = await RecipeService.HasLikedRecipe(Id, userId);
+            _hasLikedRecipe = await LikeService.HasLikedRecipeAsync(Id);
         }
-    }
-    private async Task SetDataFromLocalStorage()
-    {
-        var localNote = await LocalStorage.GetItemAsync<string>($"recipe-note-{Id}");
-
-        if (!string.IsNullOrEmpty(localNote))
-        {
-            if (!string.IsNullOrEmpty(Recipe!.RecipeNote))
-            {
-                Recipe.RecipeNote += $"\n{localNote}";
-            }
-            else
-            {
-                Recipe.RecipeNote = localNote;
-            }
-
-            if (userId != null)
-            {
-                RecipeService.AddNoteToRecipe(Id, Recipe.RecipeNote, userId);
-                await LocalStorage.RemoveItemAsync($"recipe-note-{Id}");
-            }
-
-        }
-        StateHasChanged();
     }
 
     private void OnMouseOverLike()
     {
-        mouseOverLike = true;
+        _mouseOverLike = true;
     }
 
     private void OnMouseLeavingLike()
     {
-        mouseOverLike = false;
+        _mouseOverLike = false;
     }
     private void ToggleLike()
     {
-        if (userId != null)
+        if (_isSignedIn)
         {
-            if (hasLikedRecipe)
+            if (_hasLikedRecipe)
             {
-                RecipeService.RemoveLikeFromRecipe(Id, userId);
-                hasLikedRecipe = false;
+                LikeService.RemoveLikeFromRecipeAsync(Id);
+                _hasLikedRecipe = false;
             }
             else
             {
-                RecipeService.LikeRecipe(Id, userId);
-                hasLikedRecipe = true;
+                LikeService.LikeRecipeAsync(Id);
+                _hasLikedRecipe = true;
             }
         }
         else
@@ -131,41 +93,5 @@ public partial class ViewRecipe : ComponentBase
             }
         }
         StateHasChanged();
-    }
-
-    private async void SaveNote(ChangeEventArgs e)
-    {
-        var note = e.Value?.ToString() ?? "";
-
-        if (userId == null)
-        {
-            ToastService.ShowToast(
-                ToastIntent.Warning,
-                "Anteckning sparad i webbläsaren. Logga in för att säkerställa att dina anteckningar inte försvinner.",
-                7000
-            );
-            await LocalStorage.SetItemAsync($"recipe-note-{Id}", note);
-            return;
-        }
-
-        try
-        {
-            Recipe!.RecipeNote = note;
-            RecipeService.AddNoteToRecipe(Id, note, userId);
-            ToastService.ShowToast(
-                ToastIntent.Success,
-                "Anteckning sparad!",
-                2000
-            );
-        }
-        catch (Exception ex)
-        {
-            Logger.LogError(ex, "Failed to save note for recipe {RecipeId} by user {UserId}", Id, userId);
-            ToastService.ShowToast(
-                ToastIntent.Error,
-                "Kunde inte spara anteckningen.",
-                4000
-            );
-        }
     }
 }

@@ -22,7 +22,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
                 .ThenInclude(t => t.RecipeTag)
             .FirstOrDefaultAsync();
 
-        var model = entity == null ? null : entity.Adapt<ViewRecipeDto>();
+        var model = entity?.Adapt<ViewRecipeDto>();
 
         return model;
     }
@@ -67,7 +67,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
             }
         }
 
-        var model = entity == null ? null : entity.Adapt<EditRecipeDto>();
+        var model = entity?.Adapt<EditRecipeDto>();
         return model;
     }
 
@@ -205,25 +205,25 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 		await context.SaveChangesAsync();
 	}
 
-	public async Task<Domain.DTOs.UnitDto?> GetUnitByIdAsync(int id)
+	public async Task<UnitDto?> GetUnitByIdAsync(int id)
 	{
 		await using var context = contextFactory.CreateDbContext();
 
 		var entity = await context.Units
 			.FirstOrDefaultAsync(t => t.Id == id);
 
-		var model = entity == null ? null : entity.Adapt<Domain.DTOs.UnitDto>();
+		var model = entity?.Adapt<UnitDto>();
 		return model;
 	}
 	
-	public async Task<Domain.DTOs.IngredientDto?> GetIngredientByIdAsync(int id)
+	public async Task<IngredientDto?> GetIngredientByIdAsync(int id)
 	{
 		await using var context = contextFactory.CreateDbContext();
 
 		var entity = await context.Ingredients
 			.FirstOrDefaultAsync(t => t.Id == id);
 
-		var model = entity == null ? null : entity.Adapt<Domain.DTOs.IngredientDto>();
+		var model = entity?.Adapt<IngredientDto>();
 		return model;
 	}
 
@@ -411,13 +411,13 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 
         return recipes.Adapt<IEnumerable<RecipeSearchResultDto>>();
 	}
-	public async Task<IEnumerable<Domain.DTOs.UnitDto>> GetUnitsWithUnitTypeAsync(UnitType unitType)
+	public async Task<IEnumerable<UnitDto>> GetUnitsWithUnitTypeAsync(UnitType unitType)
 	{
 		await using var context = contextFactory.CreateDbContext();
 		var entities = await context.Units.Where(t => t.Type == unitType)
 			.ToListAsync();
 
-		return entities.Adapt<IEnumerable<Domain.DTOs.UnitDto>>();
+		return entities.Adapt<IEnumerable<UnitDto>>();
 	}
 
 	public void AddNoteToRecipe(int recipeId, string note, string? userId = null)

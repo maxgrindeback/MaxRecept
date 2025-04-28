@@ -18,10 +18,6 @@ public interface IRecipeService
     Task<IEnumerable<AutocompleteOptionDto>> UnitAutocomplete(string term);
 	Task<IEnumerable<AutocompleteOptionDto>> GetIngredientAutocompleteOptionsFromIngredientIds(IEnumerable<int> ingredientIds);
 	Task<IEnumerable<AutocompleteOptionDto>> GetRecipeTagAutocompleteOptionsFromRecipeTagIds(IEnumerable<int> recipeTagIds);
-	void LikeRecipe(int recipeId, string userId);
-	void RemoveLikeFromRecipe(int recipeId, string userId);
-	Task<bool> HasLikedRecipe(int recipeId, string userId);
 	Task<IEnumerable<RecipeSearchResultDto>> FilterRecipes(RecipeFilterParamsDto recipeFilterParams);
 	Task<IEnumerable<UnitDto>> GetUnitsWithUnitType(UnitType unitType);
-    void AddNoteToRecipe(int recipeId, string note, string? userId = null);
 }

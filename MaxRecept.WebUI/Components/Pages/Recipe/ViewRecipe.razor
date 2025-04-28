@@ -15,11 +15,12 @@
 }
 else 
 {
-	@if (userId != null)
-	{
-		//TODO: ska kolla om det är ens eget recept
-		<FluentAnchor Href=@($"EditRecipe/{Id}") title="Redigera recept">Redigera</FluentAnchor>
-	}
+	<AuthorizeView>
+		<Authorized>
+			@* TODO: ska kolla om det är ens eget recept *@
+			<FluentAnchor Href=@($"EditRecipe/{Id}") title="Redigera recept">Redigera</FluentAnchor>
+		</Authorized>
+	</AuthorizeView>
 
 	<CustomCard Type="CustomCardType.Outer">
 		<div class="responsive-layout">
@@ -86,7 +87,7 @@ else
 					</CustomCard>
 					<CustomCard Type="CustomCardType.Inner">
 						<div @onmouseover="OnMouseOverLike" @onmouseout="OnMouseLeavingLike">
-							@if (mouseOverLike || hasLikedRecipe)
+							@if (_mouseOverLike || _hasLikedRecipe)
 							{
 								<FluentIcon Value="@(new Icons.Filled.Size32.Heart())" Color="Color.Error" OnClick="ToggleLike" />
 							}
@@ -135,7 +136,7 @@ else
 	@code {
 		// Custom header for the ingredient card
 		private RenderFragment HeaderContentFragment => @<FluentStack Orientation="Orientation.Horizontal" HorizontalAlignment="HorizontalAlignment.End" VerticalAlignment="VerticalAlignment.Center" Wrap="true">
-			<FluentCheckbox @bind-Value="@editUnitMode" Label="Ändra enheter" />
+			<FluentCheckbox @bind-Value="@_editUnitMode" Label="Ändra enheter" />
 			<FluentSelect Items="@Enumerable.Range(1, 10).ToArray()"
 						  TOption="int"
 						  OptionText="@(i => i.ToString() + " portioner")"
@@ -163,7 +164,7 @@ else
 							{
 								<IngredientRow Ingredient="ingredient"
 											   UpdateQuantities="UpdateQuantities"
-											   EditUnitMode="@editUnitMode" />
+											   EditUnitMode="@_editUnitMode" />
 							}
 						}
 					</div>
@@ -171,16 +172,7 @@ else
 			</CustomCard>
 		</div>
 		<div class="responsive-right">
-            <CustomCard Type="CustomCardType.Outer"
-						HeaderText="Personliga anteckningar"
-						InfoText="Här kan du spara anteckningar till senare. Om du inte är inloggad sparas dem i din webbläsare.
-								  Om du är inloggad så kopplas dem till ditt konto, då finns det ingen risk att anteckningarna blir borttagna och du kan även se dem om du loggar in på andra enheter">
-				<FluentTextArea Value="@Recipe.RecipeNote"
-								@onchange="SaveNote"
-								Placeholder="Något du vill komma ihåg till nästa gång?"
-								style="width:100%"
-								Rows="6"/>
-			</CustomCard>
+			<RecipeNote RecipeId="Id"></RecipeNote>
 		</div>
 	</div>
 	<CustomCard Type="CustomCardType.Outer" HeaderText="Instruktioner">

@@ -23,7 +23,6 @@ public class ViewRecipeDto
 		}
 	}
 	public string SelectedServings { get; set; } = string.Empty;
-	public string RecipeNote { get; set; } = string.Empty;
     public int ActiveMinutes { get; set; }
     public int TotalMinutes { get; set; }
     public List<RecipeTagDto> RecipeTags { get; set; } = new List<RecipeTagDto>();

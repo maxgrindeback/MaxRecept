@@ -99,19 +99,6 @@ public class RecipeService(IRecipeRepository recipeRepository, IIngredientReposi
         return dto;
     }
 
-    public void LikeRecipe(int recipeId, string userId)
-	{
-		_recipeRepository.LikeRecipe(recipeId, userId);
-	}
-	public void RemoveLikeFromRecipe(int recipeId, string userId)
-	{
-		_recipeRepository.RemoveLikeFromRecipe(recipeId, userId);
-	}
-	public async Task<bool> HasLikedRecipe(int recipeId, string userId)
-	{
-		var res = await _recipeRepository.HasLikedRecipeAsync(recipeId, userId);
-		return res;
-	}
 	public async Task<IEnumerable<RecipeSearchResultDto>> FilterRecipes(RecipeFilterParamsDto recipeFilterParams)
 	{
         var userId = await _identityService.GetUserIdAsync();
@@ -131,12 +118,6 @@ public class RecipeService(IRecipeRepository recipeRepository, IIngredientReposi
     {
 		var models = await _recipeRepository.GetUnitsWithUnitTypeAsync(unitType);
 		return models;
-	}
-
-    
-    public void AddNoteToRecipe(int recipeId, string note, string? userId = null)
-    {
-        _recipeRepository.AddNoteToRecipe(recipeId, note, userId);
 	}
     
     public async Task<PaginatedList<IngredientDto>> GetIngredientsPagedAsync(int page, int pageSize)

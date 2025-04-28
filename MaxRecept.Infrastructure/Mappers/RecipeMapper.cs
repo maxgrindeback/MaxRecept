@@ -26,8 +26,6 @@ public class RecipeMapper
         // Map recipe
         TypeAdapterConfig<Recipe, ViewRecipeDto>
             .NewConfig()
-            .Map(dest => dest.RecipeNote,
-                 src => src.RecipeNotes.OrderBy(x => x.Id).Select(x => x.Note).FirstOrDefault())
             .Map(dest => dest.RecipeTags,
                 src => src.RecipeRecipeTags
                     .Select(rrt => rrt.RecipeTag)
