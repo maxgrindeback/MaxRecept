@@ -13,7 +13,6 @@ public partial class ViewRecipe : ComponentBase
 {
     [Inject] public required IRecipeService RecipeService { get; set; }
     [Inject] public required IIdentityService IdentityService { get; set; }
-    [Inject] public required ICommentService CommentService { get; set; }
     [Inject] public required IToastService ToastService { get; set; }
     [Inject] public required ILogger<ViewRecipe> Logger { get; set; }
     [Inject] public required ILocalStorageService LocalStorage { get; set; }
@@ -21,7 +20,6 @@ public partial class ViewRecipe : ComponentBase
     [Parameter] public int Id { get; set; }
 
     public ViewRecipeDto? Recipe { get; set; }
-    public IEnumerable<CommentDto>? Comments { get; set; }
 
     private bool hasLikedRecipe;
     private bool mouseOverLike;
@@ -47,7 +45,6 @@ public partial class ViewRecipe : ComponentBase
     private async Task RefreshData()
     {
         Recipe = await RecipeService.GetRecipeByIdAsync(Id);
-        Comments = await CommentService.GetCommentsAsync(Id);
         userId = await IdentityService.GetUserIdAsync();
 
         if (userId != null)
@@ -170,12 +167,5 @@ public partial class ViewRecipe : ComponentBase
                 4000
             );
         }
-    }
-    private async Task OnCommentAdded()
-    {
-        // TODO receptet ska inte behöva bry sig om kommentarerna
-        await RefreshData();
-        await SetDataFromLocalStorage();
-        StateHasChanged();
     }
 }

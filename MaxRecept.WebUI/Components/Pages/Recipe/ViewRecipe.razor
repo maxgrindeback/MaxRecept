@@ -251,22 +251,7 @@ else
 			}
 		}
 	</CustomCard>
-    <CustomCard Type="CustomCardType.Outer" HeaderText="Kommentarer">
-		<CommentInput RecipeId="Id"
-					  OnCommentAdded="OnCommentAdded" />
 
-		@if (Comments != null && Comments.Any())
-		{
-			@foreach (var comment in Comments)
-			{
-				<CommentThread Comment="comment"
-							   RecipeId="Id"
-							   OnAnyCommentAdded="OnCommentAdded" />
-			}
-		}
-		else
-		{
-			<FluentLabel Class="mt-4">Det finns inga kommentarer att visa</FluentLabel>
-		}
-	</CustomCard>
+	<!-- Comments -->
+	<CommentSection RecipeId="Id"></CommentSection>
 }

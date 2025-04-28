@@ -1,0 +1,26 @@
+﻿<CustomCard Type="CustomCardType.Outer" HeaderText="@(Comments != null ? "Kommentarer (" + TotalCommentCount + ")" : "Kommentarer")">
+	<CommentInput RecipeId="RecipeId"
+				  OnCommentAdded="OnCommentAdded" />
+
+	@if (Comments != null)
+	{
+		@if(Comments.Any())
+		{
+			@foreach (var comment in Comments)
+			{
+				<CommentThread Comment="comment"
+							   RecipeId="RecipeId"
+							   OnAnyCommentAdded="OnCommentAdded" />
+			}
+		}
+		else
+		{
+			<FluentLabel Class="mt-4">Det finns inga kommentarer att visa</FluentLabel>
+		}
+	}
+	else
+	{
+		<!-- Loading -->
+		<FluentProgressRing></FluentProgressRing>
+	}
+</CustomCard>

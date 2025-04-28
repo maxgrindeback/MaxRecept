@@ -12,7 +12,7 @@ public class CommentRepository(IDbContextFactory<ApplicationDbContext> contextFa
     public async Task<IEnumerable<CommentDto>> GetCommentsAsync(int recipeId)
     {
         await using var context = contextFactory.CreateDbContext();
-
+        
         var commentEntities = await context.Comments
             .Where(t => t.RecipeId == recipeId)
             .ToListAsync();
