@@ -9,5 +9,6 @@ public interface IIngredientRepository
     Task<IEnumerable<IngredientCategoryDto>> GetAllIngredientCategoriesAsync();
     Task<int> GetTotalIngredientCountAsync();
     Task<IEnumerable<RecipeIngredientSetDto>> GetRecipeIngredientSetsByRecipeIdAsync(int recipeId);
+    Task AddIngredientAsync(IngredientDto dto);
     Task UpdateIngredientAsync(IngredientDto dto);
 }

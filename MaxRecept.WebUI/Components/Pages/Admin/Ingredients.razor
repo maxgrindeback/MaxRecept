@@ -4,11 +4,18 @@
 
 <PageTitle>Ingredienser</PageTitle>
 
+@code {
+    private RenderFragment AddButtonFragment =>
+        @<FluentButton IconEnd = "@(new Icons.Filled.Size16.Add())"
+                       Appearance="Appearance.Accent"
+                       OnClick="@AddIngredient" />;
+}
+
 @* Wrapped in div & overflow-column to make select visible. https://github.com/microsoft/fluentui-blazor/issues/217#issuecomment-1919427222 *@
-<CustomCard HeaderText="Ingredienser">
+<CustomCard HeaderText="Ingredienser" CustomHeaderContent="AddButtonFragment">
     <div>
         <FluentDataGrid TGridItem="IngredientDto"
-                        Items="RecipeIngredients"
+                        Items="RecipeIngredients?.AsQueryable()"
                         Pagination="@_pagination"
                         GridTemplateColumns="auto auto 1fr"
                         MultiLine="true"

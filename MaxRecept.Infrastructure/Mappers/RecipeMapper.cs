@@ -9,7 +9,7 @@ public class RecipeMapper
 {
     public static void ConfigureMappings()
     {
-        #region Entity → Domain
+        #region Entity → DTO
 
         // Convert join table ids to list
         TypeAdapterConfig<Step, StepDto>
@@ -56,12 +56,16 @@ public class RecipeMapper
         #endregion
 
 
-        #region Domain → Entity
+        #region DTO → Entity
 
         TypeAdapterConfig<StepDto, Step>
             .NewConfig()
             .Map(dest => dest.StepRecipeIngredients,
                  src => src.StepRecipeIngredientIds.Select(id => new StepRecipeIngredient { RecipeIngredientId = id }));
+
+        TypeAdapterConfig<IngredientDto, Ingredient>
+            .NewConfig()
+            .Ignore(dest => dest.Id);
 
         // Map derived ingredients
         TypeAdapterConfig<RecipeIngredientDto, RecipeIngredient>

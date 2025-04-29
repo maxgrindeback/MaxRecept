@@ -81,14 +81,22 @@ public class IngredientRepository(IDbContextFactory<ApplicationDbContext> contex
         return entities.Adapt<IEnumerable<IngredientCategoryDto>>();
     }
 
+    public async Task AddIngredientAsync(IngredientDto dto)
+    {
+        await using var context = contextFactory.CreateDbContext();
+
+        var entity = dto.Adapt<Ingredient>();
+        context.Ingredients.Add(entity);
+
+        await context.SaveChangesAsync();
+    }
+    
     public async Task UpdateIngredientAsync(IngredientDto dto)
     {
         await using var context = contextFactory.CreateDbContext();
 
         var entity = await context.Ingredients.FindAsync(dto.Id) ?? throw new Exception($"Ingredient {dto.Id} not found.");
-
-        entity.Name = dto.Name;
-        entity.IngredientCategoryId = dto.IngredientCategoryId;
+        dto.Adapt(entity);
 
         await context.SaveChangesAsync();
     }

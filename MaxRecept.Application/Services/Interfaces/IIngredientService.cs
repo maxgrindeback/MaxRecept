@@ -8,5 +8,6 @@ public interface IIngredientService
 	Task<PaginatedList<IngredientDto>> GetIngredientsPagedAsync(int page, int pageSize);
 	Task<IEnumerable<IngredientDto>> GetAllIngredientsAsync();
 	Task<IEnumerable<IngredientCategoryDto>> GetAllIngredientCategoriesAsync();
+	Task AddIngredientAsync(IngredientDto dto);
 	Task UpdateIngredientAsync(IngredientDto dto);
 }

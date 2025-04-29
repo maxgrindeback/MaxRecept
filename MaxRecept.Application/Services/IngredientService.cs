@@ -28,6 +28,11 @@ public class IngredientService(IIngredientRepository ingredientRepository) : IIn
         return await _ingredientRepository.GetAllIngredientCategoriesAsync(); 
     }
 
+    public async Task AddIngredientAsync(IngredientDto dto)
+    {
+        await _ingredientRepository.AddIngredientAsync(dto);
+    }
+    
     public async Task UpdateIngredientAsync(IngredientDto dto)
     {
         await _ingredientRepository.UpdateIngredientAsync(dto);

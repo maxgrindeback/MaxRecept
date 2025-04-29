@@ -1,9 +1,9 @@
 ﻿<FluentCard Width="100%"
-Style="@CardStyle"
-AreaRestricted="false"
-@onmouseenter="OnMouseOver"
-@onmouseleave="OnMouseOut"
-@onclick="HandleClick">
+            Style="@CardStyle"
+            AreaRestricted="false"
+            @onmouseenter="OnMouseOver"
+            @onmouseleave="OnMouseOut"
+            @onclick="HandleClick">
     @if (HeaderText != null || CustomHeaderContent != null || InfoText != null)
     {
         <FluentStack Orientation="Orientation.Horizontal"
