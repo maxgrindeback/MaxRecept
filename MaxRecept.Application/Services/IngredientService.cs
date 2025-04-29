@@ -17,4 +17,19 @@ public class IngredientService(IIngredientRepository ingredientRepository) : IIn
 
         return new PaginatedList<IngredientDto>(ingredients, total, page, pageSize);
     }
+    
+    public async Task<IEnumerable<IngredientDto>> GetAllIngredientsAsync()
+    {
+        return await _ingredientRepository.GetAllIngredientsAsync();
+    }
+
+    public async Task<IEnumerable<IngredientCategoryDto>> GetAllIngredientCategoriesAsync()
+    {
+        return await _ingredientRepository.GetAllIngredientCategoriesAsync(); 
+    }
+
+    public async Task UpdateIngredientAsync(IngredientDto dto)
+    {
+        await _ingredientRepository.UpdateIngredientAsync(dto);
+    }
 }

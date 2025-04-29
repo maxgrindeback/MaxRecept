@@ -1,40 +1,50 @@
-﻿using MaxRecept.Domain.DTOs;
-using MaxRecept.Domain.Enums;
-using MaxRecept.WebUI.Utilities;
+﻿using MaxRecept.Application.Services.Interfaces;
+using MaxRecept.Domain.DTOs;
 using Microsoft.AspNetCore.Components;
-using Microsoft.AspNetCore.Components.Web;
 using Microsoft.FluentUI.AspNetCore.Components;
-using static System.Runtime.InteropServices.JavaScript.JSType;
-using System.Diagnostics.Metrics;
-using Microsoft.AspNetCore.Components.Web.Virtualization;
-using MaxRecept.Application.Services.Interfaces;
 
 namespace MaxRecept.WebUI.Components.Pages.Admin;
 
 public partial class Ingredients : ComponentBase
 {
-
 	[Inject] public required IIngredientService IngredientService { get; set; }
+    [Inject] public required IToastService ToastService { get; set; }
 
- //   private List<IngredientCategoryDto> categories;
- //   protected override async Task OnInitializedAsync() 
-	//{
- //        = await IngredientService.GetAllCategories();
+    private readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
 
- //   }
+    private IQueryable<IngredientDto>? RecipeIngredients { get; set; }
+    private IEnumerable<IngredientCategoryDto>? Categories { get; set; }
 
-    FluentDataGrid<IngredientDto>? grid;
-    IQueryable<IngredientDto>? ingredients;
-    PaginationState pagination = new PaginationState { ItemsPerPage = 10 };
-
-    public async ValueTask<ItemsProviderResult<IngredientDto>> LoadIngredients(ItemsProviderRequest request)
+    protected override async Task OnInitializedAsync()
     {
-        var page = (request.StartIndex / request.Count) + 1;
-        var pageSize = request.Count;
-
-        var result = await IngredientService.GetIngredientsPagedAsync(page, pageSize);
-
-        return new ItemsProviderResult<IngredientDto>(result.Items, result.TotalCount);
+        RecipeIngredients = (await IngredientService.GetAllIngredientsAsync()).AsQueryable();
+        Categories = await IngredientService.GetAllIngredientCategoriesAsync();
     }
 
+    private async Task SaveIngredient(IngredientDto ingredient)
+    {
+        try
+        {
+            await IngredientService.UpdateIngredientAsync(ingredient);
+            ingredient.HasUnsavedChanges = false;
+            ToastService.ShowToast(
+                ToastIntent.Info,
+                "Sparat",
+                3000
+            );
+        }
+        catch (Exception ex)
+        {
+            ToastService.ShowToast(
+                ToastIntent.Error,
+                "Kunde inte spara",
+                3000
+            );
+        }
+    }
+
+    private static void SetUnsavedChanges(IngredientDto ingredient)
+    {
+        ingredient.HasUnsavedChanges = true;
+    }
 }

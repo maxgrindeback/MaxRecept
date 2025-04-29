@@ -116,6 +116,7 @@ else
 								Items="instruction.Steps.AsQueryable()"
 								GridTemplateColumns="80px 1fr 1fr"
 								TGridItem="StepDto"
+								MultiLine="true"
 								RowSize="DataGridRowSize.Large">
 
 					<TemplateColumn Context="col" Title="Steg">
@@ -123,7 +124,7 @@ else
 					</TemplateColumn>
 
 					<TemplateColumn Context="col" Title="Text">
-						<FluentTextArea @bind-Value="col.Text" Rows="2"/>
+						<FluentTextArea @bind-Value="col.Text" Rows="3"/>
 					</TemplateColumn>
 
 					<TemplateColumn Context="col" Title="Bild-URL">

@@ -119,11 +119,4 @@ public class RecipeService(IRecipeRepository recipeRepository, IIngredientReposi
 		var models = await _recipeRepository.GetUnitsWithUnitTypeAsync(unitType);
 		return models;
 	}
-    
-    public async Task<PaginatedList<IngredientDto>> GetIngredientsPagedAsync(int page, int pageSize)
-    {
-        return null;
-        //var res = await _recipeRepository.GetIngredientsPagedAsync(page, pageSize);
-        //return res;
-    }
 }

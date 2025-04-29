@@ -1,5 +1,4 @@
-﻿using MaxRecept.Application.Common;
-using MaxRecept.Domain.DTOs;
+﻿using MaxRecept.Domain.DTOs;
 using MaxRecept.Domain.Enums;
 
 namespace MaxRecept.Application.Services.Interfaces;
@@ -8,8 +7,8 @@ public interface IRecipeService
 {
     Task<ViewRecipeDto> GetRecipeByIdAsync(int id);
     Task<EditRecipeDto> GetEditRecipeByIdAsync(int id);
-    Task UpdateRecipeAsync(EditRecipeDto model);
-    Task AddRecipeAsync(EditRecipeDto model);
+    Task UpdateRecipeAsync(EditRecipeDto dto);
+    Task AddRecipeAsync(EditRecipeDto dto);
 	Task<UnitDto?> GetUnitByIdAsync(int id);
     Task<IngredientDto?> GetIngredientByIdAsync(int id);
 	Task<IEnumerable<AutocompleteOptionDto>> IngredientAutocomplete(string term);

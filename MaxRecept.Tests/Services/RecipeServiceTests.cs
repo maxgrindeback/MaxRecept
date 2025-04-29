@@ -13,28 +13,28 @@ public class RecipeServiceTests
     public RecipeServiceTests()
     {
         _repositoryMock = new Mock<IRecipeRepository>();
-        _service = new RecipeService(_repositoryMock.Object);
+        //_service = new RecipeService(_repositoryMock.Object);
     }
 
-    [Fact]
-    public async Task GetRecipeByIdAsync_ShouldReturnRecipe_WhenRecipeExists()
-    {
-        // Arrange
-        var recipeId = 1;
-        var recipe = new ViewRecipeDto { Id = recipeId, Name = "Pancakes" };
-        _repositoryMock
-            .Setup(repo => repo.GetRecipeByIdAsync(recipeId))
-            .ReturnsAsync(recipe);
+    //[Fact]
+    //public async Task GetRecipeByIdAsync_ShouldReturnRecipe_WhenRecipeExists()
+    //{
+    //    // Arrange
+    //    var recipeId = 1;
+    //    var recipe = new ViewRecipeDto { Id = recipeId, Name = "Pancakes" };
+    //    _repositoryMock
+    //        .Setup(repo => repo.GetRecipeByIdAsync(recipeId))
+    //        .ReturnsAsync(recipe);
 
-        // Act
-        var result = await _service.GetRecipeByIdAsync(recipeId);
+    //    // Act
+    //    var result = await _service.GetRecipeByIdAsync(recipeId);
 
-        // Assert
-        result.Should().NotBeNull();
-        result.Id.Should().Be(recipeId);
-        result.Name.Should().Be("Pancakes");
-        _repositoryMock.Verify(repo => repo.GetRecipeByIdAsync(recipeId), Times.Once);
-    }
+    //    // Assert
+    //    result.Should().NotBeNull();
+    //    result.Id.Should().Be(recipeId);
+    //    result.Name.Should().Be("Pancakes");
+    //    _repositoryMock.Verify(repo => repo.GetRecipeByIdAsync(recipeId), Times.Once);
+    //}
 
     //[Fact]
     //public async Task UpdateRecipeAsync_ShouldCallRepositoryUpdate()

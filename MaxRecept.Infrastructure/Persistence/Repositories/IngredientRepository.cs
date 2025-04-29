@@ -22,6 +22,17 @@ public class IngredientRepository(IDbContextFactory<ApplicationDbContext> contex
 
         return entities.Adapt<IEnumerable<IngredientDto>>();
     }
+    public async Task<IEnumerable<IngredientDto>> GetAllIngredientsAsync()
+    {
+        await using var context = contextFactory.CreateDbContext();
+
+        var entities = await context.Ingredients
+            .Include(i => i.IngredientCategory)
+            .OrderBy(i => i.Name)
+            .ToListAsync();
+
+        return entities.Adapt<IEnumerable<IngredientDto>>();
+    }
     public async Task<int> GetTotalIngredientCountAsync()
     {
         await using var context = contextFactory.CreateDbContext();
@@ -60,5 +71,25 @@ public class IngredientRepository(IDbContextFactory<ApplicationDbContext> contex
         }
 
         return entities.Adapt<IEnumerable<RecipeIngredientSetDto>>();
+    }
+
+    public async Task<IEnumerable<IngredientCategoryDto>> GetAllIngredientCategoriesAsync()
+    {
+        await using var context = contextFactory.CreateDbContext();
+
+        var entities = await context.IngredientCategories.ToListAsync();
+        return entities.Adapt<IEnumerable<IngredientCategoryDto>>();
+    }
+
+    public async Task UpdateIngredientAsync(IngredientDto dto)
+    {
+        await using var context = contextFactory.CreateDbContext();
+
+        var entity = await context.Ingredients.FindAsync(dto.Id) ?? throw new Exception($"Ingredient {dto.Id} not found.");
+
+        entity.Name = dto.Name;
+        entity.IngredientCategoryId = dto.IngredientCategoryId;
+
+        await context.SaveChangesAsync();
     }
 }
