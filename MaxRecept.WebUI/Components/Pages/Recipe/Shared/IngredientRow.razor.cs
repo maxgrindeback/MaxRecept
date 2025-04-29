@@ -7,7 +7,7 @@ namespace MaxRecept.WebUI.Components.Pages.Recipe.Shared;
 
 public partial class IngredientRow : ComponentBase
 {
-	[Inject] public required IRecipeService RecipeService { get; set; }
+	[Inject] public required IUnitService UnitService { get; set; }
 	[Parameter] public required RecipeIngredientDto Ingredient { get; set; }
 	[Parameter] public EventCallback<RecipeIngredientDto> UpdateQuantities { get; set; }
 	[Parameter] public bool EditUnitMode { get; set; }
@@ -19,7 +19,7 @@ public partial class IngredientRow : ComponentBase
 	{
 		if (Ingredient.Unit!.Type != UnitType.Other && Ingredient.Unit.ConversionFactor > 0)
 		{
-			availableUnits = await RecipeService.GetUnitsWithUnitType(Ingredient.Unit!.Type);
+			availableUnits = await UnitService.GetUnitsWithUnitType(Ingredient.Unit!.Type);
 			selectedUnitId = Ingredient.Unit!.Id.ToString();
 		}
 	}

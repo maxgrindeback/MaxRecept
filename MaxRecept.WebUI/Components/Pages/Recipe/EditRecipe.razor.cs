@@ -9,7 +9,9 @@ namespace MaxRecept.WebUI.Components.Pages.Recipe;
 public partial class EditRecipe : ComponentBase
 {
     [Inject] public required IRecipeService RecipeService { get; set; }
-
+    [Inject] public required IRecipeTagService RecipeTagService { get; set; }
+    [Inject] public required IUnitService UnitService { get; set; }
+    [Inject] public required IIngredientService IngredientService { get; set; }
     [Inject] public required IIdentityService IdentityService { get; set; }
 
     [Parameter] public int? Id { get; set; }
@@ -122,7 +124,7 @@ public partial class EditRecipe : ComponentBase
             return;
         }
 
-        e.Items = await RecipeService.IngredientAutocomplete(e.Text);
+        e.Items = await IngredientService.IngredientAutocomplete(e.Text);
     }
     private async Task OnRecipeSearchAsync(OptionsSearchEventArgs<AutocompleteOptionDto> e)
     {
@@ -136,7 +138,7 @@ public partial class EditRecipe : ComponentBase
     }
     private async Task OnUnitSearchAsync(OptionsSearchEventArgs<AutocompleteOptionDto> e)
     {
-        e.Items = await RecipeService.UnitAutocomplete(e.Text);
+        e.Items = await UnitService.UnitAutocomplete(e.Text);
     }
     private Func<OptionsSearchEventArgs<AutocompleteOptionDto>, Task> GetIngredientSearchMethod(object ingredientCol)
     {
@@ -152,20 +154,19 @@ public partial class EditRecipe : ComponentBase
     }
 	private async Task OnSelectUnitAsync((RecipeIngredientDto unit, int id, string label) args)
     {
-		//args.Item.Unit = args.id > 0 ? await RecipeService.GetUnitByIdAsync(args.id) : null; TODO kolla att det är positivt när inga negativa värden finns i testdatan
-		args.unit.Unit = args.id !=  0 ? await RecipeService.GetUnitByIdAsync(args.id) : null;
+		args.unit.Unit = args.id > 0 ? await UnitService.GetUnitByIdAsync(args.id) : null;
 		StateHasChanged();
 	}
 	private async Task OnSelectIngredientAsync((RecipeIngredientDto ingredient, int id, string label) args)
 	{
 		if (args.ingredient is RecipeAsIngredientDto recipeAsIngredient)
         {
-			recipeAsIngredient.UsedRecipe = new Domain.DTOs.ViewRecipeDto() { Id = args.id, Name = args.label, Instructions = [new()] };
+			recipeAsIngredient.UsedRecipe = new ViewRecipeDto() { Id = args.id, Name = args.label, Instructions = [new()] };
 			//TODO kolla att det är positivt när inga negativa värden finns i testdatan
 		}
 		else if (args.ingredient is IngredientAsIngredientDto ingredientAsIngredient)
         {
-			ingredientAsIngredient.Ingredient = args.id != 0 ? await RecipeService.GetIngredientByIdAsync(args.id) : null;
+			ingredientAsIngredient.Ingredient = args.id != 0 ? await IngredientService.GetIngredientByIdAsync(args.id) : null;
 			//TODO kolla att det är positivt när inga negativa värden finns i testdatan
 		}
 	}
@@ -176,6 +177,6 @@ public partial class EditRecipe : ComponentBase
             e.Items = null;
             return;
         }
-        e.Items = await RecipeService.RecipeTagAutocomplete(e.Text);
+        e.Items = await RecipeTagService.RecipeTagAutocomplete(e.Text);
     }
 }

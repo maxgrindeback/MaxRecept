@@ -3,9 +3,7 @@ using MaxRecept.Domain.DTOs;
 using MaxRecept.Domain.Enums;
 using MaxRecept.Domain.Repositories;
 using MaxRecept.Infrastructure.Persistence.Entities.Recipe;
-using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.EntityFrameworkCore;
-using System.Security.Claims;
 
 namespace MaxRecept.Infrastructure.Persistence.Repositories;
 
@@ -204,51 +202,6 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 		// Save
 		await context.SaveChangesAsync();
 	}
-
-	public async Task<UnitDto?> GetUnitByIdAsync(int id)
-	{
-		await using var context = contextFactory.CreateDbContext();
-
-		var entity = await context.Units
-			.FirstOrDefaultAsync(t => t.Id == id);
-
-		var model = entity?.Adapt<UnitDto>();
-		return model;
-	}
-	
-	public async Task<IngredientDto?> GetIngredientByIdAsync(int id)
-	{
-		await using var context = contextFactory.CreateDbContext();
-
-		var entity = await context.Ingredients
-			.FirstOrDefaultAsync(t => t.Id == id);
-
-		var model = entity?.Adapt<IngredientDto>();
-		return model;
-	}
-
-	public async Task<IEnumerable<AutocompleteOptionDto>> IngredientAutocompleteAsync(string term)
-	{
-		await using var context = contextFactory.CreateDbContext();
-        var options = await context.Ingredients
-            .Where(t => t.Name.ToLower().Contains(term.ToLower()))
-            .Select(t => new AutocompleteOptionDto(t.Id.ToString(), t.Name, t.IngredientCategory.Name))
-            .ToListAsync();
-
-        return options;
-	}
-    
-    public async Task<IEnumerable<AutocompleteOptionDto>> RecipeTagAutocompleteAsync(string term)
-	{
-		await using var context = contextFactory.CreateDbContext();
-		var options = await context.RecipeTags
-			.Where(t => t.TagName != null)
-			.Where(t => t.TagName!.ToLower().Contains(term))
-			.Select(t => new AutocompleteOptionDto(t.Id.ToString(), t.TagName!, null))
-			.ToListAsync();
-
-		return options;
-	}
     
     public async Task<IEnumerable<AutocompleteOptionDto>> RecipeAutocompleteAsync(string term)
 	{
@@ -259,91 +212,6 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 			.ToListAsync();
 
 		return options;
-	}
-    
-    public async Task<IEnumerable<AutocompleteOptionDto>> UnitAutocompleteAsync(string term)
-	{
-		await using var context = contextFactory.CreateDbContext();
-		var options = await context.Units
-			.Where(t => t.Name.ToLower().Contains(term.ToLower()))
-			.Select(t => new AutocompleteOptionDto(t.Id.ToString(), t.Name, null))
-			.ToListAsync();
-
-		return options;
-	}
-
-    public async Task<IEnumerable<AutocompleteOptionDto>> GetIngredientAutocompleteOptionsFromIngredientIds(IEnumerable<int> ingredientIds)
-    {
-        await using var context = contextFactory.CreateDbContext();
-
-        var options = await context.Ingredients
-            .Where(t => ingredientIds.Contains(t.Id))
-            .Select(t => new AutocompleteOptionDto(t.Id.ToString(), t.Name, null))
-            .ToListAsync();
-
-        return options;
-    }
-    
-    public async Task<IEnumerable<AutocompleteOptionDto>> GetRecipeTagAutocompleteOptionsFromRecipeTagIds(IEnumerable<int> recipeTagIds)
-    {
-        await using var context = contextFactory.CreateDbContext();
-
-        var options = await context.RecipeTags
-            .Where(t => recipeTagIds.Contains(t.Id))
-            .Select(t => new AutocompleteOptionDto(t.Id.ToString(), t.TagName ?? "", null))
-            .ToListAsync();
-
-        return options;
-    }
-
-    /// <summary>
-    /// Adds a relation between a user and a recipe, indicating that the user liked the recipe.
-    /// </summary>
-    /// <param name="recipeId">Id of the recipe.</param>
-    /// <param name="userId">Id of the user.</param>
-    public void LikeRecipe(int recipeId, string userId)
-	{
-		using var context = contextFactory.CreateDbContext();
-		var entity = new UserRecipe
-		{
-			RecipeId = recipeId,
-			UserId = userId
-		};
-
-		context.UserRecipes.Add(entity);
-		context.SaveChanges();
-	}
-
-	/// <summary>
-	/// Removes a relation between a user and a recipe, indicating that the user no longer likes the recipe.
-	/// </summary>
-	/// <param name="recipeId">Id of the recipe.</param>
-	/// <param name="userId">Id of the user.</param>
-	public void RemoveLikeFromRecipe(int recipeId, string userId)
-	{
-		using var context = contextFactory.CreateDbContext();
-		var entity = context.UserRecipes.FirstOrDefault(t => t.RecipeId == recipeId && t.UserId == userId);
-
-		if (entity != null)
-		{
-			context.UserRecipes.Remove(entity);
-			context.SaveChanges();
-		}
-	}
-
-	/// <summary>
-	/// Checks if a user has liked a recipe.
-	/// </summary>
-	/// <param name="recipeId">Id of the recipe.</param>
-	/// <param name="userId">Id of the user.</param>
-	/// <returns>true if user has liked the recipe.</returns>
-	public async Task<bool> HasLikedRecipeAsync(int recipeId, string userId)
-	{
-		await using var context = contextFactory.CreateDbContext();
-		var res = await context.UserRecipes.Where(t => t.RecipeId == recipeId && t.UserId == userId)
-			.AnyAsync();
-
-		return res;
 	}
 
 	public async Task<IEnumerable<RecipeSearchResultDto>> FilterRecipesAsync(RecipeFilterParamsDto recipeFilterParams, string? userId)
@@ -411,49 +279,4 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 
         return recipes.Adapt<IEnumerable<RecipeSearchResultDto>>();
 	}
-	public async Task<IEnumerable<UnitDto>> GetUnitsWithUnitTypeAsync(UnitType unitType)
-	{
-		await using var context = contextFactory.CreateDbContext();
-		var entities = await context.Units.Where(t => t.Type == unitType)
-			.ToListAsync();
-
-		return entities.Adapt<IEnumerable<UnitDto>>();
-	}
-
-	public void AddNoteToRecipe(int recipeId, string note, string? userId = null)
-    {
-        if (userId == null)
-        {
-            throw new ArgumentException("UserId is required to add a note.");
-        }
-
-        using var context = contextFactory.CreateDbContext();
-
-        // Look for an existing note from this user for this recipe
-        var existingNote = context.RecipeNotes
-            .FirstOrDefault(rn => rn.RecipeId == recipeId && rn.UserId == userId);
-
-        if (existingNote != null)
-        {
-            existingNote.Note = note;
-
-			if(note == "")
-			{
-				context.RecipeNotes.Remove(existingNote);
-			}
-        }
-        else
-        {
-            var newNote = new RecipeNote
-            {
-                RecipeId = recipeId,
-                UserId = userId,
-                Note = note
-            };
-
-            context.RecipeNotes.Add(newNote);
-        }
-
-        context.SaveChanges();
-    }
 }

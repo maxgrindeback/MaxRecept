@@ -36,8 +36,7 @@ public class RecipeService(IRecipeRepository recipeRepository, IIngredientReposi
 
     public async Task<EditRecipeDto> GetEditRecipeByIdAsync(int id)
     {
-        var model = await _recipeRepository.GetEditRecipeByIdAsync(id);
-        return model;
+        return await _recipeRepository.GetEditRecipeByIdAsync(id);
     }
 
     public async Task UpdateRecipeAsync(EditRecipeDto model)
@@ -52,51 +51,9 @@ public class RecipeService(IRecipeRepository recipeRepository, IIngredientReposi
         await _recipeRepository.AddRecipeAsync(model);
     }
 
-	public async Task<UnitDto?> GetUnitByIdAsync(int id)
-	{
-		var model = await _recipeRepository.GetUnitByIdAsync(id);
-		return model;
-	}
-	
-	public async Task<IngredientDto?> GetIngredientByIdAsync(int id)
-	{
-		var model = await _recipeRepository.GetIngredientByIdAsync(id);
-		return model;
-	}
-
-	public async Task<IEnumerable<AutocompleteOptionDto>> IngredientAutocomplete(string term)
-    {
-        var dto = await _recipeRepository.IngredientAutocompleteAsync(term);
-        return dto;
-    }
-    public async Task<IEnumerable<AutocompleteOptionDto>> RecipeTagAutocomplete(string term)
-    {
-        var dto = await _recipeRepository.RecipeTagAutocompleteAsync(term);
-        return dto;
-    }
-    
     public async Task<IEnumerable<AutocompleteOptionDto>> RecipeAutocomplete(string term)
     {
-        var dto = await _recipeRepository.RecipeAutocompleteAsync(term);
-        return dto;
-    }
-    
-    public async Task<IEnumerable<AutocompleteOptionDto>> UnitAutocomplete(string term)
-    {
-        var dto = await _recipeRepository.UnitAutocompleteAsync(term);
-        return dto;
-    }
-
-    public async Task<IEnumerable<AutocompleteOptionDto>> GetIngredientAutocompleteOptionsFromIngredientIds(IEnumerable<int> ingredientIds)
-    {
-        var dto = await _recipeRepository.GetIngredientAutocompleteOptionsFromIngredientIds(ingredientIds);
-        return dto;
-    }
-    
-    public async Task<IEnumerable<AutocompleteOptionDto>> GetRecipeTagAutocompleteOptionsFromRecipeTagIds(IEnumerable<int> recipeTagIds)
-    {
-        var dto = await _recipeRepository.GetRecipeTagAutocompleteOptionsFromRecipeTagIds(recipeTagIds);
-        return dto;
+        return await _recipeRepository.RecipeAutocompleteAsync(term);
     }
 
 	public async Task<IEnumerable<RecipeSearchResultDto>> FilterRecipes(RecipeFilterParamsDto recipeFilterParams)
@@ -112,11 +69,6 @@ public class RecipeService(IRecipeRepository recipeRepository, IIngredientReposi
             }
         }
 
-		return models;
-	}
-	public async Task<IEnumerable<UnitDto>> GetUnitsWithUnitType(UnitType unitType)
-    {
-		var models = await _recipeRepository.GetUnitsWithUnitTypeAsync(unitType);
 		return models;
 	}
 }

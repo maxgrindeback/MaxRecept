@@ -12,6 +12,8 @@ public partial class Search : ComponentBase
 {
 
 	[Inject] public required IRecipeService RecipeService { get; set; }
+	[Inject] public required IRecipeTagService RecipeTagService { get; set; }
+	[Inject] public required IIngredientService IngredientService { get; set; }
     [Inject] public required IIdentityService IdentityService { get; set; }
     [Inject] public required NavigationManager NavigationManager { get; set; }
 
@@ -123,11 +125,11 @@ public partial class Search : ComponentBase
 
         if (ingredientIds.Any())
         {
-            SelectedIngredients = await RecipeService.GetIngredientAutocompleteOptionsFromIngredientIds(ingredientIds);
+            SelectedIngredients = await IngredientService.GetIngredientAutocompleteOptionsFromIngredientIds(ingredientIds);
         }
         if (recipeTagIds.Any())
         {
-            SelectedTags = await RecipeService.GetRecipeTagAutocompleteOptionsFromRecipeTagIds(recipeTagIds);
+            SelectedTags = await RecipeTagService.GetRecipeTagAutocompleteOptionsFromRecipeTagIds(recipeTagIds);
         }
 
         // Don't limit to only liked recipes if user is not logged in
@@ -175,7 +177,7 @@ public partial class Search : ComponentBase
             return;
         }
 
-        var items = await RecipeService.IngredientAutocomplete(e.Text);
+        var items = await IngredientService.IngredientAutocomplete(e.Text);
 
         if (items.FirstOrDefault()?.Category != null)
         {
@@ -200,6 +202,6 @@ public partial class Search : ComponentBase
             e.Items = null;
             return;
         }
-        e.Items = await RecipeService.RecipeTagAutocomplete(e.Text);
+        e.Items = await RecipeTagService.RecipeTagAutocomplete(e.Text);
     }
 }

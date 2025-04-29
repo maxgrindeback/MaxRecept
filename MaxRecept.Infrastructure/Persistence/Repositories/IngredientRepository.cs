@@ -100,4 +100,36 @@ public class IngredientRepository(IDbContextFactory<ApplicationDbContext> contex
 
         await context.SaveChangesAsync();
     }
+    public async Task<IngredientDto?> GetIngredientByIdAsync(int id)
+    {
+        await using var context = contextFactory.CreateDbContext();
+
+        var entity = await context.Ingredients
+            .FirstOrDefaultAsync(t => t.Id == id);
+
+        var model = entity?.Adapt<IngredientDto>();
+        return model;
+    }
+
+    public async Task<IEnumerable<AutocompleteOptionDto>> IngredientAutocompleteAsync(string term)
+    {
+        await using var context = contextFactory.CreateDbContext();
+        var options = await context.Ingredients
+            .Where(t => t.Name.ToLower().Contains(term.ToLower()))
+            .Select(t => new AutocompleteOptionDto(t.Id.ToString(), t.Name, t.IngredientCategory.Name))
+            .ToListAsync();
+
+        return options;
+    }
+    public async Task<IEnumerable<AutocompleteOptionDto>> GetIngredientAutocompleteOptionsFromIngredientIds(IEnumerable<int> ingredientIds)
+    {
+        await using var context = contextFactory.CreateDbContext();
+
+        var options = await context.Ingredients
+            .Where(t => ingredientIds.Contains(t.Id))
+            .Select(t => new AutocompleteOptionDto(t.Id.ToString(), t.Name, null))
+            .ToListAsync();
+
+        return options;
+    }
 }

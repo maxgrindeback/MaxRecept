@@ -1,7 +1,6 @@
 ﻿using MaxRecept.Application.Common;
 using MaxRecept.Application.Services.Interfaces;
 using MaxRecept.Domain.DTOs;
-using MaxRecept.Domain.Enums;
 using MaxRecept.Domain.Repositories;
 
 namespace MaxRecept.Application.Services;
@@ -36,5 +35,20 @@ public class IngredientService(IIngredientRepository ingredientRepository) : IIn
     public async Task UpdateIngredientAsync(IngredientDto dto)
     {
         await _ingredientRepository.UpdateIngredientAsync(dto);
+    }
+
+    public async Task<IngredientDto?> GetIngredientByIdAsync(int id)
+    {
+        return await _ingredientRepository.GetIngredientByIdAsync(id);
+    }
+
+    public async Task<IEnumerable<AutocompleteOptionDto>> IngredientAutocomplete(string term)
+    {
+        return await _ingredientRepository.IngredientAutocompleteAsync(term);
+    }
+
+    public async Task<IEnumerable<AutocompleteOptionDto>> GetIngredientAutocompleteOptionsFromIngredientIds(IEnumerable<int> ingredientIds)
+    {
+        return await _ingredientRepository.GetIngredientAutocompleteOptionsFromIngredientIds(ingredientIds);
     }
 }

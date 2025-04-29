@@ -45,6 +45,8 @@ public static class DependencyInjection
 		services.AddTransient<IRatingService, RatingService>();
 		services.AddTransient<INoteService, NoteService>();
 		services.AddTransient<ILikeService, LikeService>();
+		services.AddTransient<IUnitService, UnitService>();
+		services.AddTransient<IRecipeTagService, RecipeTagService>();
         return services;
 	}
 
@@ -58,6 +60,8 @@ public static class DependencyInjection
 		services.AddTransient<IRatingRepository, RatingRepository>();
 		services.AddTransient<INoteRepository, NoteRepository>();
 		services.AddTransient<ILikeRepository, LikeRepository>();
+		services.AddTransient<IUnitRepository, UnitRepository>();
+		services.AddTransient<IRecipeTagRepository, RecipeTagRepository>();
 		return services;
 	}
 

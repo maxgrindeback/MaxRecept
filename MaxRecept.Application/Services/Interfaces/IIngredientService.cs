@@ -10,4 +10,7 @@ public interface IIngredientService
 	Task<IEnumerable<IngredientCategoryDto>> GetAllIngredientCategoriesAsync();
 	Task AddIngredientAsync(IngredientDto dto);
 	Task UpdateIngredientAsync(IngredientDto dto);
+    Task<IngredientDto?> GetIngredientByIdAsync(int id);
+    Task<IEnumerable<AutocompleteOptionDto>> IngredientAutocomplete(string term);
+    Task<IEnumerable<AutocompleteOptionDto>> GetIngredientAutocompleteOptionsFromIngredientIds(IEnumerable<int> ingredientIds);
 }

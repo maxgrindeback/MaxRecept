@@ -11,4 +11,7 @@ public interface IIngredientRepository
     Task<IEnumerable<RecipeIngredientSetDto>> GetRecipeIngredientSetsByRecipeIdAsync(int recipeId);
     Task AddIngredientAsync(IngredientDto dto);
     Task UpdateIngredientAsync(IngredientDto dto);
+    Task<IngredientDto?> GetIngredientByIdAsync(int id);
+    Task<IEnumerable<AutocompleteOptionDto>> IngredientAutocompleteAsync(string term);
+    Task<IEnumerable<AutocompleteOptionDto>> GetIngredientAutocompleteOptionsFromIngredientIds(IEnumerable<int> ingredientIds);
 }
