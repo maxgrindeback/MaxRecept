@@ -63,10 +63,6 @@ public class RecipeMapper
             .Map(dest => dest.StepRecipeIngredients,
                  src => src.StepRecipeIngredientIds.Select(id => new StepRecipeIngredient { RecipeIngredientId = id }));
 
-        TypeAdapterConfig<IngredientDto, Ingredient>
-            .NewConfig()
-            .Ignore(dest => dest.Id);
-
         // Map derived ingredients
         TypeAdapterConfig<RecipeIngredientDto, RecipeIngredient>
             .NewConfig()

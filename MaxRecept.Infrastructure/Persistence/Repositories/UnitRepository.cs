@@ -2,6 +2,7 @@
 using MaxRecept.Domain.DTOs;
 using MaxRecept.Domain.Enums;
 using MaxRecept.Domain.Repositories;
+using MaxRecept.Infrastructure.Persistence.Entities.Recipe;
 using Microsoft.EntityFrameworkCore;
 
 namespace MaxRecept.Infrastructure.Persistence.Repositories;
@@ -37,4 +38,34 @@ public class UnitRepository(IDbContextFactory<ApplicationDbContext> contextFacto
 
 		return entities.Adapt<IEnumerable<UnitDto>>();
 	}
+    public async Task<IEnumerable<UnitDto>> GetAllUnitsAsync()
+    {
+        await using var context = contextFactory.CreateDbContext();
+
+        var entities = await context.Units
+            .OrderBy(i => i.Name)
+            .ToListAsync();
+
+        return entities.Adapt<IEnumerable<UnitDto>>();
+    }
+
+    public async Task AddUnitAsync(UnitDto dto)
+    {
+        await using var context = contextFactory.CreateDbContext();
+
+        var entity = dto.Adapt<Unit>();
+        context.Units.Add(entity);
+
+        await context.SaveChangesAsync();
+    }
+
+    public async Task UpdateUnitAsync(UnitDto dto)
+    {
+        await using var context = contextFactory.CreateDbContext();
+
+        var entity = await context.Units.FindAsync(dto.Id) ?? throw new Exception($"Unit {dto.Id} not found.");
+        dto.Adapt(entity);
+
+        await context.SaveChangesAsync();
+    }
 }

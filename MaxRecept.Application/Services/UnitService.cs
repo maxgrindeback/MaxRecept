@@ -22,4 +22,18 @@ public class UnitService(IUnitRepository unitRepository) : IUnitService
     {
         return await _unitRepository.GetUnitsWithUnitTypeAsync(unitType);
 	}
+    public async Task<IEnumerable<UnitDto>> GetAllUnitsAsync()
+    {
+        return await _unitRepository.GetAllUnitsAsync();
+    }
+
+    public async Task AddUnitAsync(UnitDto dto)
+    {
+        await _unitRepository.AddUnitAsync(dto);
+    }
+
+    public async Task UpdateUnitAsync(UnitDto dto)
+    {
+        await _unitRepository.UpdateUnitAsync(dto);
+    }
 }

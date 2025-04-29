@@ -1,5 +1,8 @@
-﻿using MaxRecept.Application.Services.Interfaces;
+﻿using Mapster;
+using MaxRecept.Application.Services;
+using MaxRecept.Application.Services.Interfaces;
 using MaxRecept.Domain.DTOs;
+using MaxRecept.WebUI.Components.ViewModels;
 using Microsoft.AspNetCore.Components;
 using Microsoft.FluentUI.AspNetCore.Components;
 
@@ -12,30 +15,31 @@ public partial class Ingredients : ComponentBase
 
     private readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
 
-    private List<IngredientDto>? RecipeIngredients { get; set; }
+    private List<AdminIngredientViewModel>? IngredientViewModels { get; set; }
     private IEnumerable<IngredientCategoryDto>? Categories { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
-        RecipeIngredients = (await IngredientService.GetAllIngredientsAsync()).ToList();
+        var ingredients = await IngredientService.GetAllIngredientsAsync();
+        IngredientViewModels = ingredients.Adapt<List<AdminIngredientViewModel>>();
         Categories = await IngredientService.GetAllIngredientCategoriesAsync();
     }
 
-    private async Task SaveIngredient(IngredientDto ingredient)
+    private async Task SaveIngredient(AdminIngredientViewModel ingredient)
     {
         try
         {
             if(ingredient.Id > 0)
             {
-                await IngredientService.UpdateIngredientAsync(ingredient);
+                await IngredientService.UpdateIngredientAsync(ingredient.Adapt<IngredientDto>());
             }
             else
             {
-                await IngredientService.AddIngredientAsync(ingredient);
+                await IngredientService.AddIngredientAsync(ingredient.Adapt<IngredientDto>());
             }
             ingredient.HasUnsavedChanges = false;
             ToastService.ShowToast(
-                ToastIntent.Info,
+                ToastIntent.Success,
                 "Sparat",
                 3000
             );
@@ -52,20 +56,20 @@ public partial class Ingredients : ComponentBase
 
     private void AddIngredient()
     {
-        if (RecipeIngredients == null)
+        if (IngredientViewModels == null)
             return;
 
-        IngredientDto ingredient = new()
+        AdminIngredientViewModel ingredient = new()
         {
-            Id = -1,
+            Id = 0,
             IngredientCategoryId = 1,
             HasUnsavedChanges = true
         };
 
-        RecipeIngredients.Insert(0, ingredient);
+        IngredientViewModels.Insert(0, ingredient);
     }
 
-    private static void SetUnsavedChanges(IngredientDto ingredient)
+    private static void SetUnsavedChanges(AdminIngredientViewModel ingredient)
     {
         ingredient.HasUnsavedChanges = true;
     }

@@ -6,6 +6,7 @@ using MaxRecept.Application.Mappers;
 using MaxRecept.Infrastructure;
 using MaxRecept.WebUI;
 using MaxRecept.WebUI.Components;
+using MaxRecept.WebUI.Mappers;
 using Microsoft.FluentUI.AspNetCore.Components;
 using Serilog;
 
@@ -29,6 +30,7 @@ builder.Services.AddResizeListener();
 var app = builder.Build();
 
 RecipeMapper.ConfigureMappings();
+ViewModelMapper.ConfigureMappings();
 
 // Handle circular references
 TypeAdapterConfig.GlobalSettings.Default.PreserveReference(true); // behövs detta?

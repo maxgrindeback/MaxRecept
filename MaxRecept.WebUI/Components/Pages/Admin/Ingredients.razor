@@ -1,5 +1,6 @@
 ﻿@page "/Admin/Ingredients"
 @using MaxRecept.Domain.DTOs
+@using MaxRecept.WebUI.Components.ViewModels
 @rendermode InteractiveServer
 
 <PageTitle>Ingredienser</PageTitle>
@@ -14,12 +15,12 @@
 @* Wrapped in div & overflow-column to make select visible. https://github.com/microsoft/fluentui-blazor/issues/217#issuecomment-1919427222 *@
 <CustomCard HeaderText="Ingredienser" CustomHeaderContent="AddButtonFragment">
     <div>
-        <FluentDataGrid TGridItem="IngredientDto"
-                        Items="RecipeIngredients?.AsQueryable()"
+        <FluentDataGrid TGridItem="AdminIngredientViewModel"
+                        Items="IngredientViewModels?.AsQueryable()"
                         Pagination="@_pagination"
                         GridTemplateColumns="auto auto 1fr"
                         MultiLine="true"
-                        Loading="RecipeIngredients == null">
+                        Loading="IngredientViewModels == null">
 
             <TemplateColumn Title="Namn" Context="ingredient" Align="Align.Start">
                 <FluentTextField @bind-Value=@ingredient.Name
@@ -33,7 +34,7 @@
                               @bind-Value="@ingredient.IngredientCategoryIdString"
                               @bind-Value:after="() => SetUnsavedChanges(ingredient)" />
             </TemplateColumn>
-            <TemplateColumn title="Spara" Context="ingredient" Align="Align.End">
+            <TemplateColumn Context="ingredient" Align="Align.End">
                     <FluentButton IconEnd="@(ingredient.HasUnsavedChanges ? new Icons.Filled.Size16.Save() : new Icons.Regular.Size16.Save())"
                                   Appearance="ingredient.HasUnsavedChanges ? Appearance.Accent : Appearance.Outline"
                                   OnClick="@(() => SaveIngredient(ingredient))" />

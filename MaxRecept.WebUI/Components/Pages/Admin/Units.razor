@@ -1,0 +1,52 @@
+﻿@page "/Admin/Units"
+@using MaxRecept.Domain.DTOs
+@using MaxRecept.Domain.Enums
+@using MaxRecept.WebUI.Components.ViewModels
+@rendermode InteractiveServer
+
+<PageTitle>Enheter</PageTitle>
+
+@code {
+    private RenderFragment AddButtonFragment =>
+        @<FluentButton IconEnd = "@(new Icons.Filled.Size16.Add())"
+                       Appearance="Appearance.Accent"
+                       OnClick="@AddUnit" />;
+}
+
+@* Wrapped in div & overflow-column to make select visible. https://github.com/microsoft/fluentui-blazor/issues/217#issuecomment-1919427222 *@
+<CustomCard HeaderText="Enheter" CustomHeaderContent="AddButtonFragment">
+    <div>
+        <FluentDataGrid TGridItem="AdminUnitViewModel"
+                        Items="UnitViewModels?.AsQueryable()"
+                        Pagination="@_pagination"
+                        GridTemplateColumns="auto auto 1fr"
+                        MultiLine="true"
+                        Loading="UnitViewModels == null">
+
+            <TemplateColumn Title="Namn" Context="unit" Align="Align.Start">
+                <FluentTextField @bind-Value=@unit.Name
+                                 @bind-Value:after="() => SetUnsavedChanges(unit)" />
+            </TemplateColumn>
+            <TemplateColumn Title="Typ" Context="unit" Align="Align.Start" Class="overflow-column">
+                <FluentSelect Items="Enum.GetValues<UnitType>()"
+                              TOption="UnitType"
+                              OptionText="@(type => type.ToString())"
+                              OptionValue="@(type => ((int)type).ToString())"
+                              @bind-Value="@unit.UnitTypeIntString"
+                              @bind-Value:after="() => SetUnsavedChanges(unit)" />
+            </TemplateColumn>
+
+            <TemplateColumn Title="Faktor" Context="unit" Align="Align.Start">
+                <FluentNumberField @bind-Value="@unit.ConversionFactor"
+                                   @bind-Value:after="() => SetUnsavedChanges(unit)" />
+            </TemplateColumn>
+
+            <TemplateColumn Context="unit" Align="Align.End">
+                <FluentButton IconEnd="@(unit.HasUnsavedChanges ? new Icons.Filled.Size16.Save() : new Icons.Regular.Size16.Save())"
+                              Appearance="unit.HasUnsavedChanges ? Appearance.Accent : Appearance.Outline"
+                                  OnClick="@(() => SaveUnit(unit))" />
+            </TemplateColumn>
+        </FluentDataGrid>
+    </div>
+    <FluentPaginator State="@_pagination" />
+</CustomCard>
