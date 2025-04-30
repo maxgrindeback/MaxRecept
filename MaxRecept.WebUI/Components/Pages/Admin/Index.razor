@@ -1,0 +1,15 @@
+﻿@page "/Admin"
+@using MaxRecept.Domain.DTOs
+@using MaxRecept.WebUI.Components.ViewModels
+@rendermode InteractiveServer
+
+<PageTitle>Admin</PageTitle>
+
+
+<CustomCard HeaderText="Admin">
+    <FluentStack Orientation="Orientation.Vertical">
+        <a href="/Admin/Ingredients">Ingredienser</a>
+        <a href="/Admin/Units">Enheter</a>
+        <a href="/Admin/RecipeTags">Taggar</a>
+    </FluentStack>
+</CustomCard>

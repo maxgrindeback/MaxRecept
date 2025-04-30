@@ -16,4 +16,18 @@ public class RecipeTagService(IRecipeTagRepository recipeTagRepository) : IRecip
     {
         return await _recipeTagRepository.GetRecipeTagAutocompleteOptionsFromRecipeTagIds(recipeTagIds);
     }
+    public async Task<IEnumerable<RecipeTagDto>> GetAllRecipeTagsAsync()
+    {
+        return await _recipeTagRepository.GetAllRecipeTagsAsync();
+    }
+
+    public async Task AddRecipeTagAsync(RecipeTagDto dto)
+    {
+        await _recipeTagRepository.AddRecipeTagAsync(dto);
+    }
+
+    public async Task UpdateRecipeTagAsync(RecipeTagDto dto)
+    {
+        await _recipeTagRepository.UpdateRecipeTagAsync(dto);
+    }
 }

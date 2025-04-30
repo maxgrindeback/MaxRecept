@@ -1,0 +1,37 @@
+﻿@page "/Admin/RecipeTags"
+@using MaxRecept.Domain.DTOs
+@using MaxRecept.Domain.Enums
+@using MaxRecept.WebUI.Components.ViewModels
+@rendermode InteractiveServer
+
+<PageTitle>Taggar</PageTitle>
+
+@code {
+    private RenderFragment AddButtonFragment =>
+        @<FluentButton IconEnd = "@(new Icons.Filled.Size16.Add())"
+                       Appearance="Appearance.Accent"
+                       OnClick="@AddTag" />;
+}
+
+@* Wrapped in div & overflow-column to make select visible. https://github.com/microsoft/fluentui-blazor/issues/217#issuecomment-1919427222 *@
+<CustomCard HeaderText="Taggar" CustomHeaderContent="AddButtonFragment">
+    <div>
+        <FluentDataGrid TGridItem="AdminRecipeTagViewModel"
+                        Items="TagViewModels?.AsQueryable()"
+                        Pagination="@_pagination"
+                        GridTemplateColumns="auto 1fr"
+                        MultiLine="true"
+                        Loading="TagViewModels == null">
+            <TemplateColumn Title="Namn" Context="unit" Align="Align.Start">
+                <FluentTextField @bind-Value=@unit.TagName
+                                 @bind-Value:after="() => SetUnsavedChanges(unit)" />
+            </TemplateColumn>
+            <TemplateColumn Context="unit" Align="Align.End">
+                <FluentButton IconEnd="@(unit.HasUnsavedChanges ? new Icons.Filled.Size16.Save() : new Icons.Regular.Size16.Save())"
+                              Appearance="unit.HasUnsavedChanges ? Appearance.Accent : Appearance.Outline"
+                                  OnClick="@(() => SaveTag(unit))" />
+            </TemplateColumn>
+        </FluentDataGrid>
+    </div>
+    <FluentPaginator State="@_pagination" />
+</CustomCard>
