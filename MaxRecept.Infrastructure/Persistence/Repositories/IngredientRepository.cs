@@ -9,19 +9,6 @@ namespace MaxRecept.Infrastructure.Persistence.Repositories;
 
 public class IngredientRepository(IDbContextFactory<ApplicationDbContext> contextFactory, AuthenticationStateProvider authenticationStateProvider) : IIngredientRepository
 {
-    public async Task<IEnumerable<IngredientDto>> GetIngredientsPagedAsync(int skip, int take)
-    {
-        await using var context = contextFactory.CreateDbContext();
-
-        var entities = await context.Ingredients
-            .Include(i => i.IngredientCategory)
-            .OrderBy(i => i.Name)
-            .Skip(skip)
-            .Take(take)
-            .ToListAsync();
-
-        return entities.Adapt<IEnumerable<IngredientDto>>();
-    }
     public async Task<IEnumerable<IngredientDto>> GetAllIngredientsAsync()
     {
         await using var context = contextFactory.CreateDbContext();
