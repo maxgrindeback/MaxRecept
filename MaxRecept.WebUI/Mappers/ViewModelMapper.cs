@@ -1,6 +1,7 @@
 ﻿using Mapster;
-using MaxRecept.Infrastructure.Persistence.Entities.Recipe;
+using MaxRecept.Domain.DTOs;
 using MaxRecept.WebUI.Components.ViewModels;
+using System.Collections.Generic;
 
 namespace MaxRecept.WebUI.Mappers;
 
@@ -8,10 +9,13 @@ public class ViewModelMapper
 {
     public static void ConfigureMappings()
     {
-        //TypeAdapterConfig<AdminUnitViewModel, Unit>
+        //TypeAdapterConfig<ViewRecipeDto, ViewRecipeViewModel>
         //    .NewConfig()
-        //    .Ignore(dest => dest.Id);
-
-        //TODO ta bort mapper om den inte används
+        //    .Map(dest => dest.RecipeIngredientSets,
+        //         src => src.RecipeIngredientSets.Adapt < List < RecipeIngredientSetViewModel >>> ());
+        TypeAdapterConfig<RecipeIngredientDto, RecipeIngredientDto>
+            .NewConfig()
+            .Include<IngredientAsIngredientDto, IngredientAsIngredientDto>()
+            .Include<RecipeAsIngredientDto, RecipeAsIngredientDto>();
     }
 }

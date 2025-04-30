@@ -10,19 +10,7 @@ public class ViewRecipeDto
     public List<ImageDto> Images { get; set; } = new List<ImageDto>();
     public DateTime CreatedDateUtc { get; set; }
     public DateTime ModifiedDateUtc { get; set; }
-
-    //public int Servings { get; set; }
-    private int _servings;
-	public int Servings
-	{
-		get => _servings;
-		set
-		{
-			_servings = value;
-			SelectedServings = _servings.ToString();
-		}
-	}
-	public string SelectedServings { get; set; } = string.Empty;
+    public int Servings { get; set; }
     public int ActiveMinutes { get; set; }
     public int TotalMinutes { get; set; }
     public List<RecipeTagDto> RecipeTags { get; set; } = new List<RecipeTagDto>();

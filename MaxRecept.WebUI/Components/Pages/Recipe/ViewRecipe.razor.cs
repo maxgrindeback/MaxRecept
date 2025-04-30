@@ -1,7 +1,8 @@
-﻿using MaxRecept.Application.Services;
+﻿using Mapster;
+using MaxRecept.Application.Services;
 using MaxRecept.Application.Services.Interfaces;
-using MaxRecept.Domain.DTOs;
 using MaxRecept.Domain.Enums;
+using MaxRecept.WebUI.Components.ViewModels;
 using MaxRecept.WebUI.Utilities;
 using Microsoft.AspNetCore.Components;
 using Microsoft.FluentUI.AspNetCore.Components;
@@ -17,7 +18,7 @@ public partial class ViewRecipe : ComponentBase
 
     [Parameter] public int Id { get; set; }
 
-    public ViewRecipeDto? Recipe { get; set; }
+    public ViewRecipeViewModel? Recipe { get; set; }
     private bool _hasLikedRecipe;
     private bool _mouseOverLike;
     private bool _editUnitMode;
@@ -30,7 +31,8 @@ public partial class ViewRecipe : ComponentBase
 
     private async Task RefreshData()
     {
-        Recipe = await RecipeService.GetRecipeByIdAsync(Id);
+        var recipe = await RecipeService.GetRecipeByIdAsync(Id);
+        Recipe = recipe.Adapt<ViewRecipeViewModel>();
         _isSignedIn = await IdentityService.IsSignedInAsync();
 
         if (_isSignedIn)
