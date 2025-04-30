@@ -92,3 +92,19 @@
         display: none;
     }*/
 }
+
+.step-number {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-foreground-rest);
+    color: var(--accent-foreground-rest);
+    font-weight: bold;
+    font-size: 14px;
+    display: flex;
+    align-items: center; /* Vertically center inside the circle */
+    justify-content: center; /* Horizontally center */
+    margin-right: 0.5rem;
+    flex-shrink: 0;
+    margin-top: 0.25rem; /* Nudge down slightly if needed */
+}
