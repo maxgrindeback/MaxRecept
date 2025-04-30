@@ -100,7 +100,13 @@ public partial class EditRecipe : ComponentBase
 			StepNumber = instruction.Steps.Count() + 1
 		});
     }
-    
+
+    private void RemoveIngredient(RecipeIngredientSetDto set, RecipeIngredientDto ingredient)
+    {
+        set.RecipeIngredients.Remove(ingredient);
+        StateHasChanged();
+    }
+
     private void AddInstruction()
     {
         Recipe!.Instructions.Add(new InstructionDto()

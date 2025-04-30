@@ -125,10 +125,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
                     .Any(mri => mri.Id == ri.Id)))
             {
                 context.Entry(ri).State = EntityState.Modified;
-                if (ri.Unit != null)
-                {
-                    context.Entry(ri.Unit).State = EntityState.Modified;
-                }
+
             }
         }
 

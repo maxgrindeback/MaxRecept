@@ -60,11 +60,11 @@ else
 					Lägg till recept som ingrediens
 				</FluentButton>
 
-				<FluentDataGrid id="defaultGrid" Items=ingredientSet.RecipeIngredients.AsQueryable() GridTemplateColumns="1fr 1fr" TGridItem=RecipeIngredientDto RowSize="DataGridRowSize.Medium">
-					<TemplateColumn Context="unitCol2" Title="Kvantitet">
+				<FluentDataGrid id="defaultGrid" Items=ingredientSet.RecipeIngredients.AsQueryable() GridTemplateColumns="auto auto 1fr" TGridItem=RecipeIngredientDto RowSize="DataGridRowSize.Medium">
+					<TemplateColumn Context="unitCol2" Title="Kvantitet" Align="Align.Start">
 						<FluentNumberField @bind-Value="unitCol2.Quantity" Max="9999" Min="0 " />
 					</TemplateColumn>
-					<TemplateColumn Context="unitCol" Title="Enhet">
+					<TemplateColumn Context="unitCol" Title="Enhet" Align="Align.Start">
 						<CustomAutocomplete T="RecipeIngredientDto"
 							Item="unitCol"
 							OnOptionsSearch=@OnUnitSearchAsync
@@ -73,7 +73,7 @@ else
 							InitialSelectedLabel=@(unitCol?.Unit?.Name)
 							InitialSelectedId=@(unitCol?.Unit?.Id) />
 					</TemplateColumn>
-					<TemplateColumn Context="ingredientCol" Title="Ingrediens">
+					<TemplateColumn Context="ingredientCol" Title="Ingrediens" Align="Align.Start">
 						<CustomAutocomplete T="RecipeIngredientDto"
 							Item="ingredientCol"
 							OnOptionsSearch=@GetIngredientSearchMethod(ingredientCol)
@@ -89,6 +89,11 @@ else
 																		: (ingredientCol is IngredientAsIngredientDto ingredientAsIngredientId)
 																		? ingredientAsIngredientId?.Ingredient?.Id
 																		: 0) />
+					</TemplateColumn>
+					<TemplateColumn Context="ingredientCol" Align="Align.End">
+						<FluentButton IconEnd="new Icons.Regular.Size16.Delete()"
+									  Appearance="Appearance.Outline"
+									  OnClick="@(() => RemoveIngredient(ingredientSet, ingredientCol))" />
 					</TemplateColumn>
 				</FluentDataGrid>
 			</CustomCard>
@@ -114,7 +119,7 @@ else
 				</FluentButton>
 				<FluentDataGrid id="defaultGrid2"
 								Items="instruction.Steps.AsQueryable()"
-								GridTemplateColumns="80px 1fr 1fr"
+								GridTemplateColumns="80px auto 1fr"
 								TGridItem="StepDto"
 								MultiLine="true"
 								RowSize="DataGridRowSize.Large">
@@ -124,7 +129,7 @@ else
 					</TemplateColumn>
 
 					<TemplateColumn Context="col" Title="Text">
-						<FluentTextArea @bind-Value="col.Text" Rows="3"/>
+						<FluentTextArea @bind-Value="col.Text" Rows="4" Style="width:350px"/>
 					</TemplateColumn>
 
 					<TemplateColumn Context="col" Title="Bild-URL">
@@ -142,7 +147,7 @@ else
 						OnClick="@AddImage">
 			Lägg till bild
 		</FluentButton>
-		<FluentDataGrid id="defaultGrid3" Items=Recipe.Images.AsQueryable() GridTemplateColumns="1fr 1fr" TGridItem=ImageDto>
+		<FluentDataGrid id="defaultGrid3" Items=Recipe.Images.AsQueryable() GridTemplateColumns="1fr" TGridItem=ImageDto MultiLine="true">
 			<TemplateColumn Context="col" Title="url">
 				<FluentTextField @bind-Value=col.Url></FluentTextField>
 			</TemplateColumn>
