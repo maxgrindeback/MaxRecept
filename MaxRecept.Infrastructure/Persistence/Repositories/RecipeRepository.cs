@@ -3,6 +3,7 @@ using MaxRecept.Domain.DTOs;
 using MaxRecept.Domain.Enums;
 using MaxRecept.Domain.Repositories;
 using MaxRecept.Infrastructure.Persistence.Entities.Recipe;
+using MaxRecept.Infrastructure.Persistence.Repositories.Utilities;
 using Microsoft.EntityFrameworkCore;
 
 namespace MaxRecept.Infrastructure.Persistence.Repositories;
@@ -69,136 +70,119 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
         return model;
     }
 
-
-    public async Task UpdateRecipeAsync(EditRecipeDto model)
+    public async Task SaveRecipeAsync(EditRecipeDto model)
     {
         await using var context = contextFactory.CreateDbContext();
 
-        var entity = await context.Recipes.Where(t => t.Id == model.Id)
-			.AsNoTracking()
-			.Include(t => t.RecipeIngredientSets)
-				.ThenInclude(t => t.RecipeIngredients)
-					.ThenInclude(t => t.Unit)
-            .Include(t => t.Instructions)
-                .ThenInclude(t => t.Steps.OrderBy(t => t.StepNumber))
-                    .ThenInclude(t => t.StepRecipeIngredients)
-            .Include(t => t.Images)
-            .Include(t => t.CreatedByUser)
-            .AsSplitQuery()
-            .FirstOrDefaultAsync();
+        var entity = await context.Recipes
+            .Include(r => r.RecipeIngredientSets).ThenInclude(s => s.RecipeIngredients)
+            .Include(r => r.Instructions).ThenInclude(i => i.Steps)
+            .Include(r => r.Images)
+            .Include(r => r.RecipeRecipeTags)
+            .FirstOrDefaultAsync(r => r.Id == model.Id);
 
-        // Loading derived entities
-        if (entity != null)
-        {
-			foreach(var set in entity.RecipeIngredientSets)
-			{
-				context.Entry(set)
-					.Collection(t => t.RecipeIngredients)
-					.Query()
-					.OfType<IngredientAsIngredient>()
-					.Include(t => t.Ingredient)
-					.Load();
-
-				context.Entry(set)
-					.Collection(t => t.RecipeIngredients)
-					.Query()
-					.OfType<RecipeAsIngredient>()
-					.Include(t => t.UsedRecipe)
-					.Load();
-			}
-        }
         if (entity == null)
         {
-            throw new InvalidOperationException("Recipe not found.");
+            entity = new Recipe();
+            context.Recipes.Add(entity);
         }
 
-		model.Adapt(entity);
-		context.Recipes.Attach(entity);
+        model.Adapt(entity);
 
-		// Mark everything as modified
-		context.Entry(entity).State = EntityState.Modified;
-        foreach (var ingredientSet in entity.RecipeIngredientSets)
-        {
-            foreach (var ri in ingredientSet.RecipeIngredients
-                .Where(ri => model.RecipeIngredientSets
-                    .SelectMany(set => set.RecipeIngredients)
-                    .Any(mri => mri.Id == ri.Id)))
+        // Update simple fields
+        model.Adapt(entity);
+
+        // Sync RecipeIngredientSets
+        entity.RecipeIngredientSets.Sync(
+            model.RecipeIngredientSets.Select(dtoSet =>
             {
-                context.Entry(ri).State = EntityState.Modified;
+                var set = new RecipeIngredientSet
+                {
+                    Id = dtoSet.Id,
+                    Title = dtoSet.Title,
+                    // other props
+                    RecipeIngredients = dtoSet.RecipeIngredients.Select(riDto =>
+                    {
+                        RecipeIngredient ing;
+                        if (riDto is IngredientAsIngredientDto ingDto)
+                            ing = new IngredientAsIngredient { Id = ingDto.Id, IngredientId = ingDto.Ingredient.Id };
+                        else if (riDto is RecipeAsIngredientDto recipeDto)
+                            ing = new RecipeAsIngredient { Id = recipeDto.Id, UsedRecipeId = recipeDto.UsedRecipe.Id };
+                        else
+                            throw new InvalidOperationException("Unknown recipe ingredient type.");
 
-            }
-        }
+                        ing.Quantity = riDto.Quantity;
+                        ing.UnitId = riDto.Unit.Id;
 
-        entity.Instructions
-			.Where(instr => model.Instructions.Any(mInstr => mInstr.Id == instr.Id))
-            .ToList()
-            .ForEach(instr =>
+                        return ing;
+                    }).ToList()
+                };
+
+                return set;
+            }).ToList(),
+            s => s.Id,
+            (existing, updated) =>
             {
-                context.Entry(instr).State = EntityState.Modified;
-                instr.Steps
-                    .Where(step => model.Instructions
-                        .FirstOrDefault(mInstr => mInstr.Id == instr.Id)?
-                        .Steps.Any(ms => ms.StepNumber == step.StepNumber) == true)
-                    .ToList()
-                    .ForEach(step => context.Entry(step).State = EntityState.Modified);
+                existing.Title = updated.Title;
+
+                existing.RecipeIngredients.Sync(
+                    updated.RecipeIngredients,
+                    i => i.Id,
+                    (existingIng, updatedIng) =>
+                    {
+                        existingIng.Quantity = updatedIng.Quantity;
+                        existingIng.UnitId = updatedIng.UnitId;
+                        // type specific props can be copied too if needed
+                    });
             });
 
-        entity.Images
-			.Where(img => model.Images.Any(mi => mi.Url == img.Url))
-			.ToList()
-			.ForEach(img => context.Entry(img).State = EntityState.Modified);
-
-		// Save
-		await context.SaveChangesAsync();
-    }
-
-	public async Task AddRecipeAsync(EditRecipeDto model)
-	{
-		await using var context = contextFactory.CreateDbContext();
-
-		var entity = model.Adapt<Recipe>();
-
-        if (entity.RecipeIngredientSets != null)
-        {
-            foreach (var set in entity.RecipeIngredientSets)
+        // Sync Instructions
+        entity.Instructions.Sync(
+            model.Instructions.Adapt<List<Instruction>>(),
+            i => i.Id,
+            (existing, updated) =>
             {
-                foreach (var ingredient in set.RecipeIngredients)
-                {
-                    if (ingredient.Unit != null)
+                existing.Title = updated.Title;
+
+                existing.Steps.Sync(
+                    updated.Steps,
+                    s => s.Id,
+                    (existingStep, updatedStep) =>
                     {
-                        context.Entry(ingredient.Unit).State = EntityState.Unchanged;
-                    }
+                        existingStep.StepNumber = updatedStep.StepNumber;
+                        existingStep.Text = updatedStep.Text;
+                        existingStep.ImageUrl = updatedStep.ImageUrl;
 
-                    if (ingredient is IngredientAsIngredient ingredientAsIngredient)
-                    {
-                        context.Entry(ingredientAsIngredient.Ingredient).State = EntityState.Unchanged;
-                    }
-                    else if (ingredient is RecipeAsIngredient recipeAsIngredient)
-                    {
-                        context.Entry(recipeAsIngredient.UsedRecipe).State = EntityState.Unchanged;
-                    }
-                }
-            }
-        }
+                        existingStep.StepRecipeIngredients.Sync(
+                            updatedStep.StepRecipeIngredients,
+                            sri => sri.RecipeIngredientId,
+                            (existingSRI, updatedSRI) =>
+                            {
+                                existingSRI.RecipeIngredientId = updatedSRI.RecipeIngredientId;
+                            });
+                    });
+            });
 
-		if (entity.Images != null)
-		{
-			foreach (var image in entity.Images)
-			{
-				context.Entry(image).State = EntityState.Added;
-			}
-		}
+        // Sync Tags
+        entity.RecipeRecipeTags.Sync(
+            model.RecipeTags.Select(tag => new RecipeRecipeTag
+            {
+                RecipeTagId = tag.Id
+            }).ToList(),
+            t => t.RecipeTagId,
+            (existing, updated) =>
+            {
+                existing.RecipeTagId = updated.RecipeTagId; // not really needed since same id but included for clarity
+            });
 
-		if (entity.CreatedByUser != null)
-		{
-			context.Entry(entity.CreatedByUser).State = EntityState.Unchanged;
-		}
+        // Sync Images
+        entity.Images.Sync(
+            model.Images.Adapt<List<Image>>(),
+            img => img.Url, // Assuming Url is unique
+            (existing, updated) => { /* update props if needed */ });
 
-		context.Recipes.Add(entity);
-
-		// Save
-		await context.SaveChangesAsync();
-	}
+        await context.SaveChangesAsync();
+    }
     
     public async Task<IEnumerable<AutocompleteOptionDto>> RecipeAutocompleteAsync(string term)
 	{

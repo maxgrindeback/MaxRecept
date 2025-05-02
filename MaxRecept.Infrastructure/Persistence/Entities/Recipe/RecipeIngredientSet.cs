@@ -6,7 +6,7 @@ public class RecipeIngredientSet
     public int Id { get; set; }
     public int RecipeId { get; set; }
     public Recipe Recipe { get; set; } = null!;
-    public IEnumerable<RecipeIngredient> RecipeIngredients { get; set; } = new List<RecipeIngredient>();
+    public ICollection<RecipeIngredient> RecipeIngredients { get; set; } = new List<RecipeIngredient>();
 
     [MaxLength(100)]
     public string? Title { get; set; } = string.Empty;

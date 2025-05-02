@@ -41,13 +41,14 @@ public class RecipeService(IRecipeRepository recipeRepository, IIngredientReposi
     public async Task UpdateRecipeAsync(EditRecipeDto model)
     {
         model.ModifiedDateUtc = DateTime.UtcNow;
-        await _recipeRepository.UpdateRecipeAsync(model);
+        await _recipeRepository.SaveRecipeAsync(model);
     }
 	
 	public async Task AddRecipeAsync(EditRecipeDto model)
     {
         model.CreatedDateUtc = DateTime.UtcNow;
-        await _recipeRepository.AddRecipeAsync(model);
+        model.ModifiedDateUtc = DateTime.UtcNow;
+        await _recipeRepository.SaveRecipeAsync(model);
     }
 
     public async Task<IEnumerable<AutocompleteOptionDto>> RecipeAutocomplete(string term)

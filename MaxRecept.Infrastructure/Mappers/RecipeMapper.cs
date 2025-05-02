@@ -67,7 +67,9 @@ public class RecipeMapper
         TypeAdapterConfig<RecipeIngredientDto, RecipeIngredient>
             .NewConfig()
             .Include<RecipeAsIngredientDto, RecipeAsIngredient>()
-            .Include<IngredientAsIngredientDto, IngredientAsIngredient>();
+            .Include<IngredientAsIngredientDto, IngredientAsIngredient>()
+            .Ignore(dest => dest.Unit)
+            .Map(dest => dest.UnitId, src => src.Unit.Id);
 
         // Map recipe
         TypeAdapterConfig<ViewRecipeDto, Recipe>
@@ -81,12 +83,34 @@ public class RecipeMapper
 
         TypeAdapterConfig<EditRecipeDto, Recipe>
             .NewConfig()
-            .Map(dest => dest.RecipeRecipeTags,
-                 src => src.RecipeTags
-                           .Select(tag => new RecipeRecipeTag
-                           {
-                               RecipeTagId = tag.Id
-                           }));
+            .Ignore(dest => dest.RecipeIngredientSets)
+            .Ignore(dest => dest.Instructions)
+            .Ignore(dest => dest.Images)
+            .Ignore(dest => dest.RecipeRecipeTags)
+            .Ignore(dest => dest.CreatedByUser);
+
+        //TypeAdapterConfig<RecipeIngredientSetDto, RecipeIngredientSet>
+        //    .NewConfig()
+        //    .Map(dest => dest.RecipeIngredients, src => (src.RecipeIngredients ?? new List<RecipeIngredientDto>()).Adapt<List<RecipeIngredient>>());
+
+        TypeAdapterConfig<RecipeIngredientSetDto, RecipeIngredientSet>
+            .NewConfig()
+                .Ignore(dest => dest.RecipeIngredients);
+
+        //TypeAdapterConfig<EditRecipeDto, Recipe>
+        //    .NewConfig()
+        //    .Ignore(dest => dest.CreatedByUser)
+        //    .Map(dest => dest.RecipeRecipeTags,
+        //         src => src.RecipeTags.Select(tag => new RecipeRecipeTag { RecipeTagId = tag.Id }));
+
+        //TypeAdapterConfig<EditRecipeDto, Recipe>
+        //    .NewConfig()
+        //    .Map(dest => dest.RecipeRecipeTags,
+        //         src => src.RecipeTags
+        //                   .Select(tag => new RecipeRecipeTag
+        //                   {
+        //                       RecipeTagId = tag.Id
+        //                   }));
 
         #endregion
     }

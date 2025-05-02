@@ -8,5 +8,5 @@ public class Instruction
     public Recipe Recipe { get; set; } = null!;
     [MaxLength(100)]
     public string? Title { get; set; } = string.Empty;
-    public IEnumerable<Step> Steps { get; set; } = new List<Step>();
+    public ICollection<Step> Steps { get; set; } = new List<Step>();
 }
