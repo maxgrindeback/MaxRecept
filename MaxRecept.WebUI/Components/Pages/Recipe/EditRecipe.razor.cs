@@ -18,18 +18,19 @@ public partial class EditRecipe : ComponentBase
     [Parameter] public int? Id { get; set; }
 
     public EditRecipeDto? Recipe { get; set; }
+
     private IEnumerable<AutocompleteOptionDto> SelectedRecipeTags
     {
-        get => Recipe!.RecipeTags.Select(tag => new AutocompleteOptionDto(tag.Id.ToString(), tag.TagName ?? "", null));
-    }
-
-    private Task OnRecipeTagsChanged(IEnumerable<AutocompleteOptionDto> selectedOptions)
-    {
-        Recipe!.RecipeTags = selectedOptions
-            .Select(opt => new RecipeTagDto { Id = int.Parse(opt.Id), TagName = opt.Label })
+        get => Recipe!.RecipeTags
+            .Select(tag => new AutocompleteOptionDto(tag.Id.ToString(), tag.TagName ?? "", null))
             .ToList();
 
-        return Task.CompletedTask;
+        set
+        {
+            Recipe!.RecipeTags = value
+                .Select(opt => new RecipeTagDto { Id = int.Parse(opt.Id), TagName = opt.Label })
+                .ToList();
+        }
     }
 
 

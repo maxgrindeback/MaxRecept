@@ -33,9 +33,9 @@ else
 							OnOptionsSearch="@OnRecipeTagSearchAsync"
 							MaximumSelectedOptions="50"
 							OptionText="@(item => item.Label)"
-							SelectedOptions="@SelectedRecipeTags"
-							SelectedOptionsChanged="@OnRecipeTagsChanged" />
-
+							OptionDisabled="@(item => item.IsGroupHeader)"
+							MaximumOptionsSearch="99999"
+							@bind-SelectedOptions="@SelectedRecipeTags" />
 	</CustomCard>
 
 	<CustomCard>
