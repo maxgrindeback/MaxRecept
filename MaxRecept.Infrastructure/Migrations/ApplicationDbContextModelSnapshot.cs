@@ -371,6 +371,10 @@ namespace MaxRecept.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("FileName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("RecipeId")
                         .HasColumnType("int");
 
@@ -388,62 +392,72 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = 4,
+                            FileName = "carb.png",
                             RecipeId = 2,
-                            Url = "carb.png"
+                            Url = "https://maxreceptstorage.blob.core.windows.net/images/cd8b2f3e-3b8d-4d60-88b5-3ab923df9d7d.png"
                         },
                         new
                         {
                             Id = 5,
+                            FileName = "carbonara.jfif",
                             RecipeId = 2,
-                            Url = "carbonara.jfif"
+                            Url = "https://maxreceptstorage.blob.core.windows.net/images/c9c7e878-9136-484c-816b-d19ad3e218fa.jfif"
                         },
                         new
                         {
                             Id = 1,
+                            FileName = "scrambledeggsyummy.jpg",
                             RecipeId = 1,
-                            Url = "scrambledeggsyummy.jpg"
+                            Url = "https://maxreceptstorage.blob.core.windows.net/images/61464733-f337-4a51-8e1e-231e95339db5.jpg"
                         },
                         new
                         {
                             Id = 2,
+                            FileName = "scrambledeggs.jpg",
                             RecipeId = 1,
-                            Url = "scrambledeggs.jpg"
+                            Url = "https://maxreceptstorage.blob.core.windows.net/images/2ba97df5-67b2-48c4-88f7-468123c77976.jpg"
                         },
                         new
                         {
                             Id = 3,
+                            FileName = "egssbread.jpeg",
                             RecipeId = 1,
-                            Url = "egssbread.jpeg"
+                            Url = "https://maxreceptstorage.blob.core.windows.net/images/ecffdeba-046e-4c07-a691-708d43dbc994.jpeg"
                         },
                         new
                         {
                             Id = 6,
+                            FileName = "tomatosauce.jpg",
                             RecipeId = 3,
-                            Url = "tomatosauce.jpg"
+                            Url = "https://maxreceptstorage.blob.core.windows.net/images/46738a0d-3c4b-429f-9559-2d1f5acbee6a.jpg"
                         },
                         new
                         {
                             Id = 7,
+                            FileName = "pizzaadoucg.jpg",
                             RecipeId = 4,
-                            Url = "pizzaadoucg.jpg"
+                            Url = "https://maxreceptstorage.blob.core.windows.net/images/5c71724e-5391-4896-bb7e-43cb60618f49.jpg"
                         },
                         new
                         {
                             Id = 8,
+                            FileName = "pizza.jfif",
                             RecipeId = 5,
-                            Url = "pizza.jfif"
+                            Url = "https://maxreceptstorage.blob.core.windows.net/images/c66a66b2-1370-49f4-b57b-17b893e94a81.jfif"
                         },
                         new
                         {
                             Id = 9,
+                            FileName = "lasagna_done2.png",
                             RecipeId = 7,
-                            Url = "lasagna_done.png"
+                            Url = "https://maxreceptstorage.blob.core.windows.net/images/6209d9fa-558f-4035-9e06-862bed8ad5fc.png"
                         },
                         new
                         {
                             Id = 10,
+                            FileName = "lasagna_done.png",
                             RecipeId = 7,
-                            Url = "lasagna_done2.png"
+                            Url = "https://maxreceptstorage.blob.core.windows.net/images/14ffef0f-a7be-40dc-b738-742f6b1ebbc6.png"
                         });
                 });
 

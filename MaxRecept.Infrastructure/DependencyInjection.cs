@@ -1,6 +1,7 @@
 ﻿using MaxRecept.Application.Services;
 using MaxRecept.Application.Services.Interfaces;
 using MaxRecept.Domain.Repositories;
+using MaxRecept.Domain.Services;
 using MaxRecept.Infrastructure.Components.Account;
 using MaxRecept.Infrastructure.Persistence;
 using MaxRecept.Infrastructure.Persistence.Entities.Identity;
@@ -19,7 +20,8 @@ public static class DependencyInjection
     public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
 		services.AddDatabase(configuration);
-		services.AddServices();
+		services.AddExternalServices(configuration);
+        services.AddServices();
 		services.AddRepositories();
 		services.AddAuthentication();
 
@@ -47,6 +49,7 @@ public static class DependencyInjection
 		services.AddTransient<ILikeService, LikeService>();
 		services.AddTransient<IUnitService, UnitService>();
 		services.AddTransient<IRecipeTagService, RecipeTagService>();
+		services.AddTransient<IImageService, ImageService>();
         return services;
 	}
 
@@ -63,6 +66,14 @@ public static class DependencyInjection
 		services.AddTransient<IUnitRepository, UnitRepository>();
 		services.AddTransient<IRecipeTagRepository, RecipeTagRepository>();
 		return services;
+	}
+	private static IServiceCollection AddExternalServices(this IServiceCollection services, IConfiguration configuration)
+	{
+        var blobUrl = configuration.GetValue<string>("AzureBlob:Url");
+        var container = configuration.GetValue<string>("AzureBlob:Container");
+
+        services.AddSingleton<IImageStorage>(new AzureBlobImageStorage(blobUrl, container));
+        return services;
 	}
 
 	private static IServiceCollection AddAuthentication(this IServiceCollection services)

@@ -143,9 +143,9 @@ public static class SeedRecipes
         var scrambledTag3 = new RecipeRecipeTag { Id = 3, RecipeTagId = tag3.Id, RecipeId = scrambledEggs.Id };
 
         // Images
-        var scrambledEggsImage1 = new Image { Id = 1, Url = "scrambledeggsyummy.jpg", RecipeId = scrambledEggs.Id };
-        var scrambledEggsImage2 = new Image { Id = 2, Url = "scrambledeggs.jpg", RecipeId = scrambledEggs.Id };
-        var scrambledEggsImage3 = new Image { Id = 3, Url = "egssbread.jpeg", RecipeId = scrambledEggs.Id };
+        var scrambledEggsImage1 = new Image { Id = 1, Url = "https://maxreceptstorage.blob.core.windows.net/images/61464733-f337-4a51-8e1e-231e95339db5.jpg", FileName = "scrambledeggsyummy.jpg", RecipeId = scrambledEggs.Id };
+        var scrambledEggsImage2 = new Image { Id = 2, Url = "https://maxreceptstorage.blob.core.windows.net/images/2ba97df5-67b2-48c4-88f7-468123c77976.jpg", FileName = "scrambledeggs.jpg", RecipeId = scrambledEggs.Id };
+        var scrambledEggsImage3 = new Image { Id = 3, Url = "https://maxreceptstorage.blob.core.windows.net/images/ecffdeba-046e-4c07-a691-708d43dbc994.jpeg", FileName = "egssbread.jpeg", RecipeId = scrambledEggs.Id };
 
         // Create Scrambled Eggs ingredients
         var scrambledIngredientSet = new RecipeIngredientSet { Id = 1, RecipeId = scrambledEggs.Id };
@@ -285,8 +285,8 @@ public static class SeedRecipes
         };
 
         // Images
-        var carbonaraImage1 = new Image { Id = 4, Url = "carb.png",  RecipeId = pastaCarbonara.Id };
-        var carbonaraImage2 = new Image { Id = 5, Url = "carbonara.jfif", RecipeId = pastaCarbonara.Id };
+        var carbonaraImage1 = new Image { Id = 4, Url = "https://maxreceptstorage.blob.core.windows.net/images/cd8b2f3e-3b8d-4d60-88b5-3ab923df9d7d.png", FileName = "carb.png",  RecipeId = pastaCarbonara.Id };
+        var carbonaraImage2 = new Image { Id = 5, Url = "https://maxreceptstorage.blob.core.windows.net/images/c9c7e878-9136-484c-816b-d19ad3e218fa.jfif", FileName = "carbonara.jfif", RecipeId = pastaCarbonara.Id };
 
         // Create Pasta Carbonara ingredients
         var carbonaraIngredientSet = new RecipeIngredientSet { Id = 2, RecipeId = pastaCarbonara.Id };
@@ -331,7 +331,7 @@ public static class SeedRecipes
         };
 
         // Images
-        var tomatoSauceImage1 = new Image { Id = 6, Url = "tomatosauce.jpg", RecipeId = tomatoSauce.Id };
+        var tomatoSauceImage1 = new Image { Id = 6, Url = "https://maxreceptstorage.blob.core.windows.net/images/46738a0d-3c4b-429f-9559-2d1f5acbee6a.jpg", FileName = "tomatosauce.jpg", RecipeId = tomatoSauce.Id };
 
         // Create Tomato Sauce ingredients
         var tomatoSauceIngredientSet = new RecipeIngredientSet { Id = 3, RecipeId = tomatoSauce.Id };
@@ -387,7 +387,7 @@ public static class SeedRecipes
         var pizzaDoughTag6 = new RecipeRecipeTag { Id = 9, RecipeTagId = tag6.Id, RecipeId = pizzaDough.Id };
 
         // Images
-        var pizzaDoughImage1 = new Image { Id = 7, Url = "pizzaadoucg.jpg", RecipeId = pizzaDough.Id };
+        var pizzaDoughImage1 = new Image { Id = 7, Url = "https://maxreceptstorage.blob.core.windows.net/images/5c71724e-5391-4896-bb7e-43cb60618f49.jpg", FileName = "pizzaadoucg.jpg", RecipeId = pizzaDough.Id };
 
         // Create Pizza Dough ingredients
         var pizzaDoughIngredientSet = new RecipeIngredientSet { Id = 4, RecipeId = pizzaDough.Id };
@@ -433,7 +433,7 @@ public static class SeedRecipes
         };
 
         // Images
-        var pizzaImage1 = new Image { Id = 8, Url = "pizza.jfif", RecipeId = pizza.Id };
+        var pizzaImage1 = new Image { Id = 8, Url = "https://maxreceptstorage.blob.core.windows.net/images/c66a66b2-1370-49f4-b57b-17b893e94a81.jfif", FileName = "pizza.jfif", RecipeId = pizza.Id };
 
         // Create Pizza ingredients
         var pizzaIngredientSet = new RecipeIngredientSet { Id = 5, RecipeId = pizza.Id };
@@ -560,8 +560,8 @@ public static class SeedRecipes
         var lasagnaTag3 = new RecipeRecipeTag { Id = 12, RecipeTagId = tag15.Id, RecipeId = lasagna.Id };
 
         // Lasagna image
-        var lasagnaImage1 = new Image { Id = 9, Url = "lasagna_done.png", RecipeId = lasagna.Id };
-        var lasagnaImage2 = new Image { Id = 10, Url = "lasagna_done2.png", RecipeId = lasagna.Id };
+        var lasagnaImage1 = new Image { Id = 9, Url = "https://maxreceptstorage.blob.core.windows.net/images/6209d9fa-558f-4035-9e06-862bed8ad5fc.png", FileName = "lasagna_done2.png", RecipeId = lasagna.Id };
+        var lasagnaImage2 = new Image { Id = 10, Url = "https://maxreceptstorage.blob.core.windows.net/images/14ffef0f-a7be-40dc-b738-742f6b1ebbc6.png", FileName = "lasagna_done.png", RecipeId = lasagna.Id };
 
         // Lasagna IngredientSets
         var lasagnaMeatSauceSet = new RecipeIngredientSet { Id = 8, RecipeId = lasagna.Id, Title = "Köttfärssås" };

@@ -10,13 +10,14 @@ public partial class EditRecipe : ComponentBase
 {
     [Inject] public required IRecipeService RecipeService { get; set; }
     [Inject] public required IRecipeTagService RecipeTagService { get; set; }
+    [Inject] public required IImageService ImageService { get; set; }
     [Inject] public required IUnitService UnitService { get; set; }
     [Inject] public required IIngredientService IngredientService { get; set; }
     [Inject] public required IIdentityService IdentityService { get; set; }
 
     [Parameter] public int? Id { get; set; }
 
-    public Domain.DTOs.EditRecipeDto? Recipe { get; set; }
+    public EditRecipeDto? Recipe { get; set; }
     private IEnumerable<AutocompleteOptionDto> SelectedRecipeTags
     {
         get => Recipe!.RecipeTags.Select(tag => new AutocompleteOptionDto(tag.Id.ToString(), tag.TagName ?? "", null));
@@ -184,5 +185,23 @@ public partial class EditRecipe : ComponentBase
             return;
         }
         e.Items = await RecipeTagService.RecipeTagAutocomplete(e.Text);
+    }
+
+    private async Task OnImageSelected(IEnumerable<FluentInputFileEventArgs> files, ImageDto image)
+    {
+        var file = files.FirstOrDefault();
+        if (file?.Stream == null)
+            return;
+
+        await using var stream = file.Stream;
+
+        var blobFileName = Guid.NewGuid().ToString() + Path.GetExtension(file.Name);
+
+        var url = await ImageService.UploadImageAsync(blobFileName, stream);
+
+        image.Url = url;
+        image.FileName = file.Name;
+
+        StateHasChanged();
     }
 }

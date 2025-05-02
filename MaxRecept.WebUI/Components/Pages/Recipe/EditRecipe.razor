@@ -140,16 +140,45 @@ else
 			</CustomCard>
 		}
 	</CustomCard>
-
 	<CustomCard>
 		<FluentLabel Typo="Typography.PaneHeader">Bilder</FluentLabel>
 		<FluentButton IconStart="@(new Icons.Regular.Size16.Add())"
 						OnClick="@AddImage">
 			Lägg till bild
 		</FluentButton>
-		<FluentDataGrid id="defaultGrid3" Items=Recipe.Images.AsQueryable() GridTemplateColumns="1fr" TGridItem=ImageDto MultiLine="true">
+@* 		<FluentDataGrid id="defaultGrid3" Items=Recipe.Images.AsQueryable() GridTemplateColumns="1fr" TGridItem=ImageDto MultiLine="true">
 			<TemplateColumn Context="col" Title="url">
 				<FluentTextField @bind-Value=col.Url></FluentTextField>
+			</TemplateColumn>
+		</FluentDataGrid> *@
+		<FluentDataGrid id="defaultGrid3" Items="Recipe.Images.AsQueryable()" GridTemplateColumns="auto 1fr" TGridItem="ImageDto" MultiLine="true">
+			<TemplateColumn Context="col" Title="Filnamn">
+				<FluentTextField @bind-Value="col.FileName" Disabled="true"></FluentTextField>
+			</TemplateColumn>
+
+			<TemplateColumn Context="col" Title="Bild">
+				@{
+					var uploaderId = $"file-uploader-{Guid.NewGuid()}";
+				}
+
+				@if (!string.IsNullOrEmpty(col.Url))
+				{
+					<img src="@col.Url" style="max-width: 100px; max-height: 100px;" />
+				}
+				else{
+					<FluentInputFile Id="@uploaderId"
+									 Accept="image/*"
+									 MaximumFileSize="@(10*1024*1024)"
+									 Mode="InputFileMode.Stream"
+									 OnCompleted="@(files => OnImageSelected(files, col))">
+						<ChildContent>
+							<div class="mt-4">
+								Dra och släpp bilden du vill ladda upp,
+								eller <label for="@uploaderId">klicka här</label>
+							</div>
+						</ChildContent>
+					</FluentInputFile>
+				}
 			</TemplateColumn>
 		</FluentDataGrid>
 	</CustomCard>

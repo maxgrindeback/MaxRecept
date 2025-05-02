@@ -27,6 +27,13 @@ builder.Services.AddFluentUIComponents();
 builder.Services.AddBlazoredLocalStorage();
 builder.Services.AddResizeListener();
 
+// https://github.com/dotnet/aspnetcore/issues/38842 (file input)
+builder.Services
+       .AddServerSideBlazor()
+       .AddHubOptions(opt =>
+       {
+           opt.DisableImplicitFromServicesParameters = true;
+       });
 var app = builder.Build();
 
 RecipeMapper.ConfigureMappings();
