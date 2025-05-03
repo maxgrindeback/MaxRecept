@@ -10,7 +10,7 @@ namespace MaxRecept.Infrastructure.Persistence.Repositories;
 
 public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFactory) : IRecipeRepository
 {
-    public async Task<ViewRecipeDto?> GetRecipeByIdAsync(int id, string? userId)
+    public async Task<RecipeDto?> GetRecipeByIdAsync(int id, string? userId)
     {
 		await using var context = contextFactory.CreateDbContext();
 
@@ -21,7 +21,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
                 .ThenInclude(t => t.RecipeTag)
             .FirstOrDefaultAsync();
 
-        var model = entity?.Adapt<ViewRecipeDto>();
+        var model = entity?.Adapt<RecipeDto>();
 
         return model;
     }

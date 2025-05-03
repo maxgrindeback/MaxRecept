@@ -21,16 +21,37 @@ public static class CollectionSyncExtensions
         // Add new and update existing
         foreach (var updatedItem in updatedList)
         {
-            var existingItem = existing.FirstOrDefault(e => EqualityComparer<TKey>.Default.Equals(keySelector(e), keySelector(updatedItem)));
-            if (existingItem != null)
+            //var existingItem = existing.FirstOrDefault(e => EqualityComparer<TKey>.Default.Equals(keySelector(e), keySelector(updatedItem)));
+            //if (existingItem != null)
+            //{
+            //    // Update
+            //    updateAction(existingItem, updatedItem);
+            //}
+            //else
+            //{
+            //    // Add new
+            //    existing.Add(updatedItem);
+            //}
+            bool isNew = EqualityComparer<TKey>.Default.Equals(keySelector(updatedItem), default);
+
+            if (isNew)
             {
-                // Update
-                updateAction(existingItem, updatedItem);
+                // New item, just add it
+                existing.Add(updatedItem);
             }
             else
             {
-                // Add new
-                existing.Add(updatedItem);
+                var existingItem = existing.FirstOrDefault(e => EqualityComparer<TKey>.Default.Equals(keySelector(e), keySelector(updatedItem)));
+                if (existingItem != null)
+                {
+                    // Update
+                    updateAction(existingItem, updatedItem);
+                }
+                else
+                {
+                    // No existing found → add
+                    existing.Add(updatedItem);
+                }
             }
         }
     }

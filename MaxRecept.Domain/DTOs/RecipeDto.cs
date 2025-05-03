@@ -1,6 +1,6 @@
 ﻿namespace MaxRecept.Domain.DTOs;
 
-public class ViewRecipeDto
+public class RecipeDto
 {
     public int Id { get; set; }
     public string Name { get; set; } = string.Empty;

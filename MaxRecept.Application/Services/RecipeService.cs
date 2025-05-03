@@ -11,7 +11,7 @@ public class RecipeService(IRecipeRepository recipeRepository, IIngredientReposi
     private readonly IInstructionRepository _instructionRepository = instructionRepository;
     private readonly IIdentityService _identityService = identityService;
 
-    public async Task<ViewRecipeDto> GetRecipeByIdAsync(int id)
+    public async Task<RecipeDto> GetRecipeByIdAsync(int id)
     {
         var userId = await _identityService.GetUserIdAsync();
         var model = await _recipeRepository.GetRecipeByIdAsync(id, userId);

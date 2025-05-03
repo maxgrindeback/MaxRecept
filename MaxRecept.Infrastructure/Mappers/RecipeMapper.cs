@@ -24,7 +24,7 @@ public class RecipeMapper
             .Include<IngredientAsIngredient, IngredientAsIngredientDto>();
 
         // Map recipe
-        TypeAdapterConfig<Recipe, ViewRecipeDto>
+        TypeAdapterConfig<Recipe, RecipeDto>
             .NewConfig()
             .Map(dest => dest.RecipeTags,
                 src => src.RecipeRecipeTags
@@ -71,16 +71,17 @@ public class RecipeMapper
             .Ignore(dest => dest.Unit)
             .Map(dest => dest.UnitId, src => src.Unit.Id);
 
-        // Map recipe
-        TypeAdapterConfig<ViewRecipeDto, Recipe>
-            .NewConfig()
-            .Map(dest => dest.RecipeRecipeTags,
-                 src => src.RecipeTags
-                           .Select(tag => new RecipeRecipeTag
-                           {
-                               RecipeTagId = tag.Id
-                           }));
-
+        //// Map recipe
+        //TypeAdapterConfig<RecipeDto, Recipe>
+        //    .NewConfig()
+        //    .Map(dest => dest.RecipeRecipeTags,
+        //         src => src.RecipeTags
+        //                   .Select(tag => new RecipeRecipeTag
+        //                   {
+        //                       RecipeTagId = tag.Id
+        //                   }));
+        
+        // Mapping most things manually when creating/updating recipe
         TypeAdapterConfig<EditRecipeDto, Recipe>
             .NewConfig()
             .Ignore(dest => dest.RecipeIngredientSets)
@@ -89,28 +90,9 @@ public class RecipeMapper
             .Ignore(dest => dest.RecipeRecipeTags)
             .Ignore(dest => dest.CreatedByUser);
 
-        //TypeAdapterConfig<RecipeIngredientSetDto, RecipeIngredientSet>
-        //    .NewConfig()
-        //    .Map(dest => dest.RecipeIngredients, src => (src.RecipeIngredients ?? new List<RecipeIngredientDto>()).Adapt<List<RecipeIngredient>>());
-
         TypeAdapterConfig<RecipeIngredientSetDto, RecipeIngredientSet>
             .NewConfig()
                 .Ignore(dest => dest.RecipeIngredients);
-
-        //TypeAdapterConfig<EditRecipeDto, Recipe>
-        //    .NewConfig()
-        //    .Ignore(dest => dest.CreatedByUser)
-        //    .Map(dest => dest.RecipeRecipeTags,
-        //         src => src.RecipeTags.Select(tag => new RecipeRecipeTag { RecipeTagId = tag.Id }));
-
-        //TypeAdapterConfig<EditRecipeDto, Recipe>
-        //    .NewConfig()
-        //    .Map(dest => dest.RecipeRecipeTags,
-        //         src => src.RecipeTags
-        //                   .Select(tag => new RecipeRecipeTag
-        //                   {
-        //                       RecipeTagId = tag.Id
-        //                   }));
 
         #endregion
     }

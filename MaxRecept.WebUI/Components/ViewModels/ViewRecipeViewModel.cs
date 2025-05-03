@@ -2,7 +2,7 @@
 
 namespace MaxRecept.WebUI.Components.ViewModels;
 
-public class ViewRecipeViewModel : ViewRecipeDto
+public class ViewRecipeViewModel : RecipeDto
 {
     public string SelectedServings
     {

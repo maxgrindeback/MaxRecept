@@ -19,9 +19,6 @@ public partial class EditRecipe : ComponentBase
 
     public EditRecipeDto? Recipe { get; set; }
 
-    private int _tempIdCounter = -1; // TODO kanske inte ska använda detta?
-    private int GetNextTempId() => _tempIdCounter--;
-
     private IEnumerable<AutocompleteOptionDto> SelectedRecipeTags
     {
         get => Recipe!.RecipeTags
@@ -44,7 +41,7 @@ public partial class EditRecipe : ComponentBase
             // Default values for new recipe
             Recipe = new EditRecipeDto()
             {
-                Id = GetNextTempId(),
+                //Instruction = new Instruction(),
                 Instructions = [new InstructionDto { Steps = [new StepDto { StepNumber = 1 }] }],
                 RecipeIngredientSets = [new()],
                 CreatedByUserId = await IdentityService.GetUserIdAsync() ?? ""
@@ -70,20 +67,19 @@ public partial class EditRecipe : ComponentBase
     }
 
 
-    private void AddRow(RecipeIngredientSetDto ingredientSet, bool isRecipe = false)
+    private static void AddRow(RecipeIngredientSetDto ingredientSet, bool isRecipe = false)
     {
         var newUnit = new UnitDto();
         if (isRecipe)
         {
-			var newRecipe = new ViewRecipeDto // TODO EditRecipeDto?
+			var newRecipe = new EditRecipeDto
 			{
-                Instructions = new List<InstructionDto> { new InstructionDto { Id = GetNextTempId() } }
+                Instructions = [new InstructionDto()]
 			};
 
 			var newIngredientAsIngredient = new RecipeAsIngredientDto
 			{
-                Id = GetNextTempId(),
-                Unit = newUnit,
+				Unit = newUnit,
 				UsedRecipe = newRecipe
 			};
             ingredientSet.RecipeIngredients.Add(newIngredientAsIngredient);
@@ -92,19 +88,17 @@ public partial class EditRecipe : ComponentBase
         {
 			var newIngredientAsIngredient = new IngredientAsIngredientDto
             {
-                Id = GetNextTempId(),
                 Unit = newUnit,
-                Ingredient = new IngredientDto { Id = GetNextTempId() }
+                Ingredient = new IngredientDto()
             };
             ingredientSet.RecipeIngredients.Add(newIngredientAsIngredient);
         }
     }
     
-    private void AddStep(InstructionDto instruction)
+    private static void AddStep(InstructionDto instruction)
     {
         instruction.Steps.Add(new StepDto()
         {
-            Id = GetNextTempId(),
 			StepNumber = instruction.Steps.Count() + 1
 		});
     }
@@ -119,17 +113,16 @@ public partial class EditRecipe : ComponentBase
     {
         Recipe!.Instructions.Add(new InstructionDto()
         {
-            Id = GetNextTempId(),
             Steps = [new StepDto { StepNumber = 1}]
         });
     }
     private void AddIngredientSet()
     {
-        Recipe!.RecipeIngredientSets.Add(new RecipeIngredientSetDto { Id = GetNextTempId(), RecipeIngredients = [new IngredientAsIngredientDto { Id = GetNextTempId() } ] });
+        Recipe!.RecipeIngredientSets.Add(new RecipeIngredientSetDto { RecipeIngredients = [new IngredientAsIngredientDto() ] });
     }
     private void AddImage()
     {
-        Recipe!.Images.Add(new ImageDto { Id = GetNextTempId() });
+        Recipe!.Images.Add(new ImageDto());
     }
     private async Task OnIngredientSearchAsync(OptionsSearchEventArgs<AutocompleteOptionDto> e)
     {
@@ -176,7 +169,7 @@ public partial class EditRecipe : ComponentBase
 	{
 		if (args.ingredient is RecipeAsIngredientDto recipeAsIngredient)
         {
-			recipeAsIngredient.UsedRecipe = new ViewRecipeDto() { Id = args.id, Name = args.label, Instructions = [new()] };
+			recipeAsIngredient.UsedRecipe = new RecipeDto() { Id = args.id, Name = args.label, Instructions = [new()] };
 			//TODO kolla att det är positivt när inga negativa värden finns i testdatan
 		}
 		else if (args.ingredient is IngredientAsIngredientDto ingredientAsIngredient)
