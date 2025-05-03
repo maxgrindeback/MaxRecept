@@ -13,7 +13,7 @@ public class ViewModelMapper
         //    .NewConfig()
         //    .Map(dest => dest.RecipeIngredientSets,
         //         src => src.RecipeIngredientSets.Adapt < List < RecipeIngredientSetViewModel >>> ());
-        TypeAdapterConfig<RecipeIngredientDto, RecipeIngredientDto>
+        TypeAdapterConfig<RecipeIngredientDto, RecipeIngredientDto> // TODO används detta?
             .NewConfig()
             .Include<IngredientAsIngredientDto, IngredientAsIngredientDto>()
             .Include<RecipeAsIngredientDto, RecipeAsIngredientDto>();

@@ -39,17 +39,7 @@ public static class DependencyInjection
 
 	private static IServiceCollection AddServices(this IServiceCollection services)
 	{
-		services.AddTransient<IRecipeService, RecipeService>();
 		services.AddTransient<IIdentityService, IdentityService>();
-		services.AddTransient<IUserService, UserService>();
-		services.AddTransient<IIngredientService, IngredientService>();
-		services.AddTransient<ICommentService, CommentService>();
-		services.AddTransient<IRatingService, RatingService>();
-		services.AddTransient<INoteService, NoteService>();
-		services.AddTransient<ILikeService, LikeService>();
-		services.AddTransient<IUnitService, UnitService>();
-		services.AddTransient<IRecipeTagService, RecipeTagService>();
-		services.AddTransient<IImageService, ImageService>();
         return services;
 	}
 
