@@ -46,6 +46,19 @@
     overflow: hidden;
 }
 
+.carousel-indicators [data-bs-target] {
+    width: 35px;
+    height: 4px;    
+}
+.carousel-item {
+    transition: transform 0.4s ease-in-out, opacity 0.4s ease-in-out; /* Makes transition faster */
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+}
 
 .carousel-image {
     width: 100%;
