@@ -4,9 +4,10 @@ public abstract class RecipeIngredientDto
 {
     public int Id { get; set; }
 
+    public int SortOrder { get; set; }
 
-	//public double Quantity { get; set; }
-	private double _quantity;
+    //public double Quantity { get; set; }
+    private double _quantity;
 
 	public double Quantity
 	{

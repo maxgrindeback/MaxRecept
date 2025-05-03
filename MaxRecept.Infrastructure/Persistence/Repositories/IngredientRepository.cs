@@ -32,7 +32,7 @@ public class IngredientRepository(IDbContextFactory<ApplicationDbContext> contex
 
         var entities = await context.RecipeIngredientSets
             .Where(set => set.RecipeId == recipeId)
-            .Include(set => set.RecipeIngredients)
+            .Include(set => set.RecipeIngredients.OrderBy(t => t.SortOrder))
                 .ThenInclude(ri => ri.Unit)
             .ToListAsync();
 

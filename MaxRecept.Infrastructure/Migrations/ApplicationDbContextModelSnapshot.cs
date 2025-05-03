@@ -378,6 +378,9 @@ namespace MaxRecept.Infrastructure.Migrations
                     b.Property<int>("RecipeId")
                         .HasColumnType("int");
 
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("int");
+
                     b.Property<string>("Url")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -394,6 +397,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 4,
                             FileName = "carb.png",
                             RecipeId = 2,
+                            SortOrder = 0,
                             Url = "https://maxreceptstorage.blob.core.windows.net/images/cd8b2f3e-3b8d-4d60-88b5-3ab923df9d7d.png"
                         },
                         new
@@ -401,6 +405,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 5,
                             FileName = "carbonara.jfif",
                             RecipeId = 2,
+                            SortOrder = 1,
                             Url = "https://maxreceptstorage.blob.core.windows.net/images/c9c7e878-9136-484c-816b-d19ad3e218fa.jfif"
                         },
                         new
@@ -408,6 +413,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 1,
                             FileName = "scrambledeggsyummy.jpg",
                             RecipeId = 1,
+                            SortOrder = 0,
                             Url = "https://maxreceptstorage.blob.core.windows.net/images/61464733-f337-4a51-8e1e-231e95339db5.jpg"
                         },
                         new
@@ -415,6 +421,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 2,
                             FileName = "scrambledeggs.jpg",
                             RecipeId = 1,
+                            SortOrder = 1,
                             Url = "https://maxreceptstorage.blob.core.windows.net/images/2ba97df5-67b2-48c4-88f7-468123c77976.jpg"
                         },
                         new
@@ -422,6 +429,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 3,
                             FileName = "egssbread.jpeg",
                             RecipeId = 1,
+                            SortOrder = 2,
                             Url = "https://maxreceptstorage.blob.core.windows.net/images/ecffdeba-046e-4c07-a691-708d43dbc994.jpeg"
                         },
                         new
@@ -429,6 +437,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 6,
                             FileName = "tomatosauce.jpg",
                             RecipeId = 3,
+                            SortOrder = 0,
                             Url = "https://maxreceptstorage.blob.core.windows.net/images/46738a0d-3c4b-429f-9559-2d1f5acbee6a.jpg"
                         },
                         new
@@ -436,6 +445,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 7,
                             FileName = "pizzaadoucg.jpg",
                             RecipeId = 4,
+                            SortOrder = 0,
                             Url = "https://maxreceptstorage.blob.core.windows.net/images/5c71724e-5391-4896-bb7e-43cb60618f49.jpg"
                         },
                         new
@@ -443,6 +453,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 8,
                             FileName = "pizza.jfif",
                             RecipeId = 5,
+                            SortOrder = 0,
                             Url = "https://maxreceptstorage.blob.core.windows.net/images/c66a66b2-1370-49f4-b57b-17b893e94a81.jfif"
                         },
                         new
@@ -450,6 +461,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 9,
                             FileName = "lasagna_done2.png",
                             RecipeId = 7,
+                            SortOrder = 0,
                             Url = "https://maxreceptstorage.blob.core.windows.net/images/6209d9fa-558f-4035-9e06-862bed8ad5fc.png"
                         },
                         new
@@ -457,6 +469,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 10,
                             FileName = "lasagna_done.png",
                             RecipeId = 7,
+                            SortOrder = 1,
                             Url = "https://maxreceptstorage.blob.core.windows.net/images/14ffef0f-a7be-40dc-b738-742f6b1ebbc6.png"
                         });
                 });
@@ -863,7 +876,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
-                    b.Property<DateTime>("ModifiedDateUtc")
+                    b.Property<DateTime?>("ModifiedDateUtc")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Name")
@@ -988,6 +1001,9 @@ namespace MaxRecept.Infrastructure.Migrations
                         .IsRequired()
                         .HasMaxLength(34)
                         .HasColumnType("nvarchar(34)");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("int");
 
                     b.Property<int>("UnitId")
                         .HasColumnType("int");
@@ -2270,6 +2286,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 2,
                             Quantity = 1.0,
                             RecipeIngredientSetId = 1,
+                            SortOrder = 1,
                             UnitId = 2,
                             IngredientId = 5
                         },
@@ -2278,6 +2295,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 1,
                             Quantity = 4.0,
                             RecipeIngredientSetId = 1,
+                            SortOrder = 0,
                             UnitId = 6,
                             IngredientId = 2
                         },
@@ -2286,6 +2304,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 4,
                             Quantity = 1.0,
                             RecipeIngredientSetId = 1,
+                            SortOrder = 3,
                             UnitId = 5,
                             IngredientId = 7
                         },
@@ -2294,6 +2313,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 3,
                             Quantity = 1.0,
                             RecipeIngredientSetId = 1,
+                            SortOrder = 2,
                             UnitId = 5,
                             IngredientId = 6
                         },
@@ -2302,6 +2322,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 7,
                             Quantity = 4.0,
                             RecipeIngredientSetId = 2,
+                            SortOrder = 2,
                             UnitId = 4,
                             IngredientId = 4
                         },
@@ -2310,6 +2331,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 6,
                             Quantity = 3.0,
                             RecipeIngredientSetId = 2,
+                            SortOrder = 1,
                             UnitId = 2,
                             IngredientId = 3
                         },
@@ -2318,6 +2340,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 9,
                             Quantity = 1.0,
                             RecipeIngredientSetId = 2,
+                            SortOrder = 4,
                             UnitId = 6,
                             IngredientId = 2
                         },
@@ -2326,6 +2349,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 5,
                             Quantity = 2.0,
                             RecipeIngredientSetId = 2,
+                            SortOrder = 0,
                             UnitId = 1,
                             IngredientId = 1
                         },
@@ -2334,6 +2358,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 8,
                             Quantity = 1.0,
                             RecipeIngredientSetId = 2,
+                            SortOrder = 3,
                             UnitId = 5,
                             IngredientId = 7
                         },
@@ -2342,6 +2367,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 15,
                             Quantity = 1.0,
                             RecipeIngredientSetId = 3,
+                            SortOrder = 5,
                             UnitId = 3,
                             IngredientId = 11
                         },
@@ -2350,6 +2376,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 16,
                             Quantity = 1.0,
                             RecipeIngredientSetId = 3,
+                            SortOrder = 6,
                             UnitId = 3,
                             IngredientId = 12
                         },
@@ -2358,6 +2385,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 10,
                             Quantity = 2.0,
                             RecipeIngredientSetId = 3,
+                            SortOrder = 0,
                             UnitId = 1,
                             IngredientId = 8
                         },
@@ -2366,6 +2394,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 12,
                             Quantity = 3.0,
                             RecipeIngredientSetId = 3,
+                            SortOrder = 2,
                             UnitId = 6,
                             IngredientId = 10
                         },
@@ -2374,6 +2403,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 11,
                             Quantity = 2.0,
                             RecipeIngredientSetId = 3,
+                            SortOrder = 1,
                             UnitId = 2,
                             IngredientId = 9
                         },
@@ -2382,6 +2412,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 13,
                             Quantity = 1.0,
                             RecipeIngredientSetId = 3,
+                            SortOrder = 3,
                             UnitId = 3,
                             IngredientId = 6
                         },
@@ -2390,6 +2421,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 14,
                             Quantity = 1.0,
                             RecipeIngredientSetId = 3,
+                            SortOrder = 4,
                             UnitId = 3,
                             IngredientId = 16
                         },
@@ -2398,6 +2430,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 17,
                             Quantity = 2.0,
                             RecipeIngredientSetId = 4,
+                            SortOrder = 0,
                             UnitId = 1,
                             IngredientId = 13
                         },
@@ -2406,6 +2439,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 22,
                             Quantity = 2.0,
                             RecipeIngredientSetId = 4,
+                            SortOrder = 5,
                             UnitId = 2,
                             IngredientId = 9
                         },
@@ -2414,6 +2448,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 21,
                             Quantity = 1.0,
                             RecipeIngredientSetId = 4,
+                            SortOrder = 4,
                             UnitId = 3,
                             IngredientId = 6
                         },
@@ -2422,6 +2457,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 20,
                             Quantity = 1.0,
                             RecipeIngredientSetId = 4,
+                            SortOrder = 3,
                             UnitId = 3,
                             IngredientId = 16
                         },
@@ -2430,6 +2466,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 19,
                             Quantity = 1.0,
                             RecipeIngredientSetId = 4,
+                            SortOrder = 2,
                             UnitId = 2,
                             IngredientId = 15
                         },
@@ -2438,6 +2475,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 18,
                             Quantity = 1.0,
                             RecipeIngredientSetId = 4,
+                            SortOrder = 1,
                             UnitId = 1,
                             IngredientId = 14
                         },
@@ -2446,6 +2484,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 23,
                             Quantity = 2.0,
                             RecipeIngredientSetId = 5,
+                            SortOrder = 0,
                             UnitId = 1,
                             IngredientId = 3
                         },
@@ -2454,6 +2493,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 26,
                             Quantity = 4.0,
                             RecipeIngredientSetId = 6,
+                            SortOrder = 0,
                             UnitId = 4,
                             IngredientId = 13
                         },
@@ -2462,6 +2502,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 27,
                             Quantity = 2.0,
                             RecipeIngredientSetId = 6,
+                            SortOrder = 1,
                             UnitId = 1,
                             IngredientId = 8
                         },
@@ -2470,6 +2511,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 28,
                             Quantity = 1.0,
                             RecipeIngredientSetId = 6,
+                            SortOrder = 2,
                             UnitId = 6,
                             IngredientId = 10
                         },
@@ -2478,6 +2520,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 29,
                             Quantity = 2.0,
                             RecipeIngredientSetId = 6,
+                            SortOrder = 3,
                             UnitId = 2,
                             IngredientId = 9
                         },
@@ -2486,6 +2529,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 30,
                             Quantity = 1.0,
                             RecipeIngredientSetId = 6,
+                            SortOrder = 4,
                             UnitId = 3,
                             IngredientId = 11
                         },
@@ -2494,6 +2538,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 31,
                             Quantity = 4.0,
                             RecipeIngredientSetId = 7,
+                            SortOrder = 0,
                             UnitId = 4,
                             IngredientId = 13
                         },
@@ -2502,6 +2547,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 32,
                             Quantity = 2.0,
                             RecipeIngredientSetId = 7,
+                            SortOrder = 1,
                             UnitId = 6,
                             IngredientId = 10
                         },
@@ -2510,6 +2556,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 33,
                             Quantity = 2.0,
                             RecipeIngredientSetId = 7,
+                            SortOrder = 2,
                             UnitId = 2,
                             IngredientId = 5
                         },
@@ -2518,6 +2565,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 34,
                             Quantity = 1.0,
                             RecipeIngredientSetId = 7,
+                            SortOrder = 3,
                             UnitId = 1,
                             IngredientId = 3
                         },
@@ -2526,6 +2574,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 35,
                             Quantity = 400.0,
                             RecipeIngredientSetId = 8,
+                            SortOrder = 0,
                             UnitId = 10,
                             IngredientId = 18
                         },
@@ -2534,6 +2583,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 36,
                             Quantity = 1.0,
                             RecipeIngredientSetId = 8,
+                            SortOrder = 1,
                             UnitId = 6,
                             IngredientId = 23
                         },
@@ -2542,6 +2592,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 37,
                             Quantity = 1.0,
                             RecipeIngredientSetId = 8,
+                            SortOrder = 2,
                             UnitId = 6,
                             IngredientId = 31
                         },
@@ -2550,6 +2601,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 38,
                             Quantity = 1.0,
                             RecipeIngredientSetId = 8,
+                            SortOrder = 3,
                             UnitId = 6,
                             IngredientId = 32
                         },
@@ -2558,6 +2610,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 39,
                             Quantity = 2.0,
                             RecipeIngredientSetId = 8,
+                            SortOrder = 4,
                             UnitId = 6,
                             IngredientId = 10
                         },
@@ -2566,6 +2619,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 40,
                             Quantity = 400.0,
                             RecipeIngredientSetId = 8,
+                            SortOrder = 5,
                             UnitId = 10,
                             IngredientId = 33
                         },
@@ -2574,6 +2628,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 41,
                             Quantity = 1.0,
                             RecipeIngredientSetId = 8,
+                            SortOrder = 6,
                             UnitId = 3,
                             IngredientId = 6
                         },
@@ -2582,6 +2637,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 42,
                             Quantity = 1.0,
                             RecipeIngredientSetId = 8,
+                            SortOrder = 7,
                             UnitId = 3,
                             IngredientId = 7
                         },
@@ -2590,6 +2646,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 43,
                             Quantity = 1.0,
                             RecipeIngredientSetId = 8,
+                            SortOrder = 8,
                             UnitId = 6,
                             IngredientId = 30
                         },
@@ -2598,6 +2655,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 44,
                             Quantity = 50.0,
                             RecipeIngredientSetId = 9,
+                            SortOrder = 0,
                             UnitId = 10,
                             IngredientId = 5
                         },
@@ -2606,6 +2664,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 45,
                             Quantity = 2.0,
                             RecipeIngredientSetId = 9,
+                            SortOrder = 1,
                             UnitId = 2,
                             IngredientId = 13
                         },
@@ -2614,6 +2673,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 46,
                             Quantity = 5.0,
                             RecipeIngredientSetId = 9,
+                            SortOrder = 2,
                             UnitId = 8,
                             IngredientId = 28
                         },
@@ -2622,6 +2682,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 47,
                             Quantity = 0.5,
                             RecipeIngredientSetId = 9,
+                            SortOrder = 3,
                             UnitId = 3,
                             IngredientId = 29
                         },
@@ -2630,6 +2691,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 48,
                             Quantity = 12.0,
                             RecipeIngredientSetId = 10,
+                            SortOrder = 0,
                             UnitId = 6,
                             IngredientId = 27
                         },
@@ -2638,6 +2700,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 49,
                             Quantity = 2.0,
                             RecipeIngredientSetId = 10,
+                            SortOrder = 1,
                             UnitId = 8,
                             IngredientId = 3
                         });
@@ -2660,6 +2723,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 24,
                             Quantity = 1.0,
                             RecipeIngredientSetId = 5,
+                            SortOrder = 1,
                             UnitId = 1,
                             UsedRecipeId = 3
                         },
@@ -2668,6 +2732,7 @@ namespace MaxRecept.Infrastructure.Migrations
                             Id = 25,
                             Quantity = 1.0,
                             RecipeIngredientSetId = 5,
+                            SortOrder = 2,
                             UnitId = 6,
                             UsedRecipeId = 4
                         });

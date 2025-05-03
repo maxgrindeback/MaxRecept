@@ -143,16 +143,16 @@ public static class SeedRecipes
         var scrambledTag3 = new RecipeRecipeTag { Id = 3, RecipeTagId = tag3.Id, RecipeId = scrambledEggs.Id };
 
         // Images
-        var scrambledEggsImage1 = new Image { Id = 1, Url = "https://maxreceptstorage.blob.core.windows.net/images/61464733-f337-4a51-8e1e-231e95339db5.jpg", FileName = "scrambledeggsyummy.jpg", RecipeId = scrambledEggs.Id };
-        var scrambledEggsImage2 = new Image { Id = 2, Url = "https://maxreceptstorage.blob.core.windows.net/images/2ba97df5-67b2-48c4-88f7-468123c77976.jpg", FileName = "scrambledeggs.jpg", RecipeId = scrambledEggs.Id };
-        var scrambledEggsImage3 = new Image { Id = 3, Url = "https://maxreceptstorage.blob.core.windows.net/images/ecffdeba-046e-4c07-a691-708d43dbc994.jpeg", FileName = "egssbread.jpeg", RecipeId = scrambledEggs.Id };
+        var scrambledEggsImage1 = new Image { Id = 1, Url = "https://maxreceptstorage.blob.core.windows.net/images/61464733-f337-4a51-8e1e-231e95339db5.jpg", FileName = "scrambledeggsyummy.jpg", RecipeId = scrambledEggs.Id, SortOrder = 0 };
+        var scrambledEggsImage2 = new Image { Id = 2, Url = "https://maxreceptstorage.blob.core.windows.net/images/2ba97df5-67b2-48c4-88f7-468123c77976.jpg", FileName = "scrambledeggs.jpg", RecipeId = scrambledEggs.Id, SortOrder = 1 };
+        var scrambledEggsImage3 = new Image { Id = 3, Url = "https://maxreceptstorage.blob.core.windows.net/images/ecffdeba-046e-4c07-a691-708d43dbc994.jpeg", FileName = "egssbread.jpeg", RecipeId = scrambledEggs.Id, SortOrder = 2 };
 
         // Create Scrambled Eggs ingredients
         var scrambledIngredientSet = new RecipeIngredientSet { Id = 1, RecipeId = scrambledEggs.Id };
-        var scrambledEgg = new IngredientAsIngredient { Id = 1, Quantity = 4, UnitId = pcs.Id, IngredientId = egg.Id, RecipeIngredientSetId = scrambledIngredientSet.Id };
-        var scrambledButter = new IngredientAsIngredient { Id = 2, Quantity = 1, UnitId = tablespoon.Id, IngredientId = butter.Id, RecipeIngredientSetId = scrambledIngredientSet.Id };
-        var scrambledSalt = new IngredientAsIngredient { Id = 3, Quantity = 1, UnitId = pinch.Id, IngredientId = salt.Id, RecipeIngredientSetId = scrambledIngredientSet.Id };
-        var scrambledPepper = new IngredientAsIngredient { Id = 4, Quantity = 1, UnitId = pinch.Id, IngredientId = pepper.Id, RecipeIngredientSetId = scrambledIngredientSet.Id };
+        var scrambledEgg = new IngredientAsIngredient { Id = 1, Quantity = 4, UnitId = pcs.Id, IngredientId = egg.Id, RecipeIngredientSetId = scrambledIngredientSet.Id, SortOrder = 0 };
+        var scrambledButter = new IngredientAsIngredient { Id = 2, Quantity = 1, UnitId = tablespoon.Id, IngredientId = butter.Id, RecipeIngredientSetId = scrambledIngredientSet.Id, SortOrder = 1 };
+        var scrambledSalt = new IngredientAsIngredient { Id = 3, Quantity = 1, UnitId = pinch.Id, IngredientId = salt.Id, RecipeIngredientSetId = scrambledIngredientSet.Id, SortOrder = 2 };
+        var scrambledPepper = new IngredientAsIngredient { Id = 4, Quantity = 1, UnitId = pinch.Id, IngredientId = pepper.Id, RecipeIngredientSetId = scrambledIngredientSet.Id, SortOrder = 3 };
 
         // Create Scrambled Eggs instructions
         var scrambledEggsInstructions = new Instruction
@@ -285,16 +285,16 @@ public static class SeedRecipes
         };
 
         // Images
-        var carbonaraImage1 = new Image { Id = 4, Url = "https://maxreceptstorage.blob.core.windows.net/images/cd8b2f3e-3b8d-4d60-88b5-3ab923df9d7d.png", FileName = "carb.png",  RecipeId = pastaCarbonara.Id };
-        var carbonaraImage2 = new Image { Id = 5, Url = "https://maxreceptstorage.blob.core.windows.net/images/c9c7e878-9136-484c-816b-d19ad3e218fa.jfif", FileName = "carbonara.jfif", RecipeId = pastaCarbonara.Id };
+        var carbonaraImage1 = new Image { Id = 4, Url = "https://maxreceptstorage.blob.core.windows.net/images/cd8b2f3e-3b8d-4d60-88b5-3ab923df9d7d.png", FileName = "carb.png",  RecipeId = pastaCarbonara.Id, SortOrder = 0 };
+        var carbonaraImage2 = new Image { Id = 5, Url = "https://maxreceptstorage.blob.core.windows.net/images/c9c7e878-9136-484c-816b-d19ad3e218fa.jfif", FileName = "carbonara.jfif", RecipeId = pastaCarbonara.Id, SortOrder = 1 };
 
         // Create Pasta Carbonara ingredients
         var carbonaraIngredientSet = new RecipeIngredientSet { Id = 2, RecipeId = pastaCarbonara.Id };
-        var carbonaraPasta = new IngredientAsIngredient { Id = 5, Quantity = 2, UnitId = cup.Id, IngredientId = pasta.Id, RecipeIngredientSetId = carbonaraIngredientSet.Id };
-        var carbonaraCheese = new IngredientAsIngredient { Id = 6, Quantity = 3, UnitId = tablespoon.Id, IngredientId = cheese.Id, RecipeIngredientSetId = carbonaraIngredientSet.Id };
-        var carbonaraBacon = new IngredientAsIngredient { Id = 7, Quantity = 4, UnitId = slice.Id, IngredientId = bacon.Id, RecipeIngredientSetId = carbonaraIngredientSet.Id };
-        var carbonaraPepper = new IngredientAsIngredient { Id = 8, Quantity = 1, UnitId = pinch.Id, IngredientId = pepper.Id, RecipeIngredientSetId = carbonaraIngredientSet.Id };
-        var carbonaraEgg = new IngredientAsIngredient { Id = 9, Quantity = 1, UnitId = pcs.Id, IngredientId = egg.Id, RecipeIngredientSetId = carbonaraIngredientSet.Id };
+        var carbonaraPasta = new IngredientAsIngredient { Id = 5, Quantity = 2, UnitId = cup.Id, IngredientId = pasta.Id, RecipeIngredientSetId = carbonaraIngredientSet.Id, SortOrder = 0 };
+        var carbonaraCheese = new IngredientAsIngredient { Id = 6, Quantity = 3, UnitId = tablespoon.Id, IngredientId = cheese.Id, RecipeIngredientSetId = carbonaraIngredientSet.Id, SortOrder = 1 };
+        var carbonaraBacon = new IngredientAsIngredient { Id = 7, Quantity = 4, UnitId = slice.Id, IngredientId = bacon.Id, RecipeIngredientSetId = carbonaraIngredientSet.Id, SortOrder = 2 };
+        var carbonaraPepper = new IngredientAsIngredient { Id = 8, Quantity = 1, UnitId = pinch.Id, IngredientId = pepper.Id, RecipeIngredientSetId = carbonaraIngredientSet.Id, SortOrder = 3 };
+        var carbonaraEgg = new IngredientAsIngredient { Id = 9, Quantity = 1, UnitId = pcs.Id, IngredientId = egg.Id, RecipeIngredientSetId = carbonaraIngredientSet.Id, SortOrder = 4 };
 
         // Create Pasta Carbonara instructions
         var carbonaraInstructions = new Instruction
@@ -331,17 +331,17 @@ public static class SeedRecipes
         };
 
         // Images
-        var tomatoSauceImage1 = new Image { Id = 6, Url = "https://maxreceptstorage.blob.core.windows.net/images/46738a0d-3c4b-429f-9559-2d1f5acbee6a.jpg", FileName = "tomatosauce.jpg", RecipeId = tomatoSauce.Id };
+        var tomatoSauceImage1 = new Image { Id = 6, Url = "https://maxreceptstorage.blob.core.windows.net/images/46738a0d-3c4b-429f-9559-2d1f5acbee6a.jpg", FileName = "tomatosauce.jpg", RecipeId = tomatoSauce.Id, SortOrder = 0 };
 
         // Create Tomato Sauce ingredients
         var tomatoSauceIngredientSet = new RecipeIngredientSet { Id = 3, RecipeId = tomatoSauce.Id };
-        var tomatoSauceTomatoes = new IngredientAsIngredient { Id = 10, Quantity = 2, UnitId = cup.Id, IngredientId = tomatoes.Id, RecipeIngredientSetId = tomatoSauceIngredientSet.Id };
-        var tomatoSauceOliveOil = new IngredientAsIngredient { Id = 11, Quantity = 2, UnitId = tablespoon.Id, IngredientId = oliveOil.Id, RecipeIngredientSetId = tomatoSauceIngredientSet.Id };
-        var tomatoSauceGarlic = new IngredientAsIngredient { Id = 12, Quantity = 3, UnitId = pcs.Id, IngredientId = garlic.Id, RecipeIngredientSetId = tomatoSauceIngredientSet.Id };
-        var tomatoSauceSalt = new IngredientAsIngredient { Id = 13, Quantity = 1, UnitId = teaspoon.Id, IngredientId = salt.Id, RecipeIngredientSetId = tomatoSauceIngredientSet.Id };
-        var tomatoSauceSugar = new IngredientAsIngredient { Id = 14, Quantity = 1, UnitId = teaspoon.Id, IngredientId = sugar.Id, RecipeIngredientSetId = tomatoSauceIngredientSet.Id };
-        var tomatoSauceDriedBasil = new IngredientAsIngredient { Id = 15, Quantity = 1, UnitId = teaspoon.Id, IngredientId = driedBasil.Id, RecipeIngredientSetId = tomatoSauceIngredientSet.Id };
-        var tomatoSauceDriedOregano = new IngredientAsIngredient { Id = 16, Quantity = 1, UnitId = teaspoon.Id, IngredientId = driedOregano.Id, RecipeIngredientSetId = tomatoSauceIngredientSet.Id };
+        var tomatoSauceTomatoes = new IngredientAsIngredient { Id = 10, Quantity = 2, UnitId = cup.Id, IngredientId = tomatoes.Id, RecipeIngredientSetId = tomatoSauceIngredientSet.Id, SortOrder = 0 };
+        var tomatoSauceOliveOil = new IngredientAsIngredient { Id = 11, Quantity = 2, UnitId = tablespoon.Id, IngredientId = oliveOil.Id, RecipeIngredientSetId = tomatoSauceIngredientSet.Id, SortOrder = 1 };
+        var tomatoSauceGarlic = new IngredientAsIngredient { Id = 12, Quantity = 3, UnitId = pcs.Id, IngredientId = garlic.Id, RecipeIngredientSetId = tomatoSauceIngredientSet.Id, SortOrder = 2};
+        var tomatoSauceSalt = new IngredientAsIngredient { Id = 13, Quantity = 1, UnitId = teaspoon.Id, IngredientId = salt.Id, RecipeIngredientSetId = tomatoSauceIngredientSet.Id, SortOrder = 3 };
+        var tomatoSauceSugar = new IngredientAsIngredient { Id = 14, Quantity = 1, UnitId = teaspoon.Id, IngredientId = sugar.Id, RecipeIngredientSetId = tomatoSauceIngredientSet.Id, SortOrder = 4 };
+        var tomatoSauceDriedBasil = new IngredientAsIngredient { Id = 15, Quantity = 1, UnitId = teaspoon.Id, IngredientId = driedBasil.Id, RecipeIngredientSetId = tomatoSauceIngredientSet.Id, SortOrder = 5 };
+        var tomatoSauceDriedOregano = new IngredientAsIngredient { Id = 16, Quantity = 1, UnitId = teaspoon.Id, IngredientId = driedOregano.Id, RecipeIngredientSetId = tomatoSauceIngredientSet.Id, SortOrder = 6 };
 
         // Create Tomato Sauce instructions
         var tomatoSauceInstructions = new Instruction
@@ -387,16 +387,16 @@ public static class SeedRecipes
         var pizzaDoughTag6 = new RecipeRecipeTag { Id = 9, RecipeTagId = tag6.Id, RecipeId = pizzaDough.Id };
 
         // Images
-        var pizzaDoughImage1 = new Image { Id = 7, Url = "https://maxreceptstorage.blob.core.windows.net/images/5c71724e-5391-4896-bb7e-43cb60618f49.jpg", FileName = "pizzaadoucg.jpg", RecipeId = pizzaDough.Id };
+        var pizzaDoughImage1 = new Image { Id = 7, Url = "https://maxreceptstorage.blob.core.windows.net/images/5c71724e-5391-4896-bb7e-43cb60618f49.jpg", FileName = "pizzaadoucg.jpg", RecipeId = pizzaDough.Id, SortOrder = 0 };
 
         // Create Pizza Dough ingredients
         var pizzaDoughIngredientSet = new RecipeIngredientSet { Id = 4, RecipeId = pizzaDough.Id };
-        var pizzaDoughFlour = new IngredientAsIngredient { Id = 17, Quantity = 2, UnitId = cup.Id, IngredientId = flour.Id, RecipeIngredientSetId = pizzaDoughIngredientSet.Id };
-        var pizzaDoughWater = new IngredientAsIngredient { Id = 18, Quantity = 1, UnitId = cup.Id, IngredientId = water.Id, RecipeIngredientSetId = pizzaDoughIngredientSet.Id };
-        var pizzaDoughYeast = new IngredientAsIngredient { Id = 19, Quantity = 1, UnitId = tablespoon.Id, IngredientId = yeast.Id, RecipeIngredientSetId = pizzaDoughIngredientSet.Id };
-        var pizzaDoughSugar = new IngredientAsIngredient { Id = 20, Quantity = 1, UnitId = teaspoon.Id, IngredientId = sugar.Id, RecipeIngredientSetId = pizzaDoughIngredientSet.Id };
-        var pizzaDoughSalt = new IngredientAsIngredient { Id = 21, Quantity = 1, UnitId = teaspoon.Id, IngredientId = salt.Id, RecipeIngredientSetId = pizzaDoughIngredientSet.Id };
-        var pizzaDoughOliveOil = new IngredientAsIngredient { Id = 22, Quantity = 2, UnitId = tablespoon.Id, IngredientId = oliveOil.Id, RecipeIngredientSetId = pizzaDoughIngredientSet.Id };
+        var pizzaDoughFlour = new IngredientAsIngredient { Id = 17, Quantity = 2, UnitId = cup.Id, IngredientId = flour.Id, RecipeIngredientSetId = pizzaDoughIngredientSet.Id, SortOrder = 0 };
+        var pizzaDoughWater = new IngredientAsIngredient { Id = 18, Quantity = 1, UnitId = cup.Id, IngredientId = water.Id, RecipeIngredientSetId = pizzaDoughIngredientSet.Id, SortOrder = 1 };
+        var pizzaDoughYeast = new IngredientAsIngredient { Id = 19, Quantity = 1, UnitId = tablespoon.Id, IngredientId = yeast.Id, RecipeIngredientSetId = pizzaDoughIngredientSet.Id, SortOrder = 2 };
+        var pizzaDoughSugar = new IngredientAsIngredient { Id = 20, Quantity = 1, UnitId = teaspoon.Id, IngredientId = sugar.Id, RecipeIngredientSetId = pizzaDoughIngredientSet.Id, SortOrder = 3 };
+        var pizzaDoughSalt = new IngredientAsIngredient { Id = 21, Quantity = 1, UnitId = teaspoon.Id, IngredientId = salt.Id, RecipeIngredientSetId = pizzaDoughIngredientSet.Id, SortOrder = 4 };
+        var pizzaDoughOliveOil = new IngredientAsIngredient { Id = 22, Quantity = 2, UnitId = tablespoon.Id, IngredientId = oliveOil.Id, RecipeIngredientSetId = pizzaDoughIngredientSet.Id, SortOrder = 5 };
 
         // Create Pizza Dough instructions
         var pizzaDoughInstructions = new Instruction
@@ -433,13 +433,13 @@ public static class SeedRecipes
         };
 
         // Images
-        var pizzaImage1 = new Image { Id = 8, Url = "https://maxreceptstorage.blob.core.windows.net/images/c66a66b2-1370-49f4-b57b-17b893e94a81.jfif", FileName = "pizza.jfif", RecipeId = pizza.Id };
+        var pizzaImage1 = new Image { Id = 8, Url = "https://maxreceptstorage.blob.core.windows.net/images/c66a66b2-1370-49f4-b57b-17b893e94a81.jfif", FileName = "pizza.jfif", RecipeId = pizza.Id, SortOrder = 0 };
 
         // Create Pizza ingredients
         var pizzaIngredientSet = new RecipeIngredientSet { Id = 5, RecipeId = pizza.Id };
-        var pizzaCheese = new IngredientAsIngredient { Id = 23, Quantity = 2, UnitId = cup.Id, IngredientId = cheese.Id, RecipeIngredientSetId = pizzaIngredientSet.Id };
-        var pizzaTomatoSauce = new RecipeAsIngredient { Id = 24, Quantity = 1, UnitId = cup.Id, UsedRecipeId = tomatoSauce.Id, RecipeIngredientSetId = pizzaIngredientSet.Id };
-        var pizzaPizzaDough = new RecipeAsIngredient { Id = 25, Quantity = 1, UnitId = pcs.Id, UsedRecipeId = pizzaDough.Id, RecipeIngredientSetId = pizzaIngredientSet.Id };
+        var pizzaCheese = new IngredientAsIngredient { Id = 23, Quantity = 2, UnitId = cup.Id, IngredientId = cheese.Id, RecipeIngredientSetId = pizzaIngredientSet.Id, SortOrder = 0 };
+        var pizzaTomatoSauce = new RecipeAsIngredient { Id = 24, Quantity = 1, UnitId = cup.Id, UsedRecipeId = tomatoSauce.Id, RecipeIngredientSetId = pizzaIngredientSet.Id, SortOrder = 1 };
+        var pizzaPizzaDough = new RecipeAsIngredient { Id = 25, Quantity = 1, UnitId = pcs.Id, UsedRecipeId = pizzaDough.Id, RecipeIngredientSetId = pizzaIngredientSet.Id, SortOrder = 2 };
 
         // Create Pizza instructions
         var pizzaInstructions = new Instruction
@@ -476,16 +476,16 @@ public static class SeedRecipes
         var bruschettaIngredientSet1 = new RecipeIngredientSet { Id = 6, RecipeId = bruschettaAndGarlicBread.Id, Title = "Bruschetta" };
         var bruschettaIngredientSet2 = new RecipeIngredientSet { Id = 7, RecipeId = bruschettaAndGarlicBread.Id, Title = "Garlic bread"};
 
-        var bruschettaBread = new IngredientAsIngredient { Id = 26, Quantity = 4, UnitId = slice.Id, IngredientId = flour.Id, RecipeIngredientSetId = bruschettaIngredientSet1.Id };
-        var bruschettaTomatoes = new IngredientAsIngredient { Id = 27, Quantity = 2, UnitId = cup.Id, IngredientId = tomatoes.Id, RecipeIngredientSetId = bruschettaIngredientSet1.Id };
-        var bruschettaGarlic = new IngredientAsIngredient { Id = 28, Quantity = 1, UnitId = pcs.Id, IngredientId = garlic.Id, RecipeIngredientSetId = bruschettaIngredientSet1.Id };
-        var bruschettaOliveOil = new IngredientAsIngredient { Id = 29, Quantity = 2, UnitId = tablespoon.Id, IngredientId = oliveOil.Id, RecipeIngredientSetId = bruschettaIngredientSet1.Id };
-        var bruschettaBasil = new IngredientAsIngredient { Id = 30, Quantity = 1, UnitId = teaspoon.Id, IngredientId = driedBasil.Id, RecipeIngredientSetId = bruschettaIngredientSet1.Id };
+        var bruschettaBread = new IngredientAsIngredient { Id = 26, Quantity = 4, UnitId = slice.Id, IngredientId = flour.Id, RecipeIngredientSetId = bruschettaIngredientSet1.Id, SortOrder = 0 };
+        var bruschettaTomatoes = new IngredientAsIngredient { Id = 27, Quantity = 2, UnitId = cup.Id, IngredientId = tomatoes.Id, RecipeIngredientSetId = bruschettaIngredientSet1.Id, SortOrder = 1 };
+        var bruschettaGarlic = new IngredientAsIngredient { Id = 28, Quantity = 1, UnitId = pcs.Id, IngredientId = garlic.Id, RecipeIngredientSetId = bruschettaIngredientSet1.Id, SortOrder = 2 };
+        var bruschettaOliveOil = new IngredientAsIngredient { Id = 29, Quantity = 2, UnitId = tablespoon.Id, IngredientId = oliveOil.Id, RecipeIngredientSetId = bruschettaIngredientSet1.Id, SortOrder = 3 };
+        var bruschettaBasil = new IngredientAsIngredient { Id = 30, Quantity = 1, UnitId = teaspoon.Id, IngredientId = driedBasil.Id, RecipeIngredientSetId = bruschettaIngredientSet1.Id, SortOrder = 4 };
 
-        var garlicBreadBread = new IngredientAsIngredient { Id = 31, Quantity = 4, UnitId = slice.Id, IngredientId = flour.Id, RecipeIngredientSetId = bruschettaIngredientSet2.Id };
-        var garlicBreadGarlic = new IngredientAsIngredient { Id = 32, Quantity = 2, UnitId = pcs.Id, IngredientId = garlic.Id, RecipeIngredientSetId = bruschettaIngredientSet2.Id };
-        var garlicBreadButter = new IngredientAsIngredient { Id = 33, Quantity = 2, UnitId = tablespoon.Id, IngredientId = butter.Id, RecipeIngredientSetId = bruschettaIngredientSet2.Id };
-        var garlicBreadCheese = new IngredientAsIngredient { Id = 34, Quantity = 1, UnitId = cup.Id, IngredientId = cheese.Id, RecipeIngredientSetId = bruschettaIngredientSet2.Id };
+        var garlicBreadBread = new IngredientAsIngredient { Id = 31, Quantity = 4, UnitId = slice.Id, IngredientId = flour.Id, RecipeIngredientSetId = bruschettaIngredientSet2.Id, SortOrder = 0 };
+        var garlicBreadGarlic = new IngredientAsIngredient { Id = 32, Quantity = 2, UnitId = pcs.Id, IngredientId = garlic.Id, RecipeIngredientSetId = bruschettaIngredientSet2.Id, SortOrder = 1 };
+        var garlicBreadButter = new IngredientAsIngredient { Id = 33, Quantity = 2, UnitId = tablespoon.Id, IngredientId = butter.Id, RecipeIngredientSetId = bruschettaIngredientSet2.Id, SortOrder = 2};
+        var garlicBreadCheese = new IngredientAsIngredient { Id = 34, Quantity = 1, UnitId = cup.Id, IngredientId = cheese.Id, RecipeIngredientSetId = bruschettaIngredientSet2.Id, SortOrder = 3 };
 
         // Create Bruschetta instructions
         var bruschettaInstruction = new Instruction
@@ -560,8 +560,8 @@ public static class SeedRecipes
         var lasagnaTag3 = new RecipeRecipeTag { Id = 12, RecipeTagId = tag15.Id, RecipeId = lasagna.Id };
 
         // Lasagna image
-        var lasagnaImage1 = new Image { Id = 9, Url = "https://maxreceptstorage.blob.core.windows.net/images/6209d9fa-558f-4035-9e06-862bed8ad5fc.png", FileName = "lasagna_done2.png", RecipeId = lasagna.Id };
-        var lasagnaImage2 = new Image { Id = 10, Url = "https://maxreceptstorage.blob.core.windows.net/images/14ffef0f-a7be-40dc-b738-742f6b1ebbc6.png", FileName = "lasagna_done.png", RecipeId = lasagna.Id };
+        var lasagnaImage1 = new Image { Id = 9, Url = "https://maxreceptstorage.blob.core.windows.net/images/6209d9fa-558f-4035-9e06-862bed8ad5fc.png", FileName = "lasagna_done2.png", RecipeId = lasagna.Id, SortOrder = 0 };
+        var lasagnaImage2 = new Image { Id = 10, Url = "https://maxreceptstorage.blob.core.windows.net/images/14ffef0f-a7be-40dc-b738-742f6b1ebbc6.png", FileName = "lasagna_done.png", RecipeId = lasagna.Id, SortOrder = 1 };
 
         // Lasagna IngredientSets
         var lasagnaMeatSauceSet = new RecipeIngredientSet { Id = 8, RecipeId = lasagna.Id, Title = "Köttfärssås" };
@@ -569,23 +569,23 @@ public static class SeedRecipes
         var lasagnaAssemblySet = new RecipeIngredientSet { Id = 10, RecipeId = lasagna.Id, Title = "Montering" };
 
         // Lasagna ingredients
-        var lasagnaGroundBeef = new IngredientAsIngredient { Id = 35, Quantity = 400, UnitId = gram.Id, IngredientId = groundBeef.Id, RecipeIngredientSetId = lasagnaMeatSauceSet.Id };
-        var lasagnaOnion = new IngredientAsIngredient { Id = 36, Quantity = 1, UnitId = pcs.Id, IngredientId = yellowOnion.Id, RecipeIngredientSetId = lasagnaMeatSauceSet.Id };
-        var lasagnaCarrot = new IngredientAsIngredient { Id = 37, Quantity = 1, UnitId = pcs.Id, IngredientId = carrot.Id, RecipeIngredientSetId = lasagnaMeatSauceSet.Id };
-        var lasagnaCelery = new IngredientAsIngredient { Id = 38, Quantity = 1, UnitId = pcs.Id, IngredientId = celery.Id, RecipeIngredientSetId = lasagnaMeatSauceSet.Id };
-        var lasagnaGarlic = new IngredientAsIngredient { Id = 39, Quantity = 2, UnitId = pcs.Id, IngredientId = garlic.Id, RecipeIngredientSetId = lasagnaMeatSauceSet.Id };
-        var lasagnaCrushedTomatoes = new IngredientAsIngredient { Id = 40, Quantity = 400, UnitId = gram.Id, IngredientId = crushedTomatoes.Id, RecipeIngredientSetId = lasagnaMeatSauceSet.Id };
-        var lasagnaSalt = new IngredientAsIngredient { Id = 41, Quantity = 1, UnitId = teaspoon.Id, IngredientId = salt.Id, RecipeIngredientSetId = lasagnaMeatSauceSet.Id };
-        var lasagnaPepper = new IngredientAsIngredient { Id = 42, Quantity = 1, UnitId = teaspoon.Id, IngredientId = pepper.Id, RecipeIngredientSetId = lasagnaMeatSauceSet.Id };
-        var lasagnaBayLeaf = new IngredientAsIngredient { Id = 43, Quantity = 1, UnitId = pcs.Id, IngredientId = bayLeaf.Id, RecipeIngredientSetId = lasagnaMeatSauceSet.Id };
+        var lasagnaGroundBeef = new IngredientAsIngredient { Id = 35, Quantity = 400, UnitId = gram.Id, IngredientId = groundBeef.Id, RecipeIngredientSetId = lasagnaMeatSauceSet.Id, SortOrder = 0 };
+        var lasagnaOnion = new IngredientAsIngredient { Id = 36, Quantity = 1, UnitId = pcs.Id, IngredientId = yellowOnion.Id, RecipeIngredientSetId = lasagnaMeatSauceSet.Id, SortOrder = 1 };
+        var lasagnaCarrot = new IngredientAsIngredient { Id = 37, Quantity = 1, UnitId = pcs.Id, IngredientId = carrot.Id, RecipeIngredientSetId = lasagnaMeatSauceSet.Id, SortOrder = 2 };
+        var lasagnaCelery = new IngredientAsIngredient { Id = 38, Quantity = 1, UnitId = pcs.Id, IngredientId = celery.Id, RecipeIngredientSetId = lasagnaMeatSauceSet.Id, SortOrder = 3 };
+        var lasagnaGarlic = new IngredientAsIngredient { Id = 39, Quantity = 2, UnitId = pcs.Id, IngredientId = garlic.Id, RecipeIngredientSetId = lasagnaMeatSauceSet.Id, SortOrder = 4 };
+        var lasagnaCrushedTomatoes = new IngredientAsIngredient { Id = 40, Quantity = 400, UnitId = gram.Id, IngredientId = crushedTomatoes.Id, RecipeIngredientSetId = lasagnaMeatSauceSet.Id, SortOrder = 5 };
+        var lasagnaSalt = new IngredientAsIngredient { Id = 41, Quantity = 1, UnitId = teaspoon.Id, IngredientId = salt.Id, RecipeIngredientSetId = lasagnaMeatSauceSet.Id, SortOrder = 6 };
+        var lasagnaPepper = new IngredientAsIngredient { Id = 42, Quantity = 1, UnitId = teaspoon.Id, IngredientId = pepper.Id, RecipeIngredientSetId = lasagnaMeatSauceSet.Id, SortOrder = 7 };
+        var lasagnaBayLeaf = new IngredientAsIngredient { Id = 43, Quantity = 1, UnitId = pcs.Id, IngredientId = bayLeaf.Id, RecipeIngredientSetId = lasagnaMeatSauceSet.Id, SortOrder = 8 };
 
-        var lasagnaButter = new IngredientAsIngredient { Id = 44, Quantity = 50, UnitId = gram.Id, IngredientId = butter.Id, RecipeIngredientSetId = lasagnaBechamelSet.Id };
-        var lasagnaFlour = new IngredientAsIngredient { Id = 45, Quantity = 2, UnitId = tablespoon.Id, IngredientId = flour.Id, RecipeIngredientSetId = lasagnaBechamelSet.Id };
-        var lasagnaMilk = new IngredientAsIngredient { Id = 46, Quantity = 5, UnitId = deciliter.Id, IngredientId = milk.Id, RecipeIngredientSetId = lasagnaBechamelSet.Id };
-        var lasagnaNutmeg = new IngredientAsIngredient { Id = 47, Quantity = 0.5, UnitId = teaspoon.Id, IngredientId = nutmeg.Id, RecipeIngredientSetId = lasagnaBechamelSet.Id };
+        var lasagnaButter = new IngredientAsIngredient { Id = 44, Quantity = 50, UnitId = gram.Id, IngredientId = butter.Id, RecipeIngredientSetId = lasagnaBechamelSet.Id, SortOrder = 0 };
+        var lasagnaFlour = new IngredientAsIngredient { Id = 45, Quantity = 2, UnitId = tablespoon.Id, IngredientId = flour.Id, RecipeIngredientSetId = lasagnaBechamelSet.Id, SortOrder = 1};
+        var lasagnaMilk = new IngredientAsIngredient { Id = 46, Quantity = 5, UnitId = deciliter.Id, IngredientId = milk.Id, RecipeIngredientSetId = lasagnaBechamelSet.Id, SortOrder = 2};
+        var lasagnaNutmeg = new IngredientAsIngredient { Id = 47, Quantity = 0.5, UnitId = teaspoon.Id, IngredientId = nutmeg.Id, RecipeIngredientSetId = lasagnaBechamelSet.Id, SortOrder = 3};
 
-        var lasagnaSheets2 = new IngredientAsIngredient { Id = 48, Quantity = 12, UnitId = pcs.Id, IngredientId = lasagnaSheets.Id, RecipeIngredientSetId = lasagnaAssemblySet.Id };
-        var lasagnaCheese = new IngredientAsIngredient { Id = 49, Quantity = 2, UnitId = deciliter.Id, IngredientId = cheese.Id, RecipeIngredientSetId = lasagnaAssemblySet.Id };
+        var lasagnaSheets2 = new IngredientAsIngredient { Id = 48, Quantity = 12, UnitId = pcs.Id, IngredientId = lasagnaSheets.Id, RecipeIngredientSetId = lasagnaAssemblySet.Id, SortOrder = 0 };
+        var lasagnaCheese = new IngredientAsIngredient { Id = 49, Quantity = 2, UnitId = deciliter.Id, IngredientId = cheese.Id, RecipeIngredientSetId = lasagnaAssemblySet.Id, SortOrder = 1 };
 
         // Lasagna instructions
         var lasagnaMeatInstruction = new Instruction { Id = 8, RecipeId = lasagna.Id, Title = "Köttfärssås" };

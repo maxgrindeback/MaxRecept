@@ -6,4 +6,5 @@ public class Image
     public string FileName { get; set; } = string.Empty;
     public int RecipeId { get; set; }
     public Recipe Recipe { get; set; } = null!;
+    public int SortOrder { get; set; }
 }

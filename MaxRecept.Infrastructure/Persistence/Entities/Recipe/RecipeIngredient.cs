@@ -7,4 +7,5 @@ public abstract class RecipeIngredient
     public double Quantity { get; set; }
     public int UnitId { get; set; }
     public Unit Unit { get; set; } = null!;
+    public int SortOrder { get; set; }
 }

@@ -39,6 +39,58 @@ else
 	</CustomCard>
 
 	<CustomCard>
+		<FluentLabel Typo="Typography.PaneHeader">Bilder</FluentLabel>
+		<FluentButton IconStart="@(new Icons.Regular.Size16.Add())"
+					  OnClick="@AddImage">
+			Lägg till bild
+		</FluentButton>
+		<FluentDataGrid id="defaultGrid3" Items="Recipe.Images.AsQueryable().OrderBy(t => t.SortOrder)" GridTemplateColumns="auto auto 1fr" TGridItem="ImageDto" MultiLine="true">
+			<TemplateColumn Context="image" Title="Filnamn">
+				<FluentTextField @bind-Value="image.FileName" Disabled="true"></FluentTextField>
+			</TemplateColumn>
+
+			<TemplateColumn Context="image" Title="Bild">
+				@{
+					var uploaderId = $"file-uploader-{Guid.NewGuid()}";
+				}
+
+				@if (!string.IsNullOrEmpty(image.Url))
+				{
+					<img src="@image.Url" style="max-width: 100px; max-height: 100px;" />
+				}
+				else
+				{
+					<FluentInputFile Id="@uploaderId"
+									 Accept="image/*"
+									 MaximumFileSize="@(10*1024*1024)"
+									 Mode="InputFileMode.Stream"
+									 OnCompleted="@(files => OnImageSelected(files, image))">
+						<ChildContent>
+							<div class="mt-4">
+								Dra och släpp bilden du vill ladda upp,
+								eller <label for="@uploaderId">klicka här</label>
+							</div>
+						</ChildContent>
+					</FluentInputFile>
+				}
+			</TemplateColumn>
+			<TemplateColumn Context="image" Align="Align.End">
+				<FluentButton IconStart="new Icons.Regular.Size16.ArrowUp()"
+							  Appearance="Appearance.Outline"
+							  Disabled="image.SortOrder == 0"
+							  OnClick="@(() => MoveImageUp(image))" />
+				<FluentButton IconStart="new Icons.Regular.Size16.ArrowDown()"
+							  Appearance="Appearance.Outline"
+							  Disabled="image.SortOrder == Recipe!.Images.Count - 1"
+							  OnClick="@(() => MoveImageDown(image))" />
+				<FluentButton IconStart="new Icons.Regular.Size16.Delete()"
+							  Appearance="Appearance.Outline"
+							  OnClick="@(() => RemoveImage(image))" />
+			</TemplateColumn>
+		</FluentDataGrid>
+	</CustomCard>
+
+	<CustomCard>
 		<FluentLabel Typo="Typography.PaneHeader">Ingredienser</FluentLabel>
 
 		<FluentButton IconStart="@(new Icons.Regular.Size16.Add())"
@@ -51,49 +103,60 @@ else
 				<FluentTextField @bind-Value="ingredientSet.Title" Placeholder="Namn" Label="Namn" />
 
 				<FluentButton IconStart="@(new Icons.Regular.Size16.Add())"
-								OnClick="@(e => AddRow(ingredientSet, isRecipe: false))">
+								OnClick="@(e => AddIngredient(ingredientSet, isRecipe: false))">
 					Lägg till ingrediens
 				</FluentButton>
 
 				<FluentButton IconStart="@(new Icons.Regular.Size16.Add())"
-								OnClick="@(e => AddRow(ingredientSet, isRecipe: true))">
+								OnClick="@(e => AddIngredient(ingredientSet, isRecipe: true))">
 					Lägg till recept som ingrediens
 				</FluentButton>
+				<FluentButton IconStart="new Icons.Regular.Size16.Delete()"
+							  Appearance="Appearance.Outline"
+							  OnClick="@(() => RemoveIngredientSet(ingredientSet))" />
 
-				<FluentDataGrid id="defaultGrid" Items=ingredientSet.RecipeIngredients.AsQueryable() GridTemplateColumns="auto auto 1fr" TGridItem=RecipeIngredientDto RowSize="DataGridRowSize.Medium">
-					<TemplateColumn Context="unitCol2" Title="Kvantitet" Align="Align.Start">
-						<FluentNumberField @bind-Value="unitCol2.Quantity" Max="9999" Min="0 " />
+				<FluentDataGrid id="defaultGrid" Items="ingredientSet.RecipeIngredients.AsQueryable().OrderBy(t => t.SortOrder)" GridTemplateColumns="auto auto auto 1fr" TGridItem=RecipeIngredientDto RowSize="DataGridRowSize.Medium">
+					<TemplateColumn Context="ingredient" Title="Kvantitet" Align="Align.Start">
+						<FluentNumberField @bind-Value="ingredient.Quantity" Max="9999" Min="0 " />
 					</TemplateColumn>
-					<TemplateColumn Context="unitCol" Title="Enhet" Align="Align.Start">
+					<TemplateColumn Context="ingredient" Title="Enhet" Align="Align.Start">
 						<CustomAutocomplete T="RecipeIngredientDto"
-							Item="unitCol"
-							OnOptionsSearch=@OnUnitSearchAsync
-							Placeholders=@(new List<string> { "kg", "dl", "msk", "st", "paket" } )
-							OnSelectItem=@OnSelectUnitAsync
-							InitialSelectedLabel=@(unitCol?.Unit?.Name)
-							InitialSelectedId=@(unitCol?.Unit?.Id) />
+											Item="ingredient"
+											OnOptionsSearch=@OnUnitSearchAsync
+											Placeholders=@(new List<string> { "kg", "dl", "msk", "st", "paket" } )
+											OnSelectItem=@OnSelectUnitAsync
+											InitialSelectedLabel=@(ingredient?.Unit?.Name)
+											InitialSelectedId=@(ingredient?.Unit?.Id) />
 					</TemplateColumn>
-					<TemplateColumn Context="ingredientCol" Title="Ingrediens" Align="Align.Start">
+					<TemplateColumn Context="ingredient" Title="Ingrediens" Align="Align.Start">
 						<CustomAutocomplete T="RecipeIngredientDto"
-							Item="ingredientCol"
-							OnOptionsSearch=@GetIngredientSearchMethod(ingredientCol)
-							Placeholders=@(new List<string> { "Havregryn", "Socker", "Mjöl", "Potatis", "Bacon" } )
-							OnSelectItem=@OnSelectIngredientAsync
-							InitialSelectedLabel=@((ingredientCol is RecipeAsIngredientDto recipeAsIngredientLabel) 
-																		? recipeAsIngredientLabel?.UsedRecipe?.Name 
-																		: (ingredientCol is IngredientAsIngredientDto ingredientAsIngredientLabel)
-																		? ingredientAsIngredientLabel?.Ingredient?.Name
-																		: "Error")
-							InitialSelectedId=@((ingredientCol is RecipeAsIngredientDto recipeAsIngredientId) 
-																		? recipeAsIngredientId?.UsedRecipe?.Id 
-																		: (ingredientCol is IngredientAsIngredientDto ingredientAsIngredientId)
-																		? ingredientAsIngredientId?.Ingredient?.Id
-																		: 0) />
+											Item="ingredient"
+											OnOptionsSearch=@GetIngredientSearchMethod(ingredient)
+											Placeholders=@(new List<string> { "Havregryn", "Socker", "Mjöl", "Potatis", "Bacon" } )
+											OnSelectItem=@OnSelectIngredientAsync
+											InitialSelectedLabel=@((ingredient is RecipeAsIngredientDto recipeAsIngredientLabel) 
+																						? recipeAsIngredientLabel?.UsedRecipe?.Name 
+																						: (ingredient is IngredientAsIngredientDto ingredientAsIngredientLabel)
+																						? ingredientAsIngredientLabel?.Ingredient?.Name
+																						: "Error")
+											InitialSelectedId=@((ingredient is RecipeAsIngredientDto recipeAsIngredientId) 
+																						? recipeAsIngredientId?.UsedRecipe?.Id 
+																						: (ingredient is IngredientAsIngredientDto ingredientAsIngredientId)
+																						? ingredientAsIngredientId?.Ingredient?.Id
+																						: 0) />
 					</TemplateColumn>
-					<TemplateColumn Context="ingredientCol" Align="Align.End">
-						<FluentButton IconEnd="new Icons.Regular.Size16.Delete()"
+					<TemplateColumn Context="ingredient" Align="Align.End">
+						<FluentButton IconStart="new Icons.Regular.Size16.ArrowUp()"
 									  Appearance="Appearance.Outline"
-									  OnClick="@(() => RemoveIngredient(ingredientSet, ingredientCol))" />
+									  Disabled="ingredient.SortOrder == 0"
+									  OnClick="@(() => MoveIngredientUp(ingredientSet, ingredient))" />
+						<FluentButton IconStart="new Icons.Regular.Size16.ArrowDown()"
+									  Appearance="Appearance.Outline"
+									  Disabled="ingredient.SortOrder == ingredientSet.RecipeIngredients.Count - 1"
+									  OnClick="@(() => MoveIngredientDown(ingredientSet, ingredient))" />
+						<FluentButton IconStart="new Icons.Regular.Size16.Delete()"
+									  Appearance="Appearance.Outline"
+									  OnClick="@(() => RemoveIngredient(ingredientSet, ingredient))" />
 					</TemplateColumn>
 				</FluentDataGrid>
 			</CustomCard>
@@ -117,69 +180,43 @@ else
 								OnClick="@(() => AddStep(instruction))">
 					Lägg till steg
 				</FluentButton>
+				<FluentButton IconStart="new Icons.Regular.Size16.Delete()"
+							  Appearance="Appearance.Outline"
+							  OnClick="@(() => RemoveInstruction(instruction))" />
 				<FluentDataGrid id="defaultGrid2"
-								Items="instruction.Steps.AsQueryable()"
-								GridTemplateColumns="80px auto 1fr"
+								Items="instruction.Steps.AsQueryable().OrderBy(t => t.StepNumber)"
+								GridTemplateColumns="80px auto auto 1fr"
 								TGridItem="StepDto"
 								MultiLine="true"
 								RowSize="DataGridRowSize.Large">
 
-					<TemplateColumn Context="col" Title="Steg">
-						@col.StepNumber
+					<TemplateColumn Context="step" Title="Steg">
+						@step.StepNumber
 					</TemplateColumn>
 
-					<TemplateColumn Context="col" Title="Text">
-						<FluentTextArea @bind-Value="col.Text" Rows="4" Style="width:350px"/>
+					<TemplateColumn Context="step" Title="Text">
+						<FluentTextArea @bind-Value="step.Text" Rows="4" Style="width:350px"/>
 					</TemplateColumn>
 
-					<TemplateColumn Context="col" Title="Bild-URL">
-						<FluentTextField @bind-Value="col.ImageUrl" />
+					<TemplateColumn Context="step" Title="Bild-URL">
+						<FluentTextField @bind-Value="step.ImageUrl" />
 					</TemplateColumn>
 
+					<TemplateColumn Context="step" Align="Align.End">
+						<FluentButton IconStart="new Icons.Regular.Size16.ArrowUp()"
+										Appearance="Appearance.Outline"
+										Disabled="step.StepNumber == 1"
+										OnClick="@(() => MoveStepUp(instruction, step))" />
+						<FluentButton IconStart="new Icons.Regular.Size16.ArrowDown()"
+										Appearance="Appearance.Outline"
+										Disabled="step.StepNumber == instruction.Steps.Count"
+										OnClick="@(() => MoveStepDown(instruction, step))" />				
+						<FluentButton IconStart="new Icons.Regular.Size16.Delete()"
+									  Appearance="Appearance.Outline"
+									  OnClick="@(() => RemoveStep(instruction, step))" />
+					</TemplateColumn>
 				</FluentDataGrid>
 			</CustomCard>
 		}
-	</CustomCard>
-	<CustomCard>
-		<FluentLabel Typo="Typography.PaneHeader">Bilder</FluentLabel>
-		<FluentButton IconStart="@(new Icons.Regular.Size16.Add())"
-						OnClick="@AddImage">
-			Lägg till bild
-		</FluentButton>
-@* 		<FluentDataGrid id="defaultGrid3" Items=Recipe.Images.AsQueryable() GridTemplateColumns="1fr" TGridItem=ImageDto MultiLine="true">
-			<TemplateColumn Context="col" Title="url">
-				<FluentTextField @bind-Value=col.Url></FluentTextField>
-			</TemplateColumn>
-		</FluentDataGrid> *@
-		<FluentDataGrid id="defaultGrid3" Items="Recipe.Images.AsQueryable()" GridTemplateColumns="auto 1fr" TGridItem="ImageDto" MultiLine="true">
-			<TemplateColumn Context="col" Title="Filnamn">
-				<FluentTextField @bind-Value="col.FileName" Disabled="true"></FluentTextField>
-			</TemplateColumn>
-
-			<TemplateColumn Context="col" Title="Bild">
-				@{
-					var uploaderId = $"file-uploader-{Guid.NewGuid()}";
-				}
-
-				@if (!string.IsNullOrEmpty(col.Url))
-				{
-					<img src="@col.Url" style="max-width: 100px; max-height: 100px;" />
-				}
-				else{
-					<FluentInputFile Id="@uploaderId"
-									 Accept="image/*"
-									 MaximumFileSize="@(10*1024*1024)"
-									 Mode="InputFileMode.Stream"
-									 OnCompleted="@(files => OnImageSelected(files, col))">
-						<ChildContent>
-							<div class="mt-4">
-								Dra och släpp bilden du vill ladda upp,
-								eller <label for="@uploaderId">klicka här</label>
-							</div>
-						</ChildContent>
-					</FluentInputFile>
-				}
-			</TemplateColumn>
-		</FluentDataGrid>
 	</CustomCard>
 }

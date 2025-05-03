@@ -1,8 +1,10 @@
 ﻿using MaxRecept.Application.Services;
 using MaxRecept.Application.Services.Interfaces;
 using MaxRecept.Domain.DTOs;
+using MaxRecept.WebUI.Components.Pages.Admin;
 using Microsoft.AspNetCore.Components;
 using Microsoft.FluentUI.AspNetCore.Components;
+using System.Linq;
 
 namespace MaxRecept.WebUI.Components.Pages.Recipe;
 
@@ -46,7 +48,7 @@ public partial class EditRecipe : ComponentBase
                 RecipeIngredientSets = [new()],
                 CreatedByUserId = await IdentityService.GetUserIdAsync() ?? ""
             };
-            AddRow(Recipe.RecipeIngredientSets.First(), false);
+            AddIngredient(Recipe.RecipeIngredientSets.First(), false);
         }
         else
         {
@@ -66,8 +68,8 @@ public partial class EditRecipe : ComponentBase
         }
     }
 
-
-    private static void AddRow(RecipeIngredientSetDto ingredientSet, bool isRecipe = false)
+    // Ingredients
+    private void AddIngredient(RecipeIngredientSetDto ingredientSet, bool isRecipe = false)
     {
         var newUnit = new UnitDto();
         if (isRecipe)
@@ -93,22 +95,90 @@ public partial class EditRecipe : ComponentBase
             };
             ingredientSet.RecipeIngredients.Add(newIngredientAsIngredient);
         }
+        SortIngredients(ingredientSet);
     }
-    
-    private static void AddStep(InstructionDto instruction)
+    private void RemoveIngredient(RecipeIngredientSetDto ingredientSet, RecipeIngredientDto ingredient)
     {
-        instruction.Steps.Add(new StepDto()
+        ingredientSet.RecipeIngredients.Remove(ingredient);
+        SortIngredients(ingredientSet);
+    }
+    private void MoveIngredientDown(RecipeIngredientSetDto ingredientSet, RecipeIngredientDto ingredient)
+    {
+        var index = ingredientSet.RecipeIngredients.IndexOf(ingredient);
+
+        if (index < ingredientSet.RecipeIngredients.Count - 1)
         {
-			StepNumber = instruction.Steps.Count() + 1
-		});
+            // Swap with next
+            (ingredientSet.RecipeIngredients[index + 1], ingredientSet.RecipeIngredients[index]) = (ingredientSet.RecipeIngredients[index], ingredientSet.RecipeIngredients[index + 1]);
+            SortIngredients(ingredientSet);
+        }
+    }
+    private void MoveIngredientUp(RecipeIngredientSetDto ingredientSet, RecipeIngredientDto ingredient)
+    {
+        var index = ingredientSet.RecipeIngredients.IndexOf(ingredient);
+
+        if (index > 0)
+        {
+            // Swap with previous
+            (ingredientSet.RecipeIngredients[index - 1], ingredientSet.RecipeIngredients[index]) = (ingredientSet.RecipeIngredients[index], ingredientSet.RecipeIngredients[index - 1]);
+            SortIngredients(ingredientSet);
+        }
     }
 
-    private void RemoveIngredient(RecipeIngredientSetDto set, RecipeIngredientDto ingredient)
+    private void SortIngredients(RecipeIngredientSetDto ingredientSet)
     {
-        set.RecipeIngredients.Remove(ingredient);
+        for (int i = 0; i < ingredientSet.RecipeIngredients.Count; i++)
+        {
+            ingredientSet.RecipeIngredients[i].SortOrder = i;
+        }
+
         StateHasChanged();
     }
 
+    // Steps
+    private void AddStep(InstructionDto instruction)
+    {
+        instruction.Steps.Add(new StepDto());
+        CalculateStepNumbers(instruction);
+    }
+
+    private void RemoveStep(InstructionDto instruction, StepDto step)
+    {
+        instruction.Steps.Remove(step);
+        CalculateStepNumbers(instruction);
+    }
+    private void MoveStepDown(InstructionDto instruction, StepDto step)
+    {
+        var index = instruction.Steps.IndexOf(step);
+
+        if (index < instruction.Steps.Count - 1)
+        {
+            // Swap with next
+            (instruction.Steps[index + 1], instruction.Steps[index]) = (instruction.Steps[index], instruction.Steps[index + 1]);
+            CalculateStepNumbers(instruction);
+        }
+    }
+    private void MoveStepUp(InstructionDto instruction, StepDto step)
+    {
+        var index = instruction.Steps.IndexOf(step);
+
+        if (index > 0)
+        {
+            // Swap with previous
+            (instruction.Steps[index - 1], instruction.Steps[index]) = (instruction.Steps[index], instruction.Steps[index - 1]);
+            CalculateStepNumbers(instruction);
+        }
+    }
+    private void CalculateStepNumbers(InstructionDto instruction)
+    {
+        for (int i = 0; i < instruction.Steps.Count; i++)
+        {
+            instruction.Steps[i].StepNumber = i + 1;
+        }
+        StateHasChanged();
+    }
+
+    // Instructions
     private void AddInstruction()
     {
         Recipe!.Instructions.Add(new InstructionDto()
@@ -116,14 +186,70 @@ public partial class EditRecipe : ComponentBase
             Steps = [new StepDto { StepNumber = 1}]
         });
     }
+
+    private void RemoveInstruction(InstructionDto instruction)
+    {
+        Recipe!.Instructions.Remove(instruction);
+        StateHasChanged();
+    }
+
+    // IngredientSets
     private void AddIngredientSet()
     {
         Recipe!.RecipeIngredientSets.Add(new RecipeIngredientSetDto { RecipeIngredients = [new IngredientAsIngredientDto() ] });
     }
+
+    private void RemoveIngredientSet(RecipeIngredientSetDto set)
+    {
+        Recipe!.RecipeIngredientSets.Remove(set);
+        StateHasChanged();
+    }
+
+    // Images
     private void AddImage()
     {
         Recipe!.Images.Add(new ImageDto());
+        SortImages();
     }
+
+    private void RemoveImage(ImageDto image)
+    {
+        Recipe!.Images.Remove(image);
+        SortImages();
+    }
+    private void MoveImageDown(ImageDto image)
+    {
+        var index = Recipe!.Images.IndexOf(image);
+
+        if (index < Recipe!.Images.Count - 1)
+        {
+            // Swap with next
+            (Recipe!.Images[index + 1], Recipe!.Images[index]) = (Recipe!.Images[index], Recipe!.Images[index + 1]);
+            SortImages();
+        }
+    }
+    private void MoveImageUp(ImageDto image)
+    {
+        var index = Recipe!.Images.IndexOf(image);
+
+        if (index > 0)
+        {
+            // Swap with previous
+            (Recipe!.Images[index - 1], Recipe!.Images[index]) = (Recipe!.Images[index], Recipe!.Images[index - 1]);
+            SortImages();
+        }
+    }
+    private void SortImages()
+    {
+        for (int i = 0; i < Recipe!.Images.Count; i++)
+        {
+            Recipe.Images[i].SortOrder = i;
+        }
+
+        StateHasChanged();
+    }
+
+    // OnSearch
     private async Task OnIngredientSearchAsync(OptionsSearchEventArgs<AutocompleteOptionDto> e)
     {
         if (e.Text.Length < 1)
@@ -160,6 +286,8 @@ public partial class EditRecipe : ComponentBase
         }
         else return null;
     }
+
+    // OnSelect
 	private async Task OnSelectUnitAsync((RecipeIngredientDto unit, int id, string label) args)
     {
 		args.unit.Unit = args.id > 0 ? await UnitService.GetUnitByIdAsync(args.id) : null;

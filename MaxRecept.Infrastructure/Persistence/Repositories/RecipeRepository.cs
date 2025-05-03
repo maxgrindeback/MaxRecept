@@ -15,7 +15,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 		await using var context = contextFactory.CreateDbContext();
 
         var entity = await context.Recipes.Where(t => t.Id == id)
-            .Include(t => t.Images)
+            .Include(t => t.Images.OrderBy(t => t.SortOrder))
             .Include(t => t.RecipeNotes.Where(t => userId != null && t.UserId == userId))
             .Include(t => t.RecipeRecipeTags)
                 .ThenInclude(t => t.RecipeTag)
@@ -32,12 +32,12 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 
         var query = context.Recipes.Where(t => t.Id == id)
             .Include(t => t.RecipeIngredientSets)
-                .ThenInclude(t => t.RecipeIngredients)
+                .ThenInclude(t => t.RecipeIngredients.OrderBy(t => t.SortOrder))
                     .ThenInclude(t => t.Unit)
             .Include(t => t.Instructions)
                 .ThenInclude(t => t.Steps.OrderBy(t => t.StepNumber))
                     .ThenInclude(t => t.StepRecipeIngredients)
-            .Include(t => t.Images)
+            .Include(t => t.Images.OrderBy(t => t.SortOrder))
             .Include(t => t.CreatedByUser)
             .Include(t => t.RecipeRecipeTags)
                 .ThenInclude(t => t.RecipeTag)
@@ -87,8 +87,6 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
             context.Recipes.Add(entity);
         }
 
-        model.Adapt(entity);
-
         // Update simple fields
         model.Adapt(entity);
 
@@ -113,6 +111,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 
                         ing.Quantity = riDto.Quantity;
                         ing.UnitId = riDto.Unit.Id;
+                        ing.SortOrder = riDto.SortOrder;
 
                         return ing;
                     }).ToList()
@@ -132,6 +131,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
                     {
                         existingIng.Quantity = updatedIng.Quantity;
                         existingIng.UnitId = updatedIng.UnitId;
+                        existingIng.SortOrder = updatedIng.SortOrder;
                         // type specific props can be copied too if needed
                     });
             });
@@ -178,8 +178,8 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
         // Sync Images
         entity.Images.Sync(
             model.Images.Adapt<List<Image>>(),
-            img => img.Url, // Assuming Url is unique
-            (existing, updated) => { /* update props if needed */ });
+            img => img.Url, // Assuming Url is unique TODO ändra
+            (existing, updated) => { existing.SortOrder = updated.SortOrder; });
 
         await context.SaveChangesAsync();
     }
@@ -215,7 +215,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
                             .SelectMany(set => set.RecipeIngredients)
                             .OfType<IngredientAsIngredient>()
                             .Any(ri => recipeFilterParams.IngredientIds.Contains(ri.IngredientId))))
-            .Include(t => t.Images)
+            .Include(t => t.Images.OrderBy(t => t.SortOrder))
             .Include(t => t.Ratings);
 
 
