@@ -1353,8 +1353,7 @@ namespace MaxRecept.Infrastructure.Migrations
 
                     b.Property<string>("ImageUrl")
                         .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("InstructionId")
                         .HasColumnType("int");
@@ -1377,7 +1376,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
-                            ImageUrl = "pizza.jfif",
+                            ImageUrl = "",
                             InstructionId = 1,
                             StepNumber = 1,
                             Text = "Crack the eggs into a bowl."
@@ -1385,7 +1384,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = 2,
-                            ImageUrl = "carbonara.jfif",
+                            ImageUrl = "",
                             InstructionId = 1,
                             StepNumber = 2,
                             Text = "Whisk the eggs until well combined."
@@ -1393,7 +1392,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = 3,
-                            ImageUrl = "tomatosauce.jpg",
+                            ImageUrl = "",
                             InstructionId = 1,
                             StepNumber = 3,
                             Text = "Heat a pan over medium heat and melt butter."
@@ -1401,7 +1400,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = 4,
-                            ImageUrl = "pizzaadoucg.jpg",
+                            ImageUrl = "",
                             InstructionId = 1,
                             StepNumber = 4,
                             Text = "Pour the eggs into the pan and cook, stirring gently."
@@ -1409,7 +1408,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = 5,
-                            ImageUrl = "carb.png",
+                            ImageUrl = "",
                             InstructionId = 1,
                             StepNumber = 5,
                             Text = "Season with salt and pepper to taste."
@@ -1417,7 +1416,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = 6,
-                            ImageUrl = "carbonara.jfif",
+                            ImageUrl = "",
                             InstructionId = 2,
                             StepNumber = 1,
                             Text = "Cook the pasta according to package instructions."
@@ -1433,7 +1432,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = 8,
-                            ImageUrl = "pizzaadoucg.jpg",
+                            ImageUrl = "",
                             InstructionId = 2,
                             StepNumber = 3,
                             Text = "Cook bacon in a pan until crispy."
@@ -1617,7 +1616,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = 31,
-                            ImageUrl = "lasagna_vegprep.png",
+                            ImageUrl = "https://maxreceptstorage.blob.core.windows.net/images/d8491b30-f0d5-448c-9270-02d42b1c5200.png",
                             InstructionId = 8,
                             StepNumber = 1,
                             Text = "Hacka lök, morot, selleri och vitlök så fint du kan. Hetta upp olivolja i en stor stekpanna eller kastrull och fräs grönsakerna på medelvärme tills de blir mjuka och glansiga, cirka 5–7 minuter. Rör om då och då så att inget bränns vid."
@@ -1625,7 +1624,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = 32,
-                            ImageUrl = "lasagna_meat.png",
+                            ImageUrl = "https://maxreceptstorage.blob.core.windows.net/images/27041598-4a54-451b-ae86-1601267d5d9b.png",
                             InstructionId = 8,
                             StepNumber = 2,
                             Text = "Tillsätt köttfärs och bryn tills den får färg."
@@ -1633,7 +1632,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = 33,
-                            ImageUrl = "lasagna_sauce.png",
+                            ImageUrl = "https://maxreceptstorage.blob.core.windows.net/images/30af65bb-ddad-4178-9f5c-89984a329d1e.png",
                             InstructionId = 8,
                             StepNumber = 3,
                             Text = "Häll i krossade tomater tillsammans med lagerblad, salt och peppar. Sänk värmen och låt såsen småputtra utan lock i minst 20 minuter, gärna längre om du har tid, så att smakerna får utvecklas ordentligt. Rör om då och då och tillsätt lite vatten om såsen blir för tjock."
@@ -1641,7 +1640,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = 34,
-                            ImageUrl = "lasagna_butter.png",
+                            ImageUrl = "https://maxreceptstorage.blob.core.windows.net/images/12a3653e-4245-4fca-a1b1-5df23a580bf3.png",
                             InstructionId = 9,
                             StepNumber = 1,
                             Text = "Smält smör i en kastrull. Tillsätt mjölet och vispa till en slät pasta."
@@ -1649,7 +1648,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = 35,
-                            ImageUrl = "lasagna_milk.png",
+                            ImageUrl = "https://maxreceptstorage.blob.core.windows.net/images/194d1757-2d90-4fd0-90fc-1d0d2f0616dd.png",
                             InstructionId = 9,
                             StepNumber = 2,
                             Text = "Tillsätt mjölken lite i taget under konstant vispning för att undvika klumpar. Fortsätt vispa medan såsen sjuder på låg värme tills den tjocknar till en krämig konsistens, vilket brukar ta cirka 5–10 minuter. Ha tålamod – det är värt det."
@@ -1665,7 +1664,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = 37,
-                            ImageUrl = "lasagna_layers.png",
+                            ImageUrl = "https://maxreceptstorage.blob.core.windows.net/images/285dab55-66e9-4841-8c05-e5de25d50dba.png",
                             InstructionId = 10,
                             StepNumber = 1,
                             Text = "Börja med ett tunt lager köttfärssås i botten av en ugnsform för att undvika att pastan fastnar. Fortsätt med ett lager lasagneplattor, sedan ett lager béchamelsås, och upprepa tills alla ingredienser är slut. Avsluta med ett generöst lager béchamelsås och toppa med rikligt med riven ost, gärna en blandning av mozzarella och parmesan för extra smak och gratinering."
@@ -1673,7 +1672,7 @@ namespace MaxRecept.Infrastructure.Migrations
                         new
                         {
                             Id = 38,
-                            ImageUrl = "lasagna_done.png",
+                            ImageUrl = "https://maxreceptstorage.blob.core.windows.net/images/1d4af084-a030-4ea0-a4e6-07e5e0f4fea5.png",
                             InstructionId = 10,
                             StepNumber = 2,
                             Text = "Grädda i mitten av ugnen på 200°C i ca 30 minuter. Låt svalna 10 minuter innan servering."

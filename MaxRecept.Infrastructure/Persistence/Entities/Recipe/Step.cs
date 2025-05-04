@@ -11,7 +11,5 @@ public class Step
     public int InstructionId { get; set; }
     public Instruction Instruction { get; set; } = null!;
     public ICollection<StepRecipeIngredient> StepRecipeIngredients { get; set; } = new List<StepRecipeIngredient>();
-
-    [MaxLength(200)]
     public string ImageUrl { get; set; } = string.Empty;
 }

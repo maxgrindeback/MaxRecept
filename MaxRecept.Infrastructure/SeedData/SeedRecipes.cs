@@ -162,11 +162,11 @@ public static class SeedRecipes
         };
 
         // Create individual steps for Scrambled Eggs instructions
-        var scrambledEggsStep1 = new Step { Id = 1, Text = "Crack the eggs into a bowl.", InstructionId = scrambledEggsInstructions.Id, StepNumber = 1, ImageUrl = "pizza.jfif" };
-        var scrambledEggsStep2 = new Step { Id = 2, Text = "Whisk the eggs until well combined.", InstructionId = scrambledEggsInstructions.Id, StepNumber = 2, ImageUrl = "carbonara.jfif" };
-        var scrambledEggsStep3 = new Step { Id = 3, Text = "Heat a pan over medium heat and melt butter.", InstructionId = scrambledEggsInstructions.Id, StepNumber = 3, ImageUrl = "tomatosauce.jpg" };
-        var scrambledEggsStep4 = new Step { Id = 4, Text = "Pour the eggs into the pan and cook, stirring gently.", InstructionId = scrambledEggsInstructions.Id, StepNumber = 4, ImageUrl = "pizzaadoucg.jpg" };
-        var scrambledEggsStep5 = new Step { Id = 5, Text = "Season with salt and pepper to taste.", InstructionId = scrambledEggsInstructions.Id, StepNumber = 5, ImageUrl = "carb.png" };
+        var scrambledEggsStep1 = new Step { Id = 1, Text = "Crack the eggs into a bowl.", InstructionId = scrambledEggsInstructions.Id, StepNumber = 1 };
+        var scrambledEggsStep2 = new Step { Id = 2, Text = "Whisk the eggs until well combined.", InstructionId = scrambledEggsInstructions.Id, StepNumber = 2 };
+        var scrambledEggsStep3 = new Step { Id = 3, Text = "Heat a pan over medium heat and melt butter.", InstructionId = scrambledEggsInstructions.Id, StepNumber = 3 };
+        var scrambledEggsStep4 = new Step { Id = 4, Text = "Pour the eggs into the pan and cook, stirring gently.", InstructionId = scrambledEggsInstructions.Id, StepNumber = 4 };
+        var scrambledEggsStep5 = new Step { Id = 5, Text = "Season with salt and pepper to taste.", InstructionId = scrambledEggsInstructions.Id, StepNumber = 5 };
 
         var scrambledEggsStepIngredient1 = new StepRecipeIngredient { Id = 1, RecipeIngredientId = scrambledEgg.Id, StepId = scrambledEggsStep1.Id };
         var scrambledEggsStepIngredient2 = new StepRecipeIngredient { Id = 2, RecipeIngredientId = scrambledButter.Id, StepId = scrambledEggsStep3.Id };
@@ -304,9 +304,9 @@ public static class SeedRecipes
         };
 
         // Create individual steps for Pasta Carbonara instructions
-        var carbonaraStep1 = new Step { Id = 6, Text = "Cook the pasta according to package instructions.", InstructionId = carbonaraInstructions.Id, StepNumber = 1, ImageUrl = "carbonara.jfif" };
+        var carbonaraStep1 = new Step { Id = 6, Text = "Cook the pasta according to package instructions.", InstructionId = carbonaraInstructions.Id, StepNumber = 1 };
         var carbonaraStep2 = new Step { Id = 7, Text = "In a bowl, whisk eggs and grated cheese together.", InstructionId = carbonaraInstructions.Id, StepNumber = 2 };
-        var carbonaraStep3 = new Step { Id = 8, Text = "Cook bacon in a pan until crispy.", InstructionId = carbonaraInstructions.Id, StepNumber = 3, ImageUrl = "pizzaadoucg.jpg" };
+        var carbonaraStep3 = new Step { Id = 8, Text = "Cook bacon in a pan until crispy.", InstructionId = carbonaraInstructions.Id, StepNumber = 3 };
         var carbonaraStep4 = new Step { Id = 9, Text = "Mix cooked pasta with the egg mixture, adding bacon and black pepper.", InstructionId = carbonaraInstructions.Id, StepNumber = 4 };
 
         var carbonaraStepIngredient1 = new StepRecipeIngredient { Id = 5, RecipeIngredientId = carbonaraPasta.Id, StepId = carbonaraStep1.Id };
@@ -589,18 +589,18 @@ public static class SeedRecipes
 
         // Lasagna instructions
         var lasagnaMeatInstruction = new Instruction { Id = 8, RecipeId = lasagna.Id, Title = "Köttfärssås" };
-        var lasagnaStep1 = new Step { Id = 31, InstructionId = lasagnaMeatInstruction.Id, StepNumber = 1, Text = "Hacka lök, morot, selleri och vitlök så fint du kan. Hetta upp olivolja i en stor stekpanna eller kastrull och fräs grönsakerna på medelvärme tills de blir mjuka och glansiga, cirka 5–7 minuter. Rör om då och då så att inget bränns vid.", ImageUrl = "lasagna_vegprep.png" };
-        var lasagnaStep2 = new Step { Id = 32, InstructionId = lasagnaMeatInstruction.Id, StepNumber = 2, Text = "Tillsätt köttfärs och bryn tills den får färg.", ImageUrl = "lasagna_meat.png" };
-        var lasagnaStep3 = new Step { Id = 33, InstructionId = lasagnaMeatInstruction.Id, StepNumber = 3, Text = "Häll i krossade tomater tillsammans med lagerblad, salt och peppar. Sänk värmen och låt såsen småputtra utan lock i minst 20 minuter, gärna längre om du har tid, så att smakerna får utvecklas ordentligt. Rör om då och då och tillsätt lite vatten om såsen blir för tjock.", ImageUrl = "lasagna_sauce.png" };
+        var lasagnaStep1 = new Step { Id = 31, InstructionId = lasagnaMeatInstruction.Id, StepNumber = 1, Text = "Hacka lök, morot, selleri och vitlök så fint du kan. Hetta upp olivolja i en stor stekpanna eller kastrull och fräs grönsakerna på medelvärme tills de blir mjuka och glansiga, cirka 5–7 minuter. Rör om då och då så att inget bränns vid.", ImageUrl = "https://maxreceptstorage.blob.core.windows.net/images/d8491b30-f0d5-448c-9270-02d42b1c5200.png" };
+        var lasagnaStep2 = new Step { Id = 32, InstructionId = lasagnaMeatInstruction.Id, StepNumber = 2, Text = "Tillsätt köttfärs och bryn tills den får färg.", ImageUrl = "https://maxreceptstorage.blob.core.windows.net/images/27041598-4a54-451b-ae86-1601267d5d9b.png" };
+        var lasagnaStep3 = new Step { Id = 33, InstructionId = lasagnaMeatInstruction.Id, StepNumber = 3, Text = "Häll i krossade tomater tillsammans med lagerblad, salt och peppar. Sänk värmen och låt såsen småputtra utan lock i minst 20 minuter, gärna längre om du har tid, så att smakerna får utvecklas ordentligt. Rör om då och då och tillsätt lite vatten om såsen blir för tjock.", ImageUrl = "https://maxreceptstorage.blob.core.windows.net/images/30af65bb-ddad-4178-9f5c-89984a329d1e.png" };
 
         var lasagnaBechamelInstruction = new Instruction { Id = 9, RecipeId = lasagna.Id, Title = "Béchamelsås" };
-        var lasagnaStep4 = new Step { Id = 34, InstructionId = lasagnaBechamelInstruction.Id, StepNumber = 1, Text = "Smält smör i en kastrull. Tillsätt mjölet och vispa till en slät pasta.", ImageUrl = "lasagna_butter.png" };
-        var lasagnaStep5 = new Step { Id = 35, InstructionId = lasagnaBechamelInstruction.Id, StepNumber = 2, Text = "Tillsätt mjölken lite i taget under konstant vispning för att undvika klumpar. Fortsätt vispa medan såsen sjuder på låg värme tills den tjocknar till en krämig konsistens, vilket brukar ta cirka 5–10 minuter. Ha tålamod – det är värt det.", ImageUrl = "lasagna_milk.png" };
+        var lasagnaStep4 = new Step { Id = 34, InstructionId = lasagnaBechamelInstruction.Id, StepNumber = 1, Text = "Smält smör i en kastrull. Tillsätt mjölet och vispa till en slät pasta.", ImageUrl = "https://maxreceptstorage.blob.core.windows.net/images/12a3653e-4245-4fca-a1b1-5df23a580bf3.png" };
+        var lasagnaStep5 = new Step { Id = 35, InstructionId = lasagnaBechamelInstruction.Id, StepNumber = 2, Text = "Tillsätt mjölken lite i taget under konstant vispning för att undvika klumpar. Fortsätt vispa medan såsen sjuder på låg värme tills den tjocknar till en krämig konsistens, vilket brukar ta cirka 5–10 minuter. Ha tålamod – det är värt det.", ImageUrl = "https://maxreceptstorage.blob.core.windows.net/images/194d1757-2d90-4fd0-90fc-1d0d2f0616dd.png" };
         var lasagnaStep6 = new Step { Id = 36, InstructionId = lasagnaBechamelInstruction.Id, StepNumber = 3, Text = "Krydda med muskot, salt och peppar. Ställ åt sidan." };
 
         var lasagnaAssemblyInstruction = new Instruction { Id = 10, RecipeId = lasagna.Id, Title = "Montering & Gratinering" };
-        var lasagnaStep7 = new Step { Id = 37, InstructionId = lasagnaAssemblyInstruction.Id, StepNumber = 1, Text = "Börja med ett tunt lager köttfärssås i botten av en ugnsform för att undvika att pastan fastnar. Fortsätt med ett lager lasagneplattor, sedan ett lager béchamelsås, och upprepa tills alla ingredienser är slut. Avsluta med ett generöst lager béchamelsås och toppa med rikligt med riven ost, gärna en blandning av mozzarella och parmesan för extra smak och gratinering.", ImageUrl = "lasagna_layers.png" };
-        var lasagnaStep8 = new Step { Id = 38, InstructionId = lasagnaAssemblyInstruction.Id, StepNumber = 2, Text = "Grädda i mitten av ugnen på 200°C i ca 30 minuter. Låt svalna 10 minuter innan servering.", ImageUrl = "lasagna_done.png" };
+        var lasagnaStep7 = new Step { Id = 37, InstructionId = lasagnaAssemblyInstruction.Id, StepNumber = 1, Text = "Börja med ett tunt lager köttfärssås i botten av en ugnsform för att undvika att pastan fastnar. Fortsätt med ett lager lasagneplattor, sedan ett lager béchamelsås, och upprepa tills alla ingredienser är slut. Avsluta med ett generöst lager béchamelsås och toppa med rikligt med riven ost, gärna en blandning av mozzarella och parmesan för extra smak och gratinering.", ImageUrl = "https://maxreceptstorage.blob.core.windows.net/images/285dab55-66e9-4841-8c05-e5de25d50dba.png" };
+        var lasagnaStep8 = new Step { Id = 38, InstructionId = lasagnaAssemblyInstruction.Id, StepNumber = 2, Text = "Grädda i mitten av ugnen på 200°C i ca 30 minuter. Låt svalna 10 minuter innan servering.", ImageUrl = "https://maxreceptstorage.blob.core.windows.net/images/1d4af084-a030-4ea0-a4e6-07e5e0f4fea5.png" };
 
         // Lasagna step ingredients
         var lasagnaStepIngredient1 = new StepRecipeIngredient { Id = 35, StepId = lasagnaStep1.Id, RecipeIngredientId = lasagnaOnion.Id };

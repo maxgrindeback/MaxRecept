@@ -44,7 +44,10 @@ else
 					  OnClick="@AddImage">
 			Lägg till bild
 		</FluentButton>
-		<FluentDataGrid id="defaultGrid3" Items="Recipe.Images.AsQueryable().OrderBy(t => t.SortOrder)" GridTemplateColumns="auto auto 1fr" TGridItem="ImageDto" MultiLine="true">
+		<FluentDataGrid Items="Recipe.Images.AsQueryable().OrderBy(t => t.SortOrder)"
+						GridTemplateColumns="auto auto 1fr"
+						TGridItem="ImageDto"
+						MultiLine="true">
 			<TemplateColumn Context="image" Title="Filnamn">
 				<FluentTextField @bind-Value="image.FileName" Disabled="true"></FluentTextField>
 			</TemplateColumn>
@@ -115,7 +118,11 @@ else
 							  Appearance="Appearance.Outline"
 							  OnClick="@(() => RemoveIngredientSet(ingredientSet))" />
 
-				<FluentDataGrid id="defaultGrid" Items="ingredientSet.RecipeIngredients.AsQueryable().OrderBy(t => t.SortOrder)" GridTemplateColumns="auto auto auto 1fr" TGridItem=RecipeIngredientDto RowSize="DataGridRowSize.Medium">
+				<FluentDataGrid Items="ingredientSet.RecipeIngredients.AsQueryable().OrderBy(t => t.SortOrder)"
+								GridTemplateColumns="auto auto auto 1fr"
+								TGridItem=RecipeIngredientDto
+								MultiLine="false"
+								RowSize="DataGridRowSize.Medium">
 					<TemplateColumn Context="ingredient" Title="Kvantitet" Align="Align.Start">
 						<FluentNumberField @bind-Value="ingredient.Quantity" Max="9999" Min="0 " />
 					</TemplateColumn>
@@ -183,23 +190,51 @@ else
 				<FluentButton IconStart="new Icons.Regular.Size16.Delete()"
 							  Appearance="Appearance.Outline"
 							  OnClick="@(() => RemoveInstruction(instruction))" />
-				<FluentDataGrid id="defaultGrid2"
-								Items="instruction.Steps.AsQueryable().OrderBy(t => t.StepNumber)"
+				<FluentDataGrid Items="instruction.Steps.AsQueryable().OrderBy(t => t.StepNumber)"
 								GridTemplateColumns="80px auto auto 1fr"
 								TGridItem="StepDto"
-								MultiLine="true"
-								RowSize="DataGridRowSize.Large">
+								MultiLine="true" >
 
 					<TemplateColumn Context="step" Title="Steg">
 						@step.StepNumber
 					</TemplateColumn>
 
 					<TemplateColumn Context="step" Title="Text">
-						<FluentTextArea @bind-Value="step.Text" Rows="4" Style="width:350px"/>
+						<FluentTextArea @bind-Value="step.Text" Rows="5" Style="width:350px"/>
 					</TemplateColumn>
 
-					<TemplateColumn Context="step" Title="Bild-URL">
-						<FluentTextField @bind-Value="step.ImageUrl" />
+					<TemplateColumn Context="step" Title="Bild (valfritt)">
+						@{
+							var uploaderId = $"file-uploader-{Guid.NewGuid()}";
+						}
+
+						@if (!string.IsNullOrEmpty(step.ImageUrl))
+						{
+							<div style="position: relative; display: inline-block;">
+								<img src="@step.ImageUrl" style="max-width: 100px; max-height: 100px; display: block;" />
+
+								<FluentButton BackgroundColor="rgba(0, 0, 0, 0.6)"
+											  Style="position: absolute; top: 0; right: 0; margin:2px; width: 20px; height: 20px; min-width: 0; min-height: 0;"
+											  OnClick="@(() => RemoveStepImage(step))" >
+									<FluentIcon Value="@(new Icons.Filled.Size16.Dismiss())" Color="Color.Lightweight" />
+								</FluentButton>
+							</div>
+						}
+						else
+						{
+							<FluentInputFile Id="@uploaderId"
+											 Accept="image/*"
+											 MaximumFileSize="@(10*1024*1024)"
+											 Mode="InputFileMode.Stream"
+											 OnCompleted="@(files => OnStepImageSelected(files, step))">
+								<ChildContent>
+									<div class="mt-4">
+										Dra och släpp bilden du vill ladda upp, <br>
+										eller <label for="@uploaderId">klicka här</label>
+									</div>
+								</ChildContent>
+							</FluentInputFile>
+						}
 					</TemplateColumn>
 
 					<TemplateColumn Context="step" Align="Align.End">

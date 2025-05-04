@@ -333,4 +333,26 @@ public partial class EditRecipe : ComponentBase
 
         StateHasChanged();
     }
+
+    private async Task OnStepImageSelected(IEnumerable<FluentInputFileEventArgs> files, StepDto step)
+    {
+        var file = files.FirstOrDefault();
+        if (file?.Stream == null)
+            return;
+
+        await using var stream = file.Stream;
+
+        var blobFileName = Guid.NewGuid().ToString() + Path.GetExtension(file.Name);
+
+        var url = await ImageService.UploadImageAsync(blobFileName, stream);
+
+        step.ImageUrl = url;
+
+        StateHasChanged();
+    }
+    private void RemoveStepImage(StepDto step)
+    {
+        step.ImageUrl = "";
+        StateHasChanged();
+    }
 }
