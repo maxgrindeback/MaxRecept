@@ -14,6 +14,7 @@ public partial class CustomAutocomplete<T> : ComponentBase
 	[Parameter] public IEnumerable<string>? Placeholders { get; set; }
 	[Parameter] public string? InitialSelectedLabel { get; set; }
 	[Parameter] public int? InitialSelectedId { get; set; }
+	[Parameter] public string? Width { get; set; }
 
 	private readonly Random _random = new();
 	private string GetPlaceholder()

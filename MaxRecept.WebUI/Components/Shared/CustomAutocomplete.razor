@@ -9,7 +9,7 @@
 <FluentAutocomplete TOption="AutocompleteOptionDto"
 					AutoComplete="off"
 					Autofocus="true"
-					Width="250px"
+					Width="@(Width ?? "250px")"
 					Placeholder="@GetPlaceholder()"
 					OnOptionsSearch="@(async e => await HandleSearchWithPostProcessing(e))"
 					MaximumSelectedOptions="1"

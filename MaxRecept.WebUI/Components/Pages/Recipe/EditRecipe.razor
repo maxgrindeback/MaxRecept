@@ -124,7 +124,7 @@ else
 								MultiLine="false"
 								RowSize="DataGridRowSize.Medium">
 					<TemplateColumn Context="ingredient" Title="Kvantitet" Align="Align.Start">
-						<FluentNumberField @bind-Value="ingredient.Quantity" Max="9999" Min="0 " />
+						<FluentNumberField @bind-Value="ingredient.Quantity" Max="9999" Min="0 " Style="width: 120px;"/>
 					</TemplateColumn>
 					<TemplateColumn Context="ingredient" Title="Enhet" Align="Align.Start">
 						<CustomAutocomplete T="RecipeIngredientDto"
@@ -133,7 +133,8 @@ else
 											Placeholders=@(new List<string> { "kg", "dl", "msk", "st", "paket" } )
 											OnSelectItem=@OnSelectUnitAsync
 											InitialSelectedLabel=@(ingredient?.Unit?.Name)
-											InitialSelectedId=@(ingredient?.Unit?.Id) />
+											InitialSelectedId=@(ingredient?.Unit?.Id)
+											Width="180px" />
 					</TemplateColumn>
 					<TemplateColumn Context="ingredient" Title="Ingrediens" Align="Align.Start">
 						<CustomAutocomplete T="RecipeIngredientDto"
