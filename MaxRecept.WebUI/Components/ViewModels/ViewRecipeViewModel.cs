@@ -6,13 +6,14 @@ public class ViewRecipeViewModel : RecipeDto
 {
     public string SelectedServings
     {
-        get => Servings.ToString();
+        get => _selectedServings.ToString();
         set
         {
             if (int.TryParse(value, out var result))
             {
-                Servings = result;
+                _selectedServings = result;
             }
         }
     }
+    private int _selectedServings;
 }
