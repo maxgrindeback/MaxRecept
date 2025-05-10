@@ -4,8 +4,5 @@ namespace MaxRecept.Infrastructure.Persistence.Entities.Identity;
 
 public class ApplicationUser : IdentityUser
 {
-	public ApplicationUser()
-	{
-
-	}
+    public string? ProfilePictureUrl { get; set; }
 }

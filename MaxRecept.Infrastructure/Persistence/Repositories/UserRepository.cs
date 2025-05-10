@@ -55,4 +55,21 @@ public class UserRepository(IDbContextFactory<ApplicationDbContext> contextFacto
             return null;
         }
     }
+    
+    public async Task<EditApplicationUserDto?> GetEditUserAsync(string userId)
+	{
+        try
+        {
+            await using var context = contextFactory.CreateDbContext();
+
+            var entity = await context.Users.FirstOrDefaultAsync(t => t.Id == userId);
+
+            return entity.Adapt<EditApplicationUserDto>();
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "Error while retrieving user with ID '{UserId}'.", userId);
+            return null;
+        }
+    }
 }

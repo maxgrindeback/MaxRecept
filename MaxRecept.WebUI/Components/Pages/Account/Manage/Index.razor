@@ -1,73 +1,38 @@
 ﻿@page "/Account/Manage"
-
-@inject UserManager<ApplicationUser> UserManager
-@inject SignInManager<ApplicationUser> SignInManager
 @inject IdentityUserAccessor UserAccessor
 @inject IdentityRedirectManager RedirectManager
+@rendermode InteractiveServer
 
-<PageTitle>Profile</PageTitle>
+<PageTitle>Profil</PageTitle>
 
-<h3>Profile</h3>
-<StatusMessage />
-
-<div class="row">
-    <div class="col-md-6">
-        <EditForm Model="Input" FormName="profile" OnValidSubmit="OnValidSubmitAsync" method="post">
+@if(User == null)
+{
+    <h2>laddar</h2>
+}
+else
+{
+    <CustomCard Type="CustomCardType.Outer" HeaderText="Profil" >
+        <EditForm Model="@User" OnValidSubmit="OnValidSubmitAsync" FormName="profile">
             <DataAnnotationsValidator />
             <ValidationSummary class="text-danger" role="alert" />
-            <div class="form-floating mb-3">
-                <input type="text" value="@username" class="form-control" placeholder="Please choose your username." disabled />
-                <label for="username" class="form-label">Username</label>
-            </div>
-            <div class="form-floating mb-3">
-                <InputText @bind-Value="Input.PhoneNumber" class="form-control" placeholder="Please enter your phone number." />
-                <label for="phone-number" class="form-label">Phone number</label>
-                <ValidationMessage For="() => Input.PhoneNumber" class="text-danger" />
-            </div>
-            <button type="submit" class="w-100 btn btn-lg btn-primary">Save</button>
+
+            <FluentStack Orientation="Orientation.Vertical">
+                <FluentTextField Label="Användarnamn" @bind-Value="User!.UserName"></FluentTextField>
+                <ValidationMessage For="() => User.UserName" />
+
+                <FluentLabel Typo="Typography.Body">Profilbild</FluentLabel>
+                <FluentButton OnClick="RemoveImage">Ta bort bild</FluentButton>
+                @if (!string.IsNullOrEmpty(User.ProfilePictureUrl))
+                {
+                    <img src="@User.ProfilePictureUrl" style="max-width: 100px; max-height: 100px;" />
+                }
+                else
+                {
+                    <ImagePicker OnImageUploaded="result => HandleImageUpload(result)" />
+                }
+
+                <FluentButton Type="ButtonType.Submit">Spara</FluentButton>
+            </FluentStack>
         </EditForm>
-    </div>
-</div>
-
-@code {
-    private ApplicationUser user = default!;
-    private string? username;
-    private string? phoneNumber;
-
-    [CascadingParameter]
-    private HttpContext HttpContext { get; set; } = default!;
-
-    [SupplyParameterFromForm]
-    private InputModel Input { get; set; } = new();
-
-    protected override async Task OnInitializedAsync()
-    {
-        user = await UserAccessor.GetRequiredUserAsync(HttpContext);
-        username = await UserManager.GetUserNameAsync(user);
-        phoneNumber = await UserManager.GetPhoneNumberAsync(user);
-
-        Input.PhoneNumber ??= phoneNumber;
-    }
-
-    private async Task OnValidSubmitAsync()
-    {
-        if (Input.PhoneNumber != phoneNumber)
-        {
-            var setPhoneResult = await UserManager.SetPhoneNumberAsync(user, Input.PhoneNumber);
-            if (!setPhoneResult.Succeeded)
-            {
-                RedirectManager.RedirectToCurrentPageWithStatus("Error: Failed to set phone number.", HttpContext);
-            }
-        }
-
-        await SignInManager.RefreshSignInAsync(user);
-        RedirectManager.RedirectToCurrentPageWithStatus("Your profile has been updated", HttpContext);
-    }
-
-    private sealed class InputModel
-    {
-        [Phone]
-        [Display(Name = "Phone number")]
-        public string? PhoneNumber { get; set; }
-    }
+    </CustomCard>
 }

@@ -3,19 +3,26 @@ using MaxRecept.Domain.DTOs;
 using MaxRecept.Domain.Repositories;
 
 namespace MaxRecept.Application.Services;
-public class UserService(IUserRepository userRepository) : IUserService
+public class UserService(IUserRepository userRepository, IIdentityService identityService) : IUserService
 {
     private readonly IUserRepository _userRepository = userRepository;
+    private readonly IIdentityService _identityService = identityService;
 
     public async Task<ApplicationUserDto?> GetCreatedByUserAsync(int recipeId)
     {
-        var dto = await _userRepository.GetCreatedByUserAsync(recipeId);
-        return dto;
+        return await _userRepository.GetCreatedByUserAsync(recipeId);
     }
 
     public async Task<PublicUserInfoDto?> GetPublicUserInfoAsync(string userId)
     {
-        var dto = await _userRepository.GetPublicUserInfoAsync(userId);
-        return dto;
+        return await _userRepository.GetPublicUserInfoAsync(userId);
+    }
+    public async Task<EditApplicationUserDto?> GetEditUserAsync()
+    {
+        var userId = await _identityService.GetUserIdAsync();
+        if(userId == null)
+            return null;
+
+        return await _userRepository.GetEditUserAsync(userId);
     }
 }
