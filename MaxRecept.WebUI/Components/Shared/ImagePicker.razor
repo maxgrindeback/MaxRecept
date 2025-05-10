@@ -1,0 +1,13 @@
+﻿<FluentInputFile Id="@uploaderId"
+				 Accept="image/*"
+				 MaximumFileSize="@(10*1024*1024)"
+				 Mode="InputFileMode.Stream"
+				 MaximumFileCount="1"
+				 OnCompleted="@(files => OnImageSelected(files))">
+	<ChildContent>
+		<div class="mt-4">
+			Dra och släpp bilden du vill ladda upp,
+			eller <label for="@uploaderId">klicka här</label>
+		</div>
+	</ChildContent>
+</FluentInputFile>

@@ -4,6 +4,7 @@ using MaxRecept.Domain.DTOs;
 using MaxRecept.WebUI.Components.Pages.Admin;
 using Microsoft.AspNetCore.Components;
 using Microsoft.FluentUI.AspNetCore.Components;
+using System;
 using System.Linq;
 
 namespace MaxRecept.WebUI.Components.Pages.Recipe;
@@ -316,40 +317,17 @@ public partial class EditRecipe : ComponentBase
         e.Items = await RecipeTagService.RecipeTagAutocomplete(e.Text);
     }
 
-    private async Task OnImageSelected(IEnumerable<FluentInputFileEventArgs> files, ImageDto image)
+    private void HandleImageUpload((string originalFileName, string blobFileName, string url) result, ImageDto image)
     {
-        var file = files.FirstOrDefault();
-        if (file?.Stream == null)
-            return;
-
-        await using var stream = file.Stream;
-
-        var blobFileName = Guid.NewGuid().ToString() + Path.GetExtension(file.Name);
-
-        var url = await ImageService.UploadImageAsync(blobFileName, stream);
-
-        image.Url = url;
-        image.FileName = file.Name;
-
-        StateHasChanged();
+        image.Url = result.url;
+        image.FileName = result.originalFileName;
+    }
+    
+    private void HandleStepImageUpload((string originalFileName, string blobFileName, string url) result, StepDto step)
+    {
+        step.ImageUrl = result.url;
     }
 
-    private async Task OnStepImageSelected(IEnumerable<FluentInputFileEventArgs> files, StepDto step)
-    {
-        var file = files.FirstOrDefault();
-        if (file?.Stream == null)
-            return;
-
-        await using var stream = file.Stream;
-
-        var blobFileName = Guid.NewGuid().ToString() + Path.GetExtension(file.Name);
-
-        var url = await ImageService.UploadImageAsync(blobFileName, stream);
-
-        step.ImageUrl = url;
-
-        StateHasChanged();
-    }
     private void RemoveStepImage(StepDto step)
     {
         step.ImageUrl = "";

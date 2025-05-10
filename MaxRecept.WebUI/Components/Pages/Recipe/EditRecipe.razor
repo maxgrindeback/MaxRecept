@@ -53,28 +53,13 @@ else
 			</TemplateColumn>
 
 			<TemplateColumn Context="image" Title="Bild">
-				@{
-					var uploaderId = $"file-uploader-{Guid.NewGuid()}";
-				}
-
 				@if (!string.IsNullOrEmpty(image.Url))
 				{
 					<img src="@image.Url" style="max-width: 100px; max-height: 100px;" />
 				}
 				else
 				{
-					<FluentInputFile Id="@uploaderId"
-									 Accept="image/*"
-									 MaximumFileSize="@(10*1024*1024)"
-									 Mode="InputFileMode.Stream"
-									 OnCompleted="@(files => OnImageSelected(files, image))">
-						<ChildContent>
-							<div class="mt-4">
-								Dra och släpp bilden du vill ladda upp,
-								eller <label for="@uploaderId">klicka här</label>
-							</div>
-						</ChildContent>
-					</FluentInputFile>
+					<ImagePicker OnImageUploaded="result => HandleImageUpload(result, image)" />
 				}
 			</TemplateColumn>
 			<TemplateColumn Context="image" Align="Align.End">
@@ -205,10 +190,6 @@ else
 					</TemplateColumn>
 
 					<TemplateColumn Context="step" Title="Bild (valfritt)">
-						@{
-							var uploaderId = $"file-uploader-{Guid.NewGuid()}";
-						}
-
 						@if (!string.IsNullOrEmpty(step.ImageUrl))
 						{
 							<div style="position: relative; display: inline-block;">
@@ -223,18 +204,7 @@ else
 						}
 						else
 						{
-							<FluentInputFile Id="@uploaderId"
-											 Accept="image/*"
-											 MaximumFileSize="@(10*1024*1024)"
-											 Mode="InputFileMode.Stream"
-											 OnCompleted="@(files => OnStepImageSelected(files, step))">
-								<ChildContent>
-									<div class="mt-4">
-										Dra och släpp bilden du vill ladda upp, <br>
-										eller <label for="@uploaderId">klicka här</label>
-									</div>
-								</ChildContent>
-							</FluentInputFile>
+							<ImagePicker OnImageUploaded="result => HandleStepImageUpload(result, step)" />
 						}
 					</TemplateColumn>
 
