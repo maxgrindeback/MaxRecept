@@ -37,31 +37,67 @@
                                   Placeholder="Sök efter recept"
                                   AutoComplete="off"
                                   Maxlength="100" />
-                    @if (isSignedIn)
-                    {
-                        <NavLink class="nav-link" href="Account/Manage">
-                            <FluentIcon Value=@(new Icons.Regular.Size24.Person())
-                                        Color=@Color.Lightweight
-                                        Title="Mitt konto" /> @* TODO: but till persona med profilbild eller initialer om man ska kunna ha namn. Lägg till dropdown med logga ut, min profil, etc. kanske ProfileMenu istället för persona *@
-                        </NavLink>
-                        <NavLink class="nav-link" href="Account/Logout">
-                            Logga ut
-                        </NavLink>
-                    }
-                    else
-                    {
-                        @* <NavLink class="nav-link" href="Account/Login"> *@
-                        <a class="nav-link" href="Account/Login">
-                            <FluentPersona Image="@(new Icons.Regular.Size48.Person().ToDataUri(size: "30px", color: "white"))"
-                                           ImageSize="40px"
-                                           @ref="fluentPersona">
-                            </FluentPersona>
-                            @*                 <FluentIcon Value=@(new Icons.Regular.Size24.Person())
+                    <AuthorizeView>
+                        <Authorized>
+@*                             <NavLink class="nav-link" href="Account/Manage">
+                                <FluentIcon Value=@(new Icons.Regular.Size24.Person())
+                                            Color=@Color.Lightweight
+                                            Title="Mitt konto" /> 
+                            </NavLink>
+                            <NavLink class="nav-link" href="Account/Logout">
+                                Logga ut
+                            </NavLink> *@
+                            @* TODO: but till persona med profilbild eller initialer om man ska kunna ha namn. Lägg till dropdown med logga ut, min profil, etc. kanske ProfileMenu istället för persona *@
+
+                            <FluentProfileMenu Initials="BG"
+                                            FullName=""
+                                            Style="--fluent-profile-menu-hover: var(--neutral-stroke-focus); padding: 4px;">
+                                <StartTemplate>
+                                    Max Grindebäck
+                                </StartTemplate>
+                                <HeaderTemplate>
+                                    <FluentLabel Typo="@Typography.Header">Bill Gates</FluentLabel>
+                                </HeaderTemplate>
+                                <ChildContent>
+                                    <div style="width: 250px; height: 80px">
+                                        @* <FluentLabel Typo="@Typography.Header" Style="font-weight: bold;">Bill Gates</FluentLabel> *@
+                                        <div class="d-flex flex-column gap-1">
+                                            <FluentLabel>bill.gates@microsoft.com</FluentLabel>
+                                            <FluentAnchor Appearance="@Appearance.Hypertext"
+                                                            Href="Account/Manage">
+                                                Mitt konto
+                                            </FluentAnchor>
+                                            <FluentAnchor Appearance="@Appearance.Hypertext"
+                                                            Href="Account/Logout">
+                                                Logga ut
+                                            </FluentAnchor>
+                                        </div>
+                                    </div>
+                                </ChildContent>
+@*                                 <FooterTemplate>
+                                    <FluentStack>
+                                        <FluentSpacer />
+                                        <FluentAnchor Appearance="@Appearance.Hypertext"
+                                                      Href="https://microsoft.com"
+                                                      Target="_blank">About</FluentAnchor>
+                                    </FluentStack>
+                                </FooterTemplate> *@
+                            </FluentProfileMenu>
+                        </Authorized>
+                        <NotAuthorized>
+                            @* <NavLink class="nav-link" href="Account/Login"> *@
+                            <a class="nav-link" href="Account/Login">
+                                <FluentPersona Image="@(new Icons.Regular.Size48.Person().ToDataUri(size: "30px", color: "white"))"
+                                               ImageSize="40px"
+                                               @ref="fluentPersona">
+                                </FluentPersona>
+                                @*                 <FluentIcon Value=@(new Icons.Regular.Size24.Person())
                         Color=@Color.Lightweight
                         Title="Logga in" /> *@
-                        </a>
-                        @* </NavLink> *@
-                    }
+                            </a>
+                            @* </NavLink> *@
+                        </NotAuthorized>
+                    </AuthorizeView>
                 </div>
             </div>
         </div>
