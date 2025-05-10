@@ -54,12 +54,12 @@ public partial class CustomCard : ComponentBase
         var paddingOuter = width < 575 ? "15px" : "20px";
         var paddingInner = width < 575 ? "10px" : "15px";
 
-        var common = $"height:fit-content; background-color:var(--neutral-layer-1); border: 1px solid var(--neutral-stroke-rest);";
+        var common = $"height:fit-content; background-color:var(--neutral-layer-1);";
 
         _baseStyle = Type switch
         {
-            CustomCardType.Outer => $"{common} padding:{paddingOuter}; margin-bottom:15px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04); border-radius:6px;",
-            CustomCardType.Inner => $"{common} padding:{paddingInner}; margin-bottom:10px; box-shadow: none; border-radius:4px;",
+            CustomCardType.Outer => $"{common} padding:{paddingOuter}; margin-bottom:15px; border-radius:6px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.03);",
+            CustomCardType.Inner => $"{common} padding:{paddingInner}; margin-bottom:10px; border-radius:4px; border: 1px solid var(--neutral-stroke-active);",
             _ => "height:fit-content;"
         };
 

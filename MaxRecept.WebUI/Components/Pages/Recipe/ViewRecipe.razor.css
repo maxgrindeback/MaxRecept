@@ -41,7 +41,7 @@
 
 #imageCarousel {
     height: auto;
-    border: 2px solid var(--neutral-stroke-rest);
+    /*border: 2px solid var(--neutral-stroke-rest);*/
     border-radius: 6px;
     overflow: hidden;
 }
