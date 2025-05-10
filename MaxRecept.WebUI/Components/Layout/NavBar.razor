@@ -75,17 +75,14 @@
                             </FluentProfileMenu>
                         </Authorized>
                         <NotAuthorized>
-                            @* <NavLink class="nav-link" href="Account/Login"> *@
-                            <a class="nav-link" href="Account/Login">
-                                <FluentPersona Image="@(new Icons.Regular.Size48.Person().ToDataUri(size: "30px", color: "white"))"
-                                               ImageSize="40px"
-                                               @ref="_fluentPersona">
-                                </FluentPersona>
-                                @*                 <FluentIcon Value=@(new Icons.Regular.Size24.Person())
-                        Color=@Color.Lightweight
-                        Title="Logga in" /> *@
+                            <a class="nav-link login-link" href="Account/Login">
+                                <FluentStack Orientation="Orientation.Horizontal"
+                                             VerticalAlignment="VerticalAlignment.Center">
+                                    <FluentLabel Typo="Typography.Body">Logga in</FluentLabel>
+                                    <FluentPersona Image="@(new Icons.Regular.Size48.Person().ToDataUri(size: "30px", color: "white"))"
+                                                   ImageSize="36px" />
+                                </FluentStack>
                             </a>
-                            @* </NavLink> *@
                         </NotAuthorized>
                     </AuthorizeView>
                 </div>
