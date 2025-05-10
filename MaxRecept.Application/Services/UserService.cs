@@ -25,4 +25,12 @@ public class UserService(IUserRepository userRepository, IIdentityService identi
 
         return await _userRepository.GetEditUserAsync(userId);
     }
+    public async Task<ApplicationUserDto?> GetCurrentUserAsync()
+    {
+        var userId = await _identityService.GetUserIdAsync();
+        if (userId == null)
+            return null;
+
+        return await _userRepository.GetUserAsync(userId);
+    }
 }

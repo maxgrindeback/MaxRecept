@@ -2,6 +2,7 @@
 
 using MaxRecept.Application.Services;
 using MaxRecept.Application.Services.Interfaces;
+using MaxRecept.Domain.DTOs;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Routing;
 using Microsoft.FluentUI.AspNetCore.Components;
@@ -12,6 +13,7 @@ public partial class NavBar : ComponentBase, IDisposable
 {
     [Inject] public required IIdentityService IdentityService { get; set; }
     [Inject] public required NavigationManager NavigationManager { get; set; }
+    [Inject] public required IUserService UserService { get; set; }
 
     //[Inject]
     //private AccentStrokeControlActive AccentStrokeControlActive { get; set; } = default!;
@@ -25,20 +27,22 @@ public partial class NavBar : ComponentBase, IDisposable
     public DesignThemeModes Mode { get; set; }
     public OfficeColor? OfficeColor { get; set; }
 
-    private string query = string.Empty;
-    private bool isSignedIn;
-    private FluentPersona? fluentPersona;
+    private string _query = string.Empty;
+    private bool _isSignedIn;
+    private FluentPersona? _fluentPersona;
+    private ApplicationUserDto? _user;
 
     protected override async Task OnInitializedAsync()
     {
-        isSignedIn = await IdentityService.IsSignedInAsync();
+        _user = await UserService.GetCurrentUserAsync();
+        _isSignedIn = await IdentityService.IsSignedInAsync();
         NavigationManager.LocationChanged += OnLocationChanged;
     }
 
     private void OnLocationChanged(object? sender, LocationChangedEventArgs e)
     {
         // Make sure query is cleared after search
-        query = string.Empty;
+        _query = string.Empty;
         StateHasChanged();
     }
 
@@ -68,9 +72,9 @@ public partial class NavBar : ComponentBase, IDisposable
 
     private void HandleSearchInput()
     {
-        if (query.Length > 0)
+        if (_query.Length > 0)
         {
-            NavigationManager.NavigateTo($"/Search?q={query}");
+            NavigationManager.NavigateTo($"/Search?q={_query}");
         }
     }
 }

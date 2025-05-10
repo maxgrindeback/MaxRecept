@@ -3,7 +3,7 @@
 	<!-- User card -->
 	<CustomCard Type="CustomCardType.Inner"
 				OnClick="OnUserCardClick">
-		<FluentPersona Name="@User.UserName" ImageSize="50px">
+		<FluentPersona Name="@User.UserName" Image="@User.ProfilePictureUrl" ImageSize="50px">
 			<FluentLabel Color="Color.Neutral" Weight="FontWeight.Bold">@User.UserName</FluentLabel>
 			<FluentLabel Color="Color.Info">@User.NumberOfRecipes recept</FluentLabel>
 			<FluentLabel Color="Color.Info">@User.AverageRating.ToString("0.0#") av 5 (@User.NumberOfRatings röster)</FluentLabel>

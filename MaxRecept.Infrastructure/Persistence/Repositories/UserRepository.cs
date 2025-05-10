@@ -18,6 +18,7 @@ public class UserRepository(IDbContextFactory<ApplicationDbContext> contextFacto
             {
                 Id = r.CreatedByUser.Id,
                 UserName = r.CreatedByUser.UserName ?? "",
+                ProfilePictureUrl = r.CreatedByUser.ProfilePictureUrl,
                 NumberOfRecipes = context.Recipes.Count(rr => rr.CreatedByUserId == r.CreatedByUserId),
                 NumberOfRatings = context.Ratings.Count(rr => rr.Recipe.CreatedByUserId == r.CreatedByUserId && rr.Value >= 1 && rr.Value <= 5),
                 AverageRating = (decimal?)context.Ratings
@@ -46,12 +47,30 @@ public class UserRepository(IDbContextFactory<ApplicationDbContext> contextFacto
             return new PublicUserInfoDto
             {
                 UserName = entity.UserName ?? string.Empty,
+                ProfilePictureUrl = entity.ProfilePictureUrl,
                 UserRecipes = userRecipes
             };
         }
         catch (Exception ex)
         {
             logger.LogError(ex, "Error while retrieving public user info for ID '{UserId}'.", userId);
+            return null;
+        }
+    }
+    
+    public async Task<ApplicationUserDto?> GetUserAsync(string userId)
+	{
+        try
+        {
+            await using var context = contextFactory.CreateDbContext();
+
+            var entity = await context.Users.FirstOrDefaultAsync(t => t.Id == userId);
+
+            return entity.Adapt<ApplicationUserDto>();
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "Error while retrieving user with ID '{UserId}'.", userId);
             return null;
         }
     }

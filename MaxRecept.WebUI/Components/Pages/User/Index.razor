@@ -11,8 +11,13 @@
 else
 {
     <h2>@PublicUserInfo.UserName</h2>
-    <strong>Recept av användaren:</strong>
 
+    @if(PublicUserInfo.ProfilePictureUrl != null)
+    {
+        <img class="img-thumbnail" style="max-height: 200px; width:auto;" src="@PublicUserInfo.ProfilePictureUrl" />
+    }
+    <br />
+    <strong>Recept av användaren:</strong>
     @foreach(var recipe in PublicUserInfo.UserRecipes)
     {
         <p>@recipe.Name</p>
