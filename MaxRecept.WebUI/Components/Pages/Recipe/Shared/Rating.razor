@@ -1,5 +1,4 @@
-﻿<CustomCard Type="CustomCardType.Inner"
-			OnClick="OpenRateDialogAsync">
+﻿<InnerCard OnClick="OpenRateDialogAsync">
 	@if(RecipeRating == null)
 	{
 		<p>laddar</p>
@@ -17,4 +16,4 @@
 			<FluentLabel Color="Color.Info">Du har gett receptet @RecipeRating.UserRating av 5</FluentLabel>
 		}
 	}
-</CustomCard>
+</InnerCard>

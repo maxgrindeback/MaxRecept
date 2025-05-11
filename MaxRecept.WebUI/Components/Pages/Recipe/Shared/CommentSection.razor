@@ -1,4 +1,4 @@
-﻿<CustomCard Type="CustomCardType.Outer" HeaderText="@(Comments != null ? "Kommentarer (" + TotalCommentCount + ")" : "Kommentarer")">
+﻿<Card HeaderText="@(Comments != null ? "Kommentarer (" + TotalCommentCount + ")" : "Kommentarer")">
 	<CommentInput RecipeId="RecipeId"
 				  OnCommentAdded="OnCommentAdded" />
 
@@ -23,4 +23,4 @@
 		<!-- Loading -->
 		<FluentProgressRing></FluentProgressRing>
 	}
-</CustomCard>
+</Card>

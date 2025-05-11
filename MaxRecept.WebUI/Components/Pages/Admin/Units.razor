@@ -14,7 +14,7 @@
 }
 
 @* Wrapped in div & overflow-column to make select visible. https://github.com/microsoft/fluentui-blazor/issues/217#issuecomment-1919427222 *@
-<CustomCard HeaderText="Enheter" CustomHeaderContent="AddButtonFragment">
+<Card HeaderText="Enheter" CustomHeaderContent="AddButtonFragment">
     <div>
         <FluentDataGrid TGridItem="AdminUnitViewModel"
                         Items="UnitViewModels?.AsQueryable()"
@@ -49,4 +49,4 @@
         </FluentDataGrid>
     </div>
     <FluentPaginator State="@_pagination" />
-</CustomCard>
+</Card>

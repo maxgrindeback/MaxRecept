@@ -11,7 +11,7 @@
 }
 else
 {
-    <CustomCard Type="CustomCardType.Outer" HeaderText="Profil" >
+    <Card HeaderText="Profil" >
         <EditForm Model="@User" OnValidSubmit="OnValidSubmitAsync" FormName="profile">
             <DataAnnotationsValidator />
             <ValidationSummary class="text-danger" role="alert" />
@@ -34,5 +34,5 @@ else
                 <FluentButton Type="ButtonType.Submit">Spara</FluentButton>
             </FluentStack>
         </EditForm>
-    </CustomCard>
+    </Card>
 }

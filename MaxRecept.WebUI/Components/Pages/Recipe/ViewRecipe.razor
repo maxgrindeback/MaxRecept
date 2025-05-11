@@ -22,7 +22,7 @@ else
 		</Authorized>
 	</AuthorizeView>
 
-	<CustomCard Type="CustomCardType.Outer">
+	<Card>
 		<div class="responsive-layout">
 
 			<!-- LEFT: Image carousel (flex-grow) -->
@@ -64,16 +64,16 @@ else
 
 			<!-- RIGHT: Fixed width details -->
 			<div class="responsive-right">
-				<CustomCard Type="CustomCardType.Inner">
+				<InnerCard>
 					<FluentLabel Typo="Typography.PageTitle">@Recipe?.Name</FluentLabel>
 					<FluentLabel Typo="Typography.Body" Class="mt-2 mb-2">@Recipe?.Description</FluentLabel>
-				</CustomCard>
+				</InnerCard>
 
 				<!-- Created by user -->
 				<CreatedByUser RecipeId="Id"></CreatedByUser>
 
 				<FluentStack>
-					<CustomCard Type="CustomCardType.Inner">
+					<InnerCard>
 						<FluentStack VerticalAlignment="VerticalAlignment.Center">
 							<FluentIcon Value="@(new Icons.Regular.Size32.Timer())" Color="Color.Accent" />
 							@if (Recipe.TotalMinutes > Recipe.ActiveMinutes)
@@ -88,8 +88,8 @@ else
 								<FluentLabel Color="Color.Neutral">@Recipe.ActiveMinutes minuter</FluentLabel>
 							}
 						</FluentStack>
-					</CustomCard>
-					<CustomCard Type="CustomCardType.Inner">
+					</InnerCard>
+					<InnerCard>
 						<div @onmouseover="OnMouseOverLike" @onmouseout="OnMouseLeavingLike">
 							@if (_mouseOverLike || _hasLikedRecipe)
 							{
@@ -101,11 +101,11 @@ else
 							}
 							<FluentIcon Value="@(new Icons.Regular.Size32.TextBulletListSquare())" Color="Color.Accent" />
 						</div>
-					</CustomCard>
+					</InnerCard>
 				</FluentStack>
 				@if (Recipe.RecipeTags.Any())
 				{
-					<CustomCard Type="CustomCardType.Inner">
+					<InnerCard>
 						<FluentStack HorizontalGap="5" VerticalGap="5" Wrap=true>
 
 							@foreach (var tag in Recipe.RecipeTags)
@@ -117,25 +117,25 @@ else
 								</a>
 							}
 						</FluentStack>
-					</CustomCard>
+					</InnerCard>
 				}
 
 				<Rating RecipeId="Id"></Rating>
 
 				<FluentStack Orientation="Orientation.Horizontal">
-					<CustomCard Type="CustomCardType.Inner">
+					<InnerCard>
 						<FluentLabel Typo="Typography.Body" Color="Color.Info">Skapat: @Recipe.CreatedDateUtc.ToString("yyyy-MM-dd HH:mm")</FluentLabel>
-					</CustomCard>
+					</InnerCard>
 					@if(Recipe.ModifiedDateUtc != Recipe.CreatedDateUtc)
 					{
-						<CustomCard Type="CustomCardType.Inner">
+						<InnerCard>
 							<FluentLabel Typo="Typography.Body" Color="Color.Info">Ändrat: @Recipe.ModifiedDateUtc.ToString("yyyy-MM-dd HH:mm")</FluentLabel>
-						</CustomCard>
+						</InnerCard>
 					}
 				</FluentStack>
 			</div>
 		</div>
-	</CustomCard>
+	</Card>
 
 	@code {
 		// Custom header for the ingredient card
@@ -153,9 +153,7 @@ else
 
 	<div class="responsive-layout">
 		<div class="responsive-left">
-			<CustomCard Type="CustomCardType.Outer"
-						HeaderText="Ingredienser"
-						CustomHeaderContent="HeaderContentFragment">
+			<Card HeaderText="Ingredienser" CustomHeaderContent="HeaderContentFragment">
 				<FluentStack Orientation="Orientation.Vertical">
 					<div style="min-height:134px">
 						@foreach (var set in Recipe.RecipeIngredientSets!)
@@ -173,13 +171,13 @@ else
 						}
 					</div>
 				</FluentStack>
-			</CustomCard>
+			</Card>
 		</div>
 		<div class="responsive-right">
 			<RecipeNote RecipeId="Id"></RecipeNote>
 		</div>
 	</div>
-	<CustomCard Type="CustomCardType.Outer" HeaderText="Instruktioner">
+	<Card HeaderText="Instruktioner">
 
 		@if (Recipe.Instructions.Any()) // TODO ska alltid finnas?
 		{
@@ -250,7 +248,7 @@ else
 				}
 			}
 		}
-	</CustomCard>
+	</Card>
 
 	<!-- Comments -->
 	<CommentSection RecipeId="Id"></CommentSection>

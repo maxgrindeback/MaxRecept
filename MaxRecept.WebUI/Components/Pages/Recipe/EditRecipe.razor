@@ -18,7 +18,7 @@ else
 		Spara
 	</FluentButton>
 
-	<CustomCard>
+	<Card>
 		<FluentTextField @bind-Value=Recipe.Name Label="Namn" Autofocus="@(Id < 0)" style="width: 50%;"></FluentTextField>
 		<FluentTextArea @bind-Value=Recipe.Description Label="Beskrivning" Resize="TextAreaResize.Both" style="width: 50%;" />
 		<FluentNumberField @bind-Value="Recipe.Servings" Label="Portioner" Max="9999" Min="0 " />
@@ -36,9 +36,9 @@ else
 							OptionDisabled="@(item => item.IsGroupHeader)"
 							MaximumOptionsSearch="99999"
 							@bind-SelectedOptions="@SelectedRecipeTags" />
-	</CustomCard>
+	</Card>
 
-	<CustomCard>
+	<Card>
 		<FluentLabel Typo="Typography.PaneHeader">Bilder</FluentLabel>
 		<FluentButton IconStart="@(new Icons.Regular.Size16.Add())"
 					  OnClick="@AddImage">
@@ -76,9 +76,9 @@ else
 							  OnClick="@(() => RemoveImage(image))" />
 			</TemplateColumn>
 		</FluentDataGrid>
-	</CustomCard>
+	</Card>
 
-	<CustomCard>
+	<Card>
 		<FluentLabel Typo="Typography.PaneHeader">Ingredienser</FluentLabel>
 
 		<FluentButton IconStart="@(new Icons.Regular.Size16.Add())"
@@ -87,7 +87,7 @@ else
 		</FluentButton>
 		@foreach (var ingredientSet in Recipe.RecipeIngredientSets)
 		{
-			<CustomCard Type="CustomCardType.Inner">
+			<InnerCard>
 				<FluentTextField @bind-Value="ingredientSet.Title" Placeholder="Namn" Label="Namn" />
 
 				<FluentButton IconStart="@(new Icons.Regular.Size16.Add())"
@@ -152,11 +152,11 @@ else
 									  OnClick="@(() => RemoveIngredient(ingredientSet, ingredient))" />
 					</TemplateColumn>
 				</FluentDataGrid>
-			</CustomCard>
+			</InnerCard>
 		}
-	</CustomCard>
+	</Card>
 
-	<CustomCard>
+	<Card>
 		<FluentLabel Typo="Typography.PaneHeader">Instruktioner</FluentLabel>
 
 		<FluentButton IconStart="@(new Icons.Regular.Size16.Add())"
@@ -166,7 +166,7 @@ else
 
 		@foreach (var instruction in Recipe.Instructions)
 		{
-			<CustomCard>
+			<InnerCard>
 				<FluentTextField @bind-Value="instruction.Title" Placeholder="Namn" Label="Namn" />
 
 				<FluentButton IconStart="@(new Icons.Regular.Size16.Add())"
@@ -222,7 +222,7 @@ else
 									  OnClick="@(() => RemoveStep(instruction, step))" />
 					</TemplateColumn>
 				</FluentDataGrid>
-			</CustomCard>
+			</InnerCard>
 		}
-	</CustomCard>
+	</Card>
 }

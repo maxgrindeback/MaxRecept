@@ -1,20 +1,18 @@
 ﻿@if (User != null)
 {
 	<!-- User card -->
-	<CustomCard Type="CustomCardType.Inner"
-				OnClick="OnUserCardClick">
+	<InnerCard OnClick="OnUserCardClick">
 		<FluentPersona Name="@User.UserName" Image="@User.ProfilePictureUrl" ImageSize="50px">
 			<FluentLabel Color="Color.Neutral" Weight="FontWeight.Bold">@User.UserName</FluentLabel>
 			<FluentLabel Color="Color.Info">@User.NumberOfRecipes recept</FluentLabel>
 			<FluentLabel Color="Color.Info">@User.AverageRating.ToString("0.0#") av 5 (@User.NumberOfRatings röster)</FluentLabel>
 		</FluentPersona>
-	</CustomCard>
+	</InnerCard>
 }
 else
 {
 	<!-- Skeleton -->
-	<CustomCard Type="CustomCardType.Inner"
-				OnClick="OnUserCardClick">
+	<InnerCard OnClick="OnUserCardClick">
 		<FluentStack Orientation="Orientation.Horizontal" VerticalAlignment="VerticalAlignment.Center" Style="height: 60px;">
 			<FluentSkeleton Shape="SkeletonShape.Circle" Width="50px" Height="50px" Shimmer="true"></FluentSkeleton>
 			<div class="d-flex flex-column gap-2">
@@ -23,5 +21,5 @@ else
 				<FluentSkeleton Height="10px;" Width="200px" Shimmer="true"></FluentSkeleton>
 			</div>
 		</FluentStack>
-	</CustomCard>
+	</InnerCard>
 }
