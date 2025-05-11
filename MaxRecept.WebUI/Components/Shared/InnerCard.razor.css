@@ -1,4 +1,4 @@
-﻿.card-inner {
+﻿/*.card-inner {
     height: fit-content;
     background-color: var(--neutral-layer-1);
     width: 100%;
@@ -6,7 +6,27 @@
     margin-bottom: 10px;
     border-radius: 4px;
     border: 1px solid var(--neutral-stroke-active);
+}*/
+
+.card-inner {
+    height: fit-content;
+    /*background-color: transparent;*/
+    background-color: var(--neutral-layer-1);
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.03);
+    /*border: 1px solid var(--neutral-stroke-active);*/
 }
+
+@media (max-width: 1000px) {
+    .card-inner {
+        border: 1px solid var(--neutral-stroke-active);
+        box-shadow: none;
+    }
+}
+
 .card-inner-clickable:hover {
     cursor: pointer;
     transform: scale(1.01);

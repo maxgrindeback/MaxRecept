@@ -36,6 +36,14 @@ main {
         padding-top: 10px;
     }
 }
+
+@media (max-width: 1000px) {
+    .page {
+        /* remove bg on smaller screens */
+        background-color: var(--neutral-layer-2);
+        background-image: none;
+    }
+}
 @media (min-width: 641px) {
     .page {
         flex-direction: row;
