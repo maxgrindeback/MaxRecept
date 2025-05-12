@@ -1,52 +1,71 @@
 ﻿@using Domain.Enums
 @using MaxRecept.Domain.DTOs
 
-@if (Ingredient is RecipeAsIngredientDto recipeIngredient)
-{
-    <a href="/ViewRecipe/@recipeIngredient.UsedRecipe?.Id" target="_blank">
-        @($"{Ingredient.SelectedQuantity} ")
-        @if (EditUnitMode && Ingredient.Unit!.Type != UnitType.Other && Ingredient.Unit.ConversionFactor > 0)
-        {
-            <FluentSelect Items="availableUnits"
-                          TOption="UnitDto"
-                          OptionText="@(i => i.Name)"
-                          OptionValue="@(i => i.Id.ToString())"
-                          @bind-Value="selectedUnitId"
-                          @onchange="OnUnitChanged"
-                          Style="display: inline-block; width: auto;" />
-        }
-        else
-        {
-            @($"{recipeIngredient.SelectedUnit?.Name} ")
-        }
-        @($" {recipeIngredient.UsedRecipe?.Name}")
-    </a>
-}
-else if (Ingredient is IngredientAsIngredientDto standardIngredient)
-{
-    <FluentLabel>
-        @($"{Ingredient.SelectedQuantity.ToString("#0.##")} ")
-        @if (EditUnitMode && Ingredient.Unit!.Type != UnitType.Other && Ingredient.Unit.ConversionFactor > 0)
-        {
-            <FluentSelect Items="availableUnits"
-                          TOption="UnitDto"
-                          OptionText="@(i => i.Name)"
-                          OptionValue="@(i => i.Id.ToString())"
-                          @bind-Value="selectedUnitId"
-                          @onchange="OnUnitChanged"
-                          Style="display: inline-block; width: auto;" />
-        }
-        else
-        {
-            @($"{standardIngredient.SelectedUnit?.Name} ")
-        }
-        @($" {standardIngredient.Ingredient?.Name}")
-    </FluentLabel>
-}
-else
-{
-    <FluentLabel>Error</FluentLabel>
-}
+<div class="ingredient-row">
+    @if (Ingredient is RecipeAsIngredientDto recipeIngredient)
+    {
+        <span class="quantity-unit">
+            <FluentLabel Typo="Typography.Subject">
+                @($"{Ingredient.SelectedQuantity} ")
+                @if (EditUnitMode && Ingredient.Unit!.Type != UnitType.Other && Ingredient.Unit.ConversionFactor > 0)
+                {
+                    <FluentSelect Items="availableUnits"
+                                  TOption="UnitDto"
+                                  OptionText="@(i => i.Name)"
+                                  OptionValue="@(i => i.Id.ToString())"
+                                  @bind-Value="selectedUnitId"
+                                  @onchange="OnUnitChanged"
+                                  Style="display: inline-block; width: auto;" />
+                }
+                else
+                {
+                    @($"{recipeIngredient.SelectedUnit?.Name}")
+                }
+            </FluentLabel>
+        </span>
+        <span class="ingredient-name">
+            <a href="/ViewRecipe/@recipeIngredient.UsedRecipe?.Id" target="_blank">
+                <FluentLabel Typo="Typography.Subject">
+                    @recipeIngredient.UsedRecipe?.Name
+                </FluentLabel>
+            </a>
+        </span>
+    }
+    else if (Ingredient is IngredientAsIngredientDto standardIngredient)
+    {
+        <div class="ingredient-label">
+            <span class="quantity-unit">
+                <FluentLabel Typo="Typography.Subject">
+                    @($"{Ingredient.SelectedQuantity.ToString("#0.##")} ")
+                    @if (EditUnitMode && Ingredient.Unit!.Type != UnitType.Other && Ingredient.Unit.ConversionFactor > 0)
+                    {
+                        <FluentSelect Items="availableUnits"
+                                      TOption="UnitDto"
+                                      OptionText="@(i => i.Name)"
+                                      OptionValue="@(i => i.Id.ToString())"
+                                      @bind-Value="selectedUnitId"
+                                      @onchange="OnUnitChanged"
+                                      Style="display: inline-block; width: auto;" />
+                    }
+                    else
+                    {
+                        @($"{standardIngredient.SelectedUnit?.Name}")
+                    }
+                </FluentLabel>
+            </span>
+            <span class="ingredient-name">
+                <FluentLabel Typo="Typography.Subject">
+                    @standardIngredient.Ingredient?.Name
+                </FluentLabel>
+            </span>
+        </div>
+    }
+    else
+    {
+        <FluentLabel>Error</FluentLabel>
+    }
+</div>
+
 
 @* @if (Ingredient.Unit!.Type != UnitType.Other && Ingredient.Unit.ConversionFactor > 0)
 {	

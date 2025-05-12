@@ -17,11 +17,11 @@
 
 .responsive-left {
     flex-grow: 1;
-    max-width: calc(100% - 450px); /* Leave room for the right panel */
+    max-width: calc(100% - 475px); /* Leave room for the right panel */
 }
 
 .responsive-right {
-    width: 430px;
+    width: 460px;
     flex-shrink: 0;
 }
 

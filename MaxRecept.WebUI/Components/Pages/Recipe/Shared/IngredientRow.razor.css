@@ -1,0 +1,15 @@
+﻿.ingredient-row,
+.ingredient-label {
+    display: flex;
+    align-items: baseline;
+    margin-bottom: 4px;
+}
+
+.quantity-unit {
+    min-width: 80px;
+    display: inline-block;
+}
+
+.ingredient-name {
+    flex: 1;
+}
