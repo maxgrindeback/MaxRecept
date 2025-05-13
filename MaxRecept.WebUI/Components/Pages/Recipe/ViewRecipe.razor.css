@@ -8,11 +8,110 @@
 */
 
 
+
+
+
+/*--  redesign testing ---*/
+
+/*.full-width-section {
+    width: 100%;
+    background-color: #fff3da;*/ /* example color */
+/*}*/
+
+.full-width-inner {
+    position: relative;
+    max-width: 1300px;
+    margin: 0 auto;
+    /*padding: 30px 20px;*/ /* optional padding */
+}
+
+.recipe-info-row {
+    padding-left: 10px;
+}
+
+.section-hero {
+    background-color: #fbfbfb;
+    padding: 40px 20px;
+}
+.section-ingredients {
+    /*background-color: #efedea;*/
+    /*background-color: #717677;*/
+    /*background-color: #878787;*/
+    background-color: #f1eee4;
+    /*background-color: #9f9588;*/
+    /*background-color: #35312c;*/
+    /*background-color: #f9f5ee;*/
+    padding: 30px 20px;
+}
+
+.section-instructions {
+    /*background-color: #f2e8d5;*/
+    background-color: #fbfbfb;
+    padding: 30px 20px;
+}
+
+.section-comments {
+    background-color: #f1eee4;
+    padding: 30px 20px;
+}
+
+/*- höger/vänster test*/
+
+.ingredients-section {
+    width: 100%;
+    background: none;
+}
+
+.ingredients-wrapper {
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.ingredients-split {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+.ingredients-left {
+    flex: 2;
+    background-color: #f1eee4;
+    padding: 30px 20px;
+}
+
+.ingredients-right {
+    flex: 1;
+    background-color: #fefcf7;
+    padding: 30px 20px;
+}
+
+.ingredients-inner,
+.note-inner {
+    width: 100%;
+}
+
+@media (max-width: 1000px) {
+    .ingredients-split {
+        flex-direction: column;
+    }
+
+    .ingredients-left,
+    .ingredients-right {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+/*------*/
+
+
+
 .responsive-layout {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
-    gap: 15px;
+    gap: 25px;
 }
 
 .responsive-left {
