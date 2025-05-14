@@ -77,6 +77,14 @@
         flex: none;
         width: 100%;
     }
+
+    /* Place the note above the ingredients */
+    .section-ingredients-left {
+        order: 2;
+    }
+    .section-ingredients-right {
+        order: 1;
+    }
 }
 
 

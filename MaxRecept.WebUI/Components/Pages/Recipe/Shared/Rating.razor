@@ -1,19 +1,24 @@
-﻿<div> @* OnClick="OpenRateDialogAsync" *@
+﻿<div class="rating-card" @onclick="OpenRateDialogAsync">
 	@if(RecipeRating == null)
 	{
 		<p>laddar</p>
 	}
 	else
 	{
-		<FluentStack VerticalAlignment="VerticalAlignment.Center">
-			<FluentRating Max="5"
-						  Value="(int)Math.Round(RecipeRating.Rating)"
-						  ReadOnly="true" />
-			<FluentLabel>@RecipeRating.Rating.ToString("0.0#") av 5 (@RecipeRating.NumberOfRatings betyg)</FluentLabel>
-		</FluentStack>
-		@if (RecipeRating.UserRating > 0)
-		{
-			<FluentLabel Color="Color.Info">Du har gett receptet @RecipeRating.UserRating av 5</FluentLabel>
-		}
+		<div class="d-flex flex-row justify-content-between align-items-start">
+			<div>
+				<FluentStack VerticalAlignment="VerticalAlignment.Center">
+					<FluentRating Max="5"
+								  Value="(int)Math.Round(RecipeRating.Rating)"
+								  ReadOnly="true" />
+					<FluentLabel>@RecipeRating.Rating.ToString("0.0#") av 5 (@RecipeRating.NumberOfRatings betyg)</FluentLabel>
+				</FluentStack>
+				@if (RecipeRating.UserRating > 0)
+				{
+					<FluentLabel Color="Color.Info">Du har gett receptet @RecipeRating.UserRating av 5</FluentLabel>
+				}
+			</div>
+			<FluentIcon Value="@(new Icons.Regular.Size16.ChevronRight())" />
+		</div>
 	}
 </div>
