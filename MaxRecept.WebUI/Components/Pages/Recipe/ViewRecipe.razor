@@ -23,7 +23,7 @@ else
 	</AuthorizeView>
 
 	<section class="section-hero">
-		<div class="full-width-inner">
+		<div class="content-centered">
 			<div class="responsive-layout">
 				<!-- LEFT: Image carousel (flex-grow) -->
 				<div class="responsive-left">
@@ -171,45 +171,41 @@ else
 		</FluentStack>;
 	}
 
-	<section class="ingredients-section">
-		<div class="ingredients-split">
-			<div class="ingredients-left">
-				<div class="ingredients-inner">
-					<div class="d-flex flex-row justify-content-between align-items-end">
-						<FluentLabel Typo="Typography.PageTitle">Ingredienser</FluentLabel>
-						<div>@HeaderContentFragment</div>
-					</div>
-
-					<FluentStack Orientation="Orientation.Vertical">
-						<div style="min-height:134px">
-							@foreach (var set in Recipe.RecipeIngredientSets!)
-							{
-								if (!string.IsNullOrEmpty(set.Title))
-								{
-									<FluentLabel Typo="Typography.Header" Weight="FontWeight.Bold" Class="mt-4 mb-2">@set.Title</FluentLabel>
-								}
-								foreach (var ingredient in set.RecipeIngredients)
-								{
-									<IngredientRow Ingredient="ingredient"
-												   UpdateQuantities="UpdateQuantities"
-												   EditUnitMode="@_editUnitMode" />
-								}
-							}
-						</div>
-					</FluentStack>
+	<section class="section-ingredients">
+		<div class="content-centered section-ingredients-inner">
+			<div class="section-ingredients-left">
+				<div class="d-flex flex-row justify-content-between align-items-end">
+					<FluentLabel Typo="Typography.PageTitle">Ingredienser</FluentLabel>
+					<div>@HeaderContentFragment</div>
 				</div>
+
+				<FluentStack Orientation="Orientation.Vertical">
+					<div style="min-height:134px">
+						@foreach (var set in Recipe.RecipeIngredientSets!)
+						{
+							if (!string.IsNullOrEmpty(set.Title))
+							{
+								<FluentLabel Typo="Typography.Header" Weight="FontWeight.Bold" Class="mt-4 mb-2">@set.Title</FluentLabel>
+							}
+							foreach (var ingredient in set.RecipeIngredients)
+							{
+								<IngredientRow Ingredient="ingredient"
+												UpdateQuantities="UpdateQuantities"
+												EditUnitMode="@_editUnitMode" />
+							}
+						}
+					</div>
+				</FluentStack>
 			</div>
 
-			<div class="ingredients-right">
-				<div class="note-inner">
-					<RecipeNote RecipeId="Id"></RecipeNote>
-				</div>
+			<div class="section-ingredients-right">
+				<RecipeNote RecipeId="Id"></RecipeNote>
 			</div>
 		</div>
 	</section>
 
 	<section class="section-instructions">
-		<div class="full-width-inner">
+		<div class="content-centered">
 			<FluentLabel Typo="Typography.PageTitle">Instruktioner</FluentLabel>
 
 			@if (Recipe.Instructions.Any()) // TODO ska alltid finnas?
@@ -286,7 +282,7 @@ else
 
 	<!-- Comments -->
 	<section class="section-comments">
-		<div class="full-width-inner">
+		<div class="content-centered">
 			<CommentSection RecipeId="Id"></CommentSection>
 		</div>
 	</section>
