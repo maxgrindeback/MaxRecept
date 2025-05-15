@@ -7,7 +7,7 @@
 					 VerticalAlignment="VerticalAlignment.Top">
 			<FluentPersona Name="@User.UserName" Image="@User.ProfilePictureUrl" ImageSize="50px">
 				<FluentLabel Color="Color.Neutral" Weight="FontWeight.Bold">@User.UserName</FluentLabel>
-				<FluentLabel Color="Color.Accent">@User.NumberOfRecipes recept</FluentLabel>
+				<FluentLabel Color="Color.Info">@User.NumberOfRecipes recept</FluentLabel>
 				<FluentLabel Color="Color.Info">@User.AverageRating.ToString("0.0#") av 5 (@User.NumberOfRatings röster)</FluentLabel>
 			</FluentPersona>
 			<FluentIcon Value="@(new Icons.Regular.Size16.ChevronRight())" />

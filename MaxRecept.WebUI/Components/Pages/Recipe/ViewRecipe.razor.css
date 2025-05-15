@@ -30,24 +30,24 @@
 }
 
 .section-hero {
-    background-color: #fbfbfb;
+    background-color: #fafafa;  
     padding: 40px 20px;
 }
 
 .section-instructions {
-    background-color: #fbfbfb;
+    background-color: #fafafa;
     padding: 30px 20px;
 }
 
 .section-comments {
-    background-color: #f1eee4;
+    background-color: #f7f4ed;
     padding: 30px 20px;
 }
 
 
 .section-ingredients {
     width: 100%;
-    background: linear-gradient(to right, #f7f4ed 50%, #ede9e0 50%);
+    background: linear-gradient(to right, #f7f4ed 50%, #f1ede3 50%);
 }
 
 .section-ingredients-inner {
@@ -62,7 +62,7 @@
 
 .section-ingredients-right {
     flex: 3;
-    background-color: #ede9e0;
+    background-color: #f1ede3;
     padding: 30px 0px 30px 30px;
 }
 

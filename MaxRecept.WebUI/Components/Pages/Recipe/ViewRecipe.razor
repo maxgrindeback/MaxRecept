@@ -88,24 +88,31 @@ else
 					<FluentDivider Role="DividerRole.Presentation" Style="border-color:#6d6d6d" Class="mb-3" />
 
 					<div class="recipe-info-row">
-						<FluentStack HorizontalGap="7">
-							<div>
+						<div class="d-flex flex-row justify-content-between">
+							<div style="min-width:280px; padding-right:25px; border-right: 1px solid #6d6d6d">
 								<FluentStack VerticalAlignment="VerticalAlignment.Center">
 									<FluentIcon Value="@(new Icons.Regular.Size32.Timer())" Color="Color.Accent" />
 									@if (Recipe.TotalMinutes > Recipe.ActiveMinutes)
 									{
-										<FluentStack Orientation="Orientation.Vertical" VerticalGap="0">
-											<FluentLabel Color="Color.Neutral">@Recipe.ActiveMinutes minuter arbete</FluentLabel>
-											<FluentLabel Color="Color.Neutral">@Recipe.TotalMinutes minuter total tid</FluentLabel>
-										</FluentStack>
+										<div class="d-flex flex-row gap-1">
+											<div class="d-flex flex-column gap-1">
+												<FluentLabel Color="Color.Neutral" Weight="FontWeight.Bold">Aktiv tid:</FluentLabel>
+												<FluentLabel Color="Color.Neutral" Weight="FontWeight.Bold">Total tid:</FluentLabel>
+											</div>
+											<div class="d-flex flex-column gap-1">
+												<FluentLabel Color="Color.Neutral">@Recipe.ActiveMinutesFormatted</FluentLabel>
+												<FluentLabel Color="Color.Neutral">@Recipe.TotalMinutesFormatted</FluentLabel>
+											</div>
+										</div>
 									}
 									else
 									{
-										<FluentLabel Color="Color.Neutral">@Recipe.ActiveMinutes minuter</FluentLabel>
+										<FluentLabel Color="Color.Neutral">@Recipe.ActiveMinutesFormatted</FluentLabel>
 									}
 								</FluentStack>
 							</div>
-							<div>
+
+							<div class="d-flex flex-row align-items-center justify-content-between" style="align-self: stretch; width: 100%; padding-left:20px; padding-right:20px">
 								<div @onmouseover="OnMouseOverLike" @onmouseout="OnMouseLeavingLike">
 									@if (_mouseOverLike || _hasLikedRecipe)
 									{
@@ -115,17 +122,18 @@ else
 									{
 										<FluentIcon Value="@(new Icons.Regular.Size32.Heart())" Color="Color.Error" />
 									}
-									<FluentIcon Value="@(new Icons.Regular.Size32.TextBulletListSquare())" Color="Color.Accent" />
 								</div>
+								<FluentIcon Value="@(new Icons.Regular.Size32.TextBulletListSquare())" Color="Color.Accent" />
+								<FluentIcon Value="@(new Icons.Regular.Size32.Print())" Color="Color.Accent" />
 							</div>
-						</FluentStack>
+						</div>
 					</div>
 
 					<FluentDivider Role="DividerRole.Presentation" Style="border-color:#6d6d6d;" Class="mt-3 mb-3" />
 
 					@if (Recipe.RecipeTags.Any())
 					{
-						<div>
+						<div class="recipe-info-row">
 							<FluentStack HorizontalGap="5" VerticalGap="5" Wrap=true>
 
 								@foreach (var tag in Recipe.RecipeTags)
@@ -138,18 +146,15 @@ else
 								}
 							</FluentStack>
 						</div>
+						<FluentDivider Role="DividerRole.Presentation" Style="border-color:#6d6d6d;" Class="mt-3 mb-3" />
 					}
-					<FluentDivider Role="DividerRole.Presentation" Style="border-color:#6d6d6d;" Class="mt-3 mb-3" />
 
 					<FluentStack Orientation="Orientation.Horizontal">
-						<div>
-							<FluentLabel Typo="Typography.Body" Color="Color.Info">Skapat: @Recipe.CreatedDateUtc.ToString("yyyy-MM-dd HH:mm")</FluentLabel>
-						</div>
+						<FluentLabel Typo="Typography.Body" Color="Color.Info">Skapat: @Recipe.CreatedDateUtc.ToString("yyyy-MM-dd HH:mm")</FluentLabel>
 						@if(Recipe.ModifiedDateUtc != Recipe.CreatedDateUtc)
 						{
-							<div>
-								<FluentLabel Typo="Typography.Body" Color="Color.Info">Ändrat: @Recipe.ModifiedDateUtc.ToString("yyyy-MM-dd HH:mm")</FluentLabel>
-							</div>
+							<FluentLabel Typo="Typography.Body" Color="Color.Info">|</FluentLabel>
+							<FluentLabel Typo="Typography.Body" Color="Color.Info">Ändrat: @Recipe.ModifiedDateUtc.ToString("yyyy-MM-dd HH:mm")</FluentLabel>
 						}
 					</FluentStack>
 				</div>
