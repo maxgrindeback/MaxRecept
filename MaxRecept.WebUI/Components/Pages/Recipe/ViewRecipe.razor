@@ -72,22 +72,34 @@ else
 						<FluentLabel Typo="Typography.Body" Class="mt-3 mb-3">@Recipe?.Description</FluentLabel>
 					</div>
 
+					<!-- Tags -->
+					@if (Recipe.RecipeTags.Any())
+					{
+						<div class="recipe-info-row">
+							<FluentStack HorizontalGap="5" VerticalGap="5" Wrap=true>
+
+								@foreach (var tag in Recipe.RecipeTags)
+								{
+									<a href="@("/Search?tags=" + tag.Id)" target="_blank">
+										<FluentBadge Appearance="Appearance.Accent">
+											@tag.TagName
+										</FluentBadge>
+									</a>
+								}
+							</FluentStack>
+						</div>
+					}
 					<FluentDivider Role="DividerRole.Presentation" Style="border-color:#6d6d6d;" Class="mt-3" />
 
 					<!-- Created by user -->
-					<div class="">
-						<CreatedByUser RecipeId="Id"></CreatedByUser>
-					</div>
-
+					<CreatedByUser RecipeId="Id"></CreatedByUser>
 					<FluentDivider Role="DividerRole.Presentation" Style="border-color:#6d6d6d;" Class="" />
 					
 					<!-- Rating -->
-					<div class="">
-						<Rating RecipeId="Id"></Rating>
-					</div>
-
+					<Rating RecipeId="Id"></Rating>
 					<FluentDivider Role="DividerRole.Presentation" Style="border-color:#6d6d6d" Class="mb-3" />
 
+					<!-- Time to make & clickable icons -->
 					<div class="recipe-info-row">
 						<div class="d-flex flex-row justify-content-between">
 							<div style="min-width:280px; padding-right:25px; border-right: 1px solid #6d6d6d">
@@ -129,27 +141,9 @@ else
 							</div>
 						</div>
 					</div>
-
 					<FluentDivider Role="DividerRole.Presentation" Style="border-color:#6d6d6d;" Class="mt-3 mb-3" />
 
-					@if (Recipe.RecipeTags.Any())
-					{
-						<div class="recipe-info-row">
-							<FluentStack HorizontalGap="5" VerticalGap="5" Wrap=true>
-
-								@foreach (var tag in Recipe.RecipeTags)
-								{
-									<a href="@("/Search?tags=" + tag.Id)" target="_blank">
-										<FluentBadge Appearance="Appearance.Accent">
-											@tag.TagName
-										</FluentBadge>
-									</a>
-								}
-							</FluentStack>
-						</div>
-						<FluentDivider Role="DividerRole.Presentation" Style="border-color:#6d6d6d;" Class="mt-3 mb-3" />
-					}
-
+					<!-- Created & edited datetime -->
 					<FluentStack Orientation="Orientation.Horizontal">
 						<FluentLabel Typo="Typography.Body" Color="Color.Info">Skapat: @Recipe.CreatedDateUtc.ToString("yyyy-MM-dd HH:mm")</FluentLabel>
 						@if(Recipe.ModifiedDateUtc != Recipe.CreatedDateUtc)

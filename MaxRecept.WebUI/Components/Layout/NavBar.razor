@@ -22,15 +22,15 @@
             </ul>
 
             <div class="me-auto">
-                <div class="d-flex flex-row align-items-center gap-1">
-                    <FluentSelect Width="150px"
+                <div class="d-flex flex-row align-items-center gap-3">
+@*                     <FluentSelect Width="150px"
                                   Items="themeModeNames.Keys"
                                   @bind-SelectedOption="@Mode"
                                   @bind-SelectedOption:after="OnThemeChanged">
                         <OptionTemplate>
                             @themeModeNames[context]
                         </OptionTemplate>
-                    </FluentSelect>
+                    </FluentSelect> *@
 
                     <FluentSearch @bind-Value="@_query"
                                   @bind-Value:after=HandleSearchInput
@@ -43,7 +43,7 @@
                                                Image="@(_user?.ProfilePictureUrl)"
                                                Style="--fluent-profile-menu-hover: var(--neutral-stroke-focus); padding: 4px;">
                                 <StartTemplate>
-                                    @_user?.UserName
+                                    <FluentLabel Typo="Typography.Body" Color="Color.Fill">@_user?.UserName</FluentLabel>
                                 </StartTemplate>
                                 <HeaderTemplate>
                                     <FluentLabel Typo="@Typography.Header" Style="font-weight: bold;">@_user?.UserName</FluentLabel>
