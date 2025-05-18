@@ -13,18 +13,6 @@
 
 /*--  redesign testing ---*/
 
-/*.full-width-section {
-    width: 100%;
-    background-color: #fff3da;*/ /* example color */
-/*}*/
-
-.content-centered {
-    position: relative;
-    max-width: 1300px;
-    margin: 0 auto;
-    /*padding: 30px 20px;*/ /* optional padding */
-}
-
 .recipe-info-row {
     padding-left: 10px;
 }

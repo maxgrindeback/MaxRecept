@@ -15,13 +15,6 @@
 }
 else 
 {
-	<AuthorizeView>
-		<Authorized>
-			@* TODO: ska kolla om det är ens eget recept *@
-			<FluentAnchor Href=@($"EditRecipe/{Id}") title="Redigera recept">Redigera</FluentAnchor>
-		</Authorized>
-	</AuthorizeView>
-
 	<section class="section-hero">
 		<div class="content-centered">
 			<div class="responsive-layout">
@@ -67,7 +60,15 @@ else
 
 					<!-- Name and description-->
 					<div class="recipe-info-row">
-						<FluentLabel Typo="Typography.PageTitle">@Recipe?.Name</FluentLabel>
+						<div class="d-flex flex-row align-items-start justify-content-between">
+							<FluentLabel Typo="Typography.PageTitle">@Recipe?.Name</FluentLabel>
+							<AuthorizeView>
+								<Authorized>
+									@* TODO: ska kolla om det är ens eget recept *@
+									<FluentAnchor Href=@($"EditRecipe/{Id}") title="Redigera recept">Redigera</FluentAnchor>
+								</Authorized>
+							</AuthorizeView>
+						</div>
 						<FluentLabel Typo="Typography.Body" Class="mt-3 mb-3">@Recipe?.Description</FluentLabel>
 					</div>
 

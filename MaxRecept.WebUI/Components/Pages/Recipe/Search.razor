@@ -7,30 +7,31 @@
 
 <PageTitle>Recipe</PageTitle>
 
-<div class="row">
-    <div class="col-md-4 mb-4">
-        <Card>
+<div style="background:linear-gradient(to right, #fafafa 50%, #f1ede3 50%);">
+    <div class="row content-centered">
+        <div class="col-md-4 mb-4 mt-4" style="background-color:#fafafa; height:100%">
+            <FluentLabel Typo="Typography.PageTitle" Class="mb-3">Hitta recept</FluentLabel>
             <FluentStack Orientation="Orientation.Vertical">
                 <FluentSearch style="width: 100%;" 
-                              @bind-Value="@Query"
-                              @bind-Value:after=GetRecipes
-                              Placeholder="Sök efter recept"
-                              AutoComplete="off"
-                              Maxlength="100" />
+                                @bind-Value="@Query"
+                                @bind-Value:after=GetRecipes
+                                Placeholder="Sök efter recept"
+                                AutoComplete="off"
+                                Maxlength="100" />
 
                 <FluentSelect Width="100%"
-                              Items="sortByOptions.Keys"
-                              Label="Sortera efter"
-                              @bind-SelectedOption="SelectedSortBy">
+                                Items="sortByOptions.Keys"
+                                Label="Sortera efter"
+                                @bind-SelectedOption="SelectedSortBy">
                     <OptionTemplate>
                         @sortByOptions[context]
                     </OptionTemplate>
                 </FluentSelect>
 
                 <FluentSelect Width="100%"
-                              Items="sortOrderOptions.Keys"
-                              Label="Sorteringsordning"
-                              @bind-SelectedOption="SelectedSortOrder">
+                                Items="sortOrderOptions.Keys"
+                                Label="Sorteringsordning"
+                                @bind-SelectedOption="SelectedSortOrder">
                     <OptionTemplate>
                         @sortOrderOptions[context]
                     </OptionTemplate>
@@ -90,17 +91,17 @@
                 <FluentButton OnClick="ClearFilters">Rensa filter</FluentButton>
                 <FluentButton OnClick="GetRecipes">Sök</FluentButton>
             </FluentStack>
-        </Card>
-    </div>
+        </div>
 
-    <div class="col-md-8">
-        <div class="row gx-2 gx-md-3 gy-2 gy-md-3">
-            @foreach (var recipe in searchResults)
-            {
-                <div class="col-6 col-xl-4">
-                    <RecipeSearchResult Recipe=@recipe></RecipeSearchResult>
-                </div>
-            }
+        <div class="col-md-8" style="background-color:#f1ede3;">
+            <div class="row gx-2 gx-md-3 gy-2 gy-md-3 mt-4">
+                @foreach (var recipe in searchResults)
+                {
+                    <div class="col-6 col-xl-4">
+                        <RecipeSearchResult Recipe=@recipe></RecipeSearchResult>
+                    </div>
+                }
+            </div>
         </div>
     </div>
 </div>
