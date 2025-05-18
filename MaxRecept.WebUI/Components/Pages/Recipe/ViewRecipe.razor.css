@@ -8,11 +8,80 @@
 */
 
 
+
+
+
+/*--  redesign testing ---*/
+
+.recipe-info-row {
+    padding-left: 10px;
+}
+
+.section-hero {
+    background-color: #fafafa;  
+    padding: 40px 20px;
+}
+
+.section-instructions {
+    background-color: #fafafa;
+    padding: 30px 20px;
+}
+
+.section-comments {
+    background-color: #f7f4ed;
+    padding: 30px 20px;
+}
+
+
+.section-ingredients {
+    width: 100%;
+    background: linear-gradient(to right, #f7f4ed 50%, #f1ede3 50%);
+}
+
+.section-ingredients-inner {
+    display: flex;
+}
+
+.section-ingredients-left {
+    flex: 4;
+    background-color: #f7f4ed;
+    padding: 30px 30px 30px 0px;
+}
+
+.section-ingredients-right {
+    flex: 3;
+    background-color: #f1ede3;
+    padding: 30px 0px 30px 30px;
+}
+
+@media (max-width: 1000px) {
+    .section-ingredients-inner {
+        flex-direction: column;
+    }
+
+    .section-ingredients-left,
+    .section-ingredients-right {
+        padding: 20px;
+        flex: none;
+        width: 100%;
+    }
+
+    /* Place the note above the ingredients */
+    .section-ingredients-left {
+        order: 2;
+    }
+    .section-ingredients-right {
+        order: 1;
+    }
+}
+
+
+
 .responsive-layout {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
-    gap: 15px;
+    gap: 25px;
 }
 
 .responsive-left {

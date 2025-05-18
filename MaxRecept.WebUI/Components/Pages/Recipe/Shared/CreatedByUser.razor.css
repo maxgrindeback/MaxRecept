@@ -1,0 +1,9 @@
+﻿.user-card {
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    padding: 14px;
+}
+
+    .user-card:hover {
+        background-color: var(--neutral-fill-stealth-hover);
+    }

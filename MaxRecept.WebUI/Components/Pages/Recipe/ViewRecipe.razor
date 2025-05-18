@@ -15,132 +15,158 @@
 }
 else 
 {
-	<AuthorizeView>
-		<Authorized>
-			@* TODO: ska kolla om det är ens eget recept *@
-			<FluentAnchor Href=@($"EditRecipe/{Id}") title="Redigera recept">Redigera</FluentAnchor>
-		</Authorized>
-	</AuthorizeView>
-
-	<Card>
-		<div class="responsive-layout">
-
-			<!-- LEFT: Image carousel (flex-grow) -->
-			<div class="responsive-left">
-				@if (Recipe.Images.Any())
-				{
-					<div id="imageCarousel" class="carousel slide">
-						@if (Recipe.Images.Count > 1)
-						{
-							<div class="carousel-indicators">
-								@for (var i = 0; i < Recipe.Images.Count(); i++)
-								{
-									<button type="button" data-bs-target="#imageCarousel" data-bs-slide-to="@i" class="@(i == 0 ? "active" : "")" aria-current="@(i == 0 ? "true" : "false" )" aria-label="Slide @i"></button>
-								}
-							</div>
-						}
-						<div class="carousel-inner">
-							@for (var i = 0; i < Recipe.Images.Count(); i++)
+	<section class="section-hero">
+		<div class="content-centered">
+			<div class="responsive-layout">
+				<!-- LEFT: Image carousel (flex-grow) -->
+				<div class="responsive-left">
+					@if (Recipe.Images.Any())
+					{
+						<div id="imageCarousel" class="carousel slide">
+							@if (Recipe.Images.Count > 1)
 							{
-								<div class="carousel-item @(i == 0 ? "active" : "")">
-									<img src="@Recipe.Images[i].Url" alt="Recipe Image" class="carousel-image" />
+								<div class="carousel-indicators">
+									@for (var i = 0; i < Recipe.Images.Count(); i++)
+									{
+										<button type="button" data-bs-target="#imageCarousel" data-bs-slide-to="@i" class="@(i == 0 ? "active" : "")" aria-current="@(i == 0 ? "true" : "false" )" aria-label="Slide @i"></button>
+									}
 								</div>
 							}
+							<div class="carousel-inner">
+								@for (var i = 0; i < Recipe.Images.Count(); i++)
+								{
+									<div class="carousel-item @(i == 0 ? "active" : "")">
+										<img src="@Recipe.Images[i].Url" alt="Recipe Image" class="carousel-image" />
+									</div>
+								}
+							</div>
+							@if (Recipe.Images.Count > 1)
+							{
+								<button class="carousel-control-prev" type="button" data-bs-target="#imageCarousel" data-bs-slide="prev">
+									<span class="carousel-control-prev-icon" aria-hidden="true"></span>
+									<span class="visually-hidden">Previous</span>
+								</button>
+								<button class="carousel-control-next" type="button" data-bs-target="#imageCarousel" data-bs-slide="next">
+									<span class="carousel-control-next-icon" aria-hidden="true"></span>
+									<span class="visually-hidden">Next</span>
+								</button>
+							}
 						</div>
-						@if (Recipe.Images.Count > 1)
-						{
-							<button class="carousel-control-prev" type="button" data-bs-target="#imageCarousel" data-bs-slide="prev">
-								<span class="carousel-control-prev-icon" aria-hidden="true"></span>
-								<span class="visually-hidden">Previous</span>
-							</button>
-							<button class="carousel-control-next" type="button" data-bs-target="#imageCarousel" data-bs-slide="next">
-								<span class="carousel-control-next-icon" aria-hidden="true"></span>
-								<span class="visually-hidden">Next</span>
-							</button>
-						}
-					</div>
-				}
-			</div>
-
-			<!-- RIGHT: Fixed width details -->
-			<div class="responsive-right">
-				<InnerCard>
-					<FluentLabel Typo="Typography.PageTitle">@Recipe?.Name</FluentLabel>
-					<FluentLabel Typo="Typography.Body" Class="mt-2 mb-2">@Recipe?.Description</FluentLabel>
-				</InnerCard>
-
-				<!-- Created by user -->
-				<CreatedByUser RecipeId="Id"></CreatedByUser>
-
-				<FluentStack HorizontalGap="7">
-					<InnerCard>
-						<FluentStack VerticalAlignment="VerticalAlignment.Center">
-							<FluentIcon Value="@(new Icons.Regular.Size32.Timer())" Color="Color.Accent" />
-							@if (Recipe.TotalMinutes > Recipe.ActiveMinutes)
-							{
-								<FluentStack Orientation="Orientation.Vertical" VerticalGap="0">
-									<FluentLabel Color="Color.Neutral">@Recipe.ActiveMinutes minuter arbete</FluentLabel>
-									<FluentLabel Color="Color.Neutral">@Recipe.TotalMinutes minuter total tid</FluentLabel>
-								</FluentStack>
-							}
-							else
-							{
-								<FluentLabel Color="Color.Neutral">@Recipe.ActiveMinutes minuter</FluentLabel>
-							}
-						</FluentStack>
-					</InnerCard>
-					<InnerCard>
-						<div @onmouseover="OnMouseOverLike" @onmouseout="OnMouseLeavingLike">
-							@if (_mouseOverLike || _hasLikedRecipe)
-							{
-								<FluentIcon Value="@(new Icons.Filled.Size32.Heart())" Color="Color.Error" OnClick="ToggleLike" />
-							}
-							else
-							{
-								<FluentIcon Value="@(new Icons.Regular.Size32.Heart())" Color="Color.Error" />
-							}
-							<FluentIcon Value="@(new Icons.Regular.Size32.TextBulletListSquare())" Color="Color.Accent" />
-						</div>
-					</InnerCard>
-				</FluentStack>
-				@if (Recipe.RecipeTags.Any())
-				{
-					<InnerCard>
-						<FluentStack HorizontalGap="5" VerticalGap="5" Wrap=true>
-
-							@foreach (var tag in Recipe.RecipeTags)
-							{	
-								<a href="@("/Search?tags=" + tag.Id)" target="_blank">
-									<FluentBadge Appearance="Appearance.Accent">
-										@tag.TagName
-									</FluentBadge>
-								</a>
-							}
-						</FluentStack>
-					</InnerCard>
-				}
-
-				<Rating RecipeId="Id"></Rating>
-
-				<FluentStack Orientation="Orientation.Horizontal">
-					<InnerCard>
-						<FluentLabel Typo="Typography.Body" Color="Color.Info">Skapat: @Recipe.CreatedDateUtc.ToString("yyyy-MM-dd HH:mm")</FluentLabel>
-					</InnerCard>
-					@if(Recipe.ModifiedDateUtc != Recipe.CreatedDateUtc)
-					{
-						<InnerCard>
-							<FluentLabel Typo="Typography.Body" Color="Color.Info">Ändrat: @Recipe.ModifiedDateUtc.ToString("yyyy-MM-dd HH:mm")</FluentLabel>
-						</InnerCard>
 					}
-				</FluentStack>
+				</div>
+
+				<!-- RIGHT: Fixed width details -->
+				<div class="responsive-right">
+
+					<!-- Name and description-->
+					<div class="recipe-info-row">
+						<div class="d-flex flex-row align-items-start justify-content-between">
+							<FluentLabel Typo="Typography.PageTitle">@Recipe?.Name</FluentLabel>
+							<AuthorizeView>
+								<Authorized>
+									@* TODO: ska kolla om det är ens eget recept *@
+									<FluentAnchor Href=@($"EditRecipe/{Id}") title="Redigera recept">Redigera</FluentAnchor>
+								</Authorized>
+							</AuthorizeView>
+						</div>
+						<FluentLabel Typo="Typography.Body" Class="mt-3 mb-3">@Recipe?.Description</FluentLabel>
+					</div>
+
+					<FluentDivider Role="DividerRole.Presentation" Style="border-color:#6d6d6d;" Class="mt-3" />
+
+					<!-- Created by user -->
+					<div class="">
+						<CreatedByUser RecipeId="Id"></CreatedByUser>
+					</div>
+
+					<FluentDivider Role="DividerRole.Presentation" Style="border-color:#6d6d6d;" Class="" />
+					
+					<!-- Rating -->
+					<div class="">
+						<Rating RecipeId="Id"></Rating>
+					</div>
+
+					<FluentDivider Role="DividerRole.Presentation" Style="border-color:#6d6d6d" Class="mb-3" />
+
+					<div class="recipe-info-row">
+						<div class="d-flex flex-row justify-content-between">
+							<div style="min-width:280px; padding-right:25px; border-right: 1px solid #6d6d6d">
+								<FluentStack VerticalAlignment="VerticalAlignment.Center">
+									<FluentIcon Value="@(new Icons.Regular.Size32.Timer())" Color="Color.Accent" />
+									@if (Recipe.TotalMinutes > Recipe.ActiveMinutes)
+									{
+										<div class="d-flex flex-row gap-1">
+											<div class="d-flex flex-column gap-1">
+												<FluentLabel Color="Color.Neutral" Weight="FontWeight.Bold">Aktiv tid:</FluentLabel>
+												<FluentLabel Color="Color.Neutral" Weight="FontWeight.Bold">Total tid:</FluentLabel>
+											</div>
+											<div class="d-flex flex-column gap-1">
+												<FluentLabel Color="Color.Neutral">@Recipe.ActiveMinutesFormatted</FluentLabel>
+												<FluentLabel Color="Color.Neutral">@Recipe.TotalMinutesFormatted</FluentLabel>
+											</div>
+										</div>
+									}
+									else
+									{
+										<FluentLabel Color="Color.Neutral">@Recipe.ActiveMinutesFormatted</FluentLabel>
+									}
+								</FluentStack>
+							</div>
+
+							<div class="d-flex flex-row align-items-center justify-content-between" style="align-self: stretch; width: 100%; padding-left:20px; padding-right:20px">
+								<div @onmouseover="OnMouseOverLike" @onmouseout="OnMouseLeavingLike">
+									@if (_mouseOverLike || _hasLikedRecipe)
+									{
+										<FluentIcon Value="@(new Icons.Filled.Size32.Heart())" Color="Color.Error" OnClick="ToggleLike" />
+									}
+									else
+									{
+										<FluentIcon Value="@(new Icons.Regular.Size32.Heart())" Color="Color.Error" />
+									}
+								</div>
+								<FluentIcon Value="@(new Icons.Regular.Size32.TextBulletListSquare())" Color="Color.Accent" />
+								<FluentIcon Value="@(new Icons.Regular.Size32.Print())" Color="Color.Accent" />
+							</div>
+						</div>
+					</div>
+
+					<FluentDivider Role="DividerRole.Presentation" Style="border-color:#6d6d6d;" Class="mt-3 mb-3" />
+
+					@if (Recipe.RecipeTags.Any())
+					{
+						<div class="recipe-info-row">
+							<FluentStack HorizontalGap="5" VerticalGap="5" Wrap=true>
+
+								@foreach (var tag in Recipe.RecipeTags)
+								{
+									<a href="@("/Search?tags=" + tag.Id)" target="_blank">
+										<FluentBadge Appearance="Appearance.Accent">
+											@tag.TagName
+										</FluentBadge>
+									</a>
+								}
+							</FluentStack>
+						</div>
+						<FluentDivider Role="DividerRole.Presentation" Style="border-color:#6d6d6d;" Class="mt-3 mb-3" />
+					}
+
+					<FluentStack Orientation="Orientation.Horizontal">
+						<FluentLabel Typo="Typography.Body" Color="Color.Info">Skapat: @Recipe.CreatedDateUtc.ToString("yyyy-MM-dd HH:mm")</FluentLabel>
+						@if(Recipe.ModifiedDateUtc != Recipe.CreatedDateUtc)
+						{
+							<FluentLabel Typo="Typography.Body" Color="Color.Info">|</FluentLabel>
+							<FluentLabel Typo="Typography.Body" Color="Color.Info">Ändrat: @Recipe.ModifiedDateUtc.ToString("yyyy-MM-dd HH:mm")</FluentLabel>
+						}
+					</FluentStack>
+				</div>
 			</div>
 		</div>
-	</Card>
+	</section>
 
 	@code {
 		// Custom header for the ingredient card
-		private RenderFragment HeaderContentFragment => @<FluentStack Orientation="Orientation.Horizontal" HorizontalAlignment="HorizontalAlignment.End" VerticalAlignment="VerticalAlignment.Center" Wrap="true">
-			<FluentCheckbox @bind-Value="@_editUnitMode" Label="Ändra enheter" />
+		private RenderFragment HeaderContentFragment => @<FluentStack Orientation="Orientation.Horizontal" HorizontalAlignment="HorizontalAlignment.Start" VerticalAlignment="VerticalAlignment.Center" Wrap="true">
+			<FluentCheckbox @bind-Value="@_editUnitMode" Label="Ändra enheter"/>
 			<FluentSelect Items="@Enumerable.Range(1, 10).ToArray()"
 						  TOption="int"
 						  OptionText="@(i => i.ToString() + " portioner")"
@@ -151,9 +177,14 @@ else
 		</FluentStack>;
 	}
 
-	<div class="responsive-layout">
-		<div class="responsive-left">
-			<Card HeaderText="Ingredienser" CustomHeaderContent="HeaderContentFragment">
+	<section class="section-ingredients">
+		<div class="content-centered section-ingredients-inner">
+			<div class="section-ingredients-left">
+				<div class="d-flex flex-row justify-content-between align-items-end">
+					<FluentLabel Typo="Typography.PageTitle">Ingredienser</FluentLabel>
+					<div>@HeaderContentFragment</div>
+				</div>
+
 				<FluentStack Orientation="Orientation.Vertical">
 					<div style="min-height:134px">
 						@foreach (var set in Recipe.RecipeIngredientSets!)
@@ -165,73 +196,77 @@ else
 							foreach (var ingredient in set.RecipeIngredients)
 							{
 								<IngredientRow Ingredient="ingredient"
-											   UpdateQuantities="UpdateQuantities"
-											   EditUnitMode="@_editUnitMode" />
+												UpdateQuantities="UpdateQuantities"
+												EditUnitMode="@_editUnitMode" />
 							}
 						}
 					</div>
 				</FluentStack>
-			</Card>
-		</div>
-		<div class="responsive-right">
-			<RecipeNote RecipeId="Id"></RecipeNote>
-		</div>
-	</div>
-	<Card HeaderText="Instruktioner">
+			</div>
 
-		@if (Recipe.Instructions.Any()) // TODO ska alltid finnas?
-		{
-			foreach (var instruction in Recipe.Instructions)
+			<div class="section-ingredients-right">
+				<RecipeNote RecipeId="Id"></RecipeNote>
+			</div>
+		</div>
+	</section>
+
+	<section class="section-instructions">
+		<div class="content-centered">
+			<FluentLabel Typo="Typography.PageTitle">Instruktioner</FluentLabel>
+
+			@if (Recipe.Instructions.Any()) // TODO ska alltid finnas?
 			{
-				if (!string.IsNullOrEmpty(instruction.Title))
+				foreach (var instruction in Recipe.Instructions)
 				{
-					<FluentLabel Typo="Typography.Header" Weight="FontWeight.Bold" Class="mt-4 mb-2">@instruction.Title</FluentLabel>
-				}
-				var steps = instruction.Steps.OrderBy(s => s.StepNumber);
-				var lastStepNumber = steps.Last().StepNumber;
+					if (!string.IsNullOrEmpty(instruction.Title))
+					{
+						<FluentLabel Typo="Typography.Header" Weight="FontWeight.Bold" Class="mt-4 mb-2">@instruction.Title</FluentLabel>
+					}
+					var steps = instruction.Steps.OrderBy(s => s.StepNumber);
+					var lastStepNumber = steps.Last().StepNumber;
 
-				@foreach (var step in steps)
-				{
-					<div class="row">
-						<div class="col-12 col-md-6 mb-2">
-							<div class="d-flex flex-row gap-2">
-								<span class="step-number">@step.StepNumber</span>
-								<div class="d-flex flex-column">
-									<FluentLabel Class="mb-3">@step.Text</FluentLabel>
-									@if (step.StepRecipeIngredientIds.Any())
-									{
-										var matchingIngredients = Recipe.RecipeIngredientSets
+					@foreach (var step in steps)
+					{
+						<div class="row">
+							<div class="col-12 col-md-6 mb-2">
+								<div class="d-flex flex-row gap-2">
+									<span class="step-number">@step.StepNumber</span>
+									<div class="d-flex flex-column">
+										<FluentLabel Class="mb-3">@step.Text</FluentLabel>
+										@if (step.StepRecipeIngredientIds.Any())
+										{
+											var matchingIngredients = Recipe.RecipeIngredientSets
 											.SelectMany(set => set.RecipeIngredients)
 											.Where(ingredient => step.StepRecipeIngredientIds.Contains(ingredient.Id))
 											.ToList();
 
-										<ul>
-											@foreach (var ingredient in matchingIngredients)
-											{
-												<li>
-													@if (ingredient is RecipeAsIngredientDto recipeIngredient)
-													{
-														<a href="/ViewRecipe/@recipeIngredient.UsedRecipe?.Id" target="_blank">
-															@($"{ingredient.SelectedQuantity} {recipeIngredient.SelectedUnit?.Name} {recipeIngredient.UsedRecipe?.Name}")
-														</a>
-													}
-													else if (ingredient is IngredientAsIngredientDto standardIngredient)
-													{
-														<FluentLabel>
-															@($"{ingredient.SelectedQuantity} {standardIngredient.SelectedUnit?.Name} {standardIngredient.Ingredient?.Name}")
-														</FluentLabel>
-													}
-													else
-													{
-														<FluentLabel>Error</FluentLabel>
-													}
-												</li>
-											}
-										</ul>
-									}
+											<ul>
+												@foreach (var ingredient in matchingIngredients)
+												{
+													<li>
+														@if (ingredient is RecipeAsIngredientDto recipeIngredient)
+														{
+															<a href="/ViewRecipe/@recipeIngredient.UsedRecipe?.Id" target="_blank">
+																@($"{ingredient.SelectedQuantity} {recipeIngredient.SelectedUnit?.Name} {recipeIngredient.UsedRecipe?.Name}")
+															</a>
+														}
+														else if (ingredient is IngredientAsIngredientDto standardIngredient)
+														{
+															<FluentLabel>
+																@($"{ingredient.SelectedQuantity} {standardIngredient.SelectedUnit?.Name} {standardIngredient.Ingredient?.Name}")
+															</FluentLabel>
+														}
+														else
+														{
+															<FluentLabel>Error</FluentLabel>
+														}
+													</li>
+												}
+											</ul>
+										}
+									</div>
 								</div>
 							</div>
-						</div>
 							<div class="col-12 col-md-6">
 								@if (step.ImageUrl.Length > 0)
 								{
@@ -239,17 +274,22 @@ else
 								}
 							</div>
 						</div>
-					@if(step.StepNumber < lastStepNumber)
-					{						
-						<div class="step-divider-wrapper">
-							<FluentDivider Role="DividerRole.Presentation" />
-						</div>
+						@if (step.StepNumber < lastStepNumber)
+						{
+							<div class="step-divider-wrapper">
+								<FluentDivider Role="DividerRole.Presentation" />
+							</div>
+						}
 					}
 				}
 			}
-		}
-	</Card>
+		</div>
+	</section>
 
 	<!-- Comments -->
-	<CommentSection RecipeId="Id"></CommentSection>
+	<section class="section-comments">
+		<div class="content-centered">
+			<CommentSection RecipeId="Id"></CommentSection>
+		</div>
+	</section>
 }
