@@ -1,10 +1,3 @@
-/*.page {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    background-color: #f7f6f2;
-    min-height: 100vh;
-}*/
 .page {
     position: relative;
     display: flex;
@@ -12,30 +5,12 @@
     min-height: 100vh;
     color: var(--neutral-foreground-rest);
     min-width: 320px;
-    background-color: var( --neutral-layer-2);
-    /*background-image: url("/Images/grunge_wall.png");*/
 }
 
 main {
     flex: 1;
 }
 
-
-
-/* ----- redesign testing ---- */
-
-/*.full-width-section {
-    width: 100%;
-    background-color: #fff3da;*/ /* example color */
-/*}
-
-.content-centered {
-    max-width: 1300px;
-    margin: 0 auto;
-    padding: 30px 20px;*/ /* optional padding */
-/*}*/
-
-/* ------------- */
 
 
 .content {
