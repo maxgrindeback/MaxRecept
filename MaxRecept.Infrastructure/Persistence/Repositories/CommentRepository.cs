@@ -14,6 +14,7 @@ public class CommentRepository(IDbContextFactory<ApplicationDbContext> contextFa
         await using var context = contextFactory.CreateDbContext();
         
         var commentEntities = await context.Comments
+            .Include(t => t.User)
             .Where(t => t.RecipeId == recipeId)
             .ToListAsync();
 

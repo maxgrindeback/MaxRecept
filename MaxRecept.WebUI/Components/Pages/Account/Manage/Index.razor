@@ -11,8 +11,10 @@
 }
 else
 {
-    <Card HeaderText="Profil" >
+    <div class="content-centered">
         <EditForm Model="@User" OnValidSubmit="OnValidSubmitAsync" FormName="profile">
+            <FluentLabel Typo="Typography.PageTitle">Profil</FluentLabel>
+
             <DataAnnotationsValidator />
             <ValidationSummary class="text-danger" role="alert" />
 
@@ -34,5 +36,5 @@ else
                 <FluentButton Type="ButtonType.Submit">Spara</FluentButton>
             </FluentStack>
         </EditForm>
-    </Card>
+    </div>
 }

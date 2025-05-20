@@ -6,7 +6,7 @@
             <FluentStack Orientation="Orientation.Horizontal"
                          Wrap="true"
                          HorizontalAlignment="HorizontalAlignment.Left">
-                <FluentPersona Name="@(Comment.IsDeleted ? "?" : Comment.DisplayName ?? "Anonym")" ImageSize="40px">
+                <FluentPersona Name="@(Comment.IsDeleted ? "?" : Comment.DisplayName ?? "Anonym")" ImageSize="40px" Image="@(IsAnonymous ? null : Comment?.User?.ProfilePictureUrl)">
 
                     <div class="d-flex gap-2">
 
@@ -14,22 +14,22 @@
                         @if (Comment.IsDeleted || IsAnonymous)
                         {
                             <FluentLabel Typo="Typography.Body"
-                            Color="Color.Info"
-                            Style="font-style: italic;"
-                            Weight="FontWeight.Bold"
-                            Class="mt-2">
+                                         Color="Color.Info"
+                                         Style="font-style: italic;"
+                                         Weight="FontWeight.Bold"
+                                         Class="mt-2">
                                 @(Comment.IsDeleted ? "Borttagen" : "Anonym")
                             </FluentLabel>
                         }
                         else
                         {
                             <FluentLabel Color="Color.Neutral"
-                            Weight="FontWeight.Bold">
+                                         Weight="FontWeight.Bold">
                                 @Comment.DisplayName
                             </FluentLabel>
                         }
 
-                        @if (Comment.UserId == null && !IsAnonymous)
+                        @if (Comment.User == null && !IsAnonymous)
                         {
                             <FluentLabel Typo="Typography.Body" Color="Color.Info">
                                 (gästanvändare)
@@ -87,7 +87,7 @@
                     </div>
 
                     @* Link to profile *@
-                    @if (!IsAnonymous && Comment.UserId != null)
+                    @if (!IsAnonymous && Comment.User != null)
                     {
                         <span class="text-button" @onclick="OnUserCardClick">Besök profil</span>
                     }

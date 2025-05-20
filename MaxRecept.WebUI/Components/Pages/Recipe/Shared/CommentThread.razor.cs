@@ -36,7 +36,7 @@ public partial class CommentThread : ComponentBase
 
     private void OnUserCardClick()
     {
-        NavigationManager.NavigateTo($"/User/{Comment.UserId}");
+        NavigationManager.NavigateTo($"/User/{Comment?.User?.Id}");
     }
 
     private async void WindowResized(object? sender, BrowserWindowSize window)

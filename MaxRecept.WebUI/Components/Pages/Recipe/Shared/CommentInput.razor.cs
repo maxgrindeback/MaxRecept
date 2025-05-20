@@ -58,7 +58,7 @@ public partial class CommentInput : ComponentBase
             IpAddress = HttpContextAccessor.HttpContext?.Connection.RemoteIpAddress?.ToString(),
             ParentId = ParentId,
             Text = commentText,
-            UserId = userId
+            User = userId == null ? null : new CommentUserDto { Id = userId }
         };
 
         try

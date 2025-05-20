@@ -94,6 +94,11 @@ public class RecipeMapper
             .NewConfig()
                 .Ignore(dest => dest.RecipeIngredients);
 
+        // Don't map user navigation property when adding a comment since a new user should not be created
+        TypeAdapterConfig<CommentDto, Comment>
+            .NewConfig()
+            .Ignore(dest => dest.User);
+
         #endregion
     }
 }

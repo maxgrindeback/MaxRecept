@@ -21,7 +21,7 @@ public class CommentService(ICommentRepository commentRepository) : ICommentServ
             {
                 Id = c.Id,
                 ParentId = c.ParentId,
-                UserId = c.UserId,
+                User = c.User,
                 CreatedAtUtc = c.CreatedAtUtc,
                 IsDeleted = c.IsDeleted,
                 Text = c.Text,
