@@ -187,12 +187,14 @@ else
 							{
 								<FluentLabel Typo="Typography.Header" Weight="FontWeight.Bold" Class="mt-4 mb-2">@set.Title</FluentLabel>
 							}
-							foreach (var ingredient in set.RecipeIngredients)
-							{
-								<IngredientRow Ingredient="ingredient"
-												UpdateQuantities="UpdateQuantities"
-												EditUnitMode="@_editUnitMode" />
-							}
+							<div class="ingredients-grid">
+								@foreach (var ingredient in set.RecipeIngredients)
+								{
+									<IngredientRow Ingredient="ingredient"
+													UpdateQuantities="UpdateQuantities"
+													EditUnitMode="@_editUnitMode" />
+								}
+							</div>
 						}
 					</div>
 				</FluentStack>

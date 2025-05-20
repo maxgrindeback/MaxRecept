@@ -190,3 +190,10 @@
     flex-shrink: 0;
     margin-top: 0.25rem; /* Nudge down slightly if needed */
 }
+
+.ingredients-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 8px;
+    align-items: baseline;
+}
