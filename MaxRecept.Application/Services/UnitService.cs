@@ -31,6 +31,11 @@ public class UnitService(IUnitRepository unitRepository) : IUnitService
     {
         await _unitRepository.AddUnitAsync(dto);
     }
+    
+    public async Task<bool> DeleteUnitAsync(int id)
+    {
+        return await _unitRepository.DeleteUnitAsync(id) > 0;
+    }
 
     public async Task UpdateUnitAsync(UnitDto dto)
     {

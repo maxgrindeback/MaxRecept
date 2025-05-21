@@ -11,5 +11,6 @@ public interface IUnitRepository
 	Task<IEnumerable<UnitDto>> GetUnitsWithUnitTypeAsync(UnitType unitType);
     Task<IEnumerable<UnitDto>> GetAllUnitsAsync();
     Task AddUnitAsync(UnitDto dto);
+    Task<int> DeleteUnitAsync(int id);
     Task UpdateUnitAsync(UnitDto dto);
 }

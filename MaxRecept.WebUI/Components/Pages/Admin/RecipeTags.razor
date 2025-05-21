@@ -6,15 +6,15 @@
 
 <PageTitle>Taggar</PageTitle>
 
-@code {
-    private RenderFragment AddButtonFragment =>
-        @<FluentButton IconEnd = "@(new Icons.Filled.Size16.Add())"
-                       Appearance="Appearance.Accent"
-                       OnClick="@AddTag" />;
-}
-
-@* Wrapped in div & overflow-column to make select visible. https://github.com/microsoft/fluentui-blazor/issues/217#issuecomment-1919427222 *@
-<Card HeaderText="Taggar" CustomHeaderContent="AddButtonFragment">
+<div class="content-centered">
+    <div class="d-flex flex-row align-items-center gap-2">
+        <FluentLabel Typo="Typography.PageTitle" Class="mb-3 mt-3">Taggar</FluentLabel>
+        <FluentButton IconEnd = "@(new Icons.Filled.Size16.Add())"
+                      Appearance="Appearance.Accent"
+                      OnClick="@AddTag" />
+    </div>
+    
+    @* Wrapped in div & overflow-column to make select visible. https://github.com/microsoft/fluentui-blazor/issues/217#issuecomment-1919427222 *@
     <div>
         <FluentDataGrid TGridItem="AdminRecipeTagViewModel"
                         Items="TagViewModels?.AsQueryable()"
@@ -34,4 +34,4 @@
         </FluentDataGrid>
     </div>
     <FluentPaginator State="@_pagination" />
-</Card>
+</div>

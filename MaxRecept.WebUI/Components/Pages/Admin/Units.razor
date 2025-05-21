@@ -6,20 +6,20 @@
 
 <PageTitle>Enheter</PageTitle>
 
-@code {
-    private RenderFragment AddButtonFragment =>
-        @<FluentButton IconEnd = "@(new Icons.Filled.Size16.Add())"
-                       Appearance="Appearance.Accent"
-                       OnClick="@AddUnit" />;
-}
+<div class="content-centered">
+    <div class="d-flex flex-row align-items-center gap-2">
+        <FluentLabel Typo="Typography.PageTitle" Class="mb-3 mt-3">Enheter</FluentLabel>
+        <FluentButton IconEnd="@(new Icons.Filled.Size16.Add())"
+                      Appearance="Appearance.Accent"
+                      OnClick="@AddUnit" />
+    </div>
 
-@* Wrapped in div & overflow-column to make select visible. https://github.com/microsoft/fluentui-blazor/issues/217#issuecomment-1919427222 *@
-<Card HeaderText="Enheter" CustomHeaderContent="AddButtonFragment">
+    @* Wrapped in div & overflow-column to make select visible. https://github.com/microsoft/fluentui-blazor/issues/217#issuecomment-1919427222 *@
     <div>
         <FluentDataGrid TGridItem="AdminUnitViewModel"
                         Items="UnitViewModels?.AsQueryable()"
                         Pagination="@_pagination"
-                        GridTemplateColumns="auto auto 1fr"
+                        GridTemplateColumns="auto auto auto 1fr"
                         MultiLine="true"
                         Loading="UnitViewModels == null">
 
@@ -44,9 +44,14 @@
             <TemplateColumn Context="unit" Align="Align.End">
                 <FluentButton IconEnd="@(unit.HasUnsavedChanges ? new Icons.Filled.Size16.Save() : new Icons.Regular.Size16.Save())"
                               Appearance="unit.HasUnsavedChanges ? Appearance.Accent : Appearance.Outline"
-                                  OnClick="@(() => SaveUnit(unit))" />
+                              OnClick="@(() => SaveUnit(unit))" />
+                @if (unit.Id > 0){
+                    <FluentButton IconEnd="@(new Icons.Regular.Size16.Delete())"
+                                  Appearance="Appearance.Outline"
+                                  OnClick="@(() => DeleteUnit(unit))" />
+                }
             </TemplateColumn>
         </FluentDataGrid>
     </div>
     <FluentPaginator State="@_pagination" />
-</Card>
+</div>

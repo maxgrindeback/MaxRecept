@@ -58,6 +58,20 @@ public class UnitRepository(IDbContextFactory<ApplicationDbContext> contextFacto
 
         await context.SaveChangesAsync();
     }
+    
+    /// <summary>
+    /// Deletes a unit
+    /// </summary>
+    /// <param name="id">The units unique id</param>
+    /// <returns>Number of deleted rows (should be 0 or 1)</returns>
+    public async Task<int> DeleteUnitAsync(int id)
+    {
+        await using var context = contextFactory.CreateDbContext();
+
+        return await context.Units
+            .Where(t => t.Id == id)
+            .ExecuteDeleteAsync();
+    }
 
     public async Task UpdateUnitAsync(UnitDto dto)
     {

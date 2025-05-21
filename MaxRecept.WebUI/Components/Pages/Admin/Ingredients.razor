@@ -5,15 +5,16 @@
 
 <PageTitle>Ingredienser</PageTitle>
 
-@code {
-    private RenderFragment AddButtonFragment =>
-        @<FluentButton IconEnd = "@(new Icons.Filled.Size16.Add())"
-                       Appearance="Appearance.Accent"
-                       OnClick="@AddIngredient" />;
-}
 
-@* Wrapped in div & overflow-column to make select visible. https://github.com/microsoft/fluentui-blazor/issues/217#issuecomment-1919427222 *@
-<Card HeaderText="Ingredienser" CustomHeaderContent="AddButtonFragment">
+<div class="content-centered">
+    <div class="d-flex flex-row align-items-center gap-2">
+        <FluentLabel Typo="Typography.PageTitle" Class="mb-3 mt-3">Ingredienser</FluentLabel>
+        <FluentButton IconEnd="@(new Icons.Filled.Size16.Add())"
+                      Appearance="Appearance.Accent"
+                      OnClick="@AddIngredient" />
+    </div>
+
+    @* Wrapped in div & overflow-column to make select visible. https://github.com/microsoft/fluentui-blazor/issues/217#issuecomment-1919427222 *@
     <div>
         <FluentDataGrid TGridItem="AdminIngredientViewModel"
                         Items="IngredientViewModels?.AsQueryable()"
@@ -24,22 +25,22 @@
 
             <TemplateColumn Title="Namn" Context="ingredient" Align="Align.Start">
                 <FluentTextField @bind-Value=@ingredient.Name
-                                 @bind-Value:after="() => SetUnsavedChanges(ingredient)" />
+                                    @bind-Value:after="() => SetUnsavedChanges(ingredient)" />
             </TemplateColumn>
             <TemplateColumn Title="Kategori" Context="ingredient" Align="Align.Start" Class="overflow-column">
                 <FluentSelect Items=@Categories
-                              TOption="IngredientCategoryDto"
-                              OptionText="@(i => i.Name)"
-                              OptionValue="@(i => i.Id.ToString())"
-                              @bind-Value="@ingredient.IngredientCategoryIdString"
-                              @bind-Value:after="() => SetUnsavedChanges(ingredient)" />
+                                TOption="IngredientCategoryDto"
+                                OptionText="@(i => i.Name)"
+                                OptionValue="@(i => i.Id.ToString())"
+                                @bind-Value="@ingredient.IngredientCategoryIdString"
+                                @bind-Value:after="() => SetUnsavedChanges(ingredient)" />
             </TemplateColumn>
             <TemplateColumn Context="ingredient" Align="Align.End">
                     <FluentButton IconEnd="@(ingredient.HasUnsavedChanges ? new Icons.Filled.Size16.Save() : new Icons.Regular.Size16.Save())"
-                                  Appearance="ingredient.HasUnsavedChanges ? Appearance.Accent : Appearance.Outline"
-                                  OnClick="@(() => SaveIngredient(ingredient))" />
+                                    Appearance="ingredient.HasUnsavedChanges ? Appearance.Accent : Appearance.Outline"
+                                    OnClick="@(() => SaveIngredient(ingredient))" />
             </TemplateColumn>
         </FluentDataGrid>
     </div>
     <FluentPaginator State="@_pagination" />
-</Card>
+</div>
