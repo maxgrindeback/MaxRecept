@@ -27,14 +27,14 @@ public class UnitService(IUnitRepository unitRepository) : IUnitService
         return await _unitRepository.GetAllUnitsAsync();
     }
 
-    public async Task AddUnitAsync(UnitDto dto)
+    public async Task<int> AddUnitAsync(UnitDto dto)
     {
-        await _unitRepository.AddUnitAsync(dto);
+        return await _unitRepository.AddUnitAsync(dto);
     }
     
     public async Task<bool> DeleteUnitAsync(int id)
     {
-        return await _unitRepository.DeleteUnitAsync(id) > 0;
+        return await _unitRepository.DeleteUnitAsync(id);
     }
 
     public async Task UpdateUnitAsync(UnitDto dto)

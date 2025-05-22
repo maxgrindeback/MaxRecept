@@ -21,9 +21,14 @@ public class RecipeTagService(IRecipeTagRepository recipeTagRepository) : IRecip
         return await _recipeTagRepository.GetAllRecipeTagsAsync();
     }
 
-    public async Task AddRecipeTagAsync(RecipeTagDto dto)
+    public async Task<int> AddRecipeTagAsync(RecipeTagDto dto)
     {
-        await _recipeTagRepository.AddRecipeTagAsync(dto);
+        return await _recipeTagRepository.AddRecipeTagAsync(dto);
+    }
+
+    public async Task<bool> DeleteRecipeTagAsync(int id)
+    {
+        return await _recipeTagRepository.DeleteRecipeTagAsync(id);
     }
 
     public async Task UpdateRecipeTagAsync(RecipeTagDto dto)

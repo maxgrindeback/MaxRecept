@@ -2,6 +2,7 @@
 using MaxRecept.Domain.DTOs;
 using MaxRecept.Domain.Repositories;
 using MaxRecept.Infrastructure.Persistence.Entities.Recipe;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 
 namespace MaxRecept.Infrastructure.Persistence.Repositories;
@@ -42,7 +43,7 @@ public class RecipeTagRepository(IDbContextFactory<ApplicationDbContext> context
         return entities.Adapt<IEnumerable<RecipeTagDto>>();
     }
 
-    public async Task AddRecipeTagAsync(RecipeTagDto dto)
+    public async Task<int> AddRecipeTagAsync(RecipeTagDto dto)
     {
         await using var context = contextFactory.CreateDbContext();
 
@@ -50,6 +51,28 @@ public class RecipeTagRepository(IDbContextFactory<ApplicationDbContext> context
         context.RecipeTags.Add(entity);
 
         await context.SaveChangesAsync();
+        return entity.Id;
+    }
+
+    /// <summary>
+    /// Deletes a RecipeTag
+    /// </summary>
+    /// <param name="id">The tags unique id</param>
+    /// <returns>True if row was deleted</returns>
+    public async Task<bool> DeleteRecipeTagAsync(int id)
+    {
+        await using var context = contextFactory.CreateDbContext();
+
+        try
+        {
+            return (await context.RecipeTags
+                .Where(t => t.Id == id)
+                .ExecuteDeleteAsync()) > 0;
+        }
+        catch (SqlException)
+        {
+            return false; // RecipeTag is probably being used so we can't delete it
+        }
     }
 
     public async Task UpdateRecipeTagAsync(RecipeTagDto dto)

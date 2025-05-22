@@ -2825,7 +2825,7 @@ namespace MaxRecept.Infrastructure.Migrations
                     b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Unit", "Unit")
                         .WithMany()
                         .HasForeignKey("UnitId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("RecipeIngredientSet");
@@ -2872,7 +2872,7 @@ namespace MaxRecept.Infrastructure.Migrations
                     b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Recipe.RecipeTag", "RecipeTag")
                         .WithMany()
                         .HasForeignKey("RecipeTagId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Recipe");
@@ -2977,7 +2977,7 @@ namespace MaxRecept.Infrastructure.Migrations
                     b.HasOne("MaxRecept.Infrastructure.Persistence.Entities.Recipe.Ingredient", "Ingredient")
                         .WithMany()
                         .HasForeignKey("IngredientId")
-                        .OnDelete(DeleteBehavior.NoAction)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Ingredient");

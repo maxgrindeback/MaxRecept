@@ -11,6 +11,7 @@ public partial class Units : ComponentBase
 {
 	[Inject] public required IUnitService UnitService { get; set; }
     [Inject] public required IToastService ToastService { get; set; }
+    [Inject] public required IDialogService DialogService { get; set; }
 
 
     private readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
@@ -38,7 +39,7 @@ public partial class Units : ComponentBase
             }
             else
             {
-                await UnitService.AddUnitAsync(unit.Adapt<UnitDto>());
+                unit.Id = await UnitService.AddUnitAsync(unit.Adapt<UnitDto>());
             }
             unit.HasUnsavedChanges = false;
             ToastService.ShowToast(
@@ -74,7 +75,13 @@ public partial class Units : ComponentBase
     
     private async Task DeleteUnit(AdminUnitViewModel unit)
     {
-        // TODO fråga om man verkligen vill ta bort
+        var dialog = await DialogService.ShowConfirmationAsync("Är du säker på att du vill ta bort raden? <br />Om den används i ett recept kommer det att misslyckas.", "Ja", "Nej", "Ta bort rad?");
+
+        if ((await dialog.Result).Cancelled)
+        {
+            return;
+        }
+
         try
         {
             if (unit.Id > 0)
@@ -87,7 +94,7 @@ public partial class Units : ComponentBase
                         "Borttagen",
                         3000
                     );
-                    await RefreshData();
+                    UnitViewModels!.Remove(unit);
                 }
                 else
                 {

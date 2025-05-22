@@ -9,7 +9,7 @@ public interface IUnitService
     Task<IEnumerable<AutocompleteOptionDto>> UnitAutocomplete(string term);
 	Task<IEnumerable<UnitDto>> GetUnitsWithUnitType(UnitType unitType);
     Task<IEnumerable<UnitDto>> GetAllUnitsAsync();
-    Task AddUnitAsync(UnitDto dto);
+    Task<int> AddUnitAsync(UnitDto dto);
     Task<bool> DeleteUnitAsync(int id);
     Task UpdateUnitAsync(UnitDto dto);
 }

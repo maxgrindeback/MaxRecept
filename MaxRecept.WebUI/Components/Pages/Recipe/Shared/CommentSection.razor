@@ -1,7 +1,7 @@
-﻿<FluentLabel Typo="Typography.PageTitle">@(Comments != null ? "Kommentarer (" + TotalCommentCount + ")" : "Kommentarer")</FluentLabel>
-<br />
-<CommentInput RecipeId="RecipeId" OnCommentAdded="OnCommentAdded" />
-
+﻿<FluentLabel Typo="Typography.PageTitle" Class="mb-2">@(Comments != null ? "Kommentarer (" + TotalCommentCount + ")" : "Kommentarer")</FluentLabel>
+<div class="mb-3">
+	<CommentInput RecipeId="RecipeId" OnCommentAdded="OnCommentAdded" />
+</div>
 
 @if (Comments != null)
 {
@@ -10,8 +10,8 @@
 		@foreach (var comment in Comments)
 		{
 			<CommentThread Comment="comment"
-							RecipeId="RecipeId"
-							OnAnyCommentAdded="OnCommentAdded" />
+						   RecipeId="RecipeId"
+						   OnAnyCommentAdded="OnCommentAdded" />
 		}
 	}
 	else

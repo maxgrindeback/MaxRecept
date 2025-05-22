@@ -17,11 +17,15 @@ public class IngredientService(IIngredientRepository ingredientRepository) : IIn
         return await _ingredientRepository.GetAllIngredientCategoriesAsync(); 
     }
 
-    public async Task AddIngredientAsync(IngredientDto dto)
+    public async Task<int> AddIngredientAsync(IngredientDto dto)
     {
-        await _ingredientRepository.AddIngredientAsync(dto);
+        return await _ingredientRepository.AddIngredientAsync(dto);
     }
-    
+    public async Task<bool> DeleteIngredientAsync(int id)
+    {
+        return await _ingredientRepository.DeleteIngredientAsync(id);
+    }
+
     public async Task UpdateIngredientAsync(IngredientDto dto)
     {
         await _ingredientRepository.UpdateIngredientAsync(dto);

@@ -42,14 +42,14 @@
             </TemplateColumn>
 
             <TemplateColumn Context="unit" Align="Align.End">
-                <FluentButton IconEnd="@(unit.HasUnsavedChanges ? new Icons.Filled.Size16.Save() : new Icons.Regular.Size16.Save())"
-                              Appearance="unit.HasUnsavedChanges ? Appearance.Accent : Appearance.Outline"
-                              OnClick="@(() => SaveUnit(unit))" />
                 @if (unit.Id > 0){
                     <FluentButton IconEnd="@(new Icons.Regular.Size16.Delete())"
                                   Appearance="Appearance.Outline"
                                   OnClick="@(() => DeleteUnit(unit))" />
                 }
+                <FluentButton IconEnd="@(unit.HasUnsavedChanges ? new Icons.Filled.Size16.Save() : new Icons.Regular.Size16.Save())"
+                              Appearance="unit.HasUnsavedChanges ? Appearance.Accent : Appearance.Outline"
+                              OnClick="@(() => SaveUnit(unit))" />
             </TemplateColumn>
         </FluentDataGrid>
     </div>

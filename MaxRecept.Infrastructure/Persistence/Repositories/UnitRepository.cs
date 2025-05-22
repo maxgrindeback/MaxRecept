@@ -3,6 +3,7 @@ using MaxRecept.Domain.DTOs;
 using MaxRecept.Domain.Enums;
 using MaxRecept.Domain.Repositories;
 using MaxRecept.Infrastructure.Persistence.Entities.Recipe;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 
 namespace MaxRecept.Infrastructure.Persistence.Repositories;
@@ -49,7 +50,7 @@ public class UnitRepository(IDbContextFactory<ApplicationDbContext> contextFacto
         return entities.Adapt<IEnumerable<UnitDto>>();
     }
 
-    public async Task AddUnitAsync(UnitDto dto)
+    public async Task<int> AddUnitAsync(UnitDto dto)
     {
         await using var context = contextFactory.CreateDbContext();
 
@@ -57,20 +58,28 @@ public class UnitRepository(IDbContextFactory<ApplicationDbContext> contextFacto
         context.Units.Add(entity);
 
         await context.SaveChangesAsync();
+        return entity.Id;
     }
     
     /// <summary>
     /// Deletes a unit
     /// </summary>
     /// <param name="id">The units unique id</param>
-    /// <returns>Number of deleted rows (should be 0 or 1)</returns>
-    public async Task<int> DeleteUnitAsync(int id)
+    /// <returns>True if row was deleted</returns>
+    public async Task<bool> DeleteUnitAsync(int id)
     {
         await using var context = contextFactory.CreateDbContext();
 
-        return await context.Units
-            .Where(t => t.Id == id)
-            .ExecuteDeleteAsync();
+        try
+        {
+            return (await context.Units
+                .Where(t => t.Id == id)
+                .ExecuteDeleteAsync()) > 0;
+        }
+        catch (SqlException)
+        {
+            return false; // Unit is probably being used so we can't delete it
+        }
     }
 
     public async Task UpdateUnitAsync(UnitDto dto)

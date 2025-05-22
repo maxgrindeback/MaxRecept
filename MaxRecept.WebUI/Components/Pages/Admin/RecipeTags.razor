@@ -22,14 +22,20 @@
                         GridTemplateColumns="auto 1fr"
                         MultiLine="true"
                         Loading="TagViewModels == null">
-            <TemplateColumn Title="Namn" Context="unit" Align="Align.Start">
-                <FluentTextField @bind-Value=@unit.TagName
-                                 @bind-Value:after="() => SetUnsavedChanges(unit)" />
+            <TemplateColumn Title="Namn" Context="tag" Align="Align.Start">
+                <FluentTextField @bind-Value=@tag.TagName
+                                 @bind-Value:after="() => SetUnsavedChanges(tag)" />
             </TemplateColumn>
-            <TemplateColumn Context="unit" Align="Align.End">
-                <FluentButton IconEnd="@(unit.HasUnsavedChanges ? new Icons.Filled.Size16.Save() : new Icons.Regular.Size16.Save())"
-                              Appearance="unit.HasUnsavedChanges ? Appearance.Accent : Appearance.Outline"
-                                  OnClick="@(() => SaveTag(unit))" />
+            <TemplateColumn Context="tag" Align="Align.End">
+                @if (tag.Id > 0)
+                {
+                    <FluentButton IconEnd="@(new Icons.Regular.Size16.Delete())"
+                                  Appearance="Appearance.Outline"
+                                  OnClick="@(() => DeleteTag(tag))" />
+                }
+                <FluentButton IconEnd="@(tag.HasUnsavedChanges ? new Icons.Filled.Size16.Save() : new Icons.Regular.Size16.Save())"
+                              Appearance="tag.HasUnsavedChanges ? Appearance.Accent : Appearance.Outline"
+                              OnClick="@(() => SaveTag(tag))" />
             </TemplateColumn>
         </FluentDataGrid>
     </div>

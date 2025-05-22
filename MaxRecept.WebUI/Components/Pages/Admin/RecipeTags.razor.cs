@@ -11,6 +11,7 @@ public partial class RecipeTags : ComponentBase
 {
 	[Inject] public required IRecipeTagService RecipeTagService { get; set; }
     [Inject] public required IToastService ToastService { get; set; }
+    [Inject] public required IDialogService DialogService { get; set; }
 
     private readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
 
@@ -32,7 +33,7 @@ public partial class RecipeTags : ComponentBase
             }
             else
             {
-                await RecipeTagService.AddRecipeTagAsync(tag.Adapt<RecipeTagDto>());
+                tag.Id = await RecipeTagService.AddRecipeTagAsync(tag.Adapt<RecipeTagDto>());
             }
             tag.HasUnsavedChanges = false;
             ToastService.ShowToast(
@@ -63,6 +64,48 @@ public partial class RecipeTags : ComponentBase
         };
 
         TagViewModels.Insert(0, tag);
+    }
+
+    private async Task DeleteTag(AdminRecipeTagViewModel tag)
+    {
+        var dialog = await DialogService.ShowConfirmationAsync("Är du säker på att du vill ta bort raden? <br />Om den används i ett recept kommer det att misslyckas.", "Ja", "Nej", "Ta bort rad?");
+
+        if ((await dialog.Result).Cancelled)
+        {
+            return;
+        }
+
+        try
+        {
+            if (tag.Id > 0)
+            {
+                if (await RecipeTagService.DeleteRecipeTagAsync(tag.Id))
+                {
+                    ToastService.ShowToast(
+                        ToastIntent.Success,
+                        "Borttagen",
+                        3000
+                    );
+                    TagViewModels!.Remove(tag);
+                }
+                else
+                {
+                    ToastService.ShowToast(
+                        ToastIntent.Error,
+                        "Kunde inte ta bort",
+                        3000
+                    );
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            ToastService.ShowToast(
+                ToastIntent.Error,
+                "Något gick fel",
+                3000
+            );
+        }
     }
 
     private static void SetUnsavedChanges(AdminRecipeTagViewModel tag)

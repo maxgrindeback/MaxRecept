@@ -8,7 +8,8 @@ public interface IIngredientRepository
     Task<IEnumerable<IngredientCategoryDto>> GetAllIngredientCategoriesAsync();
     Task<int> GetTotalIngredientCountAsync();
     Task<IEnumerable<RecipeIngredientSetDto>> GetRecipeIngredientSetsByRecipeIdAsync(int recipeId);
-    Task AddIngredientAsync(IngredientDto dto);
+    Task<int> AddIngredientAsync(IngredientDto dto);
+    Task<bool> DeleteIngredientAsync(int id);
     Task UpdateIngredientAsync(IngredientDto dto);
     Task<IngredientDto?> GetIngredientByIdAsync(int id);
     Task<IEnumerable<AutocompleteOptionDto>> IngredientAutocompleteAsync(string term);

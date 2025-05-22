@@ -3,6 +3,7 @@ using MaxRecept.Domain.DTOs;
 using MaxRecept.Domain.Repositories;
 using MaxRecept.Infrastructure.Persistence.Entities.Recipe;
 using Microsoft.AspNetCore.Components.Authorization;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 
 namespace MaxRecept.Infrastructure.Persistence.Repositories;
@@ -68,7 +69,7 @@ public class IngredientRepository(IDbContextFactory<ApplicationDbContext> contex
         return entities.Adapt<IEnumerable<IngredientCategoryDto>>();
     }
 
-    public async Task AddIngredientAsync(IngredientDto dto)
+    public async Task<int> AddIngredientAsync(IngredientDto dto)
     {
         await using var context = contextFactory.CreateDbContext();
 
@@ -76,8 +77,30 @@ public class IngredientRepository(IDbContextFactory<ApplicationDbContext> contex
         context.Ingredients.Add(entity);
 
         await context.SaveChangesAsync();
+        return entity.Id;
     }
-    
+
+    /// <summary>
+    /// Deletes an Ingredient
+    /// </summary>
+    /// <param name="id">The ingredients unique id</param>
+    /// <returns>True if row was deleted</returns>
+    public async Task<bool> DeleteIngredientAsync(int id)
+    {
+        await using var context = contextFactory.CreateDbContext();
+
+        try
+        {
+            return (await context.Ingredients
+                .Where(t => t.Id == id)
+                .ExecuteDeleteAsync()) > 0;
+        }
+        catch (SqlException)
+        {
+            return false; // Ingredient is probably being used so we can't delete it
+        }
+    }
+
     public async Task UpdateIngredientAsync(IngredientDto dto)
     {
         await using var context = contextFactory.CreateDbContext();

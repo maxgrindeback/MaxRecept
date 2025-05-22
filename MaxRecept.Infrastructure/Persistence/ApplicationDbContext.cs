@@ -28,25 +28,40 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     {
         base.OnModelCreating(modelBuilder);
 
-        modelBuilder.Entity<IngredientAsIngredient>()
-        .HasOne(iai => iai.Ingredient)
-        .WithMany()
-        .OnDelete(DeleteBehavior.NoAction);
-
-        modelBuilder.Entity<RecipeAsIngredient>()
-            .HasOne(rai => rai.UsedRecipe)
-            .WithMany()
-            .OnDelete(DeleteBehavior.NoAction);
-
+        // Ingredient inheritance
         modelBuilder.Entity<RecipeIngredient>()
             .HasDiscriminator<string>("RecipeIngredientType")
             .HasValue<IngredientAsIngredient>("IngredientAsIngredient")
             .HasValue<RecipeAsIngredient>("RecipeAsIngredient");
 
-		modelBuilder.Entity<Recipe>()
-			.HasOne(r => r.CreatedByUser)
+        modelBuilder.Entity<RecipeAsIngredient>()
+            .HasOne(t => t.UsedRecipe)
+            .WithMany()
+            .OnDelete(DeleteBehavior.NoAction);
+
+        modelBuilder.Entity<IngredientAsIngredient>()
+            .HasOne(t => t.Ingredient)
+            .WithMany()
+            .HasForeignKey(t => t.IngredientId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<RecipeIngredient>()
+            .HasOne(t => t.Unit)
+            .WithMany()
+            .HasForeignKey(t => t.UnitId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<RecipeRecipeTag>()
+            .HasOne(t => t.RecipeTag)
+            .WithMany()
+            .HasForeignKey(t => t.RecipeTagId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        // Don't delete user when deleting recipe
+        modelBuilder.Entity<Recipe>()
+			.HasOne(t => t.CreatedByUser)
 			.WithMany()
-			.HasForeignKey(r => r.CreatedByUserId)
+			.HasForeignKey(t => t.CreatedByUserId)
 			.OnDelete(DeleteBehavior.NoAction);
 
 		// Seed database with recipe data
