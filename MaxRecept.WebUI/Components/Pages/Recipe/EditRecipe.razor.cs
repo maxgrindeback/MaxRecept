@@ -3,6 +3,7 @@ using MaxRecept.Application.Services.Interfaces;
 using MaxRecept.Domain.DTOs;
 using MaxRecept.WebUI.Components.Pages.Admin;
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.FluentUI.AspNetCore.Components;
 using System;
 using System.Linq;
@@ -17,6 +18,7 @@ public partial class EditRecipe : ComponentBase
     [Inject] public required IUnitService UnitService { get; set; }
     [Inject] public required IIngredientService IngredientService { get; set; }
     [Inject] public required IIdentityService IdentityService { get; set; }
+    [Inject] public required IToastService ToastService { get; set; }
 
     [Parameter] public int? Id { get; set; }
 
@@ -57,15 +59,26 @@ public partial class EditRecipe : ComponentBase
         }
     }
 
-    private async void SaveRecipe()
+    private async Task OnValidSubmitAsync()
     {
+        //TODO ladda om sidan?
         if (Id > 0)
         {
             await RecipeService.UpdateRecipeAsync(Recipe!);
+            ToastService.ShowToast(
+                ToastIntent.Success,
+                "Receptet har uppdaterats",
+                3000
+            );
         }
         else
         {
             await RecipeService.AddRecipeAsync(Recipe!);
+            ToastService.ShowToast(
+                ToastIntent.Success,
+                "Receptet har skapats",
+                3000
+            );
         }
     }
 
