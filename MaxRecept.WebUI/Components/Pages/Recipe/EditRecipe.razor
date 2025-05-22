@@ -118,7 +118,7 @@ else
 					<TemplateColumn Context="ingredient" Title="Kvantitet" Align="Align.Start">
 						<FluentNumberField @bind-Value="ingredient.Quantity" Max="9999" Min="0 " Style="width: 120px;"/>
 					</TemplateColumn>
-					<TemplateColumn Context="ingredient" Title="Enhet" Align="Align.Start">
+					<TemplateColumn Context="ingredient" Title="Måttenhet" Align="Align.Start">
 						<CustomAutocomplete T="RecipeIngredientDto"
 											Item="ingredient"
 											OnOptionsSearch=@OnUnitSearchAsync

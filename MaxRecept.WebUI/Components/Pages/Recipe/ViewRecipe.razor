@@ -160,7 +160,7 @@ else
 	@code {
 		// Custom header for the ingredient card
 		private RenderFragment HeaderContentFragment => @<FluentStack Orientation="Orientation.Horizontal" HorizontalAlignment="HorizontalAlignment.Start" VerticalAlignment="VerticalAlignment.Center" Wrap="true">
-			<FluentCheckbox @bind-Value="@_editUnitMode" Label="Ändra enheter"/>
+			<FluentCheckbox @bind-Value="@_editUnitMode" Label="Ändra måttenheter"/>
 			<FluentSelect Items="@Enumerable.Range(1, 10).ToArray()"
 						  TOption="int"
 						  OptionText="@(i => i.ToString() + " portioner")"
