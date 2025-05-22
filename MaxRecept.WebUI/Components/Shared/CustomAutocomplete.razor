@@ -8,7 +8,7 @@
 
 <FluentAutocomplete TOption="AutocompleteOptionDto"
 					AutoComplete="off"
-					Autofocus="true"
+					Autofocus="false"
 					Width="@(Width ?? "250px")"
 					Placeholder="@GetPlaceholder()"
 					OnOptionsSearch="@(async e => await HandleSearchWithPostProcessing(e))"

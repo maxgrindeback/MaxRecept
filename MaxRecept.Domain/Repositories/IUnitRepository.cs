@@ -36,7 +36,7 @@ public interface IUnitRepository
     /// Add a new unit
     /// </summary>
     /// <param name="dto">The unit to add</param>
-    /// <returns></returns>
+    /// <returns>Id of the added Unit</returns>
     Task<int> AddUnitAsync(UnitDto dto);
 
     /// <summary>

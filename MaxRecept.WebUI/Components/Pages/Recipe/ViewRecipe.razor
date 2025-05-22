@@ -208,74 +208,70 @@ else
 
 	<section class="section-instructions">
 		<div class="content-centered">
-			<FluentLabel Typo="Typography.PageTitle">Instruktioner</FluentLabel>
-
-			@if (Recipe.Instructions.Any()) // TODO ska alltid finnas?
+			<FluentLabel Typo="Typography.PageTitle" Class="mb-4">Instruktioner</FluentLabel>
+			@foreach (var instruction in Recipe.Instructions)
 			{
-				foreach (var instruction in Recipe.Instructions)
+				if (!string.IsNullOrEmpty(instruction.Title))
 				{
-					if (!string.IsNullOrEmpty(instruction.Title))
-					{
-						<FluentLabel Typo="Typography.Header" Weight="FontWeight.Bold" Class="mt-4 mb-2">@instruction.Title</FluentLabel>
-					}
-					var steps = instruction.Steps.OrderBy(s => s.StepNumber);
-					var lastStepNumber = steps.Last().StepNumber;
+					<FluentLabel Typo="Typography.Header" Weight="FontWeight.Bold" Class="mb-2">@instruction.Title</FluentLabel>
+				}
+				var steps = instruction.Steps.OrderBy(s => s.StepNumber);
+				var lastStepNumber = steps.Last().StepNumber;
 
-					@foreach (var step in steps)
-					{
-						<div class="row">
-							<div class="col-12 col-md-6 mb-2">
-								<div class="d-flex flex-row gap-2">
-									<span class="step-number">@step.StepNumber</span>
-									<div class="d-flex flex-column">
-										<FluentLabel Class="mb-3">@step.Text</FluentLabel>
-										@if (step.StepRecipeIngredientIds.Any())
-										{
-											var matchingIngredients = Recipe.RecipeIngredientSets
-											.SelectMany(set => set.RecipeIngredients)
-											.Where(ingredient => step.StepRecipeIngredientIds.Contains(ingredient.Id))
-											.ToList();
+				@foreach (var step in steps)
+				{
+					<div class="row">
+						<div class="col-12 col-md-6 mb-2">
+							<div class="d-flex flex-row gap-2">
+								<span class="step-number">@step.StepNumber</span>
+								<div class="d-flex flex-column">
+									<FluentLabel Class="mb-3">@step.Text</FluentLabel>
+									@if (step.StepRecipeIngredientIds.Any())
+									{
+										var matchingIngredients = Recipe.RecipeIngredientSets
+										.SelectMany(set => set.RecipeIngredients)
+										.Where(ingredient => step.StepRecipeIngredientIds.Contains(ingredient.Id))
+										.ToList();
 
-											<ul>
-												@foreach (var ingredient in matchingIngredients)
-												{
-													<li>
-														@if (ingredient is RecipeAsIngredientDto recipeIngredient)
-														{
-															<a href="/ViewRecipe/@recipeIngredient.UsedRecipe?.Id" target="_blank">
-																@($"{ingredient.SelectedQuantity} {recipeIngredient.SelectedUnit?.Name} {recipeIngredient.UsedRecipe?.Name}")
-															</a>
-														}
-														else if (ingredient is IngredientAsIngredientDto standardIngredient)
-														{
-															<FluentLabel>
-																@($"{ingredient.SelectedQuantity} {standardIngredient.SelectedUnit?.Name} {standardIngredient.Ingredient?.Name}")
-															</FluentLabel>
-														}
-														else
-														{
-															<FluentLabel>Error</FluentLabel>
-														}
-													</li>
-												}
-											</ul>
-										}
-									</div>
+										<ul>
+											@foreach (var ingredient in matchingIngredients)
+											{
+												<li>
+													@if (ingredient is RecipeAsIngredientDto recipeIngredient)
+													{
+														<a href="/ViewRecipe/@recipeIngredient.UsedRecipe?.Id" target="_blank">
+															@($"{ingredient.SelectedQuantity} {recipeIngredient.SelectedUnit?.Name} {recipeIngredient.UsedRecipe?.Name}")
+														</a>
+													}
+													else if (ingredient is IngredientAsIngredientDto standardIngredient)
+													{
+														<FluentLabel>
+															@($"{ingredient.SelectedQuantity} {standardIngredient.SelectedUnit?.Name} {standardIngredient.Ingredient?.Name}")
+														</FluentLabel>
+													}
+													else
+													{
+														<FluentLabel>Error</FluentLabel>
+													}
+												</li>
+											}
+										</ul>
+									}
 								</div>
 							</div>
-							<div class="col-12 col-md-6">
-								@if (step.ImageUrl.Length > 0)
-								{
-									<img src="@step.ImageUrl" alt="Bild för instruktion" class="step-image" />
-								}
-							</div>
 						</div>
-						@if (step.StepNumber < lastStepNumber)
-						{
-							<div class="step-divider-wrapper">
-								<FluentDivider Role="DividerRole.Presentation" />
-							</div>
-						}
+						<div class="col-12 col-md-6">
+							@if (step.ImageUrl.Length > 0)
+							{
+								<img src="@step.ImageUrl" alt="Bild för instruktion" class="step-image" />
+							}
+						</div>
+					</div>
+					@if (step.StepNumber < lastStepNumber)
+					{
+						<div class="step-divider-wrapper">
+							<FluentDivider Role="DividerRole.Presentation" />
+						</div>
 					}
 				}
 			}
