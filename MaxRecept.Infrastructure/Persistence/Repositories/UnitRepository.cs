@@ -61,11 +61,6 @@ public class UnitRepository(IDbContextFactory<ApplicationDbContext> contextFacto
         return entity.Id;
     }
     
-    /// <summary>
-    /// Deletes a unit
-    /// </summary>
-    /// <param name="id">The units unique id</param>
-    /// <returns>True if row was deleted</returns>
     public async Task<bool> DeleteUnitAsync(int id)
     {
         await using var context = contextFactory.CreateDbContext();
