@@ -132,7 +132,16 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
                         existingIng.Quantity = updatedIng.Quantity;
                         existingIng.UnitId = updatedIng.UnitId;
                         existingIng.SortOrder = updatedIng.SortOrder;
-                        // type specific props can be copied too if needed
+
+                        // Copy type-specific foreign keys
+                        if (existingIng is IngredientAsIngredient existingIai && updatedIng is IngredientAsIngredient updatedIai)
+                        {
+                            existingIai.IngredientId = updatedIai.IngredientId;
+                        }
+                        else if (existingIng is RecipeAsIngredient existingRai && updatedIng is RecipeAsIngredient updatedRai)
+                        {
+                            existingRai.UsedRecipeId = updatedRai.UsedRecipeId;
+                        }
                     });
             });
 
