@@ -1,6 +1,7 @@
 ﻿using Mapster;
 using MaxRecept.Application.Services;
 using MaxRecept.Application.Services.Interfaces;
+using MaxRecept.Domain.DTOs;
 using MaxRecept.Domain.Enums;
 using MaxRecept.WebUI.Components.ViewModels;
 using MaxRecept.WebUI.Utilities;
@@ -8,6 +9,13 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.FluentUI.AspNetCore.Components;
 
 namespace MaxRecept.WebUI.Components.Pages.Recipe;
+
+public class IngredientDisplayInfo
+{
+    public int IngredientId { get; set; }
+    public double DisplayQuantity { get; set; }
+    public UnitDto DisplayUnit { get; set; } = default!;
+}
 
 public partial class ViewRecipe : ComponentBase
 {
@@ -23,17 +31,29 @@ public partial class ViewRecipe : ComponentBase
     private bool _mouseOverLike;
     private bool _editUnitMode;
     private bool _isSignedIn;
-
-    protected override async Task OnInitializedAsync()
+    private int _selectedServings;
+    public string SelectedServings
     {
-        await RefreshData();
+        get => _selectedServings.ToString();
+        set
+        {
+            if (int.TryParse(value, out var result))
+            {
+                _selectedServings = result;
+            }
+        }
     }
 
-    private async Task RefreshData()
+    // Used to show ingredients in instructions
+    private readonly Dictionary<int, IngredientDisplayInfo> _currentIngredientDisplayInfo = [];
+
+
+    protected override async Task OnInitializedAsync()
     {
         var recipe = await RecipeService.GetRecipeByIdAsync(Id);
         Recipe = recipe.Adapt<ViewRecipeViewModel>();
         _isSignedIn = await IdentityService.IsSignedInAsync();
+        _selectedServings = Recipe.Servings;
 
         if (_isSignedIn)
         {
@@ -75,25 +95,9 @@ public partial class ViewRecipe : ComponentBase
         }
     }
 
-    private void UpdateServings(string selectedValue)
+    private void HandleIngredientDisplayInfoChanged(IngredientDisplayInfo info)
     {
-        Recipe!.SelectedServings = selectedValue;
-        UpdateQuantities();
-    }
-
-    private void UpdateQuantities()
-    {
-        foreach (var ingredient in Recipe!.RecipeIngredientSets.SelectMany(set => set.RecipeIngredients))
-        {
-            if (ingredient.Unit!.Type != UnitType.Other && ingredient.Unit.ConversionFactor > 0)
-            {
-                ingredient.SelectedQuantity = (UnitConvert.ConvertBetweenUnits(ingredient.Quantity, ingredient.Unit!, ingredient.SelectedUnit!) / Recipe.Servings) * double.Parse(Recipe.SelectedServings);
-            }
-            else
-            {
-                ingredient.SelectedQuantity = (ingredient.Quantity / Recipe.Servings) * double.Parse(Recipe.SelectedServings);
-            }
-        }
+        _currentIngredientDisplayInfo[info.IngredientId] = info;
         StateHasChanged();
     }
 }

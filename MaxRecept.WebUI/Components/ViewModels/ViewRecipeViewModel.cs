@@ -4,19 +4,7 @@ namespace MaxRecept.WebUI.Components.ViewModels;
 
 public class ViewRecipeViewModel : RecipeDto
 {
-    // SelectedServings to change the number of servings shown
-    private int _selectedServings;
-    public string SelectedServings
-    {
-        get => _selectedServings.ToString();
-        set
-        {
-            if (int.TryParse(value, out var result))
-            {
-                _selectedServings = result;
-            }
-        }
-    }
+    // TODO allt detta kan finnas i ViewRecipe.razor.cs
 
     // Formatting the time to make the recipe
     public string ActiveMinutesFormatted => FormatTime(ActiveMinutes);

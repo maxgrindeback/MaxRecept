@@ -157,26 +157,22 @@ else
 		</div>
 	</section>
 
-	@code {
-		// Custom header for the ingredient card
-		private RenderFragment HeaderContentFragment => @<FluentStack Orientation="Orientation.Horizontal" HorizontalAlignment="HorizontalAlignment.Start" VerticalAlignment="VerticalAlignment.Center" Wrap="true">
-			<FluentCheckbox @bind-Value="@_editUnitMode" Label="Ändra måttenheter"/>
-			<FluentSelect Items="@Enumerable.Range(1, 10).ToArray()"
-						  TOption="int"
-						  OptionText="@(i => i.ToString() + " portioner")"
-						  OptionValue="@(i => i.ToString())"
-						  SelectedOption="Recipe!.Servings"
-						  Width="150px"
-						  ValueChanged="@(value => UpdateServings(value))" />
-		</FluentStack>;
-	}
-
-	<section class="section-ingredients">
+	<!-- Ingredients -->
+	<section class="section-ingredients">	
 		<div class="content-centered section-ingredients-inner">
 			<div class="section-ingredients-left">
-				<div class="d-flex flex-row justify-content-between align-items-end">
+				<div class="d-flex flex-row justify-content-between align-items-end mb-4">
 					<FluentLabel Typo="Typography.PageTitle">Ingredienser</FluentLabel>
-					<div>@HeaderContentFragment</div>
+					<div class="d-flex flex-row gap-2 align-items-center">
+						<FluentCheckbox @bind-Value="@_editUnitMode" Label="Ändra måttenheter" />
+						<FluentSelect Items="@Enumerable.Range(1, 10).ToArray()"
+										TOption="int"
+										OptionText="@(i => i.ToString() + " portioner")"
+										OptionValue="@(i => i.ToString())"
+										SelectedOption="Recipe!.Servings"
+										Width="150px"
+										@bind-Value="SelectedServings" />
+					</div>
 				</div>
 
 				<FluentStack Orientation="Orientation.Vertical">
@@ -185,14 +181,16 @@ else
 						{
 							if (!string.IsNullOrEmpty(set.Title))
 							{
-								<FluentLabel Typo="Typography.Header" Weight="FontWeight.Bold" Class="mt-4 mb-2">@set.Title</FluentLabel>
+								<FluentLabel Typo="Typography.Header" Weight="FontWeight.Bold" Class="mb-2">@set.Title</FluentLabel>
 							}
 							<div class="ingredients-grid">
 								@foreach (var ingredient in set.RecipeIngredients)
 								{
 									<IngredientRow Ingredient="ingredient"
-													UpdateQuantities="UpdateQuantities"
-													EditUnitMode="@_editUnitMode" />
+												   BaseServings="Recipe.Servings"
+												   SelectedServings="_selectedServings"
+												   EditUnitMode="_editUnitMode"
+												   OnDisplayInfoChanged="HandleIngredientDisplayInfoChanged" />	
 								}
 							</div>
 						}
@@ -206,6 +204,7 @@ else
 		</div>
 	</section>
 
+	<!-- Instructions -->
 	<section class="section-instructions">
 		<div class="content-centered">
 			<FluentLabel Typo="Typography.PageTitle" Class="mb-4">Instruktioner</FluentLabel>
@@ -229,25 +228,33 @@ else
 									@if (step.StepRecipeIngredientIds.Any())
 									{
 										var matchingIngredients = Recipe.RecipeIngredientSets
-										.SelectMany(set => set.RecipeIngredients)
-										.Where(ingredient => step.StepRecipeIngredientIds.Contains(ingredient.Id))
-										.ToList();
+											.SelectMany(set => set.RecipeIngredients)
+											.Where(ingredient => step.StepRecipeIngredientIds.Contains(ingredient.Id))
+											.ToList();
 
 										<ul>
 											@foreach (var ingredient in matchingIngredients)
 											{
 												<li>
-													@if (ingredient is RecipeAsIngredientDto recipeIngredient)
+													@if (ingredient is RecipeAsIngredientDto recipeAsIngredient)
 													{
-														<a href="/ViewRecipe/@recipeIngredient.UsedRecipe?.Id" target="_blank">
-															@($"{ingredient.SelectedQuantity} {recipeIngredient.SelectedUnit?.Name} {recipeIngredient.UsedRecipe?.Name}")
-														</a>
+														var displayInfo = _currentIngredientDisplayInfo.GetValueOrDefault(ingredient.Id);
+														if (displayInfo != null && recipeAsIngredient.UsedRecipe != null)
+														{
+															<a href="/ViewRecipe/@recipeAsIngredient.UsedRecipe.Id" target="_blank">
+																@($"{displayInfo.DisplayQuantity.ToString("#0.##")} {displayInfo.DisplayUnit?.Name} {recipeAsIngredient.UsedRecipe.Name}")
+															</a>
+														}
 													}
-													else if (ingredient is IngredientAsIngredientDto standardIngredient)
+													else if (ingredient is IngredientAsIngredientDto ingredientAsIngredient)
 													{
-														<FluentLabel>
-															@($"{ingredient.SelectedQuantity} {standardIngredient.SelectedUnit?.Name} {standardIngredient.Ingredient?.Name}")
-														</FluentLabel>
+														var displayInfo = _currentIngredientDisplayInfo.GetValueOrDefault(ingredientAsIngredient.Id);
+														if (displayInfo != null)
+														{
+															<FluentLabel>
+																@($"{displayInfo.DisplayQuantity.ToString("#0.##")} {displayInfo.DisplayUnit?.Name} {ingredientAsIngredient.Ingredient?.Name}")
+															</FluentLabel>
+														}
 													}
 													else
 													{

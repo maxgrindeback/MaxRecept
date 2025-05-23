@@ -6,20 +6,20 @@
     {
         <span class="quantity-unit">
             <FluentLabel Typo="Typography.Subject">
-                @($"{Ingredient.SelectedQuantity} ")
+                @($"{SelectedQuantity} ")
                 @if (EditUnitMode && Ingredient.Unit!.Type != UnitType.Other && Ingredient.Unit.ConversionFactor > 0)
                 {
                     <FluentSelect Items="availableUnits"
                                   TOption="UnitDto"
                                   OptionText="@(i => i.Name)"
                                   OptionValue="@(i => i.Id.ToString())"
-                                  @bind-Value="selectedUnitId"
+                                  @bind-Value="_selectedUnitId"
                                   @onchange="OnUnitChanged"
                                   Style="display: inline-block; width: auto;" />
                 }
                 else
                 {
-                    @($"{recipeIngredient.SelectedUnit?.Name}")
+                    @($"{SelectedUnit?.Name}")
                 }
             </FluentLabel>
         </span>
@@ -35,20 +35,20 @@
     {
         <span class="quantity-unit">
             <FluentLabel Typo="Typography.Subject">
-                @($"{Ingredient.SelectedQuantity.ToString("#0.##")} ")
+                @($"{SelectedQuantity.ToString("#0.##")} ")
                 @if (EditUnitMode && Ingredient.Unit!.Type != UnitType.Other && Ingredient.Unit.ConversionFactor > 0)
                 {
                     <FluentSelect Items="availableUnits"
-                                    TOption="UnitDto"
-                                    OptionText="@(i => i.Name)"
-                                    OptionValue="@(i => i.Id.ToString())"
-                                    @bind-Value="selectedUnitId"
-                                    @onchange="OnUnitChanged"
-                                    Style="display: inline-block; width: auto;" />
+                                  TOption="UnitDto"
+                                  OptionText="@(i => i.Name)"
+                                  OptionValue="@(i => i.Id.ToString())"
+                                  @bind-Value="_selectedUnitId"
+                                  @onchange="OnUnitChanged"
+                                  Style="display: inline-block; width: auto;" />
                 }
                 else
                 {
-                    @($"{standardIngredient.SelectedUnit?.Name}")
+                    @($"{SelectedUnit?.Name}")
                 }
             </FluentLabel>
         </span>
