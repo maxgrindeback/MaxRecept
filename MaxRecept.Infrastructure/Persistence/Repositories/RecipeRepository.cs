@@ -26,7 +26,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
         return model;
     }
 
-    public async Task<EditRecipeDto?> GetEditRecipeByIdAsync(int id)
+    public async Task<RecipeDto?> GetEditRecipeByIdAsync(int id)
     {
         await using var context = contextFactory.CreateDbContext();
 
@@ -66,11 +66,11 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
             }
         }
 
-        var model = entity?.Adapt<EditRecipeDto>();
+        var model = entity?.Adapt<RecipeDto>();
         return model;
     }
 
-    public async Task SaveRecipeAsync(EditRecipeDto model)
+    public async Task SaveRecipeAsync(RecipeDto model)
     {
         await using var context = contextFactory.CreateDbContext();
 

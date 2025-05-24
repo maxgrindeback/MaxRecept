@@ -38,12 +38,12 @@ public class RecipeService(IRecipeRepository recipeRepository,
 		return dto;
     }
 
-    public async Task<EditRecipeDto> GetEditRecipeByIdAsync(int id)
+    public async Task<RecipeDto> GetEditRecipeByIdAsync(int id)
     {
         return await _recipeRepository.GetEditRecipeByIdAsync(id);
     }
 
-    public async Task UpdateRecipeAsync(EditRecipeDto dto)
+    public async Task UpdateRecipeAsync(RecipeDto dto)
     {
         var result = await _validator.ValidateAsync(dto);
         if (!result.IsValid)
@@ -56,7 +56,7 @@ public class RecipeService(IRecipeRepository recipeRepository,
         await _recipeRepository.SaveRecipeAsync(dto);
     }
 	
-	public async Task AddRecipeAsync(EditRecipeDto dto)
+	public async Task AddRecipeAsync(RecipeDto dto)
     {
         dto.CreatedDateUtc = DateTime.UtcNow;
         dto.ModifiedDateUtc = DateTime.UtcNow;

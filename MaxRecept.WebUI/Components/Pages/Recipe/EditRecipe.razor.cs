@@ -22,7 +22,7 @@ public partial class EditRecipe : ComponentBase
 
     [Parameter] public int? Id { get; set; }
 
-    public EditRecipeDto? Recipe { get; set; }
+    public RecipeDto? Recipe { get; set; }
 
     private IEnumerable<AutocompleteOptionDto> SelectedRecipeTags
     {
@@ -44,7 +44,7 @@ public partial class EditRecipe : ComponentBase
         if(Id == null)
         {
             // Default values for new recipe
-            Recipe = new EditRecipeDto()
+            Recipe = new RecipeDto()
             {
                 //Instruction = new Instruction(),
                 Instructions = [new InstructionDto { Steps = [new StepDto { StepNumber = 1 }] }],
@@ -88,7 +88,7 @@ public partial class EditRecipe : ComponentBase
         var newUnit = new UnitDto();
         if (isRecipe)
         {
-			var newRecipe = new EditRecipeDto
+			var newRecipe = new RecipeDto
 			{
                 Instructions = [new InstructionDto()]
 			};

@@ -20,4 +20,5 @@ public class RecipeDto
     public int ActiveMinutes { get; set; }
     public int TotalMinutes { get; set; }
     public List<RecipeTagDto> RecipeTags { get; set; } = new List<RecipeTagDto>();
+    public string CreatedByUserId { get; set; } = string.Empty;
 }

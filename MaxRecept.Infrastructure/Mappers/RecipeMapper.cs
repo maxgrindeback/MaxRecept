@@ -31,7 +31,7 @@ public class RecipeMapper
                     .Select(rrt => rrt.RecipeTag)
                     .Where(rt => rt != null)); // just in case
 
-        TypeAdapterConfig<Recipe, EditRecipeDto>
+        TypeAdapterConfig<Recipe, RecipeDto>
             .NewConfig()
             .Map(dest => dest.RecipeTags,
                 src => src.RecipeRecipeTags
@@ -82,7 +82,7 @@ public class RecipeMapper
         //                   }));
         
         // Mapping most things manually when creating/updating recipe
-        TypeAdapterConfig<EditRecipeDto, Recipe>
+        TypeAdapterConfig<RecipeDto, Recipe>
             .NewConfig()
             .Ignore(dest => dest.RecipeIngredientSets)
             .Ignore(dest => dest.Instructions)
