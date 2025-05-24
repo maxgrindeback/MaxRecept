@@ -2,6 +2,7 @@
 
 @using MaxRecept.Domain.DTOs
 @using MaxRecept.WebUI.Components.Layout
+@using MaxRecept.WebUI.Utilities
 
 @rendermode InteractiveServer
 
@@ -241,13 +242,13 @@ else
 													@if (ingredient is RecipeAsIngredientDto recipeAsIngredient)
 													{
 														<a href="/ViewRecipe/@recipeAsIngredient.UsedRecipe?.Id" target="_blank">
-															@($"{displayInfo.DisplayQuantity.ToString("#0.##")} {displayInfo.DisplayUnit?.Name} {recipeAsIngredient.UsedRecipe?.Name}")
+															@($"{QuantityFormatter.Format(displayInfo.DisplayQuantity)} {displayInfo.DisplayUnit?.Name} {recipeAsIngredient.UsedRecipe?.Name}")
 														</a>
 													}
 													else if (ingredient is IngredientAsIngredientDto ingredientAsIngredient)
 													{
 														<FluentLabel>
-															@($"{displayInfo.DisplayQuantity:#0.##} {displayInfo.DisplayUnit.Name} {ingredientAsIngredient.Ingredient?.Name}")
+															@($"{QuantityFormatter.Format(displayInfo.DisplayQuantity)} {displayInfo.DisplayUnit.Name} {ingredientAsIngredient.Ingredient?.Name}")
 														</FluentLabel>
 													}
 													else

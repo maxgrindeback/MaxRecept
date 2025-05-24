@@ -13,6 +13,9 @@ public static class UrlBuilder
     /// <param name="onlyLiked">Indicates if only liked recipes should be shown.</param>
     /// <param name="sortBy">What to sort result by. Should be one of the strings in the enum SortByValues</param>
     /// <param name="sortOrder">Ascending or descending. Should be one of the strings in the enum SortOrderValues (asc or desc)</param>
+    /// <param name="recipeTagIds">Ids of tags</param>
+    /// <param name="ingredientIds">Ids of ingredients</param>
+    /// <param name="matchAllIngredients">True if all ingredients should be required in all results, false if each result only needs to have one of the ingredients</param>
     /// <returns>A URL string with the specified parameters.</returns>
     public static string BuildSearchUrl(string baseUri, string? query = null, bool onlyLiked = false, string? sortBy = null, string? sortOrder = null, IEnumerable<string>? recipeTagIds = null, IEnumerable<string>? ingredientIds = null, bool matchAllIngredients = false)
     {

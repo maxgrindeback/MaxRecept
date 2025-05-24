@@ -1,12 +1,13 @@
 ﻿@using Domain.Enums
 @using MaxRecept.Domain.DTOs
+@using MaxRecept.WebUI.Utilities
 
 <div class="ingredient-row">
     @if (Ingredient is RecipeAsIngredientDto recipeIngredient)
     {
         <span class="quantity-unit">
             <FluentLabel Typo="Typography.Subject">
-                @($"{_selectedQuantity.ToString("#0.##")} ")
+                @($"{QuantityFormatter.Format(_selectedQuantity)} ")
                 @if (EditUnitMode && Ingredient.Unit!.Type != UnitType.Other && Ingredient.Unit.ConversionFactor > 0)
                 {
                     <FluentSelect Items="_availableUnits"
@@ -35,7 +36,7 @@
     {
         <span class="quantity-unit">
             <FluentLabel Typo="Typography.Subject">
-                @($"{_selectedQuantity.ToString("#0.##")} ")
+                @($"{QuantityFormatter.Format(_selectedQuantity)} ")
                 @if (EditUnitMode && Ingredient.Unit!.Type != UnitType.Other && Ingredient.Unit.ConversionFactor > 0)
                 {
                     <FluentSelect Items="_availableUnits"
