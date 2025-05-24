@@ -1,6 +1,7 @@
 ﻿using Mapster;
 using MaxRecept.Application.Services;
 using MaxRecept.Application.Services.Interfaces;
+using MaxRecept.Domain.DTOs;
 using MaxRecept.WebUI.Components.Pages.Recipe.Shared;
 using MaxRecept.WebUI.Components.ViewModels;
 using Microsoft.AspNetCore.Components;
@@ -17,7 +18,7 @@ public partial class ViewRecipe : ComponentBase
 
     [Parameter] public int Id { get; set; }
 
-    public ViewRecipeViewModel? Recipe { get; set; }
+    public RecipeDto? Recipe { get; set; }
     private bool _hasLikedRecipe;
     private bool _mouseOverLike;
     private bool _editUnitMode;
@@ -34,13 +35,15 @@ public partial class ViewRecipe : ComponentBase
             }
         }
     }
+    public string ActiveMinutesFormatted => FormatTime(Recipe?.ActiveMinutes ?? 0);
+    public string TotalMinutesFormatted => FormatTime(Recipe?.TotalMinutes ?? 0);
+
 
     private readonly Dictionary<int, IngredientDisplayInfo> _currentIngredientDisplayInfo = [];
 
     protected override async Task OnInitializedAsync()
     {
-        var recipe = await RecipeService.GetRecipeByIdAsync(Id);
-        Recipe = recipe.Adapt<ViewRecipeViewModel>();
+        Recipe = await RecipeService.GetRecipeByIdAsync(Id);
         _isSignedIn = await IdentityService.IsSignedInAsync();
         _selectedServings = Recipe.Servings;
 
@@ -98,5 +101,21 @@ public partial class ViewRecipe : ComponentBase
     private void HandleIngredientDisplayInfoChanged(IngredientDisplayInfo info)
     {
         _currentIngredientDisplayInfo[info.IngredientId] = info;
+    }
+
+    // TODO flytta
+    private static string FormatTime(int minutes)
+    {
+        if (minutes < 60)
+            return $"{minutes} minuter";
+
+        int hours = minutes / 60;
+        int remainingMinutes = minutes % 60;
+
+        string hourPart = hours == 1 ? "1 timme" : $"{hours} timmar";
+
+        return remainingMinutes == 0
+            ? hourPart
+            : $"{hourPart} {remainingMinutes} minuter";
     }
 }
