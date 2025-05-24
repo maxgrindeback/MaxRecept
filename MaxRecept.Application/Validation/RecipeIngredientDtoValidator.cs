@@ -14,6 +14,6 @@ public class RecipeIngredientDtoValidator : AbstractValidator<RecipeIngredientDt
         RuleFor(x => x.Unit)
           .NotNull().WithMessage("Enhet måste väljas.");
 
-        // TODO måste finnas ingrediens
+        // TODO måste finnas ingrediens. Måste valideras från Ingredientasingredient eller recipeasingredient
     }
 }

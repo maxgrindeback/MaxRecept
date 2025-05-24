@@ -118,14 +118,13 @@ else
 									OnClick="@(() => RemoveIngredientSet(ingredientSet))" />
 
 					<FluentDataGrid Items="ingredientSet.RecipeIngredients.AsQueryable().OrderBy(t => t.SortOrder)"
-									GridTemplateColumns="auto auto auto 1fr"
+									GridTemplateColumns="auto auto auto auto 1fr"
 									TGridItem=RecipeIngredientDto
 									MultiLine="false"
 									RowSize="DataGridRowSize.Medium">
 						<TemplateColumn Context="ingredient" Title="Kvantitet" Align="Align.Start">
 							<EditQuantity Quantity="ingredient.Quantity"
 										  QuantityChanged="t => ingredient.Quantity = t" />
-							<FluentValidationMessage For="@(() => ingredient.Quantity)" />
 						</TemplateColumn>
 						<TemplateColumn Context="ingredient" Title="Måttenhet" Align="Align.Start">
 							<CustomAutocomplete T="RecipeIngredientDto"
@@ -154,6 +153,10 @@ else
 																							? ingredientAsIngredientId?.Ingredient?.Id
 																							: 0) />
 						</TemplateColumn>
+						<TemplateColumn Context="ingredient" Align="Align.Start">
+							<FluentValidationMessage For="@(() =>  ingredient.Quantity)" />
+							<FluentValidationMessage For="@(() =>  ingredient.Unit)" />
+						</TemplateColumn>
 						<TemplateColumn Context="ingredient" Align="Align.End">
 							<FluentButton IconStart="new Icons.Regular.Size16.ArrowUp()"
 											Appearance="Appearance.Outline"
@@ -168,6 +171,7 @@ else
 											OnClick="@(() => RemoveIngredient(ingredientSet, ingredient))" />
 						</TemplateColumn>
 					</FluentDataGrid>
+
 					<FluentDivider Role="DividerRole.Presentation" Style="border-color:#6d6d6d;" Class="mt-3 mb-3" />
 				}
 			</div>
