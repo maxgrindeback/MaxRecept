@@ -121,10 +121,9 @@ else
 									MultiLine="false"
 									RowSize="DataGridRowSize.Medium">
 						<TemplateColumn Context="ingredient" Title="Kvantitet" Align="Align.Start">
-							<FluentNumberField @bind-Value="ingredient.Quantity" Max="9999" Min="0 "  />
-
-							@* TODO använd vanligt text field istället. Tillåt siffror eller ex "1/3" *@
-							@* <FluentTextField @bind-Value="ingredient.Quantity" /> *@
+							@* <FluentNumberField @bind-Value="ingredient.Quantity" Max="9999" Min="0 "  /> *@
+							<EditQuantity Quantity="ingredient.Quantity"
+										  QuantityChanged="t => ingredient.Quantity = t" />
 						</TemplateColumn>
 						<TemplateColumn Context="ingredient" Title="Måttenhet" Align="Align.Start">
 							<CustomAutocomplete T="RecipeIngredientDto"
