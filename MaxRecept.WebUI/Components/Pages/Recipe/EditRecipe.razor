@@ -14,8 +14,7 @@
 }
 else
 {
-    <EditForm Model="@Recipe" OnValidSubmit="OnValidSubmitAsync" FormName="profile">
-
+    <EditForm Model="@Recipe" OnValidSubmit="OnValidSubmitAsync" FormName="profile"> @* TODO OnInvalidSubmit ?*@
 		<section class="edit-section" style="background-color:#fafafa;">
 			<div class="content-centered">
 				<div class="d-flex flex-row align-items-start justify-content-between mt-2 mb-3">
@@ -25,8 +24,8 @@ else
 						Spara
 					</FluentButton>
 				</div>
-				@* <DataAnnotationsValidator /> *@
-				<FluentValidationValidator />
+
+				<FluentValidationValidator DisableAssemblyScanning="@true" />
 				<ValidationSummary class="text-danger" role="alert" />
 				@* <FluentValidationSummary class="text-danger" role="alert" /> *@
 
