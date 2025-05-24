@@ -6,10 +6,10 @@
     {
         <span class="quantity-unit">
             <FluentLabel Typo="Typography.Subject">
-                @($"{SelectedQuantity} ")
+                @($"{_selectedQuantity.ToString("#0.##")} ")
                 @if (EditUnitMode && Ingredient.Unit!.Type != UnitType.Other && Ingredient.Unit.ConversionFactor > 0)
                 {
-                    <FluentSelect Items="availableUnits"
+                    <FluentSelect Items="_availableUnits"
                                   TOption="UnitDto"
                                   OptionText="@(i => i.Name)"
                                   OptionValue="@(i => i.Id.ToString())"
@@ -19,7 +19,7 @@
                 }
                 else
                 {
-                    @($"{SelectedUnit?.Name}")
+                    @($"{_selectedUnit?.Name}")
                 }
             </FluentLabel>
         </span>
@@ -35,10 +35,10 @@
     {
         <span class="quantity-unit">
             <FluentLabel Typo="Typography.Subject">
-                @($"{SelectedQuantity.ToString("#0.##")} ")
+                @($"{_selectedQuantity.ToString("#0.##")} ")
                 @if (EditUnitMode && Ingredient.Unit!.Type != UnitType.Other && Ingredient.Unit.ConversionFactor > 0)
                 {
-                    <FluentSelect Items="availableUnits"
+                    <FluentSelect Items="_availableUnits"
                                   TOption="UnitDto"
                                   OptionText="@(i => i.Name)"
                                   OptionValue="@(i => i.Id.ToString())"
@@ -48,7 +48,7 @@
                 }
                 else
                 {
-                    @($"{SelectedUnit?.Name}")
+                    @($"{_selectedUnit?.Name}")
                 }
             </FluentLabel>
         </span>

@@ -235,26 +235,20 @@ else
 										<ul>
 											@foreach (var ingredient in matchingIngredients)
 											{
+												// displayInfo will have updated values when selected Unit or Servings has been changed
+												var displayInfo = _currentIngredientDisplayInfo[ingredient.Id];
 												<li>
 													@if (ingredient is RecipeAsIngredientDto recipeAsIngredient)
 													{
-														var displayInfo = _currentIngredientDisplayInfo.GetValueOrDefault(ingredient.Id);
-														if (displayInfo != null && recipeAsIngredient.UsedRecipe != null)
-														{
-															<a href="/ViewRecipe/@recipeAsIngredient.UsedRecipe.Id" target="_blank">
-																@($"{displayInfo.DisplayQuantity.ToString("#0.##")} {displayInfo.DisplayUnit?.Name} {recipeAsIngredient.UsedRecipe.Name}")
-															</a>
-														}
+														<a href="/ViewRecipe/@recipeAsIngredient.UsedRecipe?.Id" target="_blank">
+															@($"{displayInfo.DisplayQuantity.ToString("#0.##")} {displayInfo.DisplayUnit?.Name} {recipeAsIngredient.UsedRecipe?.Name}")
+														</a>
 													}
 													else if (ingredient is IngredientAsIngredientDto ingredientAsIngredient)
 													{
-														var displayInfo = _currentIngredientDisplayInfo.GetValueOrDefault(ingredientAsIngredient.Id);
-														if (displayInfo != null)
-														{
-															<FluentLabel>
-																@($"{displayInfo.DisplayQuantity.ToString("#0.##")} {displayInfo.DisplayUnit?.Name} {ingredientAsIngredient.Ingredient?.Name}")
-															</FluentLabel>
-														}
+														<FluentLabel>
+															@($"{displayInfo.DisplayQuantity:#0.##} {displayInfo.DisplayUnit.Name} {ingredientAsIngredient.Ingredient?.Name}")
+														</FluentLabel>
 													}
 													else
 													{

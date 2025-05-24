@@ -1,21 +1,12 @@
 ﻿using Mapster;
 using MaxRecept.Application.Services;
 using MaxRecept.Application.Services.Interfaces;
-using MaxRecept.Domain.DTOs;
-using MaxRecept.Domain.Enums;
+using MaxRecept.WebUI.Components.Pages.Recipe.Shared;
 using MaxRecept.WebUI.Components.ViewModels;
-using MaxRecept.WebUI.Utilities;
 using Microsoft.AspNetCore.Components;
 using Microsoft.FluentUI.AspNetCore.Components;
 
 namespace MaxRecept.WebUI.Components.Pages.Recipe;
-
-public class IngredientDisplayInfo
-{
-    public int IngredientId { get; set; }
-    public double DisplayQuantity { get; set; }
-    public UnitDto DisplayUnit { get; set; } = default!;
-}
 
 public partial class ViewRecipe : ComponentBase
 {
@@ -44,9 +35,7 @@ public partial class ViewRecipe : ComponentBase
         }
     }
 
-    // Used to show ingredients in instructions
     private readonly Dictionary<int, IngredientDisplayInfo> _currentIngredientDisplayInfo = [];
-
 
     protected override async Task OnInitializedAsync()
     {
@@ -58,6 +47,17 @@ public partial class ViewRecipe : ComponentBase
         if (_isSignedIn)
         {
             _hasLikedRecipe = await LikeService.HasLikedRecipeAsync(Id);
+        }
+
+        // Saving quantities & units for displaying in instructions
+        foreach (var ingr in Recipe.RecipeIngredientSets.SelectMany(s => s.RecipeIngredients))
+        {
+            _currentIngredientDisplayInfo[ingr.Id] = new IngredientDisplayInfo
+            {
+                IngredientId = ingr.Id,
+                DisplayQuantity = ingr.Quantity,
+                DisplayUnit = ingr.Unit!
+            };
         }
     }
 
@@ -98,6 +98,5 @@ public partial class ViewRecipe : ComponentBase
     private void HandleIngredientDisplayInfoChanged(IngredientDisplayInfo info)
     {
         _currentIngredientDisplayInfo[info.IngredientId] = info;
-        StateHasChanged();
     }
 }

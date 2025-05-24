@@ -6,6 +6,13 @@ using Microsoft.AspNetCore.Components;
 
 namespace MaxRecept.WebUI.Components.Pages.Recipe.Shared;
 
+public class IngredientDisplayInfo
+{
+    public int IngredientId { get; set; }
+    public double DisplayQuantity { get; set; }
+    public UnitDto DisplayUnit { get; set; } = default!;
+}
+
 public partial class IngredientRow : ComponentBase
 {
 	[Inject] public required IUnitService UnitService { get; set; }
@@ -16,75 +23,72 @@ public partial class IngredientRow : ComponentBase
     [Parameter] public EventCallback<IngredientDisplayInfo> OnDisplayInfoChanged { get; set; }
 
 
-    private IEnumerable<UnitDto> availableUnits = [];
-	private string _selectedUnitId = string.Empty;
-    private UnitDto? SelectedUnit { get; set; }
-    private double SelectedQuantity { get; set; }
-
-    // Store the previous parameters to detect changes
-    private int _previousSelectedServings;
-    private bool _previousEditUnitMode;
+    private IEnumerable<UnitDto> _availableUnits = [];
+	private string _selectedUnitId = "";
+    private UnitDto _selectedUnit = default!;
+    private double _selectedQuantity;
+    private IngredientDisplayInfo? _lastReported;
 
     protected override async Task OnInitializedAsync()
 	{
-		if (Ingredient.Unit!.Type != UnitType.Other && Ingredient.Unit.ConversionFactor > 0)
-		{
-			availableUnits = await UnitService.GetUnitsWithUnitType(Ingredient.Unit!.Type);
-            SelectedUnit = Ingredient.Unit;
-            _selectedUnitId = Ingredient.Unit!.Id.ToString();
-            SelectedQuantity = Ingredient.Quantity;
-		}
+        _selectedUnit = Ingredient.Unit!;
+        _selectedUnitId = _selectedUnit.Id.ToString();
+        _selectedQuantity = Ingredient.Quantity;
 
-        // Set initial values for tracking changes
-        _previousSelectedServings = SelectedServings;
-        _previousEditUnitMode = EditUnitMode;
-
-        await ComputeQuantity();
-    }
-    protected override async Task OnParametersSetAsync()
-    {
-        if (SelectedServings != _previousSelectedServings || EditUnitMode != _previousEditUnitMode)
+        if (_selectedUnit.Type != UnitType.Other && _selectedUnit.ConversionFactor > 0)
         {
-            _previousSelectedServings = SelectedServings;
-            _previousEditUnitMode = EditUnitMode;
-            await ComputeQuantity();
+            _availableUnits = await UnitService.GetUnitsWithUnitType(_selectedUnit.Type);
         }
+
+        _lastReported = new IngredientDisplayInfo
+        {
+            IngredientId = Ingredient.Id,
+            DisplayQuantity = Ingredient.Quantity,
+            DisplayUnit = Ingredient.Unit!
+        };
     }
 
     private async Task OnUnitChanged(ChangeEventArgs e)
 	{
         _selectedUnitId = e.Value?.ToString() ?? "";
-        SelectedUnit = availableUnits.FirstOrDefault(u => u.Id.ToString() == _selectedUnitId);
-        await ComputeQuantity();
+        _selectedUnit = _availableUnits.First(u => u.Id.ToString() == _selectedUnitId);
+        await ComputeAndReportAsync();
     }
 
-    private async Task ComputeQuantity()
+    protected override async Task OnParametersSetAsync()
     {
-        if (SelectedUnit == null || Ingredient.Unit!.ConversionFactor <= 0)
-        {
-            SelectedQuantity = Ingredient.Quantity * SelectedServings / BaseServings;
-        }
-        else
-        {
-            var converted = UnitConvert.ConvertBetweenUnits(
-                              Ingredient.Quantity,
-                              Ingredient.Unit,
-                              SelectedUnit);
-            SelectedQuantity = converted * SelectedServings / BaseServings;
-        }
+        // Recalculate values when SelectedServings has changed
+        await ComputeAndReportAsync();
+    }
 
-        // Report the calculated display info to the parent
-        if (SelectedUnit != null)
-        {
-            var displayInfo = new IngredientDisplayInfo
-            {
-                IngredientId = Ingredient.Id,
-                DisplayQuantity = SelectedQuantity,
-                DisplayUnit = SelectedUnit
-            };
+    private async Task ComputeAndReportAsync()
+    {
+        // Calculating the quantity based on selected unit and servings
+        _selectedQuantity = _selectedUnit.Id == Ingredient.Unit!.Id
+            ? Ingredient.Quantity * SelectedServings / BaseServings
+            : UnitConvert.ConvertBetweenUnits(
+                Ingredient.Quantity,
+                Ingredient.Unit,
+                _selectedUnit
+              ) * SelectedServings / BaseServings;
 
-            await OnDisplayInfoChanged.InvokeAsync(displayInfo);
+        // Prepare display info
+        var current = new IngredientDisplayInfo
+        {
+            IngredientId = Ingredient.Id,
+            DisplayQuantity = _selectedQuantity,
+            DisplayUnit = _selectedUnit
+        };
+
+        // Only push it upstream if quantity or unit changed
+        var oldRounded = Math.Round(_lastReported!.DisplayQuantity, 2);
+        var newRounded = Math.Round(current.DisplayQuantity, 2);
+
+        if (oldRounded != newRounded || _lastReported!.DisplayUnit.Id != current.DisplayUnit.Id)
+        {
+            _lastReported = current;
+            await OnDisplayInfoChanged.InvokeAsync(current);
+            StateHasChanged();
         }
-        StateHasChanged();
     }
 }
