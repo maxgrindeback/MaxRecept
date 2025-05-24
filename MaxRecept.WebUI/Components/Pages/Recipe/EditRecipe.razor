@@ -2,6 +2,7 @@
 @using MaxRecept.Domain.DTOs
 @using MaxRecept.WebUI.Components.Shared
 @using Microsoft.AspNetCore.Authorization
+@using Blazored.FluentValidation
 @rendermode InteractiveServer
 @attribute [Authorize]
 
@@ -24,9 +25,10 @@ else
 						Spara
 					</FluentButton>
 				</div>
-				<DataAnnotationsValidator />
-				@* <ValidationSummary class="text-danger" role="alert" /> *@
-				<FluentValidationSummary class="text-danger" role="alert" />
+				@* <DataAnnotationsValidator /> *@
+				<FluentValidationValidator />
+				<ValidationSummary class="text-danger" role="alert" />
+				@* <FluentValidationSummary class="text-danger" role="alert" /> *@
 
 				<FluentTextField @bind-Value=Recipe.Name Label="Namn" Autofocus="@(Id < 0)" style="width: 50%;"></FluentTextField>
 				<FluentTextArea @bind-Value=Recipe.Description Label="Beskrivning" Resize="TextAreaResize.Both" style="width: 50%;" />
@@ -123,7 +125,7 @@ else
 						<TemplateColumn Context="ingredient" Title="Kvantitet" Align="Align.Start">
 							<EditQuantity Quantity="ingredient.Quantity"
 										  QuantityChanged="t => ingredient.Quantity = t" />
-							<ValidationMessage For="@(() => ingredient.Quantity)" />
+							<FluentValidationMessage For="@(() => ingredient.Quantity)" />
 						</TemplateColumn>
 						<TemplateColumn Context="ingredient" Title="Måttenhet" Align="Align.Start">
 							<CustomAutocomplete T="RecipeIngredientDto"

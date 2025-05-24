@@ -1,4 +1,6 @@
-﻿using MaxRecept.Infrastructure.Persistence.Entities.Identity;
+﻿using FluentValidation;
+using MaxRecept.Application.Validation;
+using MaxRecept.Infrastructure.Persistence.Entities.Identity;
 using MaxRecept.WebUI.IdentityTest;
 using Microsoft.AspNetCore.Identity;
 
@@ -13,6 +15,8 @@ public static class DependencyInjection
         services.AddScoped<IdentityNoOpEmailSender>();
 
         services.AddSingleton<IEmailSender<ApplicationUser>, IdentityNoOpEmailSender>();
+
+        services.AddValidatorsFromAssemblyContaining<RecipeDtoValidator>();
         return services;
     }
 }

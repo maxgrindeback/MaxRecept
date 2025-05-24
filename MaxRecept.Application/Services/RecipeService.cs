@@ -1,36 +1,41 @@
-﻿using MaxRecept.Application.Services.Interfaces;
+﻿using FluentValidation;
+using MaxRecept.Application.Services.Interfaces;
 using MaxRecept.Domain.DTOs;
 using MaxRecept.Domain.Enums;
 using MaxRecept.Domain.Repositories;
 
 namespace MaxRecept.Application.Services;
-public class RecipeService(IRecipeRepository recipeRepository, IIngredientRepository ingredientRepository, IInstructionRepository instructionRepository, IIdentityService identityService) : IRecipeService
+public class RecipeService(IRecipeRepository recipeRepository,
+    IIngredientRepository ingredientRepository,
+    IInstructionRepository instructionRepository,
+    IIdentityService identityService,
+    IValidator<RecipeDto> validator) : IRecipeService
 {
     private readonly IRecipeRepository _recipeRepository = recipeRepository;
     private readonly IIngredientRepository _ingredientRepository = ingredientRepository;
     private readonly IInstructionRepository _instructionRepository = instructionRepository;
     private readonly IIdentityService _identityService = identityService;
-
+    private readonly IValidator<RecipeDto> _validator = validator;
     public async Task<RecipeDto> GetRecipeByIdAsync(int id)
     {
         var userId = await _identityService.GetUserIdAsync();
-        var model = await _recipeRepository.GetRecipeByIdAsync(id, userId);
+        var dto = await _recipeRepository.GetRecipeByIdAsync(id, userId);
 
-        //if (model == null) kommer inte ihåg varför jag kommenterade bort det
+        //if (dto == null) kommer inte ihåg varför jag kommenterade bort det
         //{
         //	throw new NotFoundException($"Recipe with ID {id} not found.");
         //}
 
-        model.RecipeIngredientSets = (await _ingredientRepository.GetRecipeIngredientSetsByRecipeIdAsync(id)).ToList();
-        model.Instructions = (await _instructionRepository.GetInstructionsByRecipeIdAsync(id)).ToList();
+        dto.RecipeIngredientSets = (await _ingredientRepository.GetRecipeIngredientSetsByRecipeIdAsync(id)).ToList();
+        dto.Instructions = (await _instructionRepository.GetInstructionsByRecipeIdAsync(id)).ToList();
 
         // Placeholder image if no image has been uploaded. Kanske ska skötas av blazor istället
-        if (!model.Images.Any())
+        if (!dto.Images.Any())
 		{
-			model.Images.Add(new ImageDto { Id = -1, Url = "no-image.jpg" });
+			dto.Images.Add(new ImageDto { Id = -1, Url = "no-image.jpg" });
 		}
 
-		return model;
+		return dto;
     }
 
     public async Task<EditRecipeDto> GetEditRecipeByIdAsync(int id)
@@ -38,17 +43,24 @@ public class RecipeService(IRecipeRepository recipeRepository, IIngredientReposi
         return await _recipeRepository.GetEditRecipeByIdAsync(id);
     }
 
-    public async Task UpdateRecipeAsync(EditRecipeDto model)
+    public async Task UpdateRecipeAsync(EditRecipeDto dto)
     {
-        model.ModifiedDateUtc = DateTime.UtcNow;
-        await _recipeRepository.SaveRecipeAsync(model);
+        var result = await _validator.ValidateAsync(dto);
+        if (!result.IsValid)
+        {
+            // return or throw containing result.Errors
+            throw new ValidationException(result.Errors);
+        }
+
+        dto.ModifiedDateUtc = DateTime.UtcNow;
+        await _recipeRepository.SaveRecipeAsync(dto);
     }
 	
-	public async Task AddRecipeAsync(EditRecipeDto model)
+	public async Task AddRecipeAsync(EditRecipeDto dto)
     {
-        model.CreatedDateUtc = DateTime.UtcNow;
-        model.ModifiedDateUtc = DateTime.UtcNow;
-        await _recipeRepository.SaveRecipeAsync(model);
+        dto.CreatedDateUtc = DateTime.UtcNow;
+        dto.ModifiedDateUtc = DateTime.UtcNow;
+        await _recipeRepository.SaveRecipeAsync(dto);
     }
 
     public async Task<IEnumerable<AutocompleteOptionDto>> RecipeAutocomplete(string term)
@@ -59,16 +71,16 @@ public class RecipeService(IRecipeRepository recipeRepository, IIngredientReposi
 	public async Task<IEnumerable<RecipeSearchResultDto>> FilterRecipes(RecipeFilterParamsDto recipeFilterParams)
 	{
         var userId = await _identityService.GetUserIdAsync();
-        var models = await _recipeRepository.FilterRecipesAsync(recipeFilterParams, userId);
+        var dtos = await _recipeRepository.FilterRecipesAsync(recipeFilterParams, userId);
 
-		foreach(var model in models)
+		foreach(var dto in dtos)
 		{
-            if (model.Image == null)
+            if (dto.Image == null)
             {
-                model.Image = new ImageDto { Id = -1, Url = "no-image.jpg" };
+                dto.Image = new ImageDto { Id = -1, Url = "no-image.jpg" };
             }
         }
 
-		return models;
+		return dtos;
 	}
 }
