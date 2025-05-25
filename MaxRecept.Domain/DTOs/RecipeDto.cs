@@ -1,6 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace MaxRecept.Domain.DTOs;
+﻿namespace MaxRecept.Domain.DTOs;
 
 public class RecipeDto
 {
@@ -12,13 +10,9 @@ public class RecipeDto
     public List<ImageDto> Images { get; set; } = new List<ImageDto>();
     public DateTime CreatedDateUtc { get; set; }
     public DateTime ModifiedDateUtc { get; set; }
-
-    // TODO behövs ej validering om det finns på fluentinput?
-    [Required(ErrorMessage = "Antal portioner är obligatoriskt.")]
-    [Range(1, 99, ErrorMessage = "Antal portioner måste vara mellan {1} och {2}.")]
     public int Servings { get; set; }
     public int ActiveMinutes { get; set; }
     public int TotalMinutes { get; set; }
     public List<RecipeTagDto> RecipeTags { get; set; } = new List<RecipeTagDto>();
-    public string CreatedByUserId { get; set; } = string.Empty;
+    public string CreatedByUserId { get; set; } = string.Empty; // TODO ta bort? kan hämtas från service istället och skickas med separat till repository
 }

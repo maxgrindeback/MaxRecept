@@ -31,11 +31,11 @@ else
 				<ValidationSummary class="text-danger" role="alert" />
 				@* <FluentValidationSummary class="text-danger" role="alert" /> *@
 
-				<FluentTextField @bind-Value=Recipe.Name Label="Namn" Autofocus="@(Id < 0)" style="width: 50%;"></FluentTextField>
-				<FluentTextArea @bind-Value=Recipe.Description Label="Beskrivning" Resize="TextAreaResize.Both" style="width: 50%;" />
+				<FluentTextField @bind-Value=Recipe.Name Label="Namn" Maxlength="100" Style="width: 50%;"></FluentTextField>
+				<FluentTextArea @bind-Value=Recipe.Description Label="Beskrivning" Resize="TextAreaResize.Both" Maxlength="500" Style="width: 50%;" />
 				<FluentNumberField @bind-Value="Recipe.Servings" Label="Portioner" Max="9999" Min="0 " />
-				<FluentNumberField @bind-Value="Recipe.ActiveMinutes" Label="Aktiv tid (min)" Max="9999" Min="0 " />
-				<FluentNumberField @bind-Value="Recipe.TotalMinutes" Label="Total tid (min)" Max="9999" Min="0 " />
+				<FluentNumberField @bind-Value="Recipe.ActiveMinutes" Label="Aktiv tid (min)" Max="999999" Min="1" />
+				<FluentNumberField @bind-Value="Recipe.TotalMinutes" Label="Total tid (min)" Max="999999" Min="1" />
 				<FluentAutocomplete TOption="AutocompleteOptionDto"
 									AutoComplete="off"
 									Autofocus="false"
