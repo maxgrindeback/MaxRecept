@@ -21,9 +21,9 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
                 .ThenInclude(t => t.RecipeTag)
             .FirstOrDefaultAsync();
 
-        var model = entity?.Adapt<RecipeDto>();
+        var dto = entity?.Adapt<RecipeDto>();
 
-        return model;
+        return dto;
     }
 
     public async Task<RecipeDto?> GetEditRecipeByIdAsync(int id)
@@ -66,12 +66,17 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
             }
         }
 
-        var model = entity?.Adapt<RecipeDto>();
-        return model;
+        var dto = entity?.Adapt<RecipeDto>();
+        return dto;
     }
 
-    public async Task SaveRecipeAsync(RecipeDto model)
+    public async Task SaveRecipeAsync(RecipeDto dto, string? userId)
     {
+        if (string.IsNullOrEmpty(userId))
+        {
+            return;
+        }
+
         await using var context = contextFactory.CreateDbContext();
 
         var entity = await context.Recipes
@@ -79,20 +84,30 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
             .Include(r => r.Instructions).ThenInclude(i => i.Steps)
             .Include(r => r.Images)
             .Include(r => r.RecipeRecipeTags)
-            .FirstOrDefaultAsync(r => r.Id == model.Id);
+            .FirstOrDefaultAsync(r => r.Id == dto.Id);
 
         if (entity == null)
         {
-            entity = new Recipe();
+            entity = new Recipe
+            {
+                CreatedByUserId = userId
+            };
             context.Recipes.Add(entity);
+        }
+        else
+        {
+            if(entity.CreatedByUserId != userId)
+            {
+                return;
+            }
         }
 
         // Update simple fields
-        model.Adapt(entity);
+        dto.Adapt(entity);
 
         // Sync RecipeIngredientSets
         entity.RecipeIngredientSets.Sync(
-            model.RecipeIngredientSets.Select(dtoSet =>
+            dto.RecipeIngredientSets.Select(dtoSet =>
             {
                 var set = new RecipeIngredientSet
                 {
@@ -147,7 +162,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 
         // Sync Instructions
         entity.Instructions.Sync(
-            model.Instructions.Adapt<List<Instruction>>(),
+            dto.Instructions.Adapt<List<Instruction>>(),
             i => i.Id,
             (existing, updated) =>
             {
@@ -174,7 +189,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 
         // Sync Tags
         entity.RecipeRecipeTags.Sync(
-            model.RecipeTags.Select(tag => new RecipeRecipeTag
+            dto.RecipeTags.Select(tag => new RecipeRecipeTag
             {
                 RecipeTagId = tag.Id
             }).ToList(),
@@ -186,7 +201,7 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
 
         // Sync Images
         entity.Images.Sync(
-            model.Images.Adapt<List<Image>>(),
+            dto.Images.Adapt<List<Image>>(),
             img => img.Url, // Assuming Url is unique TODO ändra
             (existing, updated) => { existing.SortOrder = updated.SortOrder; });
 

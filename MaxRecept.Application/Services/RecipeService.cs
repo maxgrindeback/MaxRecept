@@ -45,6 +45,12 @@ public class RecipeService(IRecipeRepository recipeRepository,
 
     public async Task UpdateRecipeAsync(RecipeDto dto)
     {
+        var userId = await _identityService.GetUserIdAsync();
+        if (string.IsNullOrEmpty(userId))
+        {
+            return;
+        }
+
         var result = await _validator.ValidateAsync(dto);
         if (!result.IsValid)
         {
@@ -57,11 +63,17 @@ public class RecipeService(IRecipeRepository recipeRepository,
             .ToList();
 
         dto.ModifiedDateUtc = DateTime.UtcNow;
-        await _recipeRepository.SaveRecipeAsync(dto);
+        await _recipeRepository.SaveRecipeAsync(dto, userId);
     }
 	
 	public async Task AddRecipeAsync(RecipeDto dto)
     {
+        var userId = await _identityService.GetUserIdAsync();
+        if (string.IsNullOrEmpty(userId))
+        {
+            return;
+        }
+
         var result = await _validator.ValidateAsync(dto);
         if (!result.IsValid)
         {
@@ -75,7 +87,7 @@ public class RecipeService(IRecipeRepository recipeRepository,
 
         dto.CreatedDateUtc = DateTime.UtcNow;
         dto.ModifiedDateUtc = DateTime.UtcNow;
-        await _recipeRepository.SaveRecipeAsync(dto);
+        await _recipeRepository.SaveRecipeAsync(dto, userId);
     }
 
     public async Task<IEnumerable<AutocompleteOptionDto>> RecipeAutocomplete(string term)

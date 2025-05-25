@@ -63,10 +63,8 @@ public partial class EditRecipe : ComponentBase
             // Default values for new recipe
             Recipe = new RecipeDto()
             {
-                //Instruction = new Instruction(),
                 Instructions = [new InstructionDto { Steps = [new StepDto { StepNumber = 1 }] }],
-                RecipeIngredientSets = [new()],
-                CreatedByUserId = await IdentityService.GetUserIdAsync() ?? "" // TODO detta kan göras i service
+                RecipeIngredientSets = [new()]            
             };
             AddIngredient(Recipe.RecipeIngredientSets.First(), false);
         }
