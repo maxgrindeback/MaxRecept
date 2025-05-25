@@ -1,8 +1,10 @@
-﻿using MaxRecept.Application.Services;
+﻿using Blazored.FluentValidation;
+using MaxRecept.Application.Services;
 using MaxRecept.Application.Services.Interfaces;
 using MaxRecept.Domain.DTOs;
 using MaxRecept.WebUI.Components.Pages.Admin;
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.FluentUI.AspNetCore.Components;
 using System;
@@ -37,7 +39,8 @@ public partial class EditRecipe : ComponentBase
                 .ToList();
         }
     }
-
+    private EditContext? _editContext;
+    private FluentValidationValidator? _fluentValidator;
 
     protected override async Task OnInitializedAsync()
     {
@@ -57,6 +60,13 @@ public partial class EditRecipe : ComponentBase
         {
             Recipe = await RecipeService.GetEditRecipeByIdAsync(Id.Value);
         }
+
+        // Validate on field change. Needed to validate nested components
+        _editContext = new EditContext(Recipe);
+        _editContext.OnFieldChanged += (s, e) =>
+        {
+            _fluentValidator?.Validate();
+        };
     }
 
     private async Task OnValidSubmitAsync()

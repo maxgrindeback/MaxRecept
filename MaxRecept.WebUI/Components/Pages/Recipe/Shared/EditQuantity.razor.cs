@@ -1,35 +1,29 @@
 ﻿using MaxRecept.WebUI.Utilities;
-using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Forms;
 using System.Diagnostics.CodeAnalysis;
 
 namespace MaxRecept.WebUI.Components.Pages.Recipe.Shared;
 
-public partial class EditQuantity
+public partial class EditQuantity : InputBase<double>
 {
-    [Parameter] public double Quantity { get; set; }
-    [Parameter] public EventCallback<double> QuantityChanged { get; set; }
-
-    private string _text = "";
-
-    protected override void OnParametersSet()
+    protected override string? FormatValueAsString(double value)
     {
-        // show fraction if it fits, else decimal
-        _text = QuantityFormatter.Format(Quantity);
+        return QuantityFormatter.Format(value);
     }
 
-    private async Task OnTextChanged(string newText)
+    protected override bool TryParseValueFromString(string? value, [MaybeNullWhen(false)] out double result, [NotNullWhen(false)] out string? validationErrorMessage)
     {
-        _text = newText;
-
-        if (TryParseFractionOrDecimal(newText.Trim(), out var parsed))
+        if (TryParseFractionOrDecimal(value ?? "", out var parsedValue))
         {
-            Quantity = parsed;
-            await QuantityChanged.InvokeAsync(parsed);
+            result = parsedValue;
+            validationErrorMessage = null;
+            return true;
         }
         else
         {
-            // Reset to 0 if invalid value is entered
-            await QuantityChanged.InvokeAsync(0);
+            result = 0;
+            validationErrorMessage = "Ange en giltlig mängd";
+            return false;
         }
     }
 

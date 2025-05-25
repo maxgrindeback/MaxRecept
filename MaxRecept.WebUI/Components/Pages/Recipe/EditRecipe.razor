@@ -14,7 +14,8 @@
 }
 else
 {
-    <EditForm Model="@Recipe" OnValidSubmit="OnValidSubmitAsync" FormName="profile"> @* TODO OnInvalidSubmit ?*@
+	<EditForm Model="@Recipe" OnValidSubmit="OnValidSubmitAsync" FormName="profile">
+		@* TODO OnInvalidSubmit ?*@
 		<section class="edit-section" style="background-color:#fafafa;">
 			<div class="content-centered">
 				<div class="d-flex flex-row align-items-start justify-content-between mt-2 mb-3">
@@ -25,7 +26,8 @@ else
 					</FluentButton>
 				</div>
 
-				<FluentValidationValidator DisableAssemblyScanning="@true" />
+				@* <FluentValidationValidator DisableAssemblyScanning="@true" /> *@
+				<FluentValidationValidator @ref="_fluentValidator" />
 				<ValidationSummary class="text-danger" role="alert" />
 				@* <FluentValidationSummary class="text-danger" role="alert" /> *@
 
@@ -122,8 +124,7 @@ else
 									MultiLine="false"
 									RowSize="DataGridRowSize.Medium">
 						<TemplateColumn Context="ingredient" Title="Kvantitet" Align="Align.Start">
-							<EditQuantity Quantity="ingredient.Quantity"
-										  QuantityChanged="t => ingredient.Quantity = t" />
+							<EditQuantity @bind-Value="ingredient.Quantity" />
 						</TemplateColumn>
 						<TemplateColumn Context="ingredient" Title="Måttenhet" Align="Align.Start">
 							<CustomAutocomplete T="RecipeIngredientDto"

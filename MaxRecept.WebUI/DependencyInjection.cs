@@ -17,6 +17,7 @@ public static class DependencyInjection
         services.AddSingleton<IEmailSender<ApplicationUser>, IdentityNoOpEmailSender>();
 
         services.AddValidatorsFromAssemblyContaining<RecipeDtoValidator>();
+        services.AddValidatorsFromAssemblyContaining<RecipeIngredientDtoValidator>();
         return services;
     }
 }
