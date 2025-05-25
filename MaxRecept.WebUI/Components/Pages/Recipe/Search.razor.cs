@@ -43,9 +43,9 @@ public partial class Search : ComponentBase
     // Filter values for when the parameter isn't enough
     private SortByValues SelectedSortBy { get; set; }
     private SortOrderValues SelectedSortOrder { get; set; }
-    private IEnumerable<AutocompleteOptionDto> SelectedTags { get; set; } = [];
-    private List<AutocompleteOptionDto> _selectedIngredients = [];
 
+
+    private List<AutocompleteOptionDto> _selectedIngredients = [];
     private IEnumerable<AutocompleteOptionDto> SelectedIngredients
     {
         get => _selectedIngredients;
@@ -69,6 +69,37 @@ public partial class Search : ComponentBase
             {
                 // default behavior (add or remove as needed)
                 _selectedIngredients = incoming
+                    .Where(i => !i.IsGroupHeader)
+                    .DistinctBy(i => i.Id)
+                    .ToList();
+            }
+        }
+    }
+
+    private List<AutocompleteOptionDto> _selectedTags = [];
+    private IEnumerable<AutocompleteOptionDto> SelectedTags
+    {
+        get => _selectedTags;
+        set
+        {
+            // figure out what the user just clicked
+            var incoming = value?.ToList() ?? new();
+
+            // find the difference between the new list and the current one
+            var newlySelected = incoming.Except(_selectedTags).ToList();
+            var removed = _selectedTags.Except(incoming).ToList();
+
+            if (newlySelected.Count == 1 && _selectedTags.Any(x => x.Id == newlySelected[0].Id))
+            {
+                // toggled same item: remove it
+                _selectedTags = _selectedTags
+                    .Where(i => i.Id != newlySelected[0].Id)
+                    .ToList();
+            }
+            else
+            {
+                // default behavior (add or remove as needed)
+                _selectedTags = incoming
                     .Where(i => !i.IsGroupHeader)
                     .DistinctBy(i => i.Id)
                     .ToList();

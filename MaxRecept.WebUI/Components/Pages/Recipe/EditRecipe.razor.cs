@@ -29,13 +29,27 @@ public partial class EditRecipe : ComponentBase
     private IEnumerable<AutocompleteOptionDto> SelectedRecipeTags
     {
         get => Recipe!.RecipeTags
-            .Select(tag => new AutocompleteOptionDto(tag.Id.ToString(), tag.TagName ?? "", null))
+            .Select(tag => new AutocompleteOptionDto(
+                tag.Id.ToString(),
+                tag.TagName ?? "",
+                null))
             .ToList();
 
         set
         {
-            Recipe!.RecipeTags = value
-                .Select(opt => new RecipeTagDto { Id = int.Parse(opt.Id), TagName = opt.Label })
+            var incoming = (value ?? Enumerable.Empty<AutocompleteOptionDto>()).ToList();
+
+            var distinct = incoming
+                .Where(i => !i.IsGroupHeader)
+                .DistinctBy(i => i.Id)
+                .ToList();
+
+            Recipe!.RecipeTags = distinct
+                .Select(opt => new RecipeTagDto
+                {
+                    Id = int.Parse(opt.Id),
+                    TagName = opt.Label
+                })
                 .ToList();
         }
     }

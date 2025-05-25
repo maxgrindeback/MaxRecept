@@ -48,9 +48,13 @@ public class RecipeService(IRecipeRepository recipeRepository,
         var result = await _validator.ValidateAsync(dto);
         if (!result.IsValid)
         {
-            // return or throw containing result.Errors
             throw new ValidationException(result.Errors);
         }
+
+        // Filter out duplicate tags
+        dto.RecipeTags = dto.RecipeTags
+            .DistinctBy(t => t.Id)
+            .ToList();
 
         dto.ModifiedDateUtc = DateTime.UtcNow;
         await _recipeRepository.SaveRecipeAsync(dto);
@@ -58,6 +62,17 @@ public class RecipeService(IRecipeRepository recipeRepository,
 	
 	public async Task AddRecipeAsync(RecipeDto dto)
     {
+        var result = await _validator.ValidateAsync(dto);
+        if (!result.IsValid)
+        {
+            throw new ValidationException(result.Errors);
+        }
+
+        // Filter out duplicate tags
+        dto.RecipeTags = dto.RecipeTags
+            .DistinctBy(t => t.Id)
+            .ToList();
+
         dto.CreatedDateUtc = DateTime.UtcNow;
         dto.ModifiedDateUtc = DateTime.UtcNow;
         await _recipeRepository.SaveRecipeAsync(dto);
