@@ -108,6 +108,41 @@
     }
 }
 
+/*Start mudblazor carousel stuff*/
+/* Container replaces #imageCarousel */
+.recipe-carousel {
+    height: 500px;          /* same visual height as before */
+    border-radius: 6px;     /* you had this on #imageCarousel */
+    overflow: hidden;       /* required so corners clip the images */
+}
+
+/* Image replaces .carousel-image */
+/*.recipe-carousel-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}*/
+
+/* Keep your responsive heights */
+/*@media (max-width: 600px) {
+    .recipe-carousel {
+        height: 400px;
+    }
+}
+
+@media (max-width: 500px) {
+    .recipe-carousel {
+        height: 300px;
+    }
+}
+
+@media (max-width: 400px) {
+    .recipe-carousel {
+        height: 200px;
+    }
+}*/
+/*End mudblazor carousel stuff*/
+
 #imageCarousel {
     height: auto;
     /*border: 2px solid var(--neutral-stroke-rest);*/
