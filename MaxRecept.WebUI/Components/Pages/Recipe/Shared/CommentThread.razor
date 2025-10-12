@@ -3,9 +3,9 @@
 {
     <div style="@Padding">
         <div class="mb-3">
-            <FluentStack Orientation="Orientation.Horizontal"
-                         Wrap="true"
-                         HorizontalAlignment="HorizontalAlignment.Left">
+            <MudBlazor.MudStack Row="true"
+					AlignItems="MudBlazor.AlignItems.Center"
+                    Wrap="MudBlazor.Wrap.Wrap">
                 <FluentPersona Name="@(Comment.IsDeleted ? "?" : Comment.DisplayName ?? "Anonym")" ImageSize="40px" Image="@(IsAnonymous ? null : Comment?.User?.ProfilePictureUrl)">
 
                     <div class="d-flex gap-2">
@@ -13,27 +13,22 @@
                         @* User DisplayName *@
                         @if (Comment.IsDeleted || IsAnonymous)
                         {
-                            <FluentLabel Typo="Typography.Body"
-                                         Color="Color.Info"
-                                         Style="font-style: italic;"
-                                         Weight="FontWeight.Bold"
-                                         Class="mt-2">
-                                @(Comment.IsDeleted ? "Borttagen" : "Anonym")
-                            </FluentLabel>
+                            <MudBlazor.MudText Class="mt-2" Typo="MudBlazor.Typo.body2" Style="color:#5e5e5e;">
+                                <b><i>@(Comment.IsDeleted ? "Borttagen" : "Anonym")</i></b>
+                            </MudBlazor.MudText>
                         }
                         else
                         {
-                            <FluentLabel Color="Color.Neutral"
-                                         Weight="FontWeight.Bold">
-                                @Comment.DisplayName
-                            </FluentLabel>
+                            <MudBlazor.MudText Typo="MudBlazor.Typo.body2">
+                                <b>@Comment.DisplayName</b>
+                            </MudBlazor.MudText>
                         }
 
                         @if (Comment.User == null && !IsAnonymous)
-                        {
-                            <FluentLabel Typo="Typography.Body" Color="Color.Info">
+                        {   
+                            <MudBlazor.MudText Typo="MudBlazor.Typo.body2" Style="color:#5e5e5e;">
                                 (gästanvändare)
-                            </FluentLabel>
+                            </MudBlazor.MudText>
                         }
                     </div>
 
@@ -41,39 +36,45 @@
                     <div class="d-flex gap-2">
                         @if (ReplyTo != null)
                         {
-                            <FluentIcon Value="@(new Icons.Regular.Size16.ArrowReply())" Color="Color.Neutral" />
-                            <FluentLabel Typo="Typography.Body" Color="Color.Info">@ReplyTo</FluentLabel>
+                            <MudBlazor.MudIcon Icon="@MudBlazor.Icons.Material.Filled.Reply" Color="MudBlazor.Color.Dark" Size="MudBlazor.Size.Small" />
+                            @* <MudBlazor.MudIcon Icon="@MudBlazor.Icons.Material.Filled.SubdirectoryArrowLeft" Color="MudBlazor.Color.Dark" Size="MudBlazor.Size.Small" /> *@
+                            @* TODO vilken ser bäst ut? *@
+                            <MudBlazor.MudText Typo="MudBlazor.Typo.body2" Style="color:#5e5e5e;">
+                                @ReplyTo
+                            </MudBlazor.MudText>
                         }
                     </div>
                     @* Comment date *@
-                    <FluentLabel Typo="Typography.Body" Color="Color.Info">
+                    <MudBlazor.MudText Typo="MudBlazor.Typo.body2" Style="color:#5e5e5e;">
                         <i>@Comment.CreatedAtUtc</i>
-                    </FluentLabel>
+                    </MudBlazor.MudText>
                 </FluentPersona>
-            </FluentStack>
-
+            </MudBlazor.MudStack>
 
             @* Comment text *@
             @if (Comment.IsDeleted)
             {
-                <FluentLabel Typo="Typography.Body" Color="Color.Info" Style="font-style: italic;" Class="mt-3">
-                    Kommentaren har tagits bort
-                </FluentLabel>
+                <MudBlazor.MudText Typo="MudBlazor.Typo.body2" Style="color:#5e5e5e;" Class="mt-3">
+                    <i>Kommentaren har tagits bort</i>
+                </MudBlazor.MudText>
             }
             else
             {
-                <FluentLabel Typo="Typography.Body" Color="Color.Neutral" Class="mt-3">
+                <MudBlazor.MudText Typo="MudBlazor.Typo.body2" Class="mt-3">
                     @Comment.Text
-                </FluentLabel>
+                </MudBlazor.MudText>
             }
 
-            <FluentStack Orientation="Orientation.Horizontal" HorizontalGap="15" Class="mt-2">
+            <MudBlazor.MudStack Row="true"
+					            AlignItems="MudBlazor.AlignItems.Center"
+                                Class="mt-2"
+                                Spacing="4">
                 @* Toggle show replies *@
                 @if (Comment.Replies?.Any() ?? false)
                 {
                     <div class="text-button d-flex align-items-center gap-1" @onclick="ToggleShowReplies">
-                        <FluentIcon Value="@(RepliesAreVisible ? (Icon)new Icons.Regular.Size16.ChevronUp() : new Icons.Regular.Size16.ChevronDown())"
-                                    Color="Color.Neutral" />
+                        <MudBlazor.MudIcon Icon="@(RepliesAreVisible ? MudBlazor.Icons.Material.Filled.KeyboardArrowUp : MudBlazor.Icons.Material.Filled.KeyboardArrowDown)"
+                                           Size="MudBlazor.Size.Small" />
                         @(RepliesAreVisible ? "Dölj svar" : "Visa svar")
                     </div>
                 }
@@ -81,9 +82,9 @@
                 {
                     @* Reply button *@
                     <div class="text-button d-flex align-items-center gap-1" @onclick="ToggleReplyInput">
-                        <FluentIcon Value="@(ShowReplyInput ? (Icon)new Icons.Regular.Size16.ChevronUp() : new Icons.Regular.Size16.ChevronDown())"
-                                    Color="Color.Neutral" />
-                         Svara
+                        <MudBlazor.MudIcon Icon="@(ShowReplyInput ? MudBlazor.Icons.Material.Filled.KeyboardArrowUp : MudBlazor.Icons.Material.Filled.KeyboardArrowDown)"
+                                           Size="MudBlazor.Size.Small" />
+                        Svara
                     </div>
 
                     @* Link to profile *@
@@ -93,7 +94,7 @@
                     }
 
                 }
-            </FluentStack>
+            </MudBlazor.MudStack>
 
             @if (ShowReplyInput)
             {

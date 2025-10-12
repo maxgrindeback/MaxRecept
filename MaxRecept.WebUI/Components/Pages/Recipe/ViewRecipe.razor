@@ -223,7 +223,7 @@ else
 						{
 							if (!string.IsNullOrEmpty(set.Title))
 							{
-								<FluentLabel Typo="Typography.Header" Weight="FontWeight.Bold" Class="mb-2">@set.Title</FluentLabel>
+								<MudBlazor.MudText Typo="MudBlazor.Typo.h6" Class="mb-2"><b>@set.Title</b></MudBlazor.MudText>
 							}
 							<div class="ingredients-grid">
 								@foreach (var ingredient in set.RecipeIngredients)
@@ -255,7 +255,7 @@ else
 			{
 				if (!string.IsNullOrEmpty(instruction.Title))
 				{
-					<FluentLabel Typo="Typography.Header" Weight="FontWeight.Bold" Class="mb-2">@instruction.Title</FluentLabel>
+					<MudBlazor.MudText Typo="MudBlazor.Typo.h6" Class="mb-2"><b>@instruction.Title</b></MudBlazor.MudText>
 				}
 				var steps = instruction.Steps.OrderBy(s => s.StepNumber);
 				var lastStepNumber = steps.Last().StepNumber;
@@ -267,7 +267,8 @@ else
 							<div class="d-flex flex-row gap-2">
 								<span class="step-number">@step.StepNumber</span>
 								<div class="d-flex flex-column">
-									<FluentLabel Class="mb-3">@step.Text</FluentLabel>
+									<MudBlazor.MudText Typo="MudBlazor.Typo.body2" Class="mb-2">@step.Text</MudBlazor.MudText>
+
 									@if (step.StepRecipeIngredientIds.Any())
 									{
 										var matchingIngredients = Recipe.RecipeIngredientSets
@@ -289,13 +290,13 @@ else
 													}
 													else if (ingredient is IngredientAsIngredientDto ingredientAsIngredient)
 													{
-														<FluentLabel>
+														<MudBlazor.MudText Typo="MudBlazor.Typo.body2">
 															@($"{QuantityFormatter.Format(displayInfo.DisplayQuantity)} {displayInfo.DisplayUnit.Name} {ingredientAsIngredient.Ingredient?.Name}")
-														</FluentLabel>
+														</MudBlazor.MudText>
 													}
 													else
 													{
-														<FluentLabel>Error</FluentLabel>
+														<MudBlazor.MudText Typo="MudBlazor.Typo.body2">Error</MudBlazor.MudText>
 													}
 												</li>
 											}

@@ -8,11 +8,39 @@
 
 <div class="content-centered">
     <div class="d-flex flex-row align-items-center gap-2">
-        <FluentLabel Typo="Typography.PageTitle" Class="mb-3 mt-3">Måttenheter</FluentLabel>
-        <FluentButton IconEnd="@(new Icons.Filled.Size16.Add())"
-                      Appearance="Appearance.Accent"
-                      OnClick="@AddUnit" />
+        <MudBlazor.MudText Typo="MudBlazor.Typo.h4" Class="mb-3 mt-3">Måttenheter</MudBlazor.MudText>
+        <MudBlazor.MudIconButton Variant="MudBlazor.Variant.Filled"
+                                 Color="MudBlazor.Color.Primary"
+                                 Size="MudBlazor.Size.Medium"
+                                 DropShadow="false"
+                                 Icon="@MudBlazor.Icons.Material.Outlined.Add"
+                                 OnClick="AddUnit">
+            Spara
+        </MudBlazor.MudIconButton>
     </div>
+
+    <MudBlazor.MudDataGrid T="AdminUnitViewModel"
+                           Items="@UnitViewModels"
+                           Bordered="true"
+                           Dense="true"
+                           ReadOnly="false"
+                           EditMode="MudBlazor.DataGridEditMode.Cell">
+        <Columns>
+            <MudBlazor.PropertyColumn Property="x => x.Name" Editable="true"/>
+            <MudBlazor.TemplateColumn Editable="true">
+                <CellTemplate>
+                    <MudBlazor.MudSelect @bind-Value="@context.Item.UnitTypeIntString"
+                                         Label="Select drink"
+                                         HelperText="Enum"
+                                         AdornmentColor="MudBlazor.Color.Secondary">
+                        @foreach (UnitType type in Enum.GetValues(typeof(UnitType))) {
+                            <MudBlazor.MudSelectItem Value="@type">@type</MudBlazor.MudSelectItem>
+                        }               
+                    </MudBlazor.MudSelect>
+                </CellTemplate>
+            </MudBlazor.TemplateColumn>
+        </Columns>
+    </MudBlazor.MudDataGrid>
 
     @* Wrapped in div & overflow-column to make select visible. https://github.com/microsoft/fluentui-blazor/issues/217#issuecomment-1919427222 *@
     <div>

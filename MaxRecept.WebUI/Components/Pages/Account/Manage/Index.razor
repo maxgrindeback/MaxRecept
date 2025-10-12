@@ -13,19 +13,30 @@ else
 {
     <div class="content-centered">
         <EditForm Model="@User" OnValidSubmit="OnValidSubmitAsync" FormName="profile">
-            <FluentLabel Typo="Typography.PageTitle">Profil</FluentLabel>
-
+            <MudBlazor.MudText Typo="MudBlazor.Typo.h4">Profil</MudBlazor.MudText>
             <DataAnnotationsValidator />
             <ValidationSummary class="text-danger" role="alert" />
 
-            <FluentStack Orientation="Orientation.Vertical">
-                <FluentTextField Label="Användarnamn" @bind-Value="User!.UserName"></FluentTextField>
+            <MudBlazor.MudStack AlignItems="MudBlazor.AlignItems.Start">
+                <MudBlazor.MudTextField @bind-Value="User!.UserName"
+                                        Label="Användarnamn"
+                                        Variant="MudBlazor.Variant.Outlined"
+                                        Margin="MudBlazor.Margin.Dense">
+                </MudBlazor.MudTextField>
                 <ValidationMessage For="() => User.UserName" />
 
-                <FluentLabel Typo="Typography.Body">Profilbild</FluentLabel>
-                <FluentButton OnClick="RemoveImage">Ta bort bild</FluentButton>
+                <MudBlazor.MudText Typo="MudBlazor.Typo.body1">Profilbild</MudBlazor.MudText>
+
                 @if (!string.IsNullOrEmpty(User.ProfilePictureUrl))
                 {
+                    <MudBlazor.MudButton Variant="MudBlazor.Variant.Outlined"
+                                         Size="MudBlazor.Size.Medium"
+                                         Color="MudBlazor.Color.Error"
+                                         StartIcon="@MudBlazor.Icons.Material.Filled.Delete"
+                                         DropShadow="false"
+                                         OnClick="RemoveImage">
+                        Ta bort bild
+                    </MudBlazor.MudButton>
                     <img src="@User.ProfilePictureUrl" style="max-width: 100px; max-height: 100px;" />
                 }
                 else
@@ -33,8 +44,15 @@ else
                     <ImagePicker OnImageUploaded="result => HandleImageUpload(result)" />
                 }
 
-                <FluentButton Type="ButtonType.Submit">Spara</FluentButton>
-            </FluentStack>
+                <MudBlazor.MudButton Variant="MudBlazor.Variant.Filled"
+                                     Size="MudBlazor.Size.Medium"
+                                     Color="MudBlazor.Color.Primary"
+                                     StartIcon="@MudBlazor.Icons.Material.Filled.Save"
+                                     DropShadow="false"
+                                     ButtonType="MudBlazor.ButtonType.Submit">
+                    Spara
+                </MudBlazor.MudButton>
+            </MudBlazor.MudStack>
         </EditForm>
     </div>
 }
