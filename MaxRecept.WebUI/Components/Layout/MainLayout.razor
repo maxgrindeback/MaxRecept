@@ -39,14 +39,14 @@
             }
         };
 } *@
-
+@* TODO wrappa i en komponent som använder interactiveserver istället för att sätta det manuellt på alla? ex InteractiveProviders.razor *@
 @* Required *@
-<MudThemeProvider />
+<MudThemeProvider @rendermode="InteractiveServer" />
 @* <MudThemeProvider Theme="MyCustomTheme" /> *@
 <MudPopoverProvider @rendermode="InteractiveServer" />
 
 @* Needed for dialogs *@
-<MudDialogProvider />
+<MudDialogProvider @rendermode="InteractiveServer" />
 
 @* Needed for snackbars *@
-<MudSnackbarProvider />
+<MudSnackbarProvider @rendermode="InteractiveServer" />

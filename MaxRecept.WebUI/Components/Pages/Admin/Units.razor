@@ -6,80 +6,57 @@
 
 <PageTitle>Måttenheter</PageTitle>
 
-<div class="content-centered">
-    <div class="d-flex flex-row align-items-center gap-2">
-        <MudBlazor.MudText Typo="MudBlazor.Typo.h4" Class="mb-3 mt-3">Måttenheter</MudBlazor.MudText>
-        <MudBlazor.MudIconButton Variant="MudBlazor.Variant.Filled"
-                                 Color="MudBlazor.Color.Primary"
-                                 Size="MudBlazor.Size.Medium"
-                                 DropShadow="false"
-                                 Icon="@MudBlazor.Icons.Material.Outlined.Add"
-                                 OnClick="AddUnit">
-            Spara
-        </MudBlazor.MudIconButton>
-    </div>
-
+<div class="content-centered mt-5">
     <MudBlazor.MudDataGrid T="AdminUnitViewModel"
-                           Items="@UnitViewModels"
+                           Items="UnitViewModels"
                            Bordered="true"
                            Dense="true"
+                           Outlined="true"
                            ReadOnly="false"
-                           EditMode="MudBlazor.DataGridEditMode.Cell">
+                           Hover="true"
+                           RowsPerPage="15"
+                           EditMode="MudBlazor.DataGridEditMode.Form"
+                           EditTrigger="MudBlazor.DataGridEditTrigger.OnRowClick"
+                           CommittedItemChanges="SaveUnit">
+        <ToolBarContent>
+            <MudBlazor.MudText Typo="MudBlazor.Typo.h6">Måttenheter</MudBlazor.MudText>
+            <MudBlazor.MudSpacer />            
+            <MudBlazor.MudIconButton Variant="MudBlazor.Variant.Filled"
+                                        Color="MudBlazor.Color.Primary"
+                                        Size="MudBlazor.Size.Small"
+                                        DropShadow="false"
+                                        Icon="@MudBlazor.Icons.Material.Outlined.Add"
+                                        OnClick="AddUnit">
+                Spara
+            </MudBlazor.MudIconButton>
+        </ToolBarContent>
         <Columns>
-            <MudBlazor.PropertyColumn Property="x => x.Name" Editable="true"/>
-            <MudBlazor.TemplateColumn Editable="true">
+            <MudBlazor.PropertyColumn Property="x => x.Name" Title="Namn"/>
+            <MudBlazor.TemplateColumn Title="Typ">
                 <CellTemplate>
-                    <MudBlazor.MudSelect @bind-Value="@context.Item.UnitTypeIntString"
-                                         Label="Select drink"
-                                         HelperText="Enum"
-                                         AdornmentColor="MudBlazor.Color.Secondary">
-                        @foreach (UnitType type in Enum.GetValues(typeof(UnitType))) {
-                            <MudBlazor.MudSelectItem Value="@type">@type</MudBlazor.MudSelectItem>
-                        }               
+                    @context.Item.Type  @* or @context.Item.Type.ToString() *@
+                </CellTemplate>
+                <EditTemplate>
+                    <MudBlazor.MudSelect T="UnitType" @bind-Value="@context.Item.Type" Variant="MudBlazor.Variant.Outlined" Label="Typ">
+                        @foreach (var type in Enum.GetValues<UnitType>())
+                        {
+                            <MudBlazor.MudSelectItem T="UnitType" Value="type">@type</MudBlazor.MudSelectItem>
+                        }
                     </MudBlazor.MudSelect>
+                </EditTemplate>
+            </MudBlazor.TemplateColumn>
+            <MudBlazor.PropertyColumn Property="x => x.ConversionFactor" Editable="true" Title="Faktor" />
+            <MudBlazor.TemplateColumn CellStyle="width:60px;">
+                <CellTemplate>
+                    <MudBlazor.MudIconButton Icon="@MudBlazor.Icons.Material.Filled.Delete"
+                                             Color="MudBlazor.Color.Error"
+                                             Size="MudBlazor.Size.Small"
+                                             OnClick="@(() => DeleteUnit(context.Item))" />
                 </CellTemplate>
             </MudBlazor.TemplateColumn>
         </Columns>
+        <PagerContent>
+            <MudBlazor.MudDataGridPager T="AdminUnitViewModel" PageSizeOptions="[10, 15, 20, 25, 35, 50, 100]"/>
+        </PagerContent>
     </MudBlazor.MudDataGrid>
-
-    @* Wrapped in div & overflow-column to make select visible. https://github.com/microsoft/fluentui-blazor/issues/217#issuecomment-1919427222 *@
-    <div>
-        <FluentDataGrid TGridItem="AdminUnitViewModel"
-                        Items="UnitViewModels?.AsQueryable()"
-                        Pagination="@_pagination"
-                        GridTemplateColumns="auto auto auto 1fr"
-                        MultiLine="true"
-                        Loading="UnitViewModels == null">
-
-            <TemplateColumn Title="Namn" Context="unit" Align="Align.Start">
-                <FluentTextField @bind-Value=@unit.Name
-                                 @bind-Value:after="() => SetUnsavedChanges(unit)" />
-            </TemplateColumn>
-            <TemplateColumn Title="Typ" Context="unit" Align="Align.Start" Class="overflow-column">
-                <FluentSelect Items="Enum.GetValues<UnitType>()"
-                              TOption="UnitType"
-                              OptionText="@(type => type.ToString())"
-                              OptionValue="@(type => ((int)type).ToString())"
-                              @bind-Value="@unit.UnitTypeIntString"
-                              @bind-Value:after="() => SetUnsavedChanges(unit)" />
-            </TemplateColumn>
-
-            <TemplateColumn Title="Faktor" Context="unit" Align="Align.Start">
-                <FluentNumberField @bind-Value="@unit.ConversionFactor"
-                                   @bind-Value:after="() => SetUnsavedChanges(unit)" />
-            </TemplateColumn>
-
-            <TemplateColumn Context="unit" Align="Align.End">
-                @if (unit.Id > 0){
-                    <FluentButton IconEnd="@(new Icons.Regular.Size16.Delete())"
-                                  Appearance="Appearance.Outline"
-                                  OnClick="@(() => DeleteUnit(unit))" />
-                }
-                <FluentButton IconEnd="@(unit.HasUnsavedChanges ? new Icons.Filled.Size16.Save() : new Icons.Regular.Size16.Save())"
-                              Appearance="unit.HasUnsavedChanges ? Appearance.Accent : Appearance.Outline"
-                              OnClick="@(() => SaveUnit(unit))" />
-            </TemplateColumn>
-        </FluentDataGrid>
-    </div>
-    <FluentPaginator State="@_pagination" />
 </div>

@@ -41,7 +41,7 @@ public partial class Units : ComponentBase
             {
                 unit.Id = await UnitService.AddUnitAsync(unit.Adapt<UnitDto>());
             }
-            unit.HasUnsavedChanges = false;
+            //unit.HasUnsavedChanges = false;
             ToastService.ShowToast(
                 ToastIntent.Success,
                 "Sparat",
@@ -67,7 +67,7 @@ public partial class Units : ComponentBase
         {
             Id = 0,
             Type = Domain.Enums.UnitType.Other,
-            HasUnsavedChanges = true
+            //HasUnsavedChanges = true
         };
 
         UnitViewModels.Insert(0, unit);
@@ -116,8 +116,8 @@ public partial class Units : ComponentBase
         }
     }
 
-    private static void SetUnsavedChanges(AdminUnitViewModel unit)
-    {
-        unit.HasUnsavedChanges = true;
-    }
+    //private static void SetUnsavedChanges(AdminUnitViewModel unit)
+    //{
+    //    unit.HasUnsavedChanges = true;
+    //}
 }
