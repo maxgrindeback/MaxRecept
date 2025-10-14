@@ -1,8 +1,10 @@
 ﻿using Mapster;
 using MaxRecept.Application.Services.Interfaces;
 using MaxRecept.Domain.DTOs;
+using MaxRecept.WebUI.Components.Shared;
 using Microsoft.AspNetCore.Components;
 using Microsoft.FluentUI.AspNetCore.Components;
+using MudBlazor;
 
 namespace MaxRecept.WebUI.Components.Pages.Admin;
 
@@ -10,7 +12,8 @@ public partial class RecipeTags : ComponentBase
 {
 	[Inject] public required IRecipeTagService RecipeTagService { get; set; }
     [Inject] public required IToastService ToastService { get; set; }
-    [Inject] public required IDialogService DialogService { get; set; }
+    [Inject] public required MudBlazor.IDialogService DialogService { get; set; }
+    [Inject] public required Microsoft.FluentUI.AspNetCore.Components.IDialogService DialogServiceOld { get; set; }
 
     private List<RecipeTagDto>? TagDtos { get; set; }
 
@@ -62,11 +65,18 @@ public partial class RecipeTags : ComponentBase
 
     private async Task DeleteTag(RecipeTagDto tag)
     {
-        var dialog = await DialogService.ShowConfirmationAsync("Är du säker på att du vill ta bort raden? <br />Om den används i ett recept kommer det att misslyckas.", "Ja", "Nej", "Ta bort rad?");
-
-        if ((await dialog.Result).Cancelled)
+        var parameters = new MudBlazor.DialogParameters<ConfirmDialog>
         {
-            return;
+            { x => x.ContentText, "Är du säker på att du vill ta bort raden? Om den används i ett recept kommer det att misslyckas." },
+            { x => x.ButtonText, "Ta bort" },
+            { x => x.Color, MudBlazor.Color.Error }
+        };
+        var options = new DialogOptions() { CloseButton = true, MaxWidth = MaxWidth.ExtraSmall };
+        var dialog = await DialogService.ShowAsync<ConfirmDialog>("Ta bort rad?", parameters, options);
+
+        if (dialog == null || (await dialog.Result).Canceled)
+        {
+            return; //TODO testa
         }
 
         try
