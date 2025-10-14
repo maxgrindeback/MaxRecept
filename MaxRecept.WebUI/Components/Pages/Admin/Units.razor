@@ -1,16 +1,18 @@
 ﻿@page "/Admin/Units"
 @using MaxRecept.Domain.DTOs
 @using MaxRecept.Domain.Enums
-@using MaxRecept.WebUI.Components.ViewModels
 @rendermode InteractiveServer
 
 <PageTitle>Måttenheter</PageTitle>
 
 <div class="content-centered mt-5">
-    <MudBlazor.MudDataGrid T="AdminUnitViewModel"
-                           Items="UnitViewModels"
+    <MudBlazor.MudDataGrid T="UnitDto"
+                           Items="UnitDtos"
                            Bordered="true"
+                           ShowColumnOptions="false"
                            Dense="true"
+                           Filterable="true"
+                           FilterMode="MudBlazor.DataGridFilterMode.ColumnFilterRow"
                            Outlined="true"
                            ReadOnly="false"
                            Hover="true"
@@ -32,7 +34,7 @@
         </ToolBarContent>
         <Columns>
             <MudBlazor.PropertyColumn Property="x => x.Name" Title="Namn"/>
-            <MudBlazor.TemplateColumn Title="Typ">
+            <MudBlazor.PropertyColumn Property="x => x.Type" Title="Typ">
                 <CellTemplate>
                     @context.Item.Type  @* or @context.Item.Type.ToString() *@
                 </CellTemplate>
@@ -44,8 +46,8 @@
                         }
                     </MudBlazor.MudSelect>
                 </EditTemplate>
-            </MudBlazor.TemplateColumn>
-            <MudBlazor.PropertyColumn Property="x => x.ConversionFactor" Editable="true" Title="Faktor" />
+            </MudBlazor.PropertyColumn>
+            <MudBlazor.PropertyColumn Property="x => x.ConversionFactor" Title="Faktor" />
             <MudBlazor.TemplateColumn CellStyle="width:60px;">
                 <CellTemplate>
                     <MudBlazor.MudIconButton Icon="@MudBlazor.Icons.Material.Filled.Delete"
@@ -56,7 +58,7 @@
             </MudBlazor.TemplateColumn>
         </Columns>
         <PagerContent>
-            <MudBlazor.MudDataGridPager T="AdminUnitViewModel" PageSizeOptions="[10, 15, 20, 25, 35, 50, 100]"/>
+            <MudBlazor.MudDataGridPager T="UnitDto" PageSizeOptions="[10, 15, 20, 25, 35, 50, 100]" />
         </PagerContent>
     </MudBlazor.MudDataGrid>
 </div>

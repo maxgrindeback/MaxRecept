@@ -1,7 +1,5 @@
-﻿using Mapster;
-using MaxRecept.Application.Services.Interfaces;
+﻿using MaxRecept.Application.Services.Interfaces;
 using MaxRecept.Domain.DTOs;
-using MaxRecept.WebUI.Components.ViewModels;
 using Microsoft.AspNetCore.Components;
 using Microsoft.FluentUI.AspNetCore.Components;
 
@@ -16,7 +14,7 @@ public partial class Units : ComponentBase
 
     private readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
 
-    private List<AdminUnitViewModel>? UnitViewModels { get; set; }
+    private List<UnitDto>? UnitDtos { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
@@ -25,23 +23,21 @@ public partial class Units : ComponentBase
 
     private async Task RefreshData()
     {
-        var units = await UnitService.GetAllUnitsAsync();
-        UnitViewModels = units.Adapt<List<AdminUnitViewModel>>();
+        UnitDtos = (await UnitService.GetAllUnitsAsync()).ToList();
     }
 
-    private async Task SaveUnit(AdminUnitViewModel unit)
+    private async Task SaveUnit(UnitDto unit)
     {
         try
         {
             if(unit.Id > 0)
             {
-                await UnitService.UpdateUnitAsync(unit.Adapt<UnitDto>());
+                await UnitService.UpdateUnitAsync(unit);
             }
             else
             {
-                unit.Id = await UnitService.AddUnitAsync(unit.Adapt<UnitDto>());
+                unit.Id = await UnitService.AddUnitAsync(unit);
             }
-            //unit.HasUnsavedChanges = false;
             ToastService.ShowToast(
                 ToastIntent.Success,
                 "Sparat",
@@ -60,20 +56,19 @@ public partial class Units : ComponentBase
 
     private void AddUnit()
     {
-        if (UnitViewModels == null)
+        if (UnitDtos == null)
             return;
 
-        AdminUnitViewModel unit = new()
+        UnitDto unit = new()
         {
             Id = 0,
             Type = Domain.Enums.UnitType.Other,
-            //HasUnsavedChanges = true
         };
 
-        UnitViewModels.Insert(0, unit);
+        UnitDtos.Insert(0, unit);
     }
     
-    private async Task DeleteUnit(AdminUnitViewModel unit)
+    private async Task DeleteUnit(UnitDto unit)
     {
         var dialog = await DialogService.ShowConfirmationAsync("Är du säker på att du vill ta bort raden? <br />Om den används i ett recept kommer det att misslyckas.", "Ja", "Nej", "Ta bort rad?");
 
@@ -94,7 +89,7 @@ public partial class Units : ComponentBase
                         "Borttagen",
                         3000
                     );
-                    UnitViewModels!.Remove(unit);
+                    UnitDtos!.Remove(unit);
                 }
                 else
                 {
@@ -115,9 +110,4 @@ public partial class Units : ComponentBase
             );
         }
     }
-
-    //private static void SetUnsavedChanges(AdminUnitViewModel unit)
-    //{
-    //    unit.HasUnsavedChanges = true;
-    //}
 }
