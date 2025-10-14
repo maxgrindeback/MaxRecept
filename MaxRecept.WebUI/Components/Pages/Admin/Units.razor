@@ -13,6 +13,7 @@
                            Dense="true"
                            Filterable="true"
                            FilterMode="MudBlazor.DataGridFilterMode.ColumnFilterRow"
+                           FilterCaseSensitivity="MudBlazor.DataGridFilterCaseSensitivity.CaseInsensitive"
                            Outlined="true"
                            ReadOnly="false"
                            Hover="true"
@@ -28,12 +29,13 @@
                                         Size="MudBlazor.Size.Small"
                                         DropShadow="false"
                                         Icon="@MudBlazor.Icons.Material.Outlined.Add"
-                                        OnClick="AddUnit">
-                Spara
-            </MudBlazor.MudIconButton>
+                                        OnClick="AddUnit"/>
         </ToolBarContent>
         <Columns>
+            <!-- Name -->
             <MudBlazor.PropertyColumn Property="x => x.Name" Title="Namn"/>
+            
+            <!-- Type -->
             <MudBlazor.PropertyColumn Property="x => x.Type" Title="Typ">
                 <CellTemplate>
                     @context.Item.Type  @* or @context.Item.Type.ToString() *@
@@ -47,7 +49,11 @@
                     </MudBlazor.MudSelect>
                 </EditTemplate>
             </MudBlazor.PropertyColumn>
+
+            <!-- ConversionFactor -->
             <MudBlazor.PropertyColumn Property="x => x.ConversionFactor" Title="Faktor" />
+            
+            <!-- Delete -->
             <MudBlazor.TemplateColumn CellStyle="width:60px;">
                 <CellTemplate>
                     <MudBlazor.MudIconButton Icon="@MudBlazor.Icons.Material.Filled.Delete"

@@ -11,9 +11,6 @@ public partial class Units : ComponentBase
     [Inject] public required IToastService ToastService { get; set; }
     [Inject] public required IDialogService DialogService { get; set; }
 
-
-    private readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
-
     private List<UnitDto>? UnitDtos { get; set; }
 
     protected override async Task OnInitializedAsync()

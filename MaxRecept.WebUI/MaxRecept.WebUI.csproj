@@ -25,4 +25,8 @@
     <ProjectReference Include="..\MaxRecept.Infrastructure\MaxRecept.Infrastructure.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Components\ViewModels\" />
+  </ItemGroup>
+
 </Project>

@@ -3,7 +3,6 @@ using MaxRecept.Application.Services;
 using MaxRecept.Application.Services.Interfaces;
 using MaxRecept.Domain.DTOs;
 using MaxRecept.WebUI.Components.Pages.Recipe.Shared;
-using MaxRecept.WebUI.Components.ViewModels;
 using Microsoft.AspNetCore.Components;
 using Microsoft.FluentUI.AspNetCore.Components;
 

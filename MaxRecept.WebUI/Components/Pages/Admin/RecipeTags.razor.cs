@@ -1,7 +1,6 @@
 ﻿using Mapster;
 using MaxRecept.Application.Services.Interfaces;
 using MaxRecept.Domain.DTOs;
-using MaxRecept.WebUI.Components.ViewModels;
 using Microsoft.AspNetCore.Components;
 using Microsoft.FluentUI.AspNetCore.Components;
 
@@ -13,29 +12,25 @@ public partial class RecipeTags : ComponentBase
     [Inject] public required IToastService ToastService { get; set; }
     [Inject] public required IDialogService DialogService { get; set; }
 
-    private readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
-
-    private List<AdminRecipeTagViewModel>? TagViewModels { get; set; }
+    private List<RecipeTagDto>? TagDtos { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
-        var units = await RecipeTagService.GetAllRecipeTagsAsync();
-        TagViewModels = units.Adapt<List<AdminRecipeTagViewModel>>();
+        TagDtos = (await RecipeTagService.GetAllRecipeTagsAsync()).ToList();
     }
 
-    private async Task SaveTag(AdminRecipeTagViewModel tag)
+    private async Task SaveTag(RecipeTagDto tag)
     {
         try
         {
             if(tag.Id > 0)
             {
-                await RecipeTagService.UpdateRecipeTagAsync(tag.Adapt<RecipeTagDto>());
+                await RecipeTagService.UpdateRecipeTagAsync(tag);
             }
             else
             {
-                tag.Id = await RecipeTagService.AddRecipeTagAsync(tag.Adapt<RecipeTagDto>());
+                tag.Id = await RecipeTagService.AddRecipeTagAsync(tag);
             }
-            tag.HasUnsavedChanges = false;
             ToastService.ShowToast(
                 ToastIntent.Success,
                 "Sparat",
@@ -54,19 +49,18 @@ public partial class RecipeTags : ComponentBase
 
     private void AddTag()
     {
-        if (TagViewModels == null)
+        if (TagDtos == null)
             return;
 
-        AdminRecipeTagViewModel tag = new()
+        RecipeTagDto tag = new()
         {
-            Id = 0,
-            HasUnsavedChanges = true
+            Id = 0
         };
 
-        TagViewModels.Insert(0, tag);
+        TagDtos.Insert(0, tag);
     }
 
-    private async Task DeleteTag(AdminRecipeTagViewModel tag)
+    private async Task DeleteTag(RecipeTagDto tag)
     {
         var dialog = await DialogService.ShowConfirmationAsync("Är du säker på att du vill ta bort raden? <br />Om den används i ett recept kommer det att misslyckas.", "Ja", "Nej", "Ta bort rad?");
 
@@ -86,7 +80,7 @@ public partial class RecipeTags : ComponentBase
                         "Borttagen",
                         3000
                     );
-                    TagViewModels!.Remove(tag);
+                    TagDtos!.Remove(tag);
                 }
                 else
                 {
@@ -106,10 +100,5 @@ public partial class RecipeTags : ComponentBase
                 3000
             );
         }
-    }
-
-    private static void SetUnsavedChanges(AdminRecipeTagViewModel tag)
-    {
-        tag.HasUnsavedChanges = true;
     }
 }

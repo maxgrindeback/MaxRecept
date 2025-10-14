@@ -1,52 +1,73 @@
 ﻿@page "/Admin/Ingredients"
 @using MaxRecept.Domain.DTOs
-@using MaxRecept.WebUI.Components.ViewModels
 @rendermode InteractiveServer
 
 <PageTitle>Ingredienser</PageTitle>
 
 
-<div class="content-centered">
-    <div class="d-flex flex-row align-items-center gap-2">
-        <FluentLabel Typo="Typography.PageTitle" Class="mb-3 mt-3">Ingredienser</FluentLabel>
-        <FluentButton IconEnd="@(new Icons.Filled.Size16.Add())"
-                      Appearance="Appearance.Accent"
-                      OnClick="@AddIngredient" />
-    </div>
+<div class="content-centered mt-5">
+    <MudBlazor.MudDataGrid T="IngredientDto"
+                           Items="IngredientDtos"
+                           Bordered="true"
+                           ShowColumnOptions="false"
+                           Dense="true"
+                           Filterable="true"
+                           FilterMode="MudBlazor.DataGridFilterMode.ColumnFilterRow"
+                           FilterCaseSensitivity="MudBlazor.DataGridFilterCaseSensitivity.CaseInsensitive"
+                           Outlined="true"
+                           ReadOnly="false"
+                           Hover="true"
+                           RowsPerPage="15"
+                           EditMode="MudBlazor.DataGridEditMode.Form"
+                           EditTrigger="MudBlazor.DataGridEditTrigger.OnRowClick"
+                           CommittedItemChanges="SaveIngredient">
+        <ToolBarContent>
+            <MudBlazor.MudText Typo="MudBlazor.Typo.h6">Ingredienser</MudBlazor.MudText>
+            <MudBlazor.MudSpacer />
+            <MudBlazor.MudIconButton Variant="MudBlazor.Variant.Filled"
+                                     Color="MudBlazor.Color.Primary"
+                                     Size="MudBlazor.Size.Small"
+                                     DropShadow="false"
+                                     Icon="@MudBlazor.Icons.Material.Outlined.Add"
+                                     OnClick="AddIngredient" />
+        </ToolBarContent>
+        <Columns>
+            <!-- Name -->
+            <MudBlazor.PropertyColumn Property="x => x.Name" Title="Namn" />
 
-    @* Wrapped in div & overflow-column to make select visible. https://github.com/microsoft/fluentui-blazor/issues/217#issuecomment-1919427222 *@
-    <div>
-        <FluentDataGrid TGridItem="AdminIngredientViewModel"
-                        Items="IngredientViewModels?.AsQueryable()"
-                        Pagination="@_pagination"
-                        GridTemplateColumns="auto auto 1fr"
-                        MultiLine="true"
-                        Loading="IngredientViewModels == null">
+            <!-- Category (bind to Id; show name in cell) -->
+            <MudBlazor.PropertyColumn Property="x => x.IngredientCategoryId" Title="Kategori" Filterable="false">
+                <CellTemplate>
+                    @{
+                        var cat = Categories?.FirstOrDefault(c => c.Id == context.Item.IngredientCategoryId);
+                    }
+                    @cat?.Name
+                </CellTemplate>
+                <EditTemplate>
+                    <MudBlazor.MudSelect T="int" @bind-Value="@context.Item.IngredientCategoryId" Variant="MudBlazor.Variant.Outlined" Label="Kategori">
+                        @if (Categories != null)
+                        {
+                            @foreach (var cat in Categories)
+                            {
+                                <MudBlazor.MudSelectItem T="int" Value="@cat.Id">@cat.Name</MudBlazor.MudSelectItem>
+                            }
+                        }
+                    </MudBlazor.MudSelect>
+                </EditTemplate>
+            </MudBlazor.PropertyColumn>
 
-            <TemplateColumn Title="Namn" Context="ingredient" Align="Align.Start">
-                <FluentTextField @bind-Value=@ingredient.Name
-                                    @bind-Value:after="() => SetUnsavedChanges(ingredient)" />
-            </TemplateColumn>
-            <TemplateColumn Title="Kategori" Context="ingredient" Align="Align.Start" Class="overflow-column">
-                <FluentSelect Items=@Categories
-                                TOption="IngredientCategoryDto"
-                                OptionText="@(i => i.Name)"
-                                OptionValue="@(i => i.Id.ToString())"
-                                @bind-Value="@ingredient.IngredientCategoryIdString"
-                                @bind-Value:after="() => SetUnsavedChanges(ingredient)" />
-            </TemplateColumn>
-            <TemplateColumn Context="ingredient" Align="Align.End">
-                @if (ingredient.Id > 0)
-                {
-                    <FluentButton IconEnd="@(new Icons.Regular.Size16.Delete())"
-                                  Appearance="Appearance.Outline"
-                                  OnClick="@(() => DeleteIngredient(ingredient))" />
-                }
-                <FluentButton IconEnd="@(ingredient.HasUnsavedChanges ? new Icons.Filled.Size16.Save() : new Icons.Regular.Size16.Save())"
-                                Appearance="ingredient.HasUnsavedChanges ? Appearance.Accent : Appearance.Outline"
-                                OnClick="@(() => SaveIngredient(ingredient))" />
-            </TemplateColumn>
-        </FluentDataGrid>
-    </div>
-    <FluentPaginator State="@_pagination" />
+            <!-- Delete -->
+            <MudBlazor.TemplateColumn CellStyle="width:60px;">
+                <CellTemplate>
+                    <MudBlazor.MudIconButton Icon="@MudBlazor.Icons.Material.Filled.Delete"
+                                             Color="MudBlazor.Color.Error"
+                                             Size="MudBlazor.Size.Small"
+                                             OnClick="@(() => DeleteIngredient(context.Item))" />
+                </CellTemplate>
+            </MudBlazor.TemplateColumn>
+        </Columns>
+        <PagerContent>
+            <MudBlazor.MudDataGridPager T="IngredientDto" PageSizeOptions="[10, 15, 20, 25, 35, 50, 100]" />
+        </PagerContent>
+    </MudBlazor.MudDataGrid>
 </div>
