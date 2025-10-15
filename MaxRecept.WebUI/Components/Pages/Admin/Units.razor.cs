@@ -1,15 +1,15 @@
 ﻿using MaxRecept.Application.Services.Interfaces;
 using MaxRecept.Domain.DTOs;
 using Microsoft.AspNetCore.Components;
-using Microsoft.FluentUI.AspNetCore.Components;
+using MudBlazor;
 
 namespace MaxRecept.WebUI.Components.Pages.Admin;
 
 public partial class Units : ComponentBase
 {
 	[Inject] public required IUnitService UnitService { get; set; }
-    [Inject] public required IToastService ToastService { get; set; }
     [Inject] public required IDialogService DialogService { get; set; }
+    [Inject] public required ISnackbar Snackbar { get; set; }
 
     private List<UnitDto>? UnitDtos { get; set; }
 
@@ -35,19 +35,11 @@ public partial class Units : ComponentBase
             {
                 unit.Id = await UnitService.AddUnitAsync(unit);
             }
-            ToastService.ShowToast(
-                ToastIntent.Success,
-                "Sparat",
-                3000
-            );
+            Snackbar.Add("Sparat", Severity.Success);
         }
         catch (Exception ex)
         {
-            ToastService.ShowToast(
-                ToastIntent.Error,
-                "Kunde inte spara",
-                3000
-            );
+            Snackbar.Add("Kunde inte spara", Severity.Error);
         }
     }
 
@@ -67,12 +59,15 @@ public partial class Units : ComponentBase
     
     private async Task DeleteUnit(UnitDto unit)
     {
-        var dialog = await DialogService.ShowConfirmationAsync("Är du säker på att du vill ta bort raden? <br />Om den används i ett recept kommer det att misslyckas.", "Ja", "Nej", "Ta bort rad?");
+        var confirmed = await DialogService.ShowMessageBox(
+            title: "Ta bort",
+            message: "Är du säker på att du vill ta bort måttenheten? Om den används i ett recept kommer det inte att gå.",
+            yesText: "Ta bort",
+            cancelText: "Avbryt",
+            options: new DialogOptions { MaxWidth = MaxWidth.ExtraSmall }
+        );
 
-        if ((await dialog.Result).Cancelled)
-        {
-            return;
-        }
+        if (confirmed != true) return;
 
         try
         {
@@ -81,30 +76,18 @@ public partial class Units : ComponentBase
                 var deleted = await UnitService.DeleteUnitAsync(unit.Id);
                 if (deleted)
                 {
-                    ToastService.ShowToast(
-                        ToastIntent.Success,
-                        "Borttagen",
-                        3000
-                    );
+                    Snackbar.Add("Borttagen", Severity.Success);
                     UnitDtos!.Remove(unit);
                 }
                 else
                 {
-                    ToastService.ShowToast(
-                        ToastIntent.Error,
-                        "Kunde inte ta bort",
-                        3000
-                    );
+                    Snackbar.Add("Kunde inte ta bort", Severity.Error);
                 }
             }
         }
         catch (Exception ex)
         {
-            ToastService.ShowToast(
-                ToastIntent.Error,
-                "Något gick fel",
-                3000
-            );
+            Snackbar.Add("Något gick fel", Severity.Error);
         }
     }
 }

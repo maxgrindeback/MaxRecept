@@ -1,9 +1,6 @@
-﻿using Mapster;
-using MaxRecept.Application.Services.Interfaces;
+﻿using MaxRecept.Application.Services.Interfaces;
 using MaxRecept.Domain.DTOs;
-using MaxRecept.WebUI.Components.Shared;
 using Microsoft.AspNetCore.Components;
-using Microsoft.FluentUI.AspNetCore.Components;
 using MudBlazor;
 
 namespace MaxRecept.WebUI.Components.Pages.Admin;
@@ -11,9 +8,8 @@ namespace MaxRecept.WebUI.Components.Pages.Admin;
 public partial class RecipeTags : ComponentBase
 {
 	[Inject] public required IRecipeTagService RecipeTagService { get; set; }
-    [Inject] public required IToastService ToastService { get; set; }
-    [Inject] public required MudBlazor.IDialogService DialogService { get; set; }
-    [Inject] public required Microsoft.FluentUI.AspNetCore.Components.IDialogService DialogServiceOld { get; set; }
+    [Inject] public required IDialogService DialogService { get; set; }
+    [Inject] public required ISnackbar Snackbar { get; set; }
 
     private List<RecipeTagDto>? TagDtos { get; set; }
 
@@ -34,19 +30,11 @@ public partial class RecipeTags : ComponentBase
             {
                 tag.Id = await RecipeTagService.AddRecipeTagAsync(tag);
             }
-            ToastService.ShowToast(
-                ToastIntent.Success,
-                "Sparat",
-                3000
-            );
+            Snackbar.Add("Sparat", Severity.Success);
         }
-        catch (Exception ex)
+        catch (Exception)
         {
-            ToastService.ShowToast(
-                ToastIntent.Error,
-                "Kunde inte spara",
-                3000
-            );
+            Snackbar.Add("Kunde inte spara", Severity.Error);
         }
     }
 
@@ -65,19 +53,15 @@ public partial class RecipeTags : ComponentBase
 
     private async Task DeleteTag(RecipeTagDto tag)
     {
-        var parameters = new MudBlazor.DialogParameters<ConfirmDialog>
-        {
-            { x => x.ContentText, "Är du säker på att du vill ta bort raden? Om den används i ett recept kommer det att misslyckas." },
-            { x => x.ButtonText, "Ta bort" },
-            { x => x.Color, MudBlazor.Color.Error }
-        };
-        var options = new DialogOptions() { CloseButton = true, MaxWidth = MaxWidth.ExtraSmall };
-        var dialog = await DialogService.ShowAsync<ConfirmDialog>("Ta bort rad?", parameters, options);
+        var confirmed = await DialogService.ShowMessageBox(
+            title: "Ta bort",
+            message: "Är du säker på att du vill ta bort taggen? Om den används i ett recept kommer det inte att gå.",
+            yesText: "Ta bort",
+            cancelText: "Avbryt",
+            options: new DialogOptions { MaxWidth = MaxWidth.ExtraSmall }
+        );
 
-        if (dialog == null || (await dialog.Result).Canceled)
-        {
-            return; //TODO testa
-        }
+        if (confirmed != true) return;
 
         try
         {
@@ -85,30 +69,18 @@ public partial class RecipeTags : ComponentBase
             {
                 if (await RecipeTagService.DeleteRecipeTagAsync(tag.Id))
                 {
-                    ToastService.ShowToast(
-                        ToastIntent.Success,
-                        "Borttagen",
-                        3000
-                    );
+                    Snackbar.Add("Borttagen", Severity.Success);
                     TagDtos!.Remove(tag);
                 }
                 else
                 {
-                    ToastService.ShowToast(
-                        ToastIntent.Error,
-                        "Kunde inte ta bort",
-                        3000
-                    );
+                    Snackbar.Add("Kunde inte ta bort", Severity.Error);
                 }
             }
         }
-        catch (Exception ex)
+        catch (Exception)
         {
-            ToastService.ShowToast(
-                ToastIntent.Error,
-                "Något gick fel",
-                3000
-            );
+            Snackbar.Add("Något gick fel", Severity.Error);
         }
     }
 }

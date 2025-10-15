@@ -8,6 +8,7 @@ using MaxRecept.WebUI;
 using MaxRecept.WebUI.Components;
 using MaxRecept.WebUI.Mappers;
 using Microsoft.FluentUI.AspNetCore.Components;
+using MudBlazor;
 using MudBlazor.Services;
 using Serilog;
 
@@ -27,7 +28,15 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddFluentUIComponents();
 builder.Services.AddBlazoredLocalStorage();
 builder.Services.AddResizeListener();
-builder.Services.AddMudServices();
+builder.Services.AddMudServices(config =>
+{
+    config.SnackbarConfiguration.PositionClass = Defaults.Classes.Position.BottomRight;
+    config.SnackbarConfiguration.PreventDuplicates = false;
+    config.SnackbarConfiguration.NewestOnTop = false;
+    config.SnackbarConfiguration.HideTransitionDuration = 300;
+    config.SnackbarConfiguration.ShowTransitionDuration = 300;
+    config.SnackbarConfiguration.SnackbarVariant = Variant.Filled;
+});
 
 // https://github.com/dotnet/aspnetcore/issues/38842 (file input)
 builder.Services

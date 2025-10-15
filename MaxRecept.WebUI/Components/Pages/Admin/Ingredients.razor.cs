@@ -1,15 +1,15 @@
 ﻿using MaxRecept.Application.Services.Interfaces;
 using MaxRecept.Domain.DTOs;
 using Microsoft.AspNetCore.Components;
-using Microsoft.FluentUI.AspNetCore.Components;
+using MudBlazor;
 
 namespace MaxRecept.WebUI.Components.Pages.Admin;
 
 public partial class Ingredients : ComponentBase
 {
 	[Inject] public required IIngredientService IngredientService { get; set; }
-    [Inject] public required IToastService ToastService { get; set; }
     [Inject] public required IDialogService DialogService { get; set; }
+    [Inject] public required ISnackbar Snackbar { get; set; }
 
     private List<IngredientDto>? IngredientDtos { get; set; }
     private IEnumerable<IngredientCategoryDto>? Categories { get; set; }
@@ -32,63 +32,14 @@ public partial class Ingredients : ComponentBase
             {
                 ingredient.Id = await IngredientService.AddIngredientAsync(ingredient);
             }
-            ToastService.ShowToast(
-                ToastIntent.Success,
-                "Sparat",
-                3000
-            );
+            Snackbar.Add("Sparat", Severity.Success);
         }
         catch (Exception ex)
         {
-            ToastService.ShowToast(
-                ToastIntent.Error,
-                "Kunde inte spara",
-                3000
-            );
+            Snackbar.Add("Kunde inte spara", Severity.Error);
         }
     }
-    
-    private async Task DeleteIngredient(IngredientDto ingredient)
-    {
-        var dialog = await DialogService.ShowConfirmationAsync("Är du säker på att du vill ta bort raden? <br />Om den används i ett recept kommer det att misslyckas.", "Ja", "Nej", "Ta bort rad?");
 
-        if ((await dialog.Result).Cancelled)
-        {
-            return;
-        }
-
-        try
-        {
-            if (ingredient.Id > 0)
-            {
-                var deleted = await IngredientService.DeleteIngredientAsync(ingredient.Id);
-                if (deleted)
-                {
-                    ToastService.ShowToast(
-                        ToastIntent.Success,
-                        "Borttagen",
-                        3000
-                    );
-                }
-                else
-                {
-                    ToastService.ShowToast(
-                        ToastIntent.Error,
-                        "Kunde inte ta bort",
-                        3000
-                    );
-                }
-            }
-        }
-        catch (Exception ex)
-        {
-            ToastService.ShowToast(
-                ToastIntent.Error,
-                "Något gick fel",
-                3000
-            );
-        }
-    }
     private void AddIngredient()
     {
         if (IngredientDtos == null)
@@ -101,5 +52,39 @@ public partial class Ingredients : ComponentBase
         };
 
         IngredientDtos.Insert(0, ingredient);
+    }
+
+    private async Task DeleteIngredient(IngredientDto ingredient)
+    {
+        var confirmed = await DialogService.ShowMessageBox(
+            title: "Ta bort",
+            message: "Är du säker på att du vill ta bort ingrediensen? Om den används i ett recept kommer det inte att gå.",
+            yesText: "Ta bort",
+            cancelText: "Avbryt",
+            options: new DialogOptions { MaxWidth = MaxWidth.ExtraSmall }
+        );
+
+        if (confirmed != true) return;
+
+        try
+        {
+            if (ingredient.Id > 0)
+            {
+                var deleted = await IngredientService.DeleteIngredientAsync(ingredient.Id);
+                if (deleted)
+                {
+                    Snackbar.Add("Borttagen", Severity.Success);
+                    IngredientDtos!.Remove(ingredient);
+                }
+                else
+                {
+                    Snackbar.Add("Kunde inte ta bort", Severity.Error);
+                }
+            }
+        }
+        catch (Exception)
+        {
+            Snackbar.Add("Något gick fel", Severity.Error);
+        }
     }
 }
