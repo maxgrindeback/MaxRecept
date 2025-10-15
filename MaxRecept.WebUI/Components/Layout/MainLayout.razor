@@ -27,26 +27,34 @@
 <FluentMenuProvider />
 
 
-@* @code {
-    private MudTheme MyCustomTheme = new MudTheme
+@code {
+    // TODO fixa typsnitt här??
+    // TODO fixa färger
+    private MudTheme customTheme = new MudTheme()
+    {
+        PaletteLight = new PaletteLight
         {
-            Typography = new MudBlazor.Typography
-            {
-                H3 = new H3Typography
-                {
-                    FontSize = "40px"   // or "2.5rem"
-                }
-            }
-        };
-} *@
+            Primary = "#3571B6",
+            // Primary = "#2B609B",
+            // Primary = "#0A2463",
+            // Primary = "#121619",
+            // Primary = "#2688D9",
+
+            // Secondary = "#222222",
+            // Background = "#FAFAFA",
+            // AppbarBackground = "#1E88E5",
+            // AppbarText = "#FFFFFF",
+            // Surface = "#FFFFFF",
+            // TextPrimary = "#1E1E1E",
+            // TextSecondary = "#555555"
+        }
+    };
+}
+
+
 @* TODO wrappa i en komponent som använder interactiveserver istället för att sätta det manuellt på alla? ex InteractiveProviders.razor *@
-@* Required *@
-<MudThemeProvider @rendermode="InteractiveServer" />
-@* <MudThemeProvider Theme="MyCustomTheme" /> *@
+
+<MudThemeProvider Theme="customTheme" @rendermode="InteractiveServer" />
 <MudPopoverProvider @rendermode="InteractiveServer" />
-
-@* Needed for dialogs *@
 <MudDialogProvider @rendermode="InteractiveServer" />
-
-@* Needed for snackbars *@
 <MudSnackbarProvider @rendermode="InteractiveServer" />

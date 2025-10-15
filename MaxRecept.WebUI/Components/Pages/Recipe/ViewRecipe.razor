@@ -84,7 +84,13 @@ else
 							<AuthorizeView>
 								<Authorized>
 									@* TODO: ska kolla om det är ens eget recept *@
-									<MudBlazor.MudButton Variant="MudBlazor.Variant.Filled" Size="MudBlazor.Size.Small" Href="@($"EditRecipe/{Id}")">Redigera</MudBlazor.MudButton> @* TODO gör snyggare *@
+									<MudBlazor.MudButton Variant="MudBlazor.Variant.Text"
+														 Size="MudBlazor.Size.Small"
+														 Color="MudBlazor.Color.Primary"
+														 DropShadow="false"
+														 Href="@($"EditRecipe/{Id}")">
+										Redigera
+									</MudBlazor.MudButton>
 								</Authorized>
 							</AuthorizeView>
 						</div>
