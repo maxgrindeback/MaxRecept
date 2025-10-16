@@ -32,11 +32,17 @@
                         </OptionTemplate>
                     </FluentSelect> *@
 
-                    <FluentSearch @bind-Value="@_query"
-                                  @bind-Value:after=HandleSearchInput
-                                  Placeholder="Sök efter recept"
-                                  AutoComplete="off"
-                                  Maxlength="100" />
+                    <MudBlazor.MudTextField @bind-Value="_query"
+                                            OnKeyUp="OnSearchKeyPress"
+                                            Variant="MudBlazor.Variant.Filled"
+                                            Placeholder="Sök recept"
+                                            MaxLength="100"
+                                            Adornment="MudBlazor.Adornment.End"
+                                            AdornmentIcon="MudBlazor.Icons.Material.Filled.Search"
+                                            OnAdornmentClick="@(() => HandleSearchInput())"
+                                            Margin="MudBlazor.Margin.Dense"
+                                            Style="background-color:#fefefe" />
+
                     <AuthorizeView>
                         <Authorized>
                             <FluentProfileMenu FullName="@_user?.UserName"

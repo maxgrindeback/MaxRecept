@@ -5,6 +5,7 @@ using MaxRecept.Application.Services.Interfaces;
 using MaxRecept.Domain.DTOs;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Routing;
+using Microsoft.AspNetCore.Components.Web;
 using Microsoft.FluentUI.AspNetCore.Components;
 
 //using Microsoft.FluentUI.AspNetCore.Components.DesignTokens;
@@ -69,13 +70,15 @@ public partial class NavBar : ComponentBase, IDisposable
         //TODO se om man kan sätta bakgrundsfärg på persona, ovan verkar inte fungera
     }
 
-
+    private void OnSearchKeyPress(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter")
+            HandleSearchInput();
+    }
     private void HandleSearchInput()
     {
         if (_query.Length > 0)
-        {
             NavigationManager.NavigateTo($"/Search?q={_query}");
-        }
     }
 }
 
