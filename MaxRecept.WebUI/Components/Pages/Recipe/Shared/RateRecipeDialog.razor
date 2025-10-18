@@ -2,18 +2,14 @@
 
 @implements IDialogContentComponent<RateRecipeDialogContext>
 
-<FluentStack Orientation="Orientation.Vertical"
-             HorizontalAlignment="HorizontalAlignment.Center"
-             VerticalGap="15" >
+<MudBlazor.MudStack AlignItems="MudBlazor.AlignItems.Center">
     @if (Content.UserId == null){
-        <FluentMessageBar Intent="MessageIntent.Info"
-                          AllowDismiss="false"
-                          FadeIn="false" >
+
+        <MudBlazor.MudAlert Severity="MudBlazor.Severity.Normal"
+                            Variant="MudBlazor.Variant.Outlined"
+                            Dense="false" >
             Betyget räknas – men logga gärna in så sparas det på ditt konto!
-        </FluentMessageBar>
+        </MudBlazor.MudAlert>
     }
-
-    <FluentRating Max="5"
-                  @bind-Value="Content.UserRating" />
-
-</FluentStack>
+    <MudBlazor.MudRating Color="MudBlazor.Color.Primary" @bind-SelectedValue="Content.UserRating" Size="MudBlazor.Size.Large" />
+</MudBlazor.MudStack>
