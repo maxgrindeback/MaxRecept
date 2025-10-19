@@ -368,4 +368,12 @@ public partial class EditRecipe : ComponentBase
         step.ImageUrl = "";
         StateHasChanged();
     }
+
+    // TODO kolla om man kan göra bättre
+    private static string IngredientDisplayName(RecipeIngredientDto x) => x switch
+    {
+        IngredientAsIngredientDto i => i.Ingredient != null ? i.Ingredient.Name ?? "" : "",
+        RecipeAsIngredientDto r => r.UsedRecipe != null ? r.UsedRecipe.Name ?? "" : "",
+        _ => ""
+    };
 }

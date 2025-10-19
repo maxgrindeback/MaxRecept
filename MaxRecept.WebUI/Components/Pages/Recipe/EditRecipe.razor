@@ -10,7 +10,7 @@
 
 @if (Recipe == null)
 {
-	<FluentProgressRing>Laddar recept</FluentProgressRing>
+	<MudBlazor.MudProgressCircular Color="MudBlazor.Color.Default" Indeterminate="true" />
 }
 else
 {
@@ -19,11 +19,15 @@ else
 		<section class="edit-section" style="background-color:#fafafa;">
 			<div class="content-centered">
 				<div class="d-flex flex-row align-items-start justify-content-between mt-2 mb-3">
-					<FluentLabel Typo="Typography.PageTitle">@(Id > 0 ? "Redigera recept" : "Nytt recept")</FluentLabel>
-					<FluentButton Type="ButtonType.Submit" 
-								  IconStart="@(new Icons.Regular.Size16.Save())">
+					<MudBlazor.MudText Typo="MudBlazor.Typo.h4">@(Id > 0 ? "Redigera recept" : "Nytt recept")</MudBlazor.MudText>
+					<MudBlazor.MudButton Variant="MudBlazor.Variant.Filled"
+										 Size="MudBlazor.Size.Medium"
+										 Color="MudBlazor.Color.Primary"
+										 StartIcon="@MudBlazor.Icons.Material.Filled.Save"
+										 DropShadow="false"
+										 ButtonType="MudBlazor.ButtonType.Submit">
 						Spara
-					</FluentButton>
+					</MudBlazor.MudButton>
 				</div>
 
 				@* <FluentValidationValidator DisableAssemblyScanning="@true" /> *@
@@ -31,11 +35,43 @@ else
 				<ValidationSummary class="text-danger" role="alert" />
 				@* <FluentValidationSummary class="text-danger" role="alert" /> *@
 
-				<FluentTextField @bind-Value=Recipe.Name Label="Namn" Maxlength="100" Style="width: 50%;"></FluentTextField>
-				<FluentTextArea @bind-Value=Recipe.Description Label="Beskrivning" Resize="TextAreaResize.Both" Maxlength="500" Style="width: 50%;" />
-				<FluentNumberField @bind-Value="Recipe.Servings" Label="Portioner" Max="9999" Min="0 " />
-				<FluentNumberField @bind-Value="Recipe.ActiveMinutes" Label="Aktiv tid (min)" Max="999999" Min="1" />
-				<FluentNumberField @bind-Value="Recipe.TotalMinutes" Label="Total tid (min)" Max="999999" Min="1" />
+				<MudBlazor.MudTextField @bind-Value="Recipe.Name"
+										Label="Namn"
+										MaxLength="100"
+										Variant="MudBlazor.Variant.Outlined"
+										Margin="MudBlazor.Margin.Dense" />
+
+				<MudBlazor.MudTextField @bind-Value="Recipe.Description"
+										Label="Beskrivning"
+										MaxLength="500"
+										Variant="MudBlazor.Variant.Outlined"
+										Margin="MudBlazor.Margin.Dense" 
+										Lines="4" 
+										AutoGrow="true"
+										MaxLines="10"/>
+
+
+				<MudBlazor.MudNumericField @bind-Value="Recipe.Servings"
+										   Label="Portioner"
+										   Max="9999"
+										   Min="1"
+										   Variant="MudBlazor.Variant.Outlined"
+										   Margin="MudBlazor.Margin.Dense" />
+
+				<MudBlazor.MudNumericField @bind-Value="Recipe.ActiveMinutes"
+										   Label="Aktiv tid (min)"
+										   Max="999999"
+										   Min="1"
+										   Variant="MudBlazor.Variant.Outlined"
+										   Margin="MudBlazor.Margin.Dense" />
+
+				<MudBlazor.MudNumericField @bind-Value="Recipe.TotalMinutes"
+										   Label="Total tid (min)"
+										   Max="999999"
+										   Min="1"
+										   Variant="MudBlazor.Variant.Outlined"
+										   Margin="MudBlazor.Margin.Dense" />
+
 				<FluentAutocomplete TOption="AutocompleteOptionDto"
 									AutoComplete="off"
 									Autofocus="false"
@@ -53,124 +89,179 @@ else
 
 		<section class="edit-section" style="background-color:#f5f5f5;">
 			<div class="content-centered">
-				<FluentLabel Typo="Typography.PaneHeader">Bilder</FluentLabel>
-				<FluentButton IconStart="@(new Icons.Regular.Size16.Add())"
-								OnClick="@AddImage">
-					Lägg till bild
-				</FluentButton>
-				<FluentDataGrid Items="Recipe.Images.AsQueryable().OrderBy(t => t.SortOrder)"
-								GridTemplateColumns="auto auto 1fr"
-								TGridItem="ImageDto"
-								MultiLine="true">
-					<TemplateColumn Context="image" Title="Filnamn">
-						<FluentTextField @bind-Value="image.FileName" Disabled="true"></FluentTextField>
-					</TemplateColumn>
+				<MudBlazor.MudText Typo="MudBlazor.Typo.h5">Bilder</MudBlazor.MudText>
 
-					<TemplateColumn Context="image" Title="Bild">
-						@if (!string.IsNullOrEmpty(image.Url))
-						{
-							<img src="@image.Url" style="max-width: 100px; max-height: 100px;" />
-						}
-						else
-						{
-							<ImagePicker OnImageUploaded="result => HandleImageUpload(result, image)" />
-						}
-					</TemplateColumn>
-					<TemplateColumn Context="image" Align="Align.End">
-						<FluentButton IconStart="new Icons.Regular.Size16.ArrowUp()"
-										Appearance="Appearance.Outline"
-										Disabled="image.SortOrder == 0"
-										OnClick="@(() => MoveImageUp(image))" />
-						<FluentButton IconStart="new Icons.Regular.Size16.ArrowDown()"
-										Appearance="Appearance.Outline"
-										Disabled="image.SortOrder == Recipe!.Images.Count - 1"
-										OnClick="@(() => MoveImageDown(image))" />
-						<FluentButton IconStart="new Icons.Regular.Size16.Delete()"
-										Appearance="Appearance.Outline"
-										OnClick="@(() => RemoveImage(image))" />
-					</TemplateColumn>
-				</FluentDataGrid>
+				<MudBlazor.MudDataGrid T="ImageDto"
+									   Items="Recipe.Images.AsQueryable().OrderBy(t => t.SortOrder)"
+									   Bordered="true"
+									   ShowColumnOptions="false"
+									   Dense="true"
+									   Filterable="false"
+									   Outlined="true"
+									   ReadOnly="false"
+									   Hover="true"
+									   EditMode="MudBlazor.DataGridEditMode.Cell">
+					<ToolBarContent>
+						<MudBlazor.MudText Typo="MudBlazor.Typo.h5">Bilder</MudBlazor.MudText>
+
+						<MudBlazor.MudSpacer />
+						<MudBlazor.MudButton StartIcon="@MudBlazor.Icons.Material.Filled.Add"
+												Variant="MudBlazor.Variant.Outlined"
+												Color="MudBlazor.Color.Primary"
+												OnClick="AddImage">
+							Lägg till bild
+						</MudBlazor.MudButton>
+					</ToolBarContent>
+					<Columns>
+
+						<!-- Image -->
+						<MudBlazor.TemplateColumn Title="Bild (valfritt)">
+							<EditTemplate Context="ctx">
+								@if (!string.IsNullOrEmpty(ctx.Item.Url))
+								{
+									<div style="position: relative; display: inline-block;">
+										<img src="@ctx.Item.Url" style="max-width: 100px; max-height: 100px;" />
+									</div>
+								}
+								else
+								{
+									<ImagePicker OnImageUploaded="result => HandleImageUpload(result, ctx.Item)" />
+								}
+							</EditTemplate>
+						</MudBlazor.TemplateColumn>
+
+						<!-- Buttons -->
+						<MudBlazor.TemplateColumn CellStyle="width: 150px;">
+							<EditTemplate Context="ctx">
+								<MudBlazor.MudButtonGroup Variant="MudBlazor.Variant.Outlined" Color="MudBlazor.Color.Primary">
+									<MudBlazor.MudIconButton Icon="@MudBlazor.Icons.Material.Outlined.KeyboardArrowUp"
+															 Disabled="ctx.Item.SortOrder == 0"
+															 OnClick="@(() => MoveImageUp(ctx.Item))" />
+									<MudBlazor.MudIconButton Icon="@MudBlazor.Icons.Material.Outlined.KeyboardArrowDown"
+															 Disabled="ctx.Item.SortOrder == Recipe!.Images.Count - 1"
+															 OnClick="@(() => MoveImageDown(ctx.Item))" />
+									<MudBlazor.MudIconButton Icon="@MudBlazor.Icons.Material.Outlined.Delete"
+															 OnClick="@(() => RemoveImage(ctx.Item))" />
+								</MudBlazor.MudButtonGroup>
+							</EditTemplate>
+						</MudBlazor.TemplateColumn>
+					</Columns>
+				</MudBlazor.MudDataGrid>
 			</div>
 		</section>
 
 		<section class="edit-section" style="background-color:#fafafa;">
 			<div class="content-centered">
-				<FluentLabel Typo="Typography.PaneHeader">Ingredienser</FluentLabel>
-
-				<FluentButton IconStart="@(new Icons.Regular.Size16.Add())"
-								OnClick="@AddIngredientSet">
+				<MudBlazor.MudText Typo="MudBlazor.Typo.h5">Ingredienser</MudBlazor.MudText>
+				<MudBlazor.MudButton Variant="MudBlazor.Variant.Outlined"
+									 Size="MudBlazor.Size.Medium"
+									 Color="MudBlazor.Color.Primary"
+									 StartIcon="@MudBlazor.Icons.Material.Filled.Add"
+									 DropShadow="false"
+									 OnClick="AddIngredientSet" >
 					Lägg till Ingredienslista
-				</FluentButton>
+				</MudBlazor.MudButton>
 				@foreach (var ingredientSet in Recipe.RecipeIngredientSets)
 				{
-					<FluentTextField @bind-Value="ingredientSet.Title" Placeholder="Namn" Label="Namn" />
+					<MudBlazor.MudDataGrid T="RecipeIngredientDto"
+										   Items="ingredientSet.RecipeIngredients.AsQueryable().OrderBy(t => t.SortOrder)"
+										   Bordered="true"
+										   ShowColumnOptions="false"
+										   Dense="true"
+										   Filterable="false"
+										   Outlined="true"
+										   ReadOnly="false"
+										   Hover="true"
+										   EditMode="MudBlazor.DataGridEditMode.Cell">
+						<ToolBarContent>
+							<MudBlazor.MudTextField @bind-Value="ingredientSet.Title"
+													Label="Namn"
+													Placeholder="Om du har flera listor kan du ge dem rubriker"
+													MaxLength="100"
+													Variant="MudBlazor.Variant.Outlined"
+													Margin="MudBlazor.Margin.Dense" />
+							<MudBlazor.MudSpacer />
+							<MudBlazor.MudButtonGroup Variant="MudBlazor.Variant.Outlined" Color="MudBlazor.Color.Primary">
+								<MudBlazor.MudButton StartIcon="@MudBlazor.Icons.Material.Filled.Add"
+													 OnClick="@(e => AddIngredient(ingredientSet, isRecipe: false))">
+									Lägg till ingrediens
+								</MudBlazor.MudButton>
+								<MudBlazor.MudButton StartIcon="@MudBlazor.Icons.Material.Filled.Add"
+													 OnClick="@(e => AddIngredient(ingredientSet, isRecipe: true))">
+									Lägg till annat recept
+								</MudBlazor.MudButton>
+								<MudBlazor.MudIconButton Icon="@MudBlazor.Icons.Material.Outlined.Delete"
+														 OnClick="@(() => RemoveIngredientSet(ingredientSet))" />
+							</MudBlazor.MudButtonGroup>
+						</ToolBarContent>
+						<Columns>
 
-					<FluentButton IconStart="@(new Icons.Regular.Size16.Add())"
-									OnClick="@(e => AddIngredient(ingredientSet, isRecipe: false))">
-						Lägg till ingrediens
-					</FluentButton>
+							<!-- Quantity -->
+							<MudBlazor.PropertyColumn Property="@(x => x.Quantity)" Title="Kvantitet">
+								<EditTemplate Context="ctx">
+									@{ var itm = ctx.Item; }
+									<MudBlazor.MudNumericField @bind-Value="ctx.Item.Quantity"
+															   For="@(() => itm.Quantity)"
+															   Max="999999"
+															   Min="1"
+															   Variant="MudBlazor.Variant.Outlined" />
+								</EditTemplate>
+							</MudBlazor.PropertyColumn>
 
-					<FluentButton IconStart="@(new Icons.Regular.Size16.Add())"
-									OnClick="@(e => AddIngredient(ingredientSet, isRecipe: true))">
-						Lägg till recept som ingrediens
-					</FluentButton>
-					<FluentButton IconStart="new Icons.Regular.Size16.Delete()"
-									Appearance="Appearance.Outline"
-									OnClick="@(() => RemoveIngredientSet(ingredientSet))" />
+							<!-- Unit -->
+							<MudBlazor.PropertyColumn Property="@(x => x.Unit!.Name)" Title="Måttenhet"> @* TODO måste man sätte For för att valideringen ska funka på alla? *@
+								<EditTemplate Context="ctx">
+									<CategoryAutocomplete T="RecipeIngredientDto"
+														  Item="ctx.Item"
+														  OnOptionsSearch="@( (string text, CancellationToken _) => UnitService.UnitAutocomplete(text) )"
+														  Placeholders="@(new[] { "kg", "dl", "msk", "st", "paket" })"
+														  OnSelectItem="OnSelectUnitAsync"
+														  InitialSelectedLabel="@(ctx.Item.Unit?.Name)"
+														  InitialSelectedId="@(ctx.Item.Unit?.Id)"
+														  Width="220px" />
+								</EditTemplate>
+							</MudBlazor.PropertyColumn>
 
-					<FluentDataGrid Items="ingredientSet.RecipeIngredients.AsQueryable().OrderBy(t => t.SortOrder)"
-									GridTemplateColumns="auto auto auto auto 1fr"
-									TGridItem=RecipeIngredientDto
-									MultiLine="false"
-									RowSize="DataGridRowSize.Medium">
-						<TemplateColumn Context="ingredient" Title="Kvantitet" Align="Align.Start">
-							<EditQuantity @bind-Value="ingredient.Quantity" />
-						</TemplateColumn>
-						<TemplateColumn Context="ingredient" Title="Måttenhet" Align="Align.Start">
-							<CustomAutocomplete T="RecipeIngredientDto"
-												Item="ingredient"
-												OnOptionsSearch=@OnUnitSearchAsync
-												Placeholders=@(new List<string> { "kg", "dl", "msk", "st", "paket" } )
-												OnSelectItem=@OnSelectUnitAsync
-												InitialSelectedLabel=@(ingredient?.Unit?.Name)
-												InitialSelectedId=@(ingredient?.Unit?.Id)
-												Width="180px" />
-						</TemplateColumn>
-						<TemplateColumn Context="ingredient" Title="Ingrediens" Align="Align.Start">
-							<CustomAutocomplete T="RecipeIngredientDto"
-												Item="ingredient"
-												OnOptionsSearch=@GetIngredientSearchMethod(ingredient)
-												Placeholders=@(new List<string> { "Havregryn", "Socker", "Mjöl", "Potatis", "Bacon" } )
-												OnSelectItem=@OnSelectIngredientAsync
-												InitialSelectedLabel=@((ingredient is RecipeAsIngredientDto recipeAsIngredientLabel) 
-																							? recipeAsIngredientLabel?.UsedRecipe?.Name 
-																							: (ingredient is IngredientAsIngredientDto ingredientAsIngredientLabel)
-																							? ingredientAsIngredientLabel?.Ingredient?.Name
-																							: "Error")
-												InitialSelectedId=@((ingredient is RecipeAsIngredientDto recipeAsIngredientId) 
-																							? recipeAsIngredientId?.UsedRecipe?.Id 
-																							: (ingredient is IngredientAsIngredientDto ingredientAsIngredientId)
-																							? ingredientAsIngredientId?.Ingredient?.Id
-																							: 0) />
-						</TemplateColumn>
-						<TemplateColumn Context="ingredient" Align="Align.Start">
-							<FluentValidationMessage For="@(() =>  ingredient.Quantity)" />
-							<FluentValidationMessage For="@(() =>  ingredient.Unit)" />
-						</TemplateColumn>
-						<TemplateColumn Context="ingredient" Align="Align.End">
-							<FluentButton IconStart="new Icons.Regular.Size16.ArrowUp()"
-											Appearance="Appearance.Outline"
-											Disabled="ingredient.SortOrder == 0"
-											OnClick="@(() => MoveIngredientUp(ingredientSet, ingredient))" />
-							<FluentButton IconStart="new Icons.Regular.Size16.ArrowDown()"
-											Appearance="Appearance.Outline"
-											Disabled="ingredient.SortOrder == ingredientSet.RecipeIngredients.Count - 1"
-											OnClick="@(() => MoveIngredientDown(ingredientSet, ingredient))" />
-							<FluentButton IconStart="new Icons.Regular.Size16.Delete()"
-											Appearance="Appearance.Outline"
-											OnClick="@(() => RemoveIngredient(ingredientSet, ingredient))" />
-						</TemplateColumn>
-					</FluentDataGrid>
+							<!-- Ingredient -->
+							<MudBlazor.PropertyColumn Title="Ingrediens"
+													  Property="@(x => IngredientDisplayName(x))">
+												<EditTemplate Context="ctx">
+													<CategoryAutocomplete T="RecipeIngredientDto"
+														Item="ctx.Item"
+														OnOptionsSearch="@( (string text, CancellationToken _) =>
+                                        			ctx.Item is RecipeAsIngredientDto
+														? RecipeService.RecipeAutocomplete(text)
+														: IngredientService.IngredientAutocomplete(text))"
+												OnSelectItem="OnSelectIngredientAsync"
+												InitialSelectedLabel="@(
+													ctx.Item is RecipeAsIngredientDto r ? r.UsedRecipe?.Name
+													: ctx.Item is IngredientAsIngredientDto i ? i.Ingredient?.Name
+													: null)"
+												InitialSelectedId="@(
+													ctx.Item is RecipeAsIngredientDto r2 ? r2.UsedRecipe?.Id
+													: ctx.Item is IngredientAsIngredientDto i2 ? i2.Ingredient?.Id
+													: null)"
+											   												Width="250px" />
+											   						</EditTemplate>
+											   					</MudBlazor.PropertyColumn>
+
+							<!-- Buttons -->
+							<MudBlazor.TemplateColumn CellStyle="width: 150px;">
+								<EditTemplate Context="ctx">
+									<MudBlazor.MudButtonGroup Variant="MudBlazor.Variant.Outlined" Color="MudBlazor.Color.Primary">
+										<MudBlazor.MudIconButton Icon="@MudBlazor.Icons.Material.Outlined.KeyboardArrowUp"
+																 Disabled="ctx.Item.SortOrder == 0"
+ 																 OnClick="@(() => MoveIngredientUp(ingredientSet, ctx.Item))" />
+										<MudBlazor.MudIconButton Icon="@MudBlazor.Icons.Material.Outlined.KeyboardArrowDown"
+ 																 Disabled="ctx.Item.SortOrder == ingredientSet.RecipeIngredients.Count - 1"
+ 																 OnClick="@(() => MoveIngredientDown(ingredientSet, ctx.Item))" />
+										<MudBlazor.MudIconButton Icon="@MudBlazor.Icons.Material.Outlined.Delete"
+																 OnClick="@(() => RemoveIngredient(ingredientSet, ctx.Item))" />
+									</MudBlazor.MudButtonGroup>
+								</EditTemplate>
+							</MudBlazor.TemplateColumn>
+						</Columns>
+					</MudBlazor.MudDataGrid>
 
 					<FluentDivider Role="DividerRole.Presentation" Style="border-color:#6d6d6d;" Class="mt-3 mb-3" />
 				}
@@ -188,61 +279,98 @@ else
 
 				@foreach (var instruction in Recipe.Instructions)
 				{
-					<FluentTextField @bind-Value="instruction.Title" Placeholder="Namn" Label="Namn" />
+					<MudBlazor.MudDataGrid T="StepDto"
+										   Items="instruction.Steps.AsQueryable().OrderBy(t => t.StepNumber)"
+										   Bordered="true"
+										   ShowColumnOptions="false"
+										   Dense="true"
+										   Filterable="false"
+										   Outlined="true"
+										   ReadOnly="false"
+										   Hover="true"
+										   EditMode="MudBlazor.DataGridEditMode.Cell">
+						<ToolBarContent>
+							<MudBlazor.MudTextField @bind-Value="instruction.Title"
+													Label="Namn"
+													Placeholder="Om du har flera listor kan du ge dem rubriker"
+													MaxLength="100"
+													Variant="MudBlazor.Variant.Outlined"
+													Margin="MudBlazor.Margin.Dense" />
+							<MudBlazor.MudSpacer />
+							<MudBlazor.MudButtonGroup Variant="MudBlazor.Variant.Outlined" Color="MudBlazor.Color.Primary">
+								<MudBlazor.MudButton StartIcon="@MudBlazor.Icons.Material.Filled.Add"
+													 OnClick="@(() => AddStep(instruction))">
+									Lägg till ingrediens
+								</MudBlazor.MudButton>
+								<MudBlazor.MudIconButton Icon="@MudBlazor.Icons.Material.Outlined.Delete"
+														 OnClick="@(() => RemoveInstruction(instruction))" />
+							</MudBlazor.MudButtonGroup>
+						</ToolBarContent>
+						<Columns>
+							<MudBlazor.TemplateColumn CellStyle="width: 60px;" Title="Steg">
+								<EditTemplate Context="ctx">
+									@ctx.Item.StepNumber
+								</EditTemplate>
+							</MudBlazor.TemplateColumn>
 
-					<FluentButton IconStart="@(new Icons.Regular.Size16.Add())"
-									OnClick="@(() => AddStep(instruction))">
-						Lägg till steg
-					</FluentButton>
-					<FluentButton IconStart="new Icons.Regular.Size16.Delete()"
-									Appearance="Appearance.Outline"
-									OnClick="@(() => RemoveInstruction(instruction))" />
-					<FluentDataGrid Items="instruction.Steps.AsQueryable().OrderBy(t => t.StepNumber)"
-									GridTemplateColumns="80px auto auto 1fr"
-									TGridItem="StepDto"
-									MultiLine="true" >
+							<!-- Text -->
+							<MudBlazor.PropertyColumn Property="@(x => x.Text)" Title="Text">
+								<EditTemplate Context="ctx">
+									@{ var itm = ctx.Item; }
+									<MudBlazor.MudTextField @bind-Value="ctx.Item.Text"
+															For="() => itm.Text"
+															MaxLength="500"
+															Variant="MudBlazor.Variant.Outlined"
+															Margin="MudBlazor.Margin.Dense"
+															Lines="4"
+															AutoGrow="true"
+															MaxLines="10" />
+								</EditTemplate>
+							</MudBlazor.PropertyColumn>
 
-						<TemplateColumn Context="step" Title="Steg">
-							@step.StepNumber
-						</TemplateColumn>
+							<!-- Image -->
+							<MudBlazor.TemplateColumn Title="Bild (valfritt)">
+								<EditTemplate Context="ctx">
+									@if (!string.IsNullOrEmpty(ctx.Item.ImageUrl))
+									{
+										<div style="position: relative; display: inline-block;">
+											<img src="@ctx.Item.ImageUrl" style="max-width: 100px; max-height: 100px; display: block;" />
 
-						<TemplateColumn Context="step" Title="Text">
-							<FluentTextArea @bind-Value="step.Text" Rows="5" Style="width:350px"/>
-						</TemplateColumn>
+											<MudBlazor.MudIconButton Icon="@MudBlazor.Icons.Material.Outlined.KeyboardArrowUp"
+																	 Style="position: absolute; top: 0; right: 0; margin:2px; width: 20px; height: 20px; min-width: 0; min-height: 0;"
+																	 OnClick="@(() => RemoveStepImage(ctx.Item))" />
+											<FluentButton BackgroundColor="rgba(0, 0, 0, 0.6)"
+														  Style="position: absolute; top: 0; right: 0; margin:2px; width: 20px; height: 20px; min-width: 0; min-height: 0;"
+														  OnClick="@(() => RemoveStepImage(ctx.Item))">
+												<FluentIcon Value="@(new Icons.Filled.Size16.Dismiss())" Color="Color.Lightweight" />
+											</FluentButton>
+										</div>
+									}
+									else
+									{
+										<ImagePicker OnImageUploaded="result => HandleStepImageUpload(result, ctx.Item)" />
+									}
+								</EditTemplate>
+							</MudBlazor.TemplateColumn>
 
-						<TemplateColumn Context="step" Title="Bild (valfritt)">
-							@if (!string.IsNullOrEmpty(step.ImageUrl))
-							{
-								<div style="position: relative; display: inline-block;">
-									<img src="@step.ImageUrl" style="max-width: 100px; max-height: 100px; display: block;" />
+							<!-- Buttons -->
+							<MudBlazor.TemplateColumn CellStyle="width: 150px;">
+								<EditTemplate Context="ctx">
+									<MudBlazor.MudButtonGroup Variant="MudBlazor.Variant.Outlined" Color="MudBlazor.Color.Primary">
+										<MudBlazor.MudIconButton Icon="@MudBlazor.Icons.Material.Outlined.KeyboardArrowUp"
+																 Disabled="ctx.Item.StepNumber == 1"
+																 OnClick="@(() => MoveStepUp(instruction, ctx.Item))" />
+										<MudBlazor.MudIconButton Icon="@MudBlazor.Icons.Material.Outlined.KeyboardArrowDown"
+																 Disabled="ctx.Item.StepNumber == instruction.Steps.Count"
+																 OnClick="@(() => MoveStepDown(instruction, ctx.Item))" />
+										<MudBlazor.MudIconButton Icon="@MudBlazor.Icons.Material.Outlined.Delete"
+																 OnClick="@(() => RemoveStep(instruction, ctx.Item))" />
+									</MudBlazor.MudButtonGroup>
+								</EditTemplate>
+							</MudBlazor.TemplateColumn>
+						</Columns>
+					</MudBlazor.MudDataGrid>
 
-									<FluentButton BackgroundColor="rgba(0, 0, 0, 0.6)"
-													Style="position: absolute; top: 0; right: 0; margin:2px; width: 20px; height: 20px; min-width: 0; min-height: 0;"
-													OnClick="@(() => RemoveStepImage(step))" >
-										<FluentIcon Value="@(new Icons.Filled.Size16.Dismiss())" Color="Color.Lightweight" />
-									</FluentButton>
-								</div>
-							}
-							else
-							{
-								<ImagePicker OnImageUploaded="result => HandleStepImageUpload(result, step)" />
-							}
-						</TemplateColumn>
-
-						<TemplateColumn Context="step" Align="Align.End">
-							<FluentButton IconStart="new Icons.Regular.Size16.ArrowUp()"
-											Appearance="Appearance.Outline"
-											Disabled="step.StepNumber == 1"
-											OnClick="@(() => MoveStepUp(instruction, step))" />
-							<FluentButton IconStart="new Icons.Regular.Size16.ArrowDown()"
-											Appearance="Appearance.Outline"
-											Disabled="step.StepNumber == instruction.Steps.Count"
-											OnClick="@(() => MoveStepDown(instruction, step))" />				
-							<FluentButton IconStart="new Icons.Regular.Size16.Delete()"
-											Appearance="Appearance.Outline"
-											OnClick="@(() => RemoveStep(instruction, step))" />
-						</TemplateColumn>
-					</FluentDataGrid>
 					<FluentDivider Role="DividerRole.Presentation" Style="border-color:#6d6d6d;" Class="mt-3 mb-3" />
 				}
 			</div>
