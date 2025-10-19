@@ -1,4 +1,4 @@
-﻿<div class="rating-card" @onclick="OpenRateDialogAsync">
+﻿<div class="rating-card" @onclick="() => OpenRateDialogAsync()">
 	@if(RecipeRating == null)
 	{
 		<p>laddar</p>
@@ -8,18 +8,20 @@
 		<div class="d-flex flex-row justify-content-between align-items-start">
 			<div>
 				<MudBlazor.MudStack Row="true" AlignItems="MudBlazor.AlignItems.Center">
-					<MudBlazor.MudRating SelectedValue="(int)Math.Round(RecipeRating.Rating)"
-										 ReadOnly="true"
+					<MudBlazor.MudRating @key="@ratingKey"
+										 @bind-SelectedValue="RatingValueDisplay"
+										 @onclick:stopPropagation="true"
+										 @bind-SelectedValue:after="OnStarClick"
 										 Color="MudBlazor.Color.Primary" />
 					<MudBlazor.MudText Typo="MudBlazor.Typo.body2">@RecipeRating.Rating.ToString("0.0#") av 5 (@RecipeRating.NumberOfRatings betyg)</MudBlazor.MudText>
 				</MudBlazor.MudStack>
 
 				@if (RecipeRating.UserRating > 0)
 				{
-					<MudBlazor.MudText Typo="MudBlazor.Typo.body2" Style="color:#666666">Du har gett receptet @RecipeRating.UserRating av 5</MudBlazor.MudText>
+					<MudBlazor.MudText Typo="MudBlazor.Typo.body2" Style="color:#666666">Du har gett betyget @RecipeRating.UserRating av 5</MudBlazor.MudText>
 				}
 			</div>
 			<MudBlazor.MudIcon Icon="@MudBlazor.Icons.Material.Filled.ChevronRight" Color="MudBlazor.Color.Primary" Size="MudBlazor.Size.Small" />
 		</div>
 	}
-</div>
+</div>	

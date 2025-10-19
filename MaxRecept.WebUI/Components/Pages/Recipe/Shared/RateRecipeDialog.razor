@@ -1,15 +1,23 @@
 ﻿@using MaxRecept.Domain.DTOs
 
-@implements IDialogContentComponent<RateRecipeDialogContext>
+@inherits RateRecipeDialogBase
 
-<MudBlazor.MudStack AlignItems="MudBlazor.AlignItems.Center">
-    @if (Content.UserId == null){
-
-        <MudBlazor.MudAlert Severity="MudBlazor.Severity.Normal"
-                            Variant="MudBlazor.Variant.Outlined"
-                            Dense="false" >
-            Betyget räknas – men logga gärna in så sparas det på ditt konto!
-        </MudBlazor.MudAlert>
-    }
-    <MudBlazor.MudRating Color="MudBlazor.Color.Primary" @bind-SelectedValue="Content.UserRating" Size="MudBlazor.Size.Large" />
-</MudBlazor.MudStack>
+<MudBlazor.MudDialog Style="height: 265px">
+    <DialogContent>
+        <MudBlazor.MudStack AlignItems="MudBlazor.AlignItems.Center">
+            @if (Content.UserId == null)
+            {
+                <MudBlazor.MudAlert Severity="MudBlazor.Severity.Normal"
+                                    Variant="MudBlazor.Variant.Outlined"
+                                    Dense="false">
+                    Betyget räknas – men logga gärna in så sparas det på ditt konto!
+                </MudBlazor.MudAlert>
+            }
+            <MudBlazor.MudRating Color="MudBlazor.Color.Primary" @bind-SelectedValue="Content.UserRating" Size="MudBlazor.Size.Large" />
+        </MudBlazor.MudStack>
+    </DialogContent>
+    <DialogActions>
+        <MudBlazor.MudButton OnClick="Cancel">Avbryt</MudBlazor.MudButton>
+        <MudBlazor.MudButton Color="MudBlazor.Color.Primary" OnClick="Save">Spara</MudBlazor.MudButton>
+    </DialogActions>
+</MudBlazor.MudDialog>

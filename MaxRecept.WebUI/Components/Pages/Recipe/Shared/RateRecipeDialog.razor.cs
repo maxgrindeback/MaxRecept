@@ -1,11 +1,17 @@
 ﻿using Microsoft.AspNetCore.Components;
+using MudBlazor;
 
 namespace MaxRecept.WebUI.Components.Pages.Recipe.Shared;
 
-public partial class RateRecipeDialog : ComponentBase
+public class RateRecipeDialogBase : ComponentBase
 {
-    [Parameter]
-    public RateRecipeDialogContext Content { get; set; } = default!;
+    [CascadingParameter] protected IMudDialogInstance MudDialog { get; set; } = default!;
+
+    [Parameter] public RateRecipeDialogContext Content { get; set; } = new();
+
+    protected void Cancel() => MudDialog.Cancel();
+
+    protected void Save() => MudDialog.Close(DialogResult.Ok(Content));
 }
 
 public class RateRecipeDialogContext
