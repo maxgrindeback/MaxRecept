@@ -365,7 +365,7 @@ public partial class EditRecipe : ComponentBase
 
     private void RemoveStepImage(StepDto step)
     {
-        step.ImageUrl = "";
+        step.ImageUrl = ""; // TODO ta bort från blobstorage?
         StateHasChanged();
     }
 

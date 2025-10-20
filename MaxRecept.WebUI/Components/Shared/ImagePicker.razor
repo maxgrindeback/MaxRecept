@@ -1,13 +1,20 @@
-﻿<FluentInputFile Id="@uploaderId"
-				 Accept="image/*"
-				 MaximumFileSize="@(10*1024*1024)"
-				 Mode="InputFileMode.Stream"
-				 MaximumFileCount="1"
-				 OnCompleted="@(files => OnImageSelected(files))">
-	<ChildContent>
-		<div class="mt-4">
-			Dra och släpp bilden du vill ladda upp,
-			eller <label for="@uploaderId">klicka här</label>
-		</div>
-	</ChildContent>
-</FluentInputFile>
+﻿<MudBlazor.MudFileUpload T="IReadOnlyList<IBrowserFile>"
+                         @ref="_fileUpload"
+                         OnFilesChanged="OnInputFileChanged"
+                         Accept="image/*"
+                         MaxFileSize="3 * 1024 * 1024"
+                         Hidden="true">
+    <ActivatorContent>
+        <MudBlazor.MudPaper Height="100px"
+                            Outlined="true"
+                            Class="@_dragClass"
+                            @ondrop="ClearDragClass"
+                            @ondragenter="SetDragClass"
+                            @ondragleave="ClearDragClass"
+                            @ondragend="ClearDragClass">
+            <MudBlazor.MudText Typo="MudBlazor.Typo.h6" Align="MudBlazor.Align.Center" Style="color:#5e5e5e;">
+                Dra och släpp bilden du vill ladda upp, eller tryck här.
+            </MudBlazor.MudText>
+        </MudBlazor.MudPaper>
+    </ActivatorContent>
+</MudBlazor.MudFileUpload>

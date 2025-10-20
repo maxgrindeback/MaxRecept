@@ -14,7 +14,7 @@
 }
 else
 {
-	<EditForm Model="@Recipe" OnValidSubmit="OnValidSubmitAsync" FormName="profile">
+	<EditForm Model="@Recipe" OnValidSubmit="OnValidSubmitAsync" FormName="profile"> @* TODO ska antagligen inte stå profile *@
 		@* TODO OnInvalidSubmit ?*@
 		<section class="edit-section" style="background-color:#fafafa;">
 			<div class="content-centered">
@@ -39,12 +39,14 @@ else
 										Label="Namn"
 										MaxLength="100"
 										Variant="MudBlazor.Variant.Outlined"
+										Style="background-color:#fefefe"
 										Margin="MudBlazor.Margin.Dense" />
 
 				<MudBlazor.MudTextField @bind-Value="Recipe.Description"
 										Label="Beskrivning"
 										MaxLength="500"
 										Variant="MudBlazor.Variant.Outlined"
+										Style="background-color:#fefefe"
 										Margin="MudBlazor.Margin.Dense" 
 										Lines="4" 
 										AutoGrow="true"
@@ -56,20 +58,27 @@ else
 										   Max="9999"
 										   Min="1"
 										   Variant="MudBlazor.Variant.Outlined"
+										   Style="background-color:#fefefe"
 										   Margin="MudBlazor.Margin.Dense" />
 
 				<MudBlazor.MudNumericField @bind-Value="Recipe.ActiveMinutes"
 										   Label="Aktiv tid (min)"
+										   HelperText="Minuter av faktiskt arbete"
+										   HelperTextOnFocus="true"
 										   Max="999999"
 										   Min="1"
 										   Variant="MudBlazor.Variant.Outlined"
+										   Style="background-color:#fefefe"
 										   Margin="MudBlazor.Margin.Dense" />
 
 				<MudBlazor.MudNumericField @bind-Value="Recipe.TotalMinutes"
 										   Label="Total tid (min)"
+										   HelperText="Total tid inklusive t.ex. jästid"
+										   HelperTextOnFocus="true"
 										   Max="999999"
 										   Min="1"
 										   Variant="MudBlazor.Variant.Outlined"
+										   Style="background-color:#fefefe"
 										   Margin="MudBlazor.Margin.Dense" />
 
 				<FluentAutocomplete TOption="AutocompleteOptionDto"
@@ -100,6 +109,7 @@ else
 									   Outlined="true"
 									   ReadOnly="false"
 									   Hover="true"
+									   SortMode="MudBlazor.SortMode.None"
 									   EditMode="MudBlazor.DataGridEditMode.Cell">
 					<ToolBarContent>
 						<MudBlazor.MudText Typo="MudBlazor.Typo.h5">Bilder</MudBlazor.MudText>
@@ -172,6 +182,7 @@ else
 										   Outlined="true"
 										   ReadOnly="false"
 										   Hover="true"
+										   SortMode="MudBlazor.SortMode.None"
 										   EditMode="MudBlazor.DataGridEditMode.Cell">
 						<ToolBarContent>
 							<MudBlazor.MudTextField @bind-Value="ingredientSet.Title"
@@ -199,12 +210,13 @@ else
 							<!-- Quantity -->
 							<MudBlazor.PropertyColumn Property="@(x => x.Quantity)" Title="Kvantitet">
 								<EditTemplate Context="ctx">
-									@{ var itm = ctx.Item; }
+@* 									@{ var itm = ctx.Item; }
 									<MudBlazor.MudNumericField @bind-Value="ctx.Item.Quantity"
 															   For="@(() => itm.Quantity)"
 															   Max="999999"
 															   Min="1"
-															   Variant="MudBlazor.Variant.Outlined" />
+															   Variant="MudBlazor.Variant.Outlined" /> *@
+									<EditQuantity @bind-Value="ctx.Item.Quantity" />
 								</EditTemplate>
 							</MudBlazor.PropertyColumn>
 
@@ -288,6 +300,7 @@ else
 										   Outlined="true"
 										   ReadOnly="false"
 										   Hover="true"
+										   SortMode="MudBlazor.SortMode.None"
 										   EditMode="MudBlazor.DataGridEditMode.Cell">
 						<ToolBarContent>
 							<MudBlazor.MudTextField @bind-Value="instruction.Title"
@@ -334,7 +347,7 @@ else
 									@if (!string.IsNullOrEmpty(ctx.Item.ImageUrl))
 									{
 										<div style="position: relative; display: inline-block;">
-											<img src="@ctx.Item.ImageUrl" style="max-width: 100px; max-height: 100px; display: block;" />
+											<img src="@ctx.Item.ImageUrl" style="max-width: 200px; max-height: 200px; display: block;" />
 
 											<MudBlazor.MudIconButton Icon="@MudBlazor.Icons.Material.Outlined.KeyboardArrowUp"
 																	 Style="position: absolute; top: 0; right: 0; margin:2px; width: 20px; height: 20px; min-width: 0; min-height: 0;"
