@@ -52,7 +52,6 @@ else
 										AutoGrow="true"
 										MaxLines="10"/>
 
-
 				<MudBlazor.MudNumericField @bind-Value="Recipe.Servings"
 										   Label="Portioner"
 										   Max="9999"
@@ -162,15 +161,8 @@ else
 
 		<section class="edit-section" style="background-color:#fafafa;">
 			<div class="content-centered">
-				<MudBlazor.MudText Typo="MudBlazor.Typo.h5">Ingredienser</MudBlazor.MudText>
-				<MudBlazor.MudButton Variant="MudBlazor.Variant.Outlined"
-									 Size="MudBlazor.Size.Medium"
-									 Color="MudBlazor.Color.Primary"
-									 StartIcon="@MudBlazor.Icons.Material.Filled.Add"
-									 DropShadow="false"
-									 OnClick="AddIngredientSet" >
-					Lägg till Ingredienslista
-				</MudBlazor.MudButton>
+				<MudBlazor.MudText Typo="MudBlazor.Typo.h5" Class="mb-2">Ingredienser</MudBlazor.MudText>
+
 				@foreach (var ingredientSet in Recipe.RecipeIngredientSets)
 				{
 					<MudBlazor.MudDataGrid T="RecipeIngredientDto"
@@ -274,20 +266,22 @@ else
 							</MudBlazor.TemplateColumn>
 						</Columns>
 					</MudBlazor.MudDataGrid>
-
-					<FluentDivider Role="DividerRole.Presentation" Style="border-color:#6d6d6d;" Class="mt-3 mb-3" />
 				}
+				<MudBlazor.MudButton Variant="MudBlazor.Variant.Outlined"
+										Size="MudBlazor.Size.Medium"
+										Color="MudBlazor.Color.Primary"
+										StartIcon="@MudBlazor.Icons.Material.Filled.Add"
+										DropShadow="false"
+										Class="mt-2"
+										OnClick="AddIngredientSet">
+					Lägg till Ingredienslista
+				</MudBlazor.MudButton>
 			</div>
 		</section>
 
 		<section class="edit-section" style="background-color:#f5f5f5;">
 			<div class="content-centered">
-				<FluentLabel Typo="Typography.PaneHeader">Instruktioner</FluentLabel>
-
-				<FluentButton IconStart="@(new Icons.Regular.Size16.Add())"
-								OnClick="@AddInstruction">
-					Lägg till Instruktion
-				</FluentButton>
+				<MudBlazor.MudText Typo="MudBlazor.Typo.h5" Class="mb-2">Instruktioner</MudBlazor.MudText>
 
 				@foreach (var instruction in Recipe.Instructions)
 				{
@@ -348,15 +342,9 @@ else
 									{
 										<div style="position: relative; display: inline-block;">
 											<img src="@ctx.Item.ImageUrl" style="max-width: 200px; max-height: 200px; display: block;" />
-
-											<MudBlazor.MudIconButton Icon="@MudBlazor.Icons.Material.Outlined.KeyboardArrowUp"
-																	 Style="position: absolute; top: 0; right: 0; margin:2px; width: 20px; height: 20px; min-width: 0; min-height: 0;"
+											<MudBlazor.MudIconButton Icon="@MudBlazor.Icons.Material.Outlined.Close"
+																	 Style="position: absolute; top: 0; right: 0; margin:2px; width: 20px; height: 20px; min-width: 0; min-height: 0; background-color:rgba(0, 0, 0, 0.6); color:white;"
 																	 OnClick="@(() => RemoveStepImage(ctx.Item))" />
-											<FluentButton BackgroundColor="rgba(0, 0, 0, 0.6)"
-														  Style="position: absolute; top: 0; right: 0; margin:2px; width: 20px; height: 20px; min-width: 0; min-height: 0;"
-														  OnClick="@(() => RemoveStepImage(ctx.Item))">
-												<FluentIcon Value="@(new Icons.Filled.Size16.Dismiss())" Color="Color.Lightweight" />
-											</FluentButton>
 										</div>
 									}
 									else
@@ -383,9 +371,16 @@ else
 							</MudBlazor.TemplateColumn>
 						</Columns>
 					</MudBlazor.MudDataGrid>
-
-					<FluentDivider Role="DividerRole.Presentation" Style="border-color:#6d6d6d;" Class="mt-3 mb-3" />
 				}
+				<MudBlazor.MudButton Variant="MudBlazor.Variant.Outlined"
+									 Size="MudBlazor.Size.Medium"
+									 Color="MudBlazor.Color.Primary"
+									 StartIcon="@MudBlazor.Icons.Material.Filled.Add"
+									 DropShadow="false"
+									 Class="mt-2"
+									 OnClick="AddInstruction">
+					Lägg till Instruktionslista
+				</MudBlazor.MudButton>
 			</div>
 		</section>
 	</EditForm>

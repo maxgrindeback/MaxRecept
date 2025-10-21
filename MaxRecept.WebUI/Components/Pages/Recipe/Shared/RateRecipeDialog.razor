@@ -2,13 +2,13 @@
 
 @inherits RateRecipeDialogBase
 
-<MudBlazor.MudDialog Style="height: 265px">
+<MudBlazor.MudDialog Style=" width: 380px; padding:10px;">
     <DialogContent>
-        <MudBlazor.MudStack AlignItems="MudBlazor.AlignItems.Center">
+        <MudBlazor.MudStack AlignItems="MudBlazor.AlignItems.Center" Style="overflow:hidden">
             @if (Content.UserId == null)
             {
                 <MudBlazor.MudAlert Severity="MudBlazor.Severity.Normal"
-                                    Variant="MudBlazor.Variant.Outlined"
+                                    Variant="MudBlazor.Variant.Outlined" 
                                     Dense="false">
                     Betyget räknas – men logga gärna in så sparas det på ditt konto!
                 </MudBlazor.MudAlert>

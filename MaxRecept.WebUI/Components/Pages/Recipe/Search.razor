@@ -10,39 +10,59 @@
 <div style="background:linear-gradient(to right, #fafafa 50%, #f1ede3 50%);">
     <div class="row content-centered">
         <div class="col-md-4 mb-4 mt-4" style="background-color:#fafafa; height:100%">
-            <FluentLabel Typo="Typography.PageTitle" Class="mb-3">Hitta recept</FluentLabel>
-            <FluentStack Orientation="Orientation.Vertical">
-                <FluentSearch style="width: 100%;" 
-                                @bind-Value="@Query"
-                                @bind-Value:after=GetRecipes
-                                Placeholder="Sök efter recept"
-                                AutoComplete="off"
-                                Maxlength="100" />
+            <MudBlazor.MudText Typo="MudBlazor.Typo.h4" Class="mb-3">Hitta recept</MudBlazor.MudText>
 
-                <FluentSelect Width="100%"
-                                Items="sortByOptions.Keys"
-                                Label="Sortera efter"
-                                @bind-SelectedOption="SelectedSortBy">
-                    <OptionTemplate>
-                        @sortByOptions[context]
-                    </OptionTemplate>
-                </FluentSelect>
+            <MudBlazor.MudStack Spacing="1">
 
-                <FluentSelect Width="100%"
-                                Items="sortOrderOptions.Keys"
-                                Label="Sorteringsordning"
-                                @bind-SelectedOption="SelectedSortOrder">
-                    <OptionTemplate>
-                        @sortOrderOptions[context]
-                    </OptionTemplate>
-                </FluentSelect>
+                <!-- Search text -->
+                <MudBlazor.MudTextField @bind-Value="Query"
+                                        @bind-Value:after="GetRecipes"
+                                        FullWidth="true"
+                                        Label="Sök efter recept"
+                                        MaxLength="100"
+                                        Variant="MudBlazor.Variant.Outlined"
+                                        Style="background-color:#fefefe"
+                                        Margin="MudBlazor.Margin.Normal" />
 
+                <!-- Sort by -->
+                <MudBlazor.MudSelect Label="Sortera efter"
+                                     @bind-Value="SelectedSortBy"
+                                     FullWidth="true"
+                                     Variant="MudBlazor.Variant.Outlined"
+                                     Dense="true">
+                    @foreach (var option in sortByOptions)
+                    {
+                        <MudBlazor.MudSelectItem Value="option.Key">
+                            @option.Value
+                        </MudBlazor.MudSelectItem>
+                    }
+                </MudBlazor.MudSelect>
+
+                <!-- Sort order -->
+                <MudBlazor.MudSelect Label="Sorteringsordning"
+                                     @bind-Value="SelectedSortOrder"
+                                     FullWidth="true"
+                                     Variant="MudBlazor.Variant.Outlined"
+                                     Dense="true">
+                    @foreach (var option in sortOrderOptions)
+                    {
+                        <MudBlazor.MudSelectItem Value="option.Key">
+                            @option.Value
+                        </MudBlazor.MudSelectItem>
+                    }
+                </MudBlazor.MudSelect>
+
+                <!-- Liked -->
                 <AuthorizeView>
                     <Authorized>
-                        <FluentCheckbox @bind-Value="@OnlyLiked" Label="Gillade" />
+                        <MudBlazor.MudCheckBox @bind-Value="@OnlyLiked"
+                                               Label="Gillade"
+                                               Dense="true"
+                                               Ripple="false" />
                     </Authorized>
                 </AuthorizeView>
 
+                <!-- Tags -->
                 <FluentAutocomplete TOption="AutocompleteOptionDto"
                                     AutoComplete="off"
                                     Autofocus="false"
@@ -56,6 +76,7 @@
                                     MaximumOptionsSearch="99999"
                                     @bind-SelectedOptions="@SelectedTags" />
 
+                <!-- Ingredients -->
                 <FluentAutocomplete TOption="AutocompleteOptionDto"
                                     AutoComplete="off"
                                     Autofocus="false"
@@ -83,14 +104,27 @@
                     </OptionTemplate>
                 </FluentAutocomplete>
 
-                <FluentCheckbox @bind-Value="@MatchAllIngredients"
-                                Label="Endast recept med alla valda ingredienser"
-                                Class="mt-3" />
+                <!-- Match all ingredients -->
+                <MudBlazor.MudCheckBox @bind-Value="@MatchAllIngredients"
+                                       Label="Endast recept med alla valda ingredienser"
+                                       Dense="true"
+                                       Ripple="false" />
 
-
-                <FluentButton OnClick="ClearFilters">Rensa filter</FluentButton>
-                <FluentButton OnClick="GetRecipes">Sök</FluentButton>
-            </FluentStack>
+                <!-- Buttons -->
+                <MudBlazor.MudButton Variant="MudBlazor.Variant.Outlined"
+                                     Color="MudBlazor.Color.Error"
+                                     StartIcon="@MudBlazor.Icons.Material.Filled.Delete"
+                                     DropShadow="false"
+                                     OnClick="ClearFilters">
+                    Rensa filter
+                </MudBlazor.MudButton>
+                <MudBlazor.MudButton Variant="MudBlazor.Variant.Filled"
+                                     Color="MudBlazor.Color.Primary"
+                                     DropShadow="false"
+                                     OnClick="GetRecipes">
+                    Sök
+                </MudBlazor.MudButton>
+            </MudBlazor.MudStack>
         </div>
 
         <div class="col-md-8" style="background-color:#f1ede3; padding-bottom:2rem;">

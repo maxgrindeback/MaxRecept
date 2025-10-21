@@ -34,7 +34,7 @@ public partial class CommentInput : ComponentBase
         }
     }
 
-    protected bool IsSubmitDisabled => commentText.Length == 0 || commentName.Length == 0;
+    protected bool IsSubmitDisabled => string.IsNullOrWhiteSpace(commentText) || string.IsNullOrWhiteSpace(commentName);
 
     protected override async Task OnInitializedAsync()
     {

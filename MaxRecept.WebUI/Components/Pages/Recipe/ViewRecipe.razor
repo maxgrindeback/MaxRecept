@@ -196,9 +196,10 @@ else
 					<MudBlazor.MudText Typo="MudBlazor.Typo.h4">Ingredienser</MudBlazor.MudText>
 
 					<div class="d-flex flex-row gap-2 align-items-center">
-						<MudBlazor.MudCheckBox  @bind-Value="@_editUnitMode"
-												Label="Ändra måttenheter"
-												Ripple="false"/>
+						<MudBlazor.MudCheckBox @bind-Value="@_editUnitMode"
+											   Label="Ändra måttenheter"
+											   Dense="true"
+											   Ripple="false"/>
 						<FluentSelect Items="@Enumerable.Range(1, 10).ToArray()"
 										TOption="int"
 										OptionText="@(i => i.ToString() + " portioner")"

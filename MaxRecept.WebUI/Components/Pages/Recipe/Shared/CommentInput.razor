@@ -1,27 +1,43 @@
 ﻿@if (Visible)
 {
 	<div style="padding: 10px; background-color: #f1ede3">
-		<FluentStack Orientation="Orientation.Vertical">
-			<FluentTextField Placeholder="@(commentAnonymous ? "Anonym" : "Namn")"
-							 Style="width:100%"
-							 Value="@commentName"
-							 @oninput="e => commentName = e.Value?.ToString() ?? string.Empty"
-							 Disabled="userId != null || commentAnonymous" />
+		<MudBlazor.MudStack Spacing="1">
+			<MudBlazor.MudTextField Placeholder="@(commentAnonymous ? "Anonym" : "Namn")"
+									MaxLength="100"
+									FullWidth="true"
+									@bind-Value="commentName"
+									Immediate="true"
+									Variant="MudBlazor.Variant.Outlined"
+									Style="@((userId != null || commentAnonymous) ? "background-color:#f0f0f0" : "background-color:#fefefe")" 
+									Disabled="userId != null || commentAnonymous"
+									Margin="MudBlazor.Margin.Dense" />
 
-			<FluentTextArea Placeholder="Lämna en kommentar"
-							Style="width:100%"
-							Rows="3"
-							Value="@commentText"
-							@oninput="e => commentText = e.Value?.ToString() ?? string.Empty" />
+			<MudBlazor.MudTextField Placeholder="Lämna en kommentar"
+									Counter="1000"
+									MaxLength="1000"
+									FullWidth="true"
+									@bind-Value="commentText"
+									Immediate="true"
+									Variant="MudBlazor.Variant.Outlined"
+									Style="background-color:#fefefe"
+									Margin="MudBlazor.Margin.Dense"
+									Lines="4"
+									AutoGrow="true"
+									MaxLines="10" />
 
-			<FluentStack VerticalAlignment="VerticalAlignment.Center">
-				<FluentButton OnClick="@SubmitComment"
-							  Disabled="@IsSubmitDisabled">
+			<MudBlazor.MudStack Row="true">
+				<MudBlazor.MudButton Variant="MudBlazor.Variant.Filled"
+									 Color="MudBlazor.Color.Primary"
+									 DropShadow="false"
+									 OnClick="SubmitComment"
+									 Disabled="@IsSubmitDisabled">
 					Skicka
-				</FluentButton>
-				<FluentCheckbox @bind-Value="CommentAnonymous"
-								Label="Anonym kommentar" />
-			</FluentStack>
-		</FluentStack>
+				</MudBlazor.MudButton>
+				<MudBlazor.MudCheckBox @bind-Value="CommentAnonymous"
+									   Label="Anonym kommentar"
+									   Dense="true"
+									   Ripple="false" />
+			</MudBlazor.MudStack>
+		</MudBlazor.MudStack>
 	</div>
 }
