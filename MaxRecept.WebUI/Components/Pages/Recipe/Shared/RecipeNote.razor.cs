@@ -3,15 +3,16 @@ using MaxRecept.Application.Services;
 using MaxRecept.Application.Services.Interfaces;
 using Microsoft.AspNetCore.Components;
 using Microsoft.FluentUI.AspNetCore.Components;
+using MudBlazor;
 
 namespace MaxRecept.WebUI.Components.Pages.Recipe.Shared;
 
 public partial class RecipeNote : ComponentBase
 {
     [Inject] public required INoteService NoteService { get; set; }
-    [Inject] public required IToastService ToastService { get; set; }
     [Inject] public required IIdentityService IdentityService { get; set; }
     [Inject] public required ILocalStorageService LocalStorage { get; set; }
+    [Inject] public required ISnackbar Snackbar { get; set; }
 
     [Parameter] public required int RecipeId { get; set; }
 
@@ -60,17 +61,14 @@ public partial class RecipeNote : ComponentBase
         StateHasChanged();
     }
 
-    private async void SaveNote(ChangeEventArgs e)
+    private async void SaveNote()
     {
-        var note = e.Value?.ToString() ?? "";
+        //var note = e.Value?.ToString() ?? "";
+        var note = Note ?? "";
 
         if (!_isSignedIn)
         {
-            ToastService.ShowToast(
-                ToastIntent.Warning,
-                "Anteckning sparad i webbläsaren. Logga in för att säkerställa att dina anteckningar inte försvinner.",
-                7000
-            );
+            Snackbar.Add("Anteckning sparad i webbläsaren. Logga in för att säkerställa att dina anteckningar inte försvinner.", Severity.Warning);
             await LocalStorage.SetItemAsync($"recipe-note-{RecipeId}", note);
             return;
         }
@@ -79,20 +77,12 @@ public partial class RecipeNote : ComponentBase
         {
             Note = note;
             await NoteService.AddNoteToRecipeAsync(RecipeId, note);
-            ToastService.ShowToast(
-                ToastIntent.Success,
-                "Anteckning sparad!",
-                2000
-            );
+            Snackbar.Add("Anteckning sparad!", Severity.Success);
         }
         catch (Exception ex)
         {
             //Logger.LogError(ex, "Failed to save note for recipe {RecipeId} by user {UserId}", Id, userId);
-            ToastService.ShowToast(
-                ToastIntent.Error,
-                "Kunde inte spara anteckningen.",
-                4000
-            );
+            Snackbar.Add("Kunde inte spara anteckningen.", Severity.Error);
         }
     }
 }

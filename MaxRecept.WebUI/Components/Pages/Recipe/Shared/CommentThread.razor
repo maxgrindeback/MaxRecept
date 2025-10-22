@@ -6,8 +6,23 @@
             <MudBlazor.MudStack Row="true"
 					AlignItems="MudBlazor.AlignItems.Center"
                     Wrap="MudBlazor.Wrap.Wrap">
-                <FluentPersona Name="@(Comment.IsDeleted ? "?" : Comment.DisplayName ?? "Anonym")" ImageSize="40px" Image="@(IsAnonymous ? null : Comment?.User?.ProfilePictureUrl)">
 
+                <!-- Avatar -->
+                <MudBlazor.MudAvatar Style="background-color:#3571B6;color:#ffffff;">
+                    @if (IsAnonymous)
+                    {
+                        <MudBlazor.MudText Typo="MudBlazor.Typo.body2">A</MudBlazor.MudText>
+                    }
+                    else if (Comment?.User?.ProfilePictureUrl != null)
+                    {
+                        <MudBlazor.MudImage Src="@Comment?.User?.ProfilePictureUrl"></MudBlazor.MudImage>
+                    }
+                    else
+                    {
+                        <MudBlazor.MudText Typo="MudBlazor.Typo.body2">@GetInitials(Comment?.DisplayName)</MudBlazor.MudText>
+                    }
+                </MudBlazor.MudAvatar>
+                <div>
                     <div class="d-flex gap-2">
 
                         @* User DisplayName *@
@@ -48,7 +63,7 @@
                     <MudBlazor.MudText Typo="MudBlazor.Typo.body2" Style="color:#5e5e5e;">
                         <i>@Comment.CreatedAtUtc</i>
                     </MudBlazor.MudText>
-                </FluentPersona>
+                </div>
             </MudBlazor.MudStack>
 
             @* Comment text *@

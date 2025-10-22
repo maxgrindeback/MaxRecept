@@ -10,8 +10,9 @@
 
 @if (Recipe == null)
 {
-	@* <FluentProgressRing>Laddar recept</FluentProgressRing> *@
-	//TODO ta bort för det laddar för snabbt
+	<MudBlazor.MudProgressCircular Color="MudBlazor.Color.Default" Indeterminate="true" />
+
+	//TODO ta bort för det laddar för snabbt ??
 	//Kanske visa det som går innan allt har laddat
 }
 else 
@@ -192,59 +193,55 @@ else
 	<section class="section-ingredients">	
 		<div class="content-centered section-ingredients-inner">
 			<div class="section-ingredients-left">
-				<div class="d-flex flex-row justify-content-between align-items-end mb-4">
+				<MudBlazor.MudStack Row="true"
+									Justify="MudBlazor.Justify.SpaceBetween"
+									AlignItems="MudBlazor.AlignItems.End"
+									Class="mb-4">
 					<MudBlazor.MudText Typo="MudBlazor.Typo.h4">Ingredienser</MudBlazor.MudText>
-
-					<div class="d-flex flex-row gap-2 align-items-center">
+					<MudBlazor.MudStack Row="true"
+										AlignItems="MudBlazor.AlignItems.Center">
 						<MudBlazor.MudCheckBox @bind-Value="@_editUnitMode"
 											   Label="Ändra måttenheter"
 											   Dense="true"
 											   Ripple="false"/>
-						<FluentSelect Items="@Enumerable.Range(1, 10).ToArray()"
-										TOption="int"
-										OptionText="@(i => i.ToString() + " portioner")"
-										OptionValue="@(i => i.ToString())"
-										SelectedOption="Recipe!.Servings"
-										Width="150px"
-										@bind-Value="SelectedServings" />
 
-@* 						<MudBlazor.MudSelect T="int"
-							   @bind-Value="int.Parse(SelectedServings)"
-							   Label="Portioner"
-							   Dense="true"
-							   Variant="Variant.Filled"
-							   Style="width:150px">
-						@foreach (var i in Enumerable.Range(1, 10))
-						{
-								<MudBlazor.MudSelectItem Value="i">
-								@($"{i} {(i == 1 ? "portion" : "portioner")}")
-							</MudBlazor.MudSelectItem>
-						}
-					</MudBlazor.MudSelect> *@
-					</div>
-				</div>
+						<MudBlazor.MudSelect T="int"
+											 @bind-Value="_selectedServings"
+											 Variant="MudBlazor.Variant.Outlined"
+											 SelectedValues="[Recipe!.Servings]"
+											 Dense="true"
+											 Style="width:180px; background-color:#fefefe;">
+							@foreach (var type in Enumerable.Range(1, 10).ToArray())
+							{
+								<MudBlazor.MudSelectItem T="int" Value="type">@type portioner</MudBlazor.MudSelectItem>
+							}
+						</MudBlazor.MudSelect>
+					</MudBlazor.MudStack>
+				</MudBlazor.MudStack>
 
-				<FluentStack Orientation="Orientation.Vertical">
-					<div style="min-height:134px">
+				<div style="min-height:134px">
+					<MudBlazor.MudStack Spacing="3">
 						@foreach (var set in Recipe.RecipeIngredientSets!)
 						{
-							if (!string.IsNullOrEmpty(set.Title))
-							{
-								<MudBlazor.MudText Typo="MudBlazor.Typo.h6" Class="mb-2"><b>@set.Title</b></MudBlazor.MudText>
-							}
-							<div class="ingredients-grid">
-								@foreach (var ingredient in set.RecipeIngredients)
+							<div>
+								@if (!string.IsNullOrEmpty(set.Title))
 								{
-									<IngredientRow Ingredient="ingredient"
-												   BaseServings="Recipe.Servings"
-												   SelectedServings="_selectedServings"
-												   EditUnitMode="_editUnitMode"
-												   OnDisplayInfoChanged="HandleIngredientDisplayInfoChanged" />	
+									<MudBlazor.MudText Typo="MudBlazor.Typo.h6"><b>@set.Title</b></MudBlazor.MudText>
 								}
+								<div class="ingredients-grid mt-1">
+									@foreach (var ingredient in set.RecipeIngredients)
+									{
+										<IngredientRow Ingredient="ingredient"
+													   BaseServings="Recipe.Servings"
+													   SelectedServings="_selectedServings"
+													   EditUnitMode="_editUnitMode"
+													   OnDisplayInfoChanged="HandleIngredientDisplayInfoChanged" />	
+									}
+								</div>
 							</div>
 						}
-					</div>
-				</FluentStack>
+					</MudBlazor.MudStack>
+				</div>
 			</div>
 
 			<div class="section-ingredients-right">

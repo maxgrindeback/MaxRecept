@@ -52,9 +52,10 @@ else
 										AutoGrow="true"
 										MaxLines="10"/>
 
+										@* TODO servings mer än 10 när det finns stöd i viewrecipe för att välja det *@
 				<MudBlazor.MudNumericField @bind-Value="Recipe.Servings"
 										   Label="Portioner"
-										   Max="9999"
+										   Max="10"
 										   Min="1"
 										   Variant="MudBlazor.Variant.Outlined"
 										   Style="background-color:#fefefe"

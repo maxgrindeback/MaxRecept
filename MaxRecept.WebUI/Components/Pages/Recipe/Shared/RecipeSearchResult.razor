@@ -1,25 +1,17 @@
 ﻿<a href="/ViewRecipe/@Recipe.Id" style="text-decoration: none; color: inherit;">
-	<FluentCard style="padding-left: 0; padding-right: 0; padding-top: 0;">
-		@if (Recipe.Image != null)
-		{
-			<div class="recipe-image-container">
-				<img src="@Recipe.Image.Url" alt="Recipe Image" />
-			</div>
-			@* <img src="/Images/@Recipe.Image.Url" alt="Recipe Image" style="width: 100%; height: 220px; object-fit: cover;" /> *@
-		}
-		<div class="mt-2" style="padding-left: 15px; padding-right: 15px;">
-
-			<FluentLabel Typo="Typography.Subject">@Recipe.Name</FluentLabel>
-			<FluentLabel Typo="Typography.Body">@Recipe.ActiveMinutes min</FluentLabel>
-			<FluentStack Orientation="Orientation.Horizontal"
-						 HorizontalGap="5">
-				<FluentRating Max="5"
-							  Value="(int)Math.Round(Recipe.Rating)"
-							  IconWidth="18px"
-							  ReadOnly="true"
-							  IconColor="Color.Accent" />
-				<FluentLabel>@Recipe.NumberOfRatings</FluentLabel>
-			</FluentStack>
-		</div>
-	</FluentCard>
+	<MudBlazor.MudCard Elevation="1" Outlined="false">
+		<MudBlazor.MudCardMedia Image="@Recipe?.Image?.Url" Height="280" />
+		<MudBlazor.MudCardContent>
+			<MudBlazor.MudText Typo="MudBlazor.Typo.body1">@Recipe?.Name</MudBlazor.MudText>
+			<MudBlazor.MudText Typo="MudBlazor.Typo.body2">@Recipe?.ActiveMinutes min</MudBlazor.MudText>
+			<MudBlazor.MudStack Row="true"
+								Spacing="1">
+				<MudBlazor.MudRating Color="MudBlazor.Color.Primary"
+									 Size="MudBlazor.Size.Small"
+									 SelectedValue="(int)Math.Round(Recipe?.Rating ?? 0)"
+									 ReadOnly="true" Style="pointer-events: none !important;"/>
+				<MudBlazor.MudText Typo="MudBlazor.Typo.body2">(@Recipe?.NumberOfRatings)</MudBlazor.MudText>
+			</MudBlazor.MudStack>
+		</MudBlazor.MudCardContent>
+	</MudBlazor.MudCard>
 </a>

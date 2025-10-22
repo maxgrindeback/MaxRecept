@@ -1,18 +1,19 @@
-﻿using MaxRecept.Domain.DTOs;
-using Microsoft.AspNetCore.Components;
-using Microsoft.FluentUI.AspNetCore.Components;
-using Serilog;
+﻿using MaxRecept.Application.Services;
 using MaxRecept.Application.Services.Interfaces;
-using MaxRecept.Application.Services;
+using MaxRecept.Domain.DTOs;
+using Microsoft.AspNetCore.Components;
+using MudBlazor;
+using Serilog;
 
 namespace MaxRecept.WebUI.Components.Pages.Recipe.Shared;
 
 public partial class CommentInput : ComponentBase
 {
     [Inject] public required ICommentService CommentService { get; set; }
-    [Inject] public required IToastService ToastService { get; set; }
     [Inject] public required IHttpContextAccessor HttpContextAccessor { get; set; }
     [Inject] public required IIdentityService IdentityService { get; set; }
+    [Inject] public required ISnackbar Snackbar { get; set; }
+
 
     [Parameter] public required int RecipeId { get; set; }
     [Parameter] public int? ParentId { get; set; } = null;
@@ -47,7 +48,7 @@ public partial class CommentInput : ComponentBase
     {
         if (IsSubmitDisabled)
         {
-            ToastService.ShowToast(ToastIntent.Error, "Fyll i både namn och kommentar", 3000);
+            Snackbar.Add("Fyll i både namn och kommentar", Severity.Error);
             return;
         }
 
@@ -64,7 +65,8 @@ public partial class CommentInput : ComponentBase
         try
         {
             CommentService.AddCommentToRecipe(newComment, RecipeId);
-            ToastService.ShowToast(ToastIntent.Success, "Tack för din kommentar!", 3000);
+            Snackbar.Add("Tack för din kommentar!", Severity.Success);
+
             commentText = "";
 
             if (OnCommentAdded.HasDelegate)
@@ -72,7 +74,7 @@ public partial class CommentInput : ComponentBase
         }
         catch (Exception ex)
         {
-            ToastService.ShowToast(ToastIntent.Error, "Kunde inte spara kommentaren.", 4000);
+            Snackbar.Add("Kunde inte spara kommentaren.", Severity.Error);
             Log.Error(ex, "Failed to save comment to recipe {RecipeId}", RecipeId);
         }
     }
