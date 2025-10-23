@@ -2,29 +2,42 @@
 {
 	<!-- User card -->
 	<div class="user-card" @onclick="OnUserCardClick">
-		<FluentStack Orientation="Orientation.Horizontal"
-					 HorizontalAlignment="HorizontalAlignment.SpaceBetween"
-					 VerticalAlignment="VerticalAlignment.Top">
-			<FluentPersona Name="@User.UserName" Image="@User.ProfilePictureUrl" ImageSize="50px">
-				<FluentLabel Color="Color.Neutral" Weight="FontWeight.Bold">@User.UserName</FluentLabel>
-				<FluentLabel Color="Color.Info">@User.NumberOfRecipes recept</FluentLabel>
-				<FluentLabel Color="Color.Info">@User.AverageRating.ToString("0.0#") av 5 (@User.NumberOfRatings röster)</FluentLabel>
-			</FluentPersona>
-			<FluentIcon Value="@(new Icons.Regular.Size16.ChevronRight())" />
-		</FluentStack>
+		<MudBlazor.MudStack Row="true"
+							Justify="MudBlazor.Justify.SpaceBetween"
+							AlignItems="MudBlazor.AlignItems.Start">
+			<MudBlazor.MudStack Row="true"
+								AlignItems="MudBlazor.AlignItems.Center">
+				<MudBlazor.MudAvatar Style="background-color:#3571B6;color:#ffffff;" Size="MudBlazor.Size.Large">
+					@if (User?.ProfilePictureUrl != null)
+					{
+						<MudBlazor.MudImage Src="@User?.ProfilePictureUrl"></MudBlazor.MudImage>
+					}
+					else
+					{
+						<MudBlazor.MudText Typo="MudBlazor.Typo.body2">@GetInitials(User?.UserName)</MudBlazor.MudText>
+					}
+				</MudBlazor.MudAvatar>
+				<MudBlazor.MudStack Spacing="0">
+					<MudBlazor.MudText Typo="MudBlazor.Typo.body2" Style="font-weight:500">@User.UserName</MudBlazor.MudText>
+					<MudBlazor.MudText Typo="MudBlazor.Typo.body2" Style="color:#666666">@User.NumberOfRecipes recept</MudBlazor.MudText>
+					<MudBlazor.MudText Typo="MudBlazor.Typo.body2" Style="color:#666666">@User.AverageRating.ToString("0.0#") av 5 (@User.NumberOfRatings röster)</MudBlazor.MudText>
+				</MudBlazor.MudStack>
+			</MudBlazor.MudStack>
+			<MudBlazor.MudIcon Icon="@MudBlazor.Icons.Material.Filled.ChevronRight" Color="MudBlazor.Color.Primary" Size="MudBlazor.Size.Small" />
+		</MudBlazor.MudStack>
 	</div>
 }
 else
 {
 	<!-- Skeleton -->
-	<div>@* OnClick="OnUserCardClick" *@
-		<FluentStack Orientation="Orientation.Horizontal" VerticalAlignment="VerticalAlignment.Center" Style="height: 60px;">
-			<FluentSkeleton Shape="SkeletonShape.Circle" Width="50px" Height="50px" Shimmer="true"></FluentSkeleton>
-			<div class="d-flex flex-column gap-2">
-				<FluentSkeleton Height="10px;" Width="200px" Shimmer="true"></FluentSkeleton>
-				<FluentSkeleton Height="10px;" Width="200px" Shimmer="true"></FluentSkeleton>
-				<FluentSkeleton Height="10px;" Width="200px" Shimmer="true"></FluentSkeleton>
-			</div>
-		</FluentStack>
-	</div>
+	<MudBlazor.MudStack Row="true"
+						Style="height: 88px; padding-left:12px"
+						AlignItems="MudBlazor.AlignItems.Center">
+		<MudBlazor.MudSkeleton SkeletonType="MudBlazor.SkeletonType.Circle" Width="56px" Height="56px" />
+		<MudBlazor.MudStack Spacing="0">
+			<MudBlazor.MudSkeleton Width="160"/>
+			<MudBlazor.MudSkeleton />
+			<MudBlazor.MudSkeleton />
+		</MudBlazor.MudStack>
+	</MudBlazor.MudStack>
 }

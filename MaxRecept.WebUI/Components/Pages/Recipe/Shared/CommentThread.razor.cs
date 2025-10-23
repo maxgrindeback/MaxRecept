@@ -76,6 +76,7 @@ public partial class CommentThread : ComponentBase
 
     private static string GetInitials(string? name)
     {
+        // TODO lägg på gemensamt ställe eftersom detta används på 2 ställen
         if (string.IsNullOrWhiteSpace(name))
             return "?";
 
