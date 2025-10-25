@@ -2,7 +2,6 @@
 using MaxRecept.Application.Services;
 using MaxRecept.Application.Services.Interfaces;
 using Microsoft.AspNetCore.Components;
-using Microsoft.FluentUI.AspNetCore.Components;
 using MudBlazor;
 
 namespace MaxRecept.WebUI.Components.Pages.Recipe.Shared;

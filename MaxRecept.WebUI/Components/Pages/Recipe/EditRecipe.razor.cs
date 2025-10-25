@@ -2,13 +2,10 @@
 using MaxRecept.Application.Services;
 using MaxRecept.Application.Services.Interfaces;
 using MaxRecept.Domain.DTOs;
-using MaxRecept.WebUI.Components.Pages.Admin;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Forms;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.FluentUI.AspNetCore.Components;
-using System;
-using System.Linq;
+using MudBlazor;
 
 namespace MaxRecept.WebUI.Components.Pages.Recipe;
 
@@ -20,7 +17,7 @@ public partial class EditRecipe : ComponentBase
     [Inject] public required IUnitService UnitService { get; set; }
     [Inject] public required IIngredientService IngredientService { get; set; }
     [Inject] public required IIdentityService IdentityService { get; set; }
-    [Inject] public required IToastService ToastService { get; set; }
+    [Inject] public required ISnackbar Snackbar { get; set; }
 
     [Parameter] public int? Id { get; set; }
 
@@ -86,21 +83,13 @@ public partial class EditRecipe : ComponentBase
         //TODO ladda om sidan?
         if (Id > 0)
         {
+            Snackbar.Add("Receptet har uppdaterats", Severity.Success);
             await RecipeService.UpdateRecipeAsync(Recipe!);
-            ToastService.ShowToast(
-                ToastIntent.Success,
-                "Receptet har uppdaterats",
-                3000
-            );
         }
         else
         {
             await RecipeService.AddRecipeAsync(Recipe!);
-            ToastService.ShowToast(
-                ToastIntent.Success,
-                "Receptet har skapats",
-                3000
-            );
+            Snackbar.Add("Receptet har skapats", Severity.Success);
         }
     }
 
@@ -286,6 +275,7 @@ public partial class EditRecipe : ComponentBase
     }
 
     // OnSearch
+    //TODO använd inte fluentui OptionsSearchEventArgs
     private async Task OnIngredientSearchAsync(OptionsSearchEventArgs<AutocompleteOptionDto> e)
     {
         if (e.Text.Length < 1)

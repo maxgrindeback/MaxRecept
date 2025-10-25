@@ -200,6 +200,8 @@ public partial class Search : ComponentBase
         NavigationManager.NavigateTo($"/Search", true);
     }
 
+    //TODO använd inte fluentui OptionsSearchEventArgs
+
     private async Task OnIngredientSearchAsync(OptionsSearchEventArgs<AutocompleteOptionDto> e)
     {
         if (e.Text.Length < 1)

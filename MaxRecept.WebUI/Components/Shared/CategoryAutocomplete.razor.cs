@@ -1,7 +1,5 @@
 ﻿using MaxRecept.Domain.DTOs;
 using Microsoft.AspNetCore.Components;
-using Microsoft.AspNetCore.Components.Web;
-using Microsoft.FluentUI.AspNetCore.Components;
 
 namespace MaxRecept.WebUI.Components.Shared;
 
