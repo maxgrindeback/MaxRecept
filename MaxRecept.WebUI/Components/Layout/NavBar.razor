@@ -3,7 +3,7 @@
 
 @rendermode InteractiveServer
 
-<FluentDesignTheme @bind-Mode="@Mode" @bind-OfficeColor="@OfficeColor" StorageName="theme" />
+<Microsoft.FluentUI.AspNetCore.Components.FluentDesignTheme @bind-Mode="@Mode" @bind-OfficeColor="@OfficeColor" StorageName="theme" />
 
 <div class="navbar navbar-expand-lg">
     <div class="container-fluid">
@@ -45,49 +45,49 @@
 
                     <AuthorizeView>
                         <Authorized>
-                            <FluentProfileMenu FullName="@_user?.UserName"
+                            <Microsoft.FluentUI.AspNetCore.Components.FluentProfileMenu FullName="@_user?.UserName"
                                                Image="@(_user?.ProfilePictureUrl)"
                                                Style="--fluent-profile-menu-hover: var(--neutral-stroke-focus); padding: 4px;">
                                 <StartTemplate>
-                                    <FluentLabel Typo="Typography.Body" Color="Color.Fill">@_user?.UserName</FluentLabel>
+                                    <Microsoft.FluentUI.AspNetCore.Components.FluentLabel Typo="Microsoft.FluentUI.AspNetCore.Components.Typography.Body" Color="Microsoft.FluentUI.AspNetCore.Components.Color.Fill">@_user?.UserName</Microsoft.FluentUI.AspNetCore.Components.FluentLabel>
                                 </StartTemplate>
                                 <HeaderTemplate>
-                                    <FluentLabel Typo="@Typography.Header" Style="font-weight: bold;">@_user?.UserName</FluentLabel>
+                                    <Microsoft.FluentUI.AspNetCore.Components.FluentLabel Typo="@Microsoft.FluentUI.AspNetCore.Components.Typography.Header" Style="font-weight: bold;">@_user?.UserName</Microsoft.FluentUI.AspNetCore.Components.FluentLabel>
                                 </HeaderTemplate>
                                 <ChildContent>
                                     <div style="width: 250px; height: 80px">
                                         <div class="d-flex flex-column gap-1">
-                                            <FluentLabel>@_user?.Email</FluentLabel>
-                                            <FluentAnchor Appearance="@Appearance.Hypertext"
+                                            <Microsoft.FluentUI.AspNetCore.Components.FluentLabel>@_user?.Email</Microsoft.FluentUI.AspNetCore.Components.FluentLabel>
+                                            <Microsoft.FluentUI.AspNetCore.Components.FluentAnchor Appearance="@Microsoft.FluentUI.AspNetCore.Components.Appearance.Hypertext"
                                                             Href="Account/Manage">
                                                 Mitt konto
-                                            </FluentAnchor>
-                                            <FluentAnchor Appearance="@Appearance.Hypertext"
+                                            </Microsoft.FluentUI.AspNetCore.Components.FluentAnchor>
+                                            <Microsoft.FluentUI.AspNetCore.Components.FluentAnchor Appearance="@Microsoft.FluentUI.AspNetCore.Components.Appearance.Hypertext"
                                                             Href="">
                                                 Mina gillade recept
-                                            </FluentAnchor>
+                                            </Microsoft.FluentUI.AspNetCore.Components.FluentAnchor>
                                         </div>
                                     </div>
                                 </ChildContent>
                                 <FooterTemplate>
-                                    <FluentStack>
-                                        <FluentSpacer />
-                                        <FluentAnchor Appearance="@Appearance.Hypertext"
+                                    <Microsoft.FluentUI.AspNetCore.Components.FluentStack>
+                                        <Microsoft.FluentUI.AspNetCore.Components.FluentSpacer />
+                                        <Microsoft.FluentUI.AspNetCore.Components.FluentAnchor Appearance="@Microsoft.FluentUI.AspNetCore.Components.Appearance.Hypertext"
                                                       Href="Account/Logout">
                                             Logga ut
-                                        </FluentAnchor>
-                                    </FluentStack>
+                                        </Microsoft.FluentUI.AspNetCore.Components.FluentAnchor>
+                                    </Microsoft.FluentUI.AspNetCore.Components.FluentStack>
                                 </FooterTemplate>
-                            </FluentProfileMenu>
+                            </Microsoft.FluentUI.AspNetCore.Components.FluentProfileMenu>
                         </Authorized>
                         <NotAuthorized>
                             <a class="nav-link login-link" href="Account/Login">
-                                <FluentStack Orientation="Orientation.Horizontal"
-                                             VerticalAlignment="VerticalAlignment.Center">
-                                    <FluentLabel Typo="Typography.Body" Color="Color.Fill">Logga in</FluentLabel>
-                                    <FluentPersona Image="@(new Icons.Regular.Size48.Person().ToDataUri(size: "30px", color: "white"))"
+                                <Microsoft.FluentUI.AspNetCore.Components.FluentStack Orientation="Microsoft.FluentUI.AspNetCore.Components.Orientation.Horizontal"
+                                             VerticalAlignment="Microsoft.FluentUI.AspNetCore.Components.VerticalAlignment.Center">
+                                    <Microsoft.FluentUI.AspNetCore.Components.FluentLabel Typo="Microsoft.FluentUI.AspNetCore.Components.Typography.Body" Color="Microsoft.FluentUI.AspNetCore.Components.Color.Fill">Logga in</Microsoft.FluentUI.AspNetCore.Components.FluentLabel>
+                                    <Microsoft.FluentUI.AspNetCore.Components.FluentPersona Image="@(new Microsoft.FluentUI.AspNetCore.Components.Icons.Regular.Size48.Person().ToDataUri(size: "30px", color: "white"))"
                                                    ImageSize="36px" />
-                                </FluentStack>
+                                </Microsoft.FluentUI.AspNetCore.Components.FluentStack>
                             </a>
                         </NotAuthorized>
                     </AuthorizeView>
@@ -96,3 +96,9 @@
         </div>
     </div>
 </div>
+
+<MudAppBar Color="Color.Primary" Fixed="false">
+    <MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit" Edge="Edge.Start" />
+    <MudSpacer />
+    <MudIconButton Icon="@Icons.Custom.Brands.GitHub" Color="Color.Inherit" />
+</MudAppBar>

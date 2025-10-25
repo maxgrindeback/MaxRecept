@@ -3,7 +3,7 @@
 @using MaxRecept.WebUI.Components.Shared
 @using MaxRecept.WebUI.Components.Pages.Recipe.Shared
 @rendermode InteractiveServer
-@inject AccentBaseColor AccentBaseColor
+@* @inject AccentBaseColor AccentBaseColor *@
 
 <PageTitle>Recipe</PageTitle>
 
@@ -63,7 +63,7 @@
                 </AuthorizeView>
 
                 <!-- Tags -->
-                <FluentAutocomplete TOption="AutocompleteOptionDto"
+                <Microsoft.FluentUI.AspNetCore.Components.FluentAutocomplete TOption="AutocompleteOptionDto"
                                     AutoComplete="off"
                                     Autofocus="false"
                                     Label="Taggar"
@@ -77,7 +77,7 @@
                                     @bind-SelectedOptions="@SelectedTags" />
 
                 <!-- Ingredients -->
-                <FluentAutocomplete TOption="AutocompleteOptionDto"
+                <Microsoft.FluentUI.AspNetCore.Components.FluentAutocomplete TOption="AutocompleteOptionDto"
                                     AutoComplete="off"
                                     Autofocus="false"
                                     Label="Ingredienser"
@@ -102,7 +102,7 @@
                             <span style="padding-left: 10px">@item.Label</span>
                         }
                     </OptionTemplate>
-                </FluentAutocomplete>
+                </Microsoft.FluentUI.AspNetCore.Components.FluentAutocomplete>
 
                 <!-- Match all ingredients -->
                 <MudBlazor.MudCheckBox @bind-Value="@MatchAllIngredients"

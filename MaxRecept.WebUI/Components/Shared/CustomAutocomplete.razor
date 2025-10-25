@@ -6,7 +6,7 @@
 @typeparam T
 
 
-<FluentAutocomplete TOption="AutocompleteOptionDto"
+<Microsoft.FluentUI.AspNetCore.Components.FluentAutocomplete TOption="AutocompleteOptionDto"
 					AutoComplete="off"
 					Autofocus="false"
 					Width="@(Width ?? "250px")"
@@ -20,7 +20,7 @@
 					OptionDisabled="@(item => item.IsGroupHeader)">
 
 	<SelectedOptionTemplate>
-		<FluentLabel>@context.Label</FluentLabel>
+		<Microsoft.FluentUI.AspNetCore.Components.FluentLabel>@context.Label</Microsoft.FluentUI.AspNetCore.Components.FluentLabel>
 	</SelectedOptionTemplate>
 	<OptionTemplate Context="item">
 		@if (item.Category == null)
@@ -40,9 +40,9 @@
 		@if (!context.Any())
 		{
 			//TODO visa inte om man har 0 tecken
-			<FluentLabel Style="font-size: 11px; text-align: center; width: 200px;">
+			<Microsoft.FluentUI.AspNetCore.Components.FluentLabel Style="font-size: 11px; text-align: center; width: 200px;">
 				Inga resultat
-			</FluentLabel>
+			</Microsoft.FluentUI.AspNetCore.Components.FluentLabel>
 		}
 	</FooterContent>
-</FluentAutocomplete>
+</Microsoft.FluentUI.AspNetCore.Components.FluentAutocomplete>
