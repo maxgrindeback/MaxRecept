@@ -6,65 +6,65 @@
 <PageTitle>Måttenheter</PageTitle>
 
 <div class="content-centered mt-5">
-    <MudBlazor.MudDataGrid T="UnitDto"
-                           Items="UnitDtos"
-                           Bordered="true"
-                           ShowColumnOptions="false"
-                           Dense="true"
-                           Filterable="true"
-                           FilterMode="MudBlazor.DataGridFilterMode.ColumnFilterRow"
-                           FilterCaseSensitivity="MudBlazor.DataGridFilterCaseSensitivity.CaseInsensitive"
-                           Outlined="true"
-                           ReadOnly="false"
-                           Hover="true"
-                           RowsPerPage="15"
-                           EditMode="MudBlazor.DataGridEditMode.Form"
-                           EditTrigger="MudBlazor.DataGridEditTrigger.OnRowClick"
-                           CommittedItemChanges="SaveUnit">
+    <MudDataGrid T="UnitDto"
+                 Items="UnitDtos"
+                 Bordered="true"
+                 ShowColumnOptions="false"
+                 Dense="true"
+                 Filterable="true"
+                 FilterMode="DataGridFilterMode.ColumnFilterRow"
+                 FilterCaseSensitivity="DataGridFilterCaseSensitivity.CaseInsensitive"
+                 Outlined="true"
+                 ReadOnly="false"
+                 Hover="true"
+                 RowsPerPage="15"
+                 EditMode="DataGridEditMode.Form"
+                 EditTrigger="DataGridEditTrigger.OnRowClick"
+                 CommittedItemChanges="SaveUnit">
         <ToolBarContent>
-            <MudBlazor.MudText Typo="MudBlazor.Typo.h6">Måttenheter</MudBlazor.MudText>
-            <MudBlazor.MudSpacer />            
-            <MudBlazor.MudIconButton Variant="MudBlazor.Variant.Filled"
-                                        Color="MudBlazor.Color.Primary"
-                                        Size="MudBlazor.Size.Small"
-                                        DropShadow="false"
-                                        Icon="@MudBlazor.Icons.Material.Outlined.Add"
-                                        OnClick="AddUnit"/>
+            <MudText Typo="Typo.h6">Måttenheter</MudText>
+            <MudSpacer />            
+            <MudIconButton Variant="Variant.Filled"
+                           Color="Color.Primary"
+                           Size="Size.Small"
+                           DropShadow="false"
+                           Icon="@Icons.Material.Outlined.Add"
+                           OnClick="AddUnit" />
         </ToolBarContent>
         <Columns>
             <!-- Name -->
-            <MudBlazor.PropertyColumn Property="x => x.Name" Title="Namn"/>
+            <PropertyColumn Property="x => x.Name" Title="Namn"/>
             
             <!-- Type -->
-            <MudBlazor.PropertyColumn Property="x => x.Type" Title="Typ">
+            <PropertyColumn Property="x => x.Type" Title="Typ">
                 <CellTemplate>
                     @context.Item.Type  @* or @context.Item.Type.ToString() *@
                 </CellTemplate>
                 <EditTemplate>
-                    <MudBlazor.MudSelect T="UnitType" @bind-Value="@context.Item.Type" Variant="MudBlazor.Variant.Outlined" Label="Typ">
+                    <MudSelect T="UnitType" @bind-Value="@context.Item.Type" Variant="Variant.Outlined" Label="Typ">
                         @foreach (var type in Enum.GetValues<UnitType>())
                         {
-                            <MudBlazor.MudSelectItem T="UnitType" Value="type">@type</MudBlazor.MudSelectItem>
+                            <MudSelectItem T="UnitType" Value="type">@type</MudSelectItem>
                         }
-                    </MudBlazor.MudSelect>
+                    </MudSelect>
                 </EditTemplate>
-            </MudBlazor.PropertyColumn>
+            </PropertyColumn>
 
             <!-- ConversionFactor -->
-            <MudBlazor.PropertyColumn Property="x => x.ConversionFactor" Title="Faktor" />
+            <PropertyColumn Property="x => x.ConversionFactor" Title="Faktor" />
             
             <!-- Delete -->
-            <MudBlazor.TemplateColumn CellStyle="width:60px;">
+            <TemplateColumn CellStyle="width:60px;">
                 <CellTemplate>
-                    <MudBlazor.MudIconButton Icon="@MudBlazor.Icons.Material.Filled.Delete"
-                                             Color="MudBlazor.Color.Error"
-                                             Size="MudBlazor.Size.Small"
-                                             OnClick="@(() => DeleteUnit(context.Item))" />
+                    <MudIconButton Icon="@Icons.Material.Filled.Delete"
+                                   Color="Color.Error"
+                                   Size="Size.Small"
+                                   OnClick="@(() => DeleteUnit(context.Item))" />
                 </CellTemplate>
-            </MudBlazor.TemplateColumn>
+            </TemplateColumn>
         </Columns>
         <PagerContent>
-            <MudBlazor.MudDataGridPager T="UnitDto" PageSizeOptions="[10, 15, 20, 25, 35, 50, 100]" />
+            <MudDataGridPager T="UnitDto" PageSizeOptions="[10, 15, 20, 25, 35, 50, 100]" />
         </PagerContent>
-    </MudBlazor.MudDataGrid>
+    </MudDataGrid>
 </div>

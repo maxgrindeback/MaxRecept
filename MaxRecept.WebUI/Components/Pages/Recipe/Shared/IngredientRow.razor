@@ -6,74 +6,74 @@
     @if (Ingredient is RecipeAsIngredientDto recipeIngredient)
     {
         <span class="quantity-unit">
-            <MudBlazor.MudText Typo="MudBlazor.Typo.body1">
-                <MudBlazor.MudStack Row="true">
+            <MudText Typo="Typo.body1">
+                <MudStack Row="true">
                     @($"{QuantityFormatter.Format(_selectedQuantity)} ")
                     @if (EditUnitMode && Ingredient.Unit!.Type != UnitType.Other && Ingredient.Unit.ConversionFactor > 0)
                     {
-                        <MudBlazor.MudSelect T="UnitDto"
+                        <MudSelect T="UnitDto"
                                              Dense="true"
-                                             Variant="MudBlazor.Variant.Outlined"
+                                             Variant="Variant.Outlined"
                                              @bind-Value="_selectedUnit"
                                              @bind-Value:after="OnUnitChanged"
                                              Style="display:inline-block;width:auto">
                             @foreach (var u in _availableUnits)
                             {
-                                <MudBlazor.MudSelectItem T="UnitDto" Value="u">@u.Name</MudBlazor.MudSelectItem>
+                                <MudSelectItem T="UnitDto" Value="u">@u.Name</MudSelectItem>
                             }
-                        </MudBlazor.MudSelect>
+                        </MudSelect>
                     }
                     else
                     {
                         @($"{_selectedUnit?.Name}")
                     }
-                </MudBlazor.MudStack>
-            </MudBlazor.MudText>
+                </MudStack>
+            </MudText>
         </span>
         <span class="ingredient-name">
             <a href="/ViewRecipe/@recipeIngredient.UsedRecipe?.Id" target="_blank">
-                <MudBlazor.MudText Typo="MudBlazor.Typo.body1">
+                <MudText Typo="Typo.body1">
                     @recipeIngredient.UsedRecipe?.Name
-                </MudBlazor.MudText>
+                </MudText>
             </a>
         </span>
     }
     else if (Ingredient is IngredientAsIngredientDto standardIngredient)
     {
         <span class="quantity-unit">
-            <MudBlazor.MudText Typo="MudBlazor.Typo.body1">
-                <MudBlazor.MudStack Row="true">
+            <MudText Typo="Typo.body1">
+                <MudStack Row="true">
                     @($"{QuantityFormatter.Format(_selectedQuantity)} ")
                     @if (EditUnitMode && Ingredient.Unit!.Type != UnitType.Other && Ingredient.Unit.ConversionFactor > 0)
                     {
-                        <MudBlazor.MudSelect T="UnitDto"
-                                             Dense="true"
-                                             Variant="MudBlazor.Variant.Outlined"
-                                             @bind-Value="_selectedUnit"
-                                             @bind-Value:after="OnUnitChanged"
-                                             Style="display:inline-block;width:auto">
+                        <MudSelect T="UnitDto"
+                                   Dense="true"
+                                   Variant="Variant.Outlined"
+                                   @bind-Value="_selectedUnit"
+                                   @bind-Value:after="OnUnitChanged"
+                                   Style="display:inline-block;width:auto">
                             @foreach (var u in _availableUnits)
                             {
-                                <MudBlazor.MudSelectItem T="UnitDto" Value="u">@u.Name</MudBlazor.MudSelectItem>
+                                <MudSelectItem T="UnitDto" Value="u">@u.Name</MudSelectItem>
                             }
-                        </MudBlazor.MudSelect>
+                        </MudSelect>
                     }
                     else
                     {
                         @($"{_selectedUnit?.Name}")
                     }
-                </MudBlazor.MudStack>
-            </MudBlazor.MudText>
+                </MudStack>
+            </MudText>
 
         </span>
         <span class="ingredient-name">
-            <MudBlazor.MudText Typo="MudBlazor.Typo.body1">
+            <MudText Typo="Typo.body1">
                 @standardIngredient.Ingredient?.Name
-            </MudBlazor.MudText>
+            </MudText>
         </span>
     }
     else
     {
-        <MudBlazor.MudText Typo="MudBlazor.Typo.body1">Fel</MudBlazor.MudText>
+        <MudText Typo="Typo.body1">Fel</MudText>
     }
 </div>

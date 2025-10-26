@@ -4,38 +4,38 @@
 
 @* TODO gå igenom denna och .cs-filen och fixa som det ska vara *@
 <div style="width:@(Width ?? "250px")">
-    <MudBlazor.MudAutocomplete T="AutocompleteOptionDto"
-                               Value="@_value"
-                               ValueChanged="@OnValueChanged"
-                               SearchFunc="@SearchAsync"
-                               ToStringFunc="o => o?.Label ?? string.Empty"
-                               Clearable="true"
-                               CoerceText="false"
-                               Dense="true"
-                               Variant="MudBlazor.Variant.Outlined"
-                               DebounceInterval="150"
-                               ResetValueOnEmptyText="true"
-                               Placeholder="@GetPlaceholder()">
+    <MudAutocomplete T="AutocompleteOptionDto"
+                     Value="@_value"
+                     ValueChanged="@OnValueChanged"
+                     SearchFunc="@SearchAsync"
+                     ToStringFunc="o => o?.Label ?? string.Empty"
+                     Clearable="true"
+                     CoerceText="false"
+                     Dense="true"
+                     Variant="Variant.Outlined"
+                     DebounceInterval="150"
+                     ResetValueOnEmptyText="true"
+                     Placeholder="@GetPlaceholder()">
 
         <ItemTemplate Context="opt">
             @if (opt?.IsGroupHeader == true)
             {
-                <MudBlazor.MudText Typo="MudBlazor.Typo.body2"
-                                   Class="px-2 py-1"
-                                   Style="font-weight:600;opacity:.8">
+                <MudText Typo="Typo.body2"
+                         Class="px-2 py-1"
+                         Style="font-weight:600;opacity:.8">
                     @opt.Category
-                </MudBlazor.MudText>
+                </MudText>
             }
             else
             {
-                <MudBlazor.MudText Class="pl-4">@opt?.Label</MudBlazor.MudText>
+                <MudText Class="pl-4">@opt?.Label</MudText>
             }
         </ItemTemplate>
 
         <NoItemsTemplate>
-            <MudBlazor.MudText Typo="MudBlazor.Typo.body2" Class="px-2 py-1">
+            <MudText Typo="Typo.body2" Class="px-2 py-1">
                 Inga resultat
-            </MudBlazor.MudText>
+            </MudText>
         </NoItemsTemplate>
-    </MudBlazor.MudAutocomplete>
+    </MudAutocomplete>
 </div>

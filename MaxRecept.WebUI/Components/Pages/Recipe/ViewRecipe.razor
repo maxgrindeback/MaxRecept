@@ -10,7 +10,7 @@
 
 @if (Recipe == null)
 {
-	<MudBlazor.MudProgressCircular Color="MudBlazor.Color.Default" Indeterminate="true" />
+	<MudProgressCircular Color="Color.Default" Indeterminate="true" />
 
 	//TODO ta bort för det laddar för snabbt ??
 	//Kanske visa det som går innan allt har laddat
@@ -25,22 +25,22 @@ else
 					@if (Recipe.Images.Any())
 					{
 						@* TODO använd mudblazor carousel *@
-@* 						<MudBlazor.MudCarousel TData="object"
+@* 						<MudCarousel TData="object"
 											   Class="mud-width-full recipe-carousel"
 											   ShowArrows="@(Recipe.Images.Count > 1)"
 											   ShowBullets="@(Recipe.Images.Count > 1)"
 											   EnableSwipeGesture="true"
 											   AutoCycle="false"
-											   Transition="@MudBlazor.Transition.Slide">
+											   Transition="@Transition.Slide">
 							@foreach (var img in Recipe.Images)
 							{
-								<MudBlazor.MudCarouselItem>
+								<MudCarouselItem>
 									<img src="@img.Url"
 										 alt="Recipe image"
 										 class="recipe-carousel-image" />
-								</MudBlazor.MudCarouselItem>
+								</MudCarouselItem>
 							}
-						</MudBlazor.MudCarousel> *@
+						</MudCarousel> *@
 						<div id="imageCarousel" class="carousel slide">
 							@if (Recipe.Images.Count > 1)
 							{
@@ -80,110 +80,110 @@ else
 					<!-- Name and description-->
 					<div class="recipe-info-row">
 						<div class="d-flex flex-row align-items-start justify-content-between">
-							<MudBlazor.MudText Typo="MudBlazor.Typo.h4">@Recipe?.Name</MudBlazor.MudText>
+							<MudText Typo="Typo.h4">@Recipe?.Name</MudText>
 
 							<AuthorizeView>
 								<Authorized>
 									@* TODO: ska kolla om det är ens eget recept *@
-									<MudBlazor.MudButton Variant="MudBlazor.Variant.Text"
-														 Size="MudBlazor.Size.Small"
-														 Color="MudBlazor.Color.Primary"
-														 DropShadow="false"
-														 Href="@($"EditRecipe/{Id}")">
+									<MudButton Variant="Variant.Text"
+											   Size="Size.Small"
+											   Color="Color.Primary"
+											   DropShadow="false"
+											   Href="@($"EditRecipe/{Id}")">
 										Redigera
-									</MudBlazor.MudButton>
+									</MudButton>
 								</Authorized>
 							</AuthorizeView>
 						</div>
-						<MudBlazor.MudText Typo="MudBlazor.Typo.body2" Class="mt-3 mb-3">@Recipe?.Description</MudBlazor.MudText>
+						<MudText Typo="Typo.body2" Class="mt-3 mb-3">@Recipe?.Description</MudText>
 					</div>
 
 					<!-- Tags -->
 					@if (Recipe.RecipeTags.Any())
 					{
 						<div class="recipe-info-row">
-							<MudBlazor.MudStack Row="true"
-												AlignItems="MudBlazor.AlignItems.Center"
-												Wrap="MudBlazor.Wrap.Wrap"
-												Spacing="0">
+							<MudStack Row="true"
+									  AlignItems="AlignItems.Center"
+									  Wrap="Wrap.Wrap"
+									  Spacing="0">
 
 								@foreach (var tag in Recipe.RecipeTags)
 								{
 									<a href="@("/Search?tags=" + tag.Id)" target="_blank">
-										<MudBlazor.MudChip T="string" Color="MudBlazor.Color.Default" Size="MudBlazor.Size.Medium" Label="true">@tag.TagName</MudBlazor.MudChip>
+										<MudChip T="string" Color="Color.Default" Size="Size.Medium" Label="true">@tag.TagName</MudChip>
 										@* TODO teste med/utan label och andra färger*@
 									</a>
 								}
-							</MudBlazor.MudStack>
+							</MudStack>
 						</div>
 					}
-					<MudBlazor.MudDivider Style="border-color:black" Class="mt-3"></MudBlazor.MudDivider>
+					<MudDivider Style="border-color:black" Class="mt-3"></MudDivider>
 
 					<!-- Created by user -->
 					<CreatedByUser RecipeId="Id"></CreatedByUser>
-					<MudBlazor.MudDivider Style="border-color:black"></MudBlazor.MudDivider>
+					<MudDivider Style="border-color:black"></MudDivider>
 
 					<!-- Rating -->
 					<Rating RecipeId="Id"></Rating>
-					<MudBlazor.MudDivider Style="border-color:black" Class="mb-3"></MudBlazor.MudDivider>
+					<MudDivider Style="border-color:black" Class="mb-3"></MudDivider>
 
 					<!-- Time to make & clickable icons -->
 					<div class="recipe-info-row">
 						<div class="d-flex flex-row justify-content-between">
 							<div style="min-width:280px; padding-right:25px; border-right: 1px solid #6d6d6d">
-								<MudBlazor.MudStack Row="true"
-													AlignItems="MudBlazor.AlignItems.Center">
-									<MudBlazor.MudIcon Icon="@MudBlazor.Icons.Material.Outlined.Timer" Color="MudBlazor.Color.Primary" Size="MudBlazor.Size.Large" />
+								<MudStack Row="true"
+										  AlignItems="AlignItems.Center">
+									<MudIcon Icon="@Icons.Material.Outlined.Timer" Color="Color.Primary" Size="Size.Large" />
 
 									@if (Recipe.TotalMinutes > Recipe.ActiveMinutes)
 									{
 										<div class="d-flex flex-row gap-1">
 											<div class="d-flex flex-column gap-1">
-												<MudBlazor.MudText Typo="MudBlazor.Typo.body2" Style="font-weight:500">Aktiv tid:</MudBlazor.MudText>
-												<MudBlazor.MudText Typo="MudBlazor.Typo.body2" Style="font-weight:500">Total tid:</MudBlazor.MudText>
+												<MudText Typo="Typo.body2" Style="font-weight:500">Aktiv tid:</MudText>
+												<MudText Typo="Typo.body2" Style="font-weight:500">Total tid:</MudText>
 											</div>
 											<div class="d-flex flex-column gap-1">
-												<MudBlazor.MudText Typo="MudBlazor.Typo.body2">@ActiveMinutesFormatted</MudBlazor.MudText>
-												<MudBlazor.MudText Typo="MudBlazor.Typo.body2">@TotalMinutesFormatted</MudBlazor.MudText>
+												<MudText Typo="Typo.body2">@ActiveMinutesFormatted</MudText>
+												<MudText Typo="Typo.body2">@TotalMinutesFormatted</MudText>
 											</div>
 										</div>
 									}
 									else
 									{
-										<MudBlazor.MudText Typo="MudBlazor.Typo.body2">@ActiveMinutesFormatted</MudBlazor.MudText>
+										<MudText Typo="Typo.body2">@ActiveMinutesFormatted</MudText>
 									}
-								</MudBlazor.MudStack>
+								</MudStack>
 							</div>
-							@* <MudBlazor.MudDivider Style="border-color:black" Vertical="true" FlexItem="false"></MudBlazor.MudDivider> *@ @* TODO använd divider istället för border på div *@
+							@* <MudDivider Style="border-color:black" Vertical="true" FlexItem="false"></MudDivider> *@ @* TODO använd divider istället för border på div *@
 
 							<div class="d-flex flex-row align-items-center justify-content-between" style="align-self: stretch; width: 100%; padding-left:20px; padding-right:20px">
 								<div @onmouseover="OnMouseOverLike" @onmouseout="OnMouseLeavingLike">
 									@if (_mouseOverLike || _hasLikedRecipe)
 									{
-										<MudBlazor.MudIcon Icon="@MudBlazor.Icons.Material.Outlined.Favorite" Color="MudBlazor.Color.Primary" Size="MudBlazor.Size.Large" @onclick="ToggleLike" />
+										<MudIcon Icon="@Icons.Material.Outlined.Favorite" Color="Color.Primary" Size="Size.Large" @onclick="ToggleLike" />
 									}
 									else
 									{
-										<MudBlazor.MudIcon Icon="@MudBlazor.Icons.Material.Outlined.FavoriteBorder" Color="MudBlazor.Color.Primary" Size="MudBlazor.Size.Large" />
+										<MudIcon Icon="@Icons.Material.Outlined.FavoriteBorder" Color="Color.Primary" Size="Size.Large" />
 									}
 								</div>
-								<MudBlazor.MudIcon Icon="@MudBlazor.Icons.Material.Outlined.AddCircleOutline" Color="MudBlazor.Color.Primary" Size="MudBlazor.Size.Large" @onclick="ToggleLike" />
-								<MudBlazor.MudIcon Icon="@MudBlazor.Icons.Material.Outlined.Print" Color="MudBlazor.Color.Primary" Size="MudBlazor.Size.Large" @onclick="ToggleLike" />
+								<MudIcon Icon="@Icons.Material.Outlined.AddCircleOutline" Color="Color.Primary" Size="Size.Large" @onclick="ToggleLike" />
+								<MudIcon Icon="@Icons.Material.Outlined.Print" Color="Color.Primary" Size="Size.Large" @onclick="ToggleLike" />
 							</div>
 						</div>
 					</div>
-					<MudBlazor.MudDivider Style="border-color:black" Class="mb-3 mt-3"></MudBlazor.MudDivider>
+					<MudDivider Style="border-color:black" Class="mb-3 mt-3"></MudDivider>
 
 					<!-- Created & edited datetime -->
-					<MudBlazor.MudStack Row="true">
-						<MudBlazor.MudText Typo="MudBlazor.Typo.body2" Style="color:#666666">Skapat: @Recipe.CreatedDateUtc.ToString("yyyy-MM-dd HH:mm")</MudBlazor.MudText>
+					<MudStack Row="true">
+						<MudText Typo="Typo.body2" Style="color:#666666">Skapat: @Recipe.CreatedDateUtc.ToString("yyyy-MM-dd HH:mm")</MudText>
 
 						@if(Recipe.ModifiedDateUtc != Recipe.CreatedDateUtc)
 						{
-							<MudBlazor.MudText Typo="MudBlazor.Typo.body2" Style="color:#666666">|</MudBlazor.MudText>
-							<MudBlazor.MudText Typo="MudBlazor.Typo.body2" Style="color:#666666">Ändrat: @Recipe.ModifiedDateUtc.ToString("yyyy-MM-dd HH:mm")</MudBlazor.MudText>
+							<MudText Typo="Typo.body2" Style="color:#666666">|</MudText>
+							<MudText Typo="Typo.body2" Style="color:#666666">Ändrat: @Recipe.ModifiedDateUtc.ToString("yyyy-MM-dd HH:mm")</MudText>
 						}
-					</MudBlazor.MudStack>
+					</MudStack>
 				</div>
 			</div>
 		</div>
@@ -193,40 +193,40 @@ else
 	<section class="section-ingredients">	
 		<div class="content-centered section-ingredients-inner">
 			<div class="section-ingredients-left">
-				<MudBlazor.MudStack Row="true"
-									Justify="MudBlazor.Justify.SpaceBetween"
-									AlignItems="MudBlazor.AlignItems.End"
-									Class="mb-4">
-					<MudBlazor.MudText Typo="MudBlazor.Typo.h4">Ingredienser</MudBlazor.MudText>
-					<MudBlazor.MudStack Row="true"
-										AlignItems="MudBlazor.AlignItems.Center">
-						<MudBlazor.MudCheckBox @bind-Value="@_editUnitMode"
-											   Label="Ändra måttenheter"
-											   Dense="true"
-											   Ripple="false"/>
+				<MudStack Row="true"
+						  Justify="Justify.SpaceBetween"
+						  AlignItems="AlignItems.End"
+						  Class="mb-4">
+					<MudText Typo="Typo.h4">Ingredienser</MudText>
+					<MudStack Row="true"
+							  AlignItems="AlignItems.Center">
+						<MudCheckBox @bind-Value="@_editUnitMode"
+									 Label="Ändra måttenheter"
+									 Dense="true"
+									 Ripple="false"/>
 
-						<MudBlazor.MudSelect T="int"
-											 @bind-Value="_selectedServings"
-											 Variant="MudBlazor.Variant.Outlined"
-											 SelectedValues="[Recipe!.Servings]"
-											 Dense="true"
-											 Style="width:180px; background-color:#fefefe;">
+						<MudSelect T="int"
+								   @bind-Value="_selectedServings"
+								   Variant="Variant.Outlined"
+								   SelectedValues="[Recipe!.Servings]"
+								   Dense="true"
+								   Style="width:180px; background-color:#fefefe;">
 							@foreach (var type in Enumerable.Range(1, 10).ToArray())
 							{
-								<MudBlazor.MudSelectItem T="int" Value="type">@type portioner</MudBlazor.MudSelectItem>
+								<MudSelectItem T="int" Value="type">@type portioner</MudSelectItem>
 							}
-						</MudBlazor.MudSelect>
-					</MudBlazor.MudStack>
-				</MudBlazor.MudStack>
+						</MudSelect>
+					</MudStack>
+				</MudStack>
 
 				<div style="min-height:134px">
-					<MudBlazor.MudStack Spacing="3">
+					<MudStack Spacing="3">
 						@foreach (var set in Recipe.RecipeIngredientSets!)
 						{
 							<div>
 								@if (!string.IsNullOrEmpty(set.Title))
 								{
-									<MudBlazor.MudText Typo="MudBlazor.Typo.h6"><b>@set.Title</b></MudBlazor.MudText>
+									<MudText Typo="Typo.h6"><b>@set.Title</b></MudText>
 								}
 								<div class="ingredients-grid mt-1">
 									@foreach (var ingredient in set.RecipeIngredients)
@@ -240,7 +240,7 @@ else
 								</div>
 							</div>
 						}
-					</MudBlazor.MudStack>
+					</MudStack>
 				</div>
 			</div>
 
@@ -253,13 +253,13 @@ else
 	<!-- Instructions -->
 	<section class="section-instructions">
 		<div class="content-centered">
-			<MudBlazor.MudText Typo="MudBlazor.Typo.h4" Class="mb-4">Instruktioner</MudBlazor.MudText>
+			<MudText Typo="Typo.h4" Class="mb-4">Instruktioner</MudText>
 
 			@foreach (var instruction in Recipe.Instructions)
 			{
 				if (!string.IsNullOrEmpty(instruction.Title))
 				{
-					<MudBlazor.MudText Typo="MudBlazor.Typo.h6" Class="mb-2"><b>@instruction.Title</b></MudBlazor.MudText>
+					<MudText Typo="Typo.h6" Class="mb-2"><b>@instruction.Title</b></MudText>
 				}
 				var steps = instruction.Steps.OrderBy(s => s.StepNumber);
 				var lastStepNumber = steps.Last().StepNumber;
@@ -271,7 +271,7 @@ else
 							<div class="d-flex flex-row gap-2">
 								<span class="step-number">@step.StepNumber</span>
 								<div class="d-flex flex-column">
-									<MudBlazor.MudText Typo="MudBlazor.Typo.body2" Class="mb-2">@step.Text</MudBlazor.MudText>
+									<MudText Typo="Typo.body2" Class="mb-2">@step.Text</MudText>
 
 									@if (step.StepRecipeIngredientIds.Any())
 									{
@@ -294,13 +294,13 @@ else
 													}
 													else if (ingredient is IngredientAsIngredientDto ingredientAsIngredient)
 													{
-														<MudBlazor.MudText Typo="MudBlazor.Typo.body2">
+														<MudText Typo="Typo.body2">
 															@($"{QuantityFormatter.Format(displayInfo.DisplayQuantity)} {displayInfo.DisplayUnit.Name} {ingredientAsIngredient.Ingredient?.Name}")
-														</MudBlazor.MudText>
+														</MudText>
 													}
 													else
 													{
-														<MudBlazor.MudText Typo="MudBlazor.Typo.body2">Error</MudBlazor.MudText>
+														<MudText Typo="Typo.body2">Error</MudText>
 													}
 												</li>
 											}
@@ -319,7 +319,7 @@ else
 					@if (step.StepNumber < lastStepNumber)
 					{
 						<div class="step-divider-wrapper">
-							<MudBlazor.MudDivider Style="border-color:black" Class="mb-3 mt-3"></MudBlazor.MudDivider>
+							<MudDivider Style="border-color:black" Class="mb-3 mt-3"></MudDivider>
 						</div>
 					}
 				}

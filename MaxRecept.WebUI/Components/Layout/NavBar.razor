@@ -75,14 +75,14 @@
                               Style="width:320px;background:#fefefe; border-radius: 4px;" />
                 <AuthorizeView>
                     <Authorized>
-                        <MudAvatar Style="background-color:#ffaaaa;color:#ffffff;" Size="MudBlazor.Size.Medium">
+                        <MudAvatar Style="background-color:#ffaaaa;color:#ffffff;" Size="Size.Medium">
                             @if (_user?.ProfilePictureUrl != null)
                             {
                                 <MudImage Src="@_user?.ProfilePictureUrl"></MudImage>
                             }
                             else
                             {
-                                <MudText Typo="MudBlazor.Typo.body2">@GetInitials(_user?.UserName)</MudText>
+                                <MudText Typo="Typo.body2">@GetInitials(_user?.UserName)</MudText>
                             }
                         </MudAvatar>
                         <MudMenu Color="Color.Inherit" Variant="Variant.Text" Label="@(_user?.UserName ?? "")" EndIcon="@Icons.Material.Filled.KeyboardArrowDown">

@@ -10,7 +10,7 @@
 
 @if (Recipe == null)
 {
-	<MudBlazor.MudProgressCircular Color="MudBlazor.Color.Default" Indeterminate="true" />
+	<MudProgressCircular Color="Color.Default" Indeterminate="true" />
 }
 else
 {
@@ -19,15 +19,15 @@ else
 		<section class="edit-section" style="background-color:#fafafa;">
 			<div class="content-centered">
 				<div class="d-flex flex-row align-items-start justify-content-between mt-2 mb-3">
-					<MudBlazor.MudText Typo="MudBlazor.Typo.h4">@(Id > 0 ? "Redigera recept" : "Nytt recept")</MudBlazor.MudText>
-					<MudBlazor.MudButton Variant="MudBlazor.Variant.Filled"
-										 Size="MudBlazor.Size.Medium"
-										 Color="MudBlazor.Color.Primary"
-										 StartIcon="@MudBlazor.Icons.Material.Filled.Save"
-										 DropShadow="false"
-										 ButtonType="MudBlazor.ButtonType.Submit">
+					<MudText Typo="Typo.h4">@(Id > 0 ? "Redigera recept" : "Nytt recept")</MudText>
+					<MudButton Variant="Variant.Filled"
+							   Size="Size.Medium"
+							   Color="Color.Primary"
+							   StartIcon="@Icons.Material.Filled.Save"
+							   DropShadow="false"
+							   ButtonType="ButtonType.Submit">
 						Spara
-					</MudBlazor.MudButton>
+					</MudButton>
 				</div>
 
 				@* <FluentValidationValidator DisableAssemblyScanning="@true" /> *@
@@ -35,51 +35,51 @@ else
 				<ValidationSummary class="text-danger" role="alert" />
 				@* <FluentValidationSummary class="text-danger" role="alert" /> *@
 
-				<MudBlazor.MudTextField @bind-Value="Recipe.Name"
-										Label="Namn"
-										MaxLength="100"
-										Variant="MudBlazor.Variant.Outlined"
-										Style="background-color:#fefefe"
-										Margin="MudBlazor.Margin.Dense" />
+				<MudTextField @bind-Value="Recipe.Name"
+							  Label="Namn"
+							  MaxLength="100"
+							  Variant="Variant.Outlined"
+							  Style="background-color:#fefefe"
+							  Margin="Margin.Dense" />
 
-				<MudBlazor.MudTextField @bind-Value="Recipe.Description"
-										Label="Beskrivning"
-										MaxLength="500"
-										Variant="MudBlazor.Variant.Outlined"
-										Style="background-color:#fefefe"
-										Margin="MudBlazor.Margin.Dense" 
-										Lines="4" 
-										AutoGrow="true"
-										MaxLines="10"/>
+				<MudTextField @bind-Value="Recipe.Description"
+							  Label="Beskrivning"
+							  MaxLength="500"
+							  Variant="Variant.Outlined"
+							  Style="background-color:#fefefe"
+							  Margin="Margin.Dense" 
+							  Lines="4" 
+							  AutoGrow="true"
+							  MaxLines="10" />
 
 										@* TODO servings mer än 10 när det finns stöd i viewrecipe för att välja det *@
-				<MudBlazor.MudNumericField @bind-Value="Recipe.Servings"
-										   Label="Portioner"
-										   Max="10"
-										   Min="1"
-										   Variant="MudBlazor.Variant.Outlined"
-										   Style="background-color:#fefefe"
-										   Margin="MudBlazor.Margin.Dense" />
+				<MudNumericField @bind-Value="Recipe.Servings"
+								 Label="Portioner"
+								 Max="10"
+								 Min="1"
+								 Variant="Variant.Outlined"
+								 Style="background-color:#fefefe"
+								 Margin="Margin.Dense" />
 
-				<MudBlazor.MudNumericField @bind-Value="Recipe.ActiveMinutes"
-										   Label="Aktiv tid (min)"
-										   HelperText="Minuter av faktiskt arbete"
-										   HelperTextOnFocus="true"
-										   Max="999999"
-										   Min="1"
-										   Variant="MudBlazor.Variant.Outlined"
-										   Style="background-color:#fefefe"
-										   Margin="MudBlazor.Margin.Dense" />
+				<MudNumericField @bind-Value="Recipe.ActiveMinutes"
+								 Label="Aktiv tid (min)"
+								 HelperText="Minuter av faktiskt arbete"
+								 HelperTextOnFocus="true"
+								 Max="999999"
+								 Min="1"
+								 Variant="Variant.Outlined"
+								 Style="background-color:#fefefe"
+								 Margin="Margin.Dense" />
 
-				<MudBlazor.MudNumericField @bind-Value="Recipe.TotalMinutes"
-										   Label="Total tid (min)"
-										   HelperText="Total tid inklusive t.ex. jästid"
-										   HelperTextOnFocus="true"
-										   Max="999999"
-										   Min="1"
-										   Variant="MudBlazor.Variant.Outlined"
-										   Style="background-color:#fefefe"
-										   Margin="MudBlazor.Margin.Dense" />
+				<MudNumericField @bind-Value="Recipe.TotalMinutes"
+								 Label="Total tid (min)"
+								 HelperText="Total tid inklusive t.ex. jästid"
+								 HelperTextOnFocus="true"
+								 Max="999999"
+								 Min="1"
+								 Variant="Variant.Outlined"
+								 Style="background-color:#fefefe"
+								 Margin="Margin.Dense" />
 
 				<Microsoft.FluentUI.AspNetCore.Components.FluentAutocomplete TOption="AutocompleteOptionDto"
 									AutoComplete="off"
@@ -98,34 +98,34 @@ else
 
 		<section class="edit-section" style="background-color:#f5f5f5;">
 			<div class="content-centered">
-				<MudBlazor.MudText Typo="MudBlazor.Typo.h5">Bilder</MudBlazor.MudText>
+				<MudText Typo="Typo.h5">Bilder</MudText>
 
-				<MudBlazor.MudDataGrid T="ImageDto"
-									   Items="Recipe.Images.AsQueryable().OrderBy(t => t.SortOrder)"
-									   Bordered="true"
-									   ShowColumnOptions="false"
-									   Dense="true"
-									   Filterable="false"
-									   Outlined="true"
-									   ReadOnly="false"
-									   Hover="true"
-									   SortMode="MudBlazor.SortMode.None"
-									   EditMode="MudBlazor.DataGridEditMode.Cell">
+				<MudDataGrid T="ImageDto"
+							 Items="Recipe.Images.AsQueryable().OrderBy(t => t.SortOrder)"
+							 Bordered="true"
+							 ShowColumnOptions="false"
+							 Dense="true"
+							 Filterable="false"
+							 Outlined="true"
+							 ReadOnly="false"
+							 Hover="true"
+							 SortMode="SortMode.None"
+							 EditMode="DataGridEditMode.Cell">
 					<ToolBarContent>
-						<MudBlazor.MudText Typo="MudBlazor.Typo.h5">Bilder</MudBlazor.MudText>
+						<MudText Typo="Typo.h5">Bilder</MudText>
 
-						<MudBlazor.MudSpacer />
-						<MudBlazor.MudButton StartIcon="@MudBlazor.Icons.Material.Filled.Add"
-												Variant="MudBlazor.Variant.Outlined"
-												Color="MudBlazor.Color.Primary"
-												OnClick="AddImage">
+						<MudSpacer />
+						<MudButton StartIcon="@Icons.Material.Filled.Add"
+								   Variant="Variant.Outlined"
+								   Color="Color.Primary"
+								   OnClick="AddImage">
 							Lägg till bild
-						</MudBlazor.MudButton>
+						</MudButton>
 					</ToolBarContent>
 					<Columns>
 
 						<!-- Image -->
-						<MudBlazor.TemplateColumn Title="Bild (valfritt)">
+						<TemplateColumn Title="Bild (valfritt)">
 							<EditTemplate Context="ctx">
 								@if (!string.IsNullOrEmpty(ctx.Item.Url))
 								{
@@ -138,83 +138,83 @@ else
 									<ImagePicker OnImageUploaded="result => HandleImageUpload(result, ctx.Item)" />
 								}
 							</EditTemplate>
-						</MudBlazor.TemplateColumn>
+						</TemplateColumn>
 
 						<!-- Buttons -->
-						<MudBlazor.TemplateColumn CellStyle="width: 150px;">
+						<TemplateColumn CellStyle="width: 150px;">
 							<EditTemplate Context="ctx">
-								<MudBlazor.MudButtonGroup Variant="MudBlazor.Variant.Outlined" Color="MudBlazor.Color.Primary">
-									<MudBlazor.MudIconButton Icon="@MudBlazor.Icons.Material.Outlined.KeyboardArrowUp"
-															 Disabled="ctx.Item.SortOrder == 0"
-															 OnClick="@(() => MoveImageUp(ctx.Item))" />
-									<MudBlazor.MudIconButton Icon="@MudBlazor.Icons.Material.Outlined.KeyboardArrowDown"
-															 Disabled="ctx.Item.SortOrder == Recipe!.Images.Count - 1"
-															 OnClick="@(() => MoveImageDown(ctx.Item))" />
-									<MudBlazor.MudIconButton Icon="@MudBlazor.Icons.Material.Outlined.Delete"
-															 OnClick="@(() => RemoveImage(ctx.Item))" />
-								</MudBlazor.MudButtonGroup>
+								<MudButtonGroup Variant="Variant.Outlined" Color="Color.Primary">
+									<MudIconButton Icon="@Icons.Material.Outlined.KeyboardArrowUp"
+												   Disabled="ctx.Item.SortOrder == 0"
+												   OnClick="@(() => MoveImageUp(ctx.Item))" />
+									<MudIconButton Icon="@Icons.Material.Outlined.KeyboardArrowDown"
+												   Disabled="ctx.Item.SortOrder == Recipe!.Images.Count - 1"
+												   OnClick="@(() => MoveImageDown(ctx.Item))" />
+									<MudIconButton Icon="@Icons.Material.Outlined.Delete"
+												   OnClick="@(() => RemoveImage(ctx.Item))" />
+								</MudButtonGroup>
 							</EditTemplate>
-						</MudBlazor.TemplateColumn>
+						</TemplateColumn>
 					</Columns>
-				</MudBlazor.MudDataGrid>
+				</MudDataGrid>
 			</div>
 		</section>
 
 		<section class="edit-section" style="background-color:#fafafa;">
 			<div class="content-centered">
-				<MudBlazor.MudText Typo="MudBlazor.Typo.h5" Class="mb-2">Ingredienser</MudBlazor.MudText>
+				<MudText Typo="Typo.h5" Class="mb-2">Ingredienser</MudText>
 
 				@foreach (var ingredientSet in Recipe.RecipeIngredientSets)
 				{
-					<MudBlazor.MudDataGrid T="RecipeIngredientDto"
-										   Items="ingredientSet.RecipeIngredients.AsQueryable().OrderBy(t => t.SortOrder)"
-										   Bordered="true"
-										   ShowColumnOptions="false"
-										   Dense="true"
-										   Filterable="false"
-										   Outlined="true"
-										   ReadOnly="false"
-										   Hover="true"
-										   SortMode="MudBlazor.SortMode.None"
-										   EditMode="MudBlazor.DataGridEditMode.Cell">
+					<MudDataGrid T="RecipeIngredientDto"
+								 Items="ingredientSet.RecipeIngredients.AsQueryable().OrderBy(t => t.SortOrder)"
+								 Bordered="true"
+								 ShowColumnOptions="false"
+								 Dense="true"
+								 Filterable="false"
+								 Outlined="true"
+								 ReadOnly="false"
+								 Hover="true"
+								 SortMode="SortMode.None"
+								 EditMode="DataGridEditMode.Cell">
 						<ToolBarContent>
-							<MudBlazor.MudTextField @bind-Value="ingredientSet.Title"
-													Label="Namn"
-													Placeholder="Om du har flera listor kan du ge dem rubriker"
-													MaxLength="100"
-													Variant="MudBlazor.Variant.Outlined"
-													Margin="MudBlazor.Margin.Dense" />
-							<MudBlazor.MudSpacer />
-							<MudBlazor.MudButtonGroup Variant="MudBlazor.Variant.Outlined" Color="MudBlazor.Color.Primary">
-								<MudBlazor.MudButton StartIcon="@MudBlazor.Icons.Material.Filled.Add"
-													 OnClick="@(e => AddIngredient(ingredientSet, isRecipe: false))">
+							<MudTextField @bind-Value="ingredientSet.Title"
+										  Label="Namn"
+										  Placeholder="Om du har flera listor kan du ge dem rubriker"
+										  MaxLength="100"
+										  Variant="Variant.Outlined"
+										  Margin="Margin.Dense" />
+							<MudSpacer />
+							<MudButtonGroup Variant="Variant.Outlined" Color="Color.Primary">
+								<MudButton StartIcon="@Icons.Material.Filled.Add"
+										   OnClick="@(e => AddIngredient(ingredientSet, isRecipe: false))">
 									Lägg till ingrediens
-								</MudBlazor.MudButton>
-								<MudBlazor.MudButton StartIcon="@MudBlazor.Icons.Material.Filled.Add"
-													 OnClick="@(e => AddIngredient(ingredientSet, isRecipe: true))">
+								</MudButton>
+								<MudButton StartIcon="@Icons.Material.Filled.Add"
+										   OnClick="@(e => AddIngredient(ingredientSet, isRecipe: true))">
 									Lägg till annat recept
-								</MudBlazor.MudButton>
-								<MudBlazor.MudIconButton Icon="@MudBlazor.Icons.Material.Outlined.Delete"
-														 OnClick="@(() => RemoveIngredientSet(ingredientSet))" />
-							</MudBlazor.MudButtonGroup>
+								</MudButton>
+								<MudIconButton Icon="@Icons.Material.Outlined.Delete"
+											   OnClick="@(() => RemoveIngredientSet(ingredientSet))" />
+							</MudButtonGroup>
 						</ToolBarContent>
 						<Columns>
 
 							<!-- Quantity -->
-							<MudBlazor.PropertyColumn Property="@(x => x.Quantity)" Title="Kvantitet">
+							<PropertyColumn Property="@(x => x.Quantity)" Title="Kvantitet">
 								<EditTemplate Context="ctx">
 @* 									@{ var itm = ctx.Item; }
-									<MudBlazor.MudNumericField @bind-Value="ctx.Item.Quantity"
+									<MudNumericField @bind-Value="ctx.Item.Quantity"
 															   For="@(() => itm.Quantity)"
 															   Max="999999"
 															   Min="1"
-															   Variant="MudBlazor.Variant.Outlined" /> *@
+															   Variant="Variant.Outlined" /> *@
 									<EditQuantity @bind-Value="ctx.Item.Quantity" />
 								</EditTemplate>
-							</MudBlazor.PropertyColumn>
+							</PropertyColumn>
 
 							<!-- Unit -->
-							<MudBlazor.PropertyColumn Property="@(x => x.Unit!.Name)" Title="Måttenhet"> @* TODO måste man sätte For för att valideringen ska funka på alla? *@
+							<PropertyColumn Property="@(x => x.Unit!.Name)" Title="Måttenhet"> @* TODO måste man sätte For för att valideringen ska funka på alla? *@
 								<EditTemplate Context="ctx">
 									<CategoryAutocomplete T="RecipeIngredientDto"
 														  Item="ctx.Item"
@@ -225,11 +225,11 @@ else
 														  InitialSelectedId="@(ctx.Item.Unit?.Id)"
 														  Width="220px" />
 								</EditTemplate>
-							</MudBlazor.PropertyColumn>
+							</PropertyColumn>
 
 							<!-- Ingredient -->
-							<MudBlazor.PropertyColumn Title="Ingrediens"
-													  Property="@(x => IngredientDisplayName(x))">
+							<PropertyColumn Title="Ingrediens"
+											Property="@(x => IngredientDisplayName(x))">
 												<EditTemplate Context="ctx">
 													<CategoryAutocomplete T="RecipeIngredientDto"
 														Item="ctx.Item"
@@ -248,104 +248,104 @@ else
 													: null)"
 											   												Width="250px" />
 											   						</EditTemplate>
-											   					</MudBlazor.PropertyColumn>
+											   					</PropertyColumn>
 
 							<!-- Buttons -->
-							<MudBlazor.TemplateColumn CellStyle="width: 150px;">
+							<TemplateColumn CellStyle="width: 150px;">
 								<EditTemplate Context="ctx">
-									<MudBlazor.MudButtonGroup Variant="MudBlazor.Variant.Outlined" Color="MudBlazor.Color.Primary">
-										<MudBlazor.MudIconButton Icon="@MudBlazor.Icons.Material.Outlined.KeyboardArrowUp"
+									<MudButtonGroup Variant="Variant.Outlined" Color="Color.Primary">
+										<MudIconButton Icon="@Icons.Material.Outlined.KeyboardArrowUp"
 																 Disabled="ctx.Item.SortOrder == 0"
  																 OnClick="@(() => MoveIngredientUp(ingredientSet, ctx.Item))" />
-										<MudBlazor.MudIconButton Icon="@MudBlazor.Icons.Material.Outlined.KeyboardArrowDown"
+										<MudIconButton Icon="@Icons.Material.Outlined.KeyboardArrowDown"
  																 Disabled="ctx.Item.SortOrder == ingredientSet.RecipeIngredients.Count - 1"
  																 OnClick="@(() => MoveIngredientDown(ingredientSet, ctx.Item))" />
-										<MudBlazor.MudIconButton Icon="@MudBlazor.Icons.Material.Outlined.Delete"
+										<MudIconButton Icon="@Icons.Material.Outlined.Delete"
 																 OnClick="@(() => RemoveIngredient(ingredientSet, ctx.Item))" />
-									</MudBlazor.MudButtonGroup>
+									</MudButtonGroup>
 								</EditTemplate>
-							</MudBlazor.TemplateColumn>
+							</TemplateColumn>
 						</Columns>
-					</MudBlazor.MudDataGrid>
+					</MudDataGrid>
 				}
-				<MudBlazor.MudButton Variant="MudBlazor.Variant.Outlined"
-										Size="MudBlazor.Size.Medium"
-										Color="MudBlazor.Color.Primary"
-										StartIcon="@MudBlazor.Icons.Material.Filled.Add"
-										DropShadow="false"
-										Class="mt-2"
-										OnClick="AddIngredientSet">
+				<MudButton Variant="Variant.Outlined"
+						   Size="Size.Medium"
+						   Color="Color.Primary"
+						   StartIcon="@Icons.Material.Filled.Add"
+						   DropShadow="false"
+						   Class="mt-2"
+						   OnClick="AddIngredientSet">
 					Lägg till Ingredienslista
-				</MudBlazor.MudButton>
+				</MudButton>
 			</div>
 		</section>
 
 		<section class="edit-section" style="background-color:#f5f5f5;">
 			<div class="content-centered">
-				<MudBlazor.MudText Typo="MudBlazor.Typo.h5" Class="mb-2">Instruktioner</MudBlazor.MudText>
+				<MudText Typo="Typo.h5" Class="mb-2">Instruktioner</MudText>
 
 				@foreach (var instruction in Recipe.Instructions)
 				{
-					<MudBlazor.MudDataGrid T="StepDto"
-										   Items="instruction.Steps.AsQueryable().OrderBy(t => t.StepNumber)"
-										   Bordered="true"
-										   ShowColumnOptions="false"
-										   Dense="true"
-										   Filterable="false"
-										   Outlined="true"
-										   ReadOnly="false"
-										   Hover="true"
-										   SortMode="MudBlazor.SortMode.None"
-										   EditMode="MudBlazor.DataGridEditMode.Cell">
+					<MudDataGrid T="StepDto"
+								 Items="instruction.Steps.AsQueryable().OrderBy(t => t.StepNumber)"
+								 Bordered="true"
+								 ShowColumnOptions="false"
+								 Dense="true"
+								 Filterable="false"
+								 Outlined="true"
+								 ReadOnly="false"
+								 Hover="true"
+								 SortMode="SortMode.None"
+								 EditMode="DataGridEditMode.Cell">
 						<ToolBarContent>
-							<MudBlazor.MudTextField @bind-Value="instruction.Title"
-													Label="Namn"
-													Placeholder="Om du har flera listor kan du ge dem rubriker"
-													MaxLength="100"
-													Variant="MudBlazor.Variant.Outlined"
-													Margin="MudBlazor.Margin.Dense" />
-							<MudBlazor.MudSpacer />
-							<MudBlazor.MudButtonGroup Variant="MudBlazor.Variant.Outlined" Color="MudBlazor.Color.Primary">
-								<MudBlazor.MudButton StartIcon="@MudBlazor.Icons.Material.Filled.Add"
-													 OnClick="@(() => AddStep(instruction))">
+							<MudTextField @bind-Value="instruction.Title"
+										  Label="Namn"
+										  Placeholder="Om du har flera listor kan du ge dem rubriker"
+										  MaxLength="100"
+										  Variant="Variant.Outlined"
+										  Margin="Margin.Dense" />
+							<MudSpacer />
+							<MudButtonGroup Variant="Variant.Outlined" Color="Color.Primary">
+								<MudButton StartIcon="@Icons.Material.Filled.Add"
+										   OnClick="@(() => AddStep(instruction))">
 									Lägg till ingrediens
-								</MudBlazor.MudButton>
-								<MudBlazor.MudIconButton Icon="@MudBlazor.Icons.Material.Outlined.Delete"
-														 OnClick="@(() => RemoveInstruction(instruction))" />
-							</MudBlazor.MudButtonGroup>
+								</MudButton>
+								<MudIconButton Icon="@Icons.Material.Outlined.Delete"
+											   OnClick="@(() => RemoveInstruction(instruction))" />
+							</MudButtonGroup>
 						</ToolBarContent>
 						<Columns>
-							<MudBlazor.TemplateColumn CellStyle="width: 60px;" Title="Steg">
+							<TemplateColumn CellStyle="width: 60px;" Title="Steg">
 								<EditTemplate Context="ctx">
 									@ctx.Item.StepNumber
 								</EditTemplate>
-							</MudBlazor.TemplateColumn>
+							</TemplateColumn>
 
 							<!-- Text -->
-							<MudBlazor.PropertyColumn Property="@(x => x.Text)" Title="Text">
+							<PropertyColumn Property="@(x => x.Text)" Title="Text">
 								<EditTemplate Context="ctx">
 									@{ var itm = ctx.Item; }
-									<MudBlazor.MudTextField @bind-Value="ctx.Item.Text"
-															For="() => itm.Text"
-															MaxLength="500"
-															Variant="MudBlazor.Variant.Outlined"
-															Margin="MudBlazor.Margin.Dense"
-															Lines="4"
-															AutoGrow="true"
-															MaxLines="10" />
+									<MudTextField @bind-Value="ctx.Item.Text"
+												  For="() => itm.Text"
+												  MaxLength="500"
+												  Variant="Variant.Outlined"
+												  Margin="Margin.Dense"
+												  Lines="4"
+												  AutoGrow="true"
+												  MaxLines="10" />
 								</EditTemplate>
-							</MudBlazor.PropertyColumn>
+							</PropertyColumn>
 
 							<!-- Image -->
-							<MudBlazor.TemplateColumn Title="Bild (valfritt)">
+							<TemplateColumn Title="Bild (valfritt)">
 								<EditTemplate Context="ctx">
 									@if (!string.IsNullOrEmpty(ctx.Item.ImageUrl))
 									{
 										<div style="position: relative; display: inline-block;">
 											<img src="@ctx.Item.ImageUrl" style="max-width: 200px; max-height: 200px; display: block;" />
-											<MudBlazor.MudIconButton Icon="@MudBlazor.Icons.Material.Outlined.Close"
-																	 Style="position: absolute; top: 0; right: 0; margin:2px; width: 20px; height: 20px; min-width: 0; min-height: 0; background-color:rgba(0, 0, 0, 0.6); color:white;"
-																	 OnClick="@(() => RemoveStepImage(ctx.Item))" />
+											<MudIconButton Icon="@Icons.Material.Outlined.Close"
+														   Style="position: absolute; top: 0; right: 0; margin:2px; width: 20px; height: 20px; min-width: 0; min-height: 0; background-color:rgba(0, 0, 0, 0.6); color:white;"
+														   OnClick="@(() => RemoveStepImage(ctx.Item))" />
 										</div>
 									}
 									else
@@ -353,35 +353,35 @@ else
 										<ImagePicker OnImageUploaded="result => HandleStepImageUpload(result, ctx.Item)" />
 									}
 								</EditTemplate>
-							</MudBlazor.TemplateColumn>
+							</TemplateColumn>
 
 							<!-- Buttons -->
-							<MudBlazor.TemplateColumn CellStyle="width: 150px;">
+							<TemplateColumn CellStyle="width: 150px;">
 								<EditTemplate Context="ctx">
-									<MudBlazor.MudButtonGroup Variant="MudBlazor.Variant.Outlined" Color="MudBlazor.Color.Primary">
-										<MudBlazor.MudIconButton Icon="@MudBlazor.Icons.Material.Outlined.KeyboardArrowUp"
-																 Disabled="ctx.Item.StepNumber == 1"
-																 OnClick="@(() => MoveStepUp(instruction, ctx.Item))" />
-										<MudBlazor.MudIconButton Icon="@MudBlazor.Icons.Material.Outlined.KeyboardArrowDown"
-																 Disabled="ctx.Item.StepNumber == instruction.Steps.Count"
-																 OnClick="@(() => MoveStepDown(instruction, ctx.Item))" />
-										<MudBlazor.MudIconButton Icon="@MudBlazor.Icons.Material.Outlined.Delete"
-																 OnClick="@(() => RemoveStep(instruction, ctx.Item))" />
-									</MudBlazor.MudButtonGroup>
+									<MudButtonGroup Variant="Variant.Outlined" Color="Color.Primary">
+										<MudIconButton Icon="@Icons.Material.Outlined.KeyboardArrowUp"
+													   Disabled="ctx.Item.StepNumber == 1"
+													   OnClick="@(() => MoveStepUp(instruction, ctx.Item))" />
+										<MudIconButton Icon="@Icons.Material.Outlined.KeyboardArrowDown"
+													   Disabled="ctx.Item.StepNumber == instruction.Steps.Count"
+													   OnClick="@(() => MoveStepDown(instruction, ctx.Item))" />
+										<MudIconButton Icon="@Icons.Material.Outlined.Delete"
+													   OnClick="@(() => RemoveStep(instruction, ctx.Item))" />
+									</MudButtonGroup>
 								</EditTemplate>
-							</MudBlazor.TemplateColumn>
+							</TemplateColumn>
 						</Columns>
-					</MudBlazor.MudDataGrid>
+					</MudDataGrid>
 				}
-				<MudBlazor.MudButton Variant="MudBlazor.Variant.Outlined"
-									 Size="MudBlazor.Size.Medium"
-									 Color="MudBlazor.Color.Primary"
-									 StartIcon="@MudBlazor.Icons.Material.Filled.Add"
-									 DropShadow="false"
-									 Class="mt-2"
-									 OnClick="AddInstruction">
+				<MudButton Variant="Variant.Outlined"
+						   Size="Size.Medium"
+						   Color="Color.Primary"
+						   StartIcon="@Icons.Material.Filled.Add"
+						   DropShadow="false"
+						   Class="mt-2"
+						   OnClick="AddInstruction">
 					Lägg till Instruktionslista
-				</MudBlazor.MudButton>
+				</MudButton>
 			</div>
 		</section>
 	</EditForm>

@@ -6,37 +6,37 @@
 
 
 <div class="content-centered mt-5">
-    <MudBlazor.MudDataGrid T="IngredientDto"
-                           Items="IngredientDtos"
-                           Bordered="true"
-                           ShowColumnOptions="false"
-                           Dense="true"
-                           Filterable="true"
-                           FilterMode="MudBlazor.DataGridFilterMode.ColumnFilterRow"
-                           FilterCaseSensitivity="MudBlazor.DataGridFilterCaseSensitivity.CaseInsensitive"
-                           Outlined="true"
-                           ReadOnly="false"
-                           Hover="true"
-                           RowsPerPage="15"
-                           EditMode="MudBlazor.DataGridEditMode.Form"
-                           EditTrigger="MudBlazor.DataGridEditTrigger.OnRowClick"
-                           CommittedItemChanges="SaveIngredient">
+    <MudDataGrid T="IngredientDto"
+                 Items="IngredientDtos"
+                 Bordered="true"
+                 ShowColumnOptions="false"
+                 Dense="true"
+                 Filterable="true"
+                 FilterMode="DataGridFilterMode.ColumnFilterRow"
+                 FilterCaseSensitivity="DataGridFilterCaseSensitivity.CaseInsensitive"
+                 Outlined="true"
+                 ReadOnly="false"
+                 Hover="true"
+                 RowsPerPage="15"
+                 EditMode="DataGridEditMode.Form"
+                 EditTrigger="DataGridEditTrigger.OnRowClick"
+                 CommittedItemChanges="SaveIngredient">
         <ToolBarContent>
-            <MudBlazor.MudText Typo="MudBlazor.Typo.h6">Ingredienser</MudBlazor.MudText>
-            <MudBlazor.MudSpacer />
-            <MudBlazor.MudIconButton Variant="MudBlazor.Variant.Filled"
-                                     Color="MudBlazor.Color.Primary"
-                                     Size="MudBlazor.Size.Small"
-                                     DropShadow="false"
-                                     Icon="@MudBlazor.Icons.Material.Outlined.Add"
-                                     OnClick="AddIngredient" />
+            <MudText Typo="Typo.h6">Ingredienser</MudText>
+            <MudSpacer />
+            <MudIconButton Variant="Variant.Filled"
+                           Color="Color.Primary"
+                           Size="Size.Small"
+                           DropShadow="false"
+                           Icon="@Icons.Material.Outlined.Add"
+                           OnClick="AddIngredient" />
         </ToolBarContent>
         <Columns>
             <!-- Name -->
-            <MudBlazor.PropertyColumn Property="x => x.Name" Title="Namn" />
+            <PropertyColumn Property="x => x.Name" Title="Namn" />
 
             <!-- Category (bind to Id; show name in cell) -->
-            <MudBlazor.PropertyColumn Property="x => x.IngredientCategoryId" Title="Kategori" Filterable="false">
+            <PropertyColumn Property="x => x.IngredientCategoryId" Title="Kategori" Filterable="false">
                 <CellTemplate>
                     @{
                         var cat = Categories?.FirstOrDefault(c => c.Id == context.Item.IngredientCategoryId);
@@ -44,30 +44,30 @@
                     @cat?.Name
                 </CellTemplate>
                 <EditTemplate>
-                    <MudBlazor.MudSelect T="int" @bind-Value="@context.Item.IngredientCategoryId" Variant="MudBlazor.Variant.Outlined" Label="Kategori">
+                    <MudSelect T="int" @bind-Value="@context.Item.IngredientCategoryId" Variant="Variant.Outlined" Label="Kategori">
                         @if (Categories != null)
                         {
                             @foreach (var cat in Categories)
                             {
-                                <MudBlazor.MudSelectItem T="int" Value="@cat.Id">@cat.Name</MudBlazor.MudSelectItem>
+                                <MudSelectItem T="int" Value="@cat.Id">@cat.Name</MudSelectItem>
                             }
                         }
-                    </MudBlazor.MudSelect>
+                    </MudSelect>
                 </EditTemplate>
-            </MudBlazor.PropertyColumn>
+            </PropertyColumn>
 
             <!-- Delete -->
-            <MudBlazor.TemplateColumn CellStyle="width:60px;">
+            <TemplateColumn CellStyle="width:60px;">
                 <CellTemplate>
-                    <MudBlazor.MudIconButton Icon="@MudBlazor.Icons.Material.Filled.Delete"
-                                             Color="MudBlazor.Color.Error"
-                                             Size="MudBlazor.Size.Small"
-                                             OnClick="@(() => DeleteIngredient(context.Item))" />
+                    <MudIconButton Icon="@Icons.Material.Filled.Delete"
+                                   Color="Color.Error"
+                                   Size="Size.Small"
+                                   OnClick="@(() => DeleteIngredient(context.Item))" />
                 </CellTemplate>
-            </MudBlazor.TemplateColumn>
+            </TemplateColumn>
         </Columns>
         <PagerContent>
-            <MudBlazor.MudDataGridPager T="IngredientDto" PageSizeOptions="[10, 15, 20, 25, 35, 50, 100]" />
+            <MudDataGridPager T="IngredientDto" PageSizeOptions="[10, 15, 20, 25, 35, 50, 100]" />
         </PagerContent>
-    </MudBlazor.MudDataGrid>
+    </MudDataGrid>
 </div>

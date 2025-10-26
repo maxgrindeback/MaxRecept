@@ -1,21 +1,21 @@
-﻿<MudBlazor.MudFileUpload T="IReadOnlyList<IBrowserFile>"
-                         @ref="_fileUpload"
-                         OnFilesChanged="OnInputFileChanged"
-                         Accept="image/*"
-                         MaxFileSize="3 * 1024 * 1024"
-                         Hidden="true">
+﻿<MudFileUpload T="IReadOnlyList<IBrowserFile>"
+               @ref="_fileUpload"
+               OnFilesChanged="OnInputFileChanged"
+               Accept="image/*"
+               MaxFileSize="3 * 1024 * 1024"
+               Hidden="true">
     <ActivatorContent>
-        <MudBlazor.MudPaper Height="100px"
-                            Outlined="true"
-                            Class="@_dragClass"
-                            Style="cursor:pointer"
-                            @ondrop="ClearDragClass"
-                            @ondragenter="SetDragClass"
-                            @ondragleave="ClearDragClass"
-                            @ondragend="ClearDragClass">
-            <MudBlazor.MudText Typo="MudBlazor.Typo.h6" Align="MudBlazor.Align.Center" Style="color:#5e5e5e;">
+        <MudPaper Height="100px"
+                  Outlined="true"
+                  Class="@_dragClass"
+                  Style="cursor:pointer"
+                  @ondrop="ClearDragClass"
+                  @ondragenter="SetDragClass"
+                  @ondragleave="ClearDragClass"
+                  @ondragend="ClearDragClass">
+            <MudText Typo="Typo.h6" Align="Align.Center" Style="color:#5e5e5e;">
                 Dra och släpp bilden du vill ladda upp, eller tryck här.
-            </MudBlazor.MudText>
-        </MudBlazor.MudPaper>
+            </MudText>
+        </MudPaper>
     </ActivatorContent>
-</MudBlazor.MudFileUpload>
+</MudFileUpload>

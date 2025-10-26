@@ -2,22 +2,22 @@
 
 @inherits RateRecipeDialogBase
 
-<MudBlazor.MudDialog Style=" width: 380px; padding:10px;">
+<MudDialog Style=" width: 380px; padding:10px;">
     <DialogContent>
-        <MudBlazor.MudStack AlignItems="MudBlazor.AlignItems.Center" Style="overflow:hidden">
+        <MudStack AlignItems="AlignItems.Center" Style="overflow:hidden">
             @if (Content.UserId == null)
             {
-                <MudBlazor.MudAlert Severity="MudBlazor.Severity.Normal"
-                                    Variant="MudBlazor.Variant.Outlined" 
-                                    Dense="false">
+                <MudAlert Severity="Severity.Normal"
+                          Variant="Variant.Outlined" 
+                          Dense="false">
                     Betyget räknas – men logga gärna in så sparas det på ditt konto!
-                </MudBlazor.MudAlert>
+                </MudAlert>
             }
-            <MudBlazor.MudRating Color="MudBlazor.Color.Primary" @bind-SelectedValue="Content.UserRating" Size="MudBlazor.Size.Large" />
-        </MudBlazor.MudStack>
+            <MudRating Color="Color.Primary" @bind-SelectedValue="Content.UserRating" Size="Size.Large" />
+        </MudStack>
     </DialogContent>
     <DialogActions>
-        <MudBlazor.MudButton OnClick="Cancel">Avbryt</MudBlazor.MudButton>
-        <MudBlazor.MudButton Color="MudBlazor.Color.Primary" OnClick="Save">Spara</MudBlazor.MudButton>
+        <MudButton OnClick="Cancel">Avbryt</MudButton>
+        <MudButton Color="Color.Primary" OnClick="Save">Spara</MudButton>
     </DialogActions>
-</MudBlazor.MudDialog>
+</MudDialog>

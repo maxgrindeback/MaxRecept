@@ -2,42 +2,42 @@
 {
 	<!-- User card -->
 	<div class="user-card" @onclick="OnUserCardClick">
-		<MudBlazor.MudStack Row="true"
-							Justify="MudBlazor.Justify.SpaceBetween"
-							AlignItems="MudBlazor.AlignItems.Start">
-			<MudBlazor.MudStack Row="true"
-								AlignItems="MudBlazor.AlignItems.Center">
-				<MudBlazor.MudAvatar Style="background-color:#3571B6;color:#ffffff;" Size="MudBlazor.Size.Large">
+		<MudStack Row="true"
+				  Justify="Justify.SpaceBetween"
+				  AlignItems="AlignItems.Start">
+			<MudStack Row="true"
+					  AlignItems="AlignItems.Center">
+				<MudAvatar Style="background-color:#3571B6;color:#ffffff;" Size="Size.Large">
 					@if (User?.ProfilePictureUrl != null)
 					{
-						<MudBlazor.MudImage Src="@User?.ProfilePictureUrl"></MudBlazor.MudImage>
+						<MudImage Src="@User?.ProfilePictureUrl"></MudImage>
 					}
 					else
 					{
-						<MudBlazor.MudText Typo="MudBlazor.Typo.body2">@GetInitials(User?.UserName)</MudBlazor.MudText>
+						<MudText Typo="Typo.body2">@GetInitials(User?.UserName)</MudText>
 					}
-				</MudBlazor.MudAvatar>
-				<MudBlazor.MudStack Spacing="0">
-					<MudBlazor.MudText Typo="MudBlazor.Typo.body2" Style="font-weight:500">@User.UserName</MudBlazor.MudText>
-					<MudBlazor.MudText Typo="MudBlazor.Typo.body2" Style="color:#666666">@User.NumberOfRecipes recept</MudBlazor.MudText>
-					<MudBlazor.MudText Typo="MudBlazor.Typo.body2" Style="color:#666666">@User.AverageRating.ToString("0.0#") av 5 (@User.NumberOfRatings röster)</MudBlazor.MudText>
-				</MudBlazor.MudStack>
-			</MudBlazor.MudStack>
-			<MudBlazor.MudIcon Icon="@MudBlazor.Icons.Material.Filled.ChevronRight" Color="MudBlazor.Color.Primary" Size="MudBlazor.Size.Small" />
-		</MudBlazor.MudStack>
+				</MudAvatar>
+				<MudStack Spacing="0">
+					<MudText Typo="Typo.body2" Style="font-weight:500">@User.UserName</MudText>
+					<MudText Typo="Typo.body2" Style="color:#666666">@User.NumberOfRecipes recept</MudText>
+					<MudText Typo="Typo.body2" Style="color:#666666">@User.AverageRating.ToString("0.0#") av 5 (@User.NumberOfRatings röster)</MudText>
+				</MudStack>
+			</MudStack>
+			<MudIcon Icon="@Icons.Material.Filled.ChevronRight" Color="Color.Primary" Size="Size.Small" />
+		</MudStack>
 	</div>
 }
 else
 {
 	<!-- Skeleton -->
-	<MudBlazor.MudStack Row="true"
-						Style="height: 88px; padding-left:12px"
-						AlignItems="MudBlazor.AlignItems.Center">
-		<MudBlazor.MudSkeleton SkeletonType="MudBlazor.SkeletonType.Circle" Width="56px" Height="56px" />
-		<MudBlazor.MudStack Spacing="0">
-			<MudBlazor.MudSkeleton Width="160"/>
-			<MudBlazor.MudSkeleton />
-			<MudBlazor.MudSkeleton />
-		</MudBlazor.MudStack>
-	</MudBlazor.MudStack>
+	<MudStack Row="true"
+			  Style="height: 88px; padding-left:12px"
+			  AlignItems="AlignItems.Center">
+		<MudSkeleton SkeletonType="SkeletonType.Circle" Width="56px" Height="56px" />
+		<MudStack Spacing="0">
+			<MudSkeleton Width="160"/>
+			<MudSkeleton />
+			<MudSkeleton />
+		</MudStack>
+	</MudStack>
 }

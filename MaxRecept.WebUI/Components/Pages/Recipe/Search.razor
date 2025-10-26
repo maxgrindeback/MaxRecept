@@ -10,55 +10,55 @@
 <div style="background:linear-gradient(to right, #fafafa 50%, #f1ede3 50%);">
     <div class="row content-centered">
         <div class="col-md-4 mb-4 mt-4" style="background-color:#fafafa; height:100%">
-            <MudBlazor.MudText Typo="MudBlazor.Typo.h4" Class="mb-3">Hitta recept</MudBlazor.MudText>
+            <MudText Typo="Typo.h4" Class="mb-3">Hitta recept</MudText>
 
-            <MudBlazor.MudStack Spacing="1">
+            <MudStack Spacing="1">
 
                 <!-- Search text -->
-                <MudBlazor.MudTextField @bind-Value="Query"
-                                        @bind-Value:after="GetRecipes"
-                                        FullWidth="true"
-                                        Label="Sök efter recept"
-                                        MaxLength="100"
-                                        Variant="MudBlazor.Variant.Outlined"
-                                        Style="background-color:#fefefe"
-                                        Margin="MudBlazor.Margin.Normal" />
+                <MudTextField @bind-Value="Query"
+                              @bind-Value:after="GetRecipes"
+                              FullWidth="true"
+                              Label="Sök efter recept"
+                              MaxLength="100"
+                              Variant="Variant.Outlined"
+                              Style="background-color:#fefefe"
+                              Margin="Margin.Normal" />
 
                 <!-- Sort by -->
-                <MudBlazor.MudSelect Label="Sortera efter"
-                                     @bind-Value="SelectedSortBy"
-                                     FullWidth="true"
-                                     Variant="MudBlazor.Variant.Outlined"
-                                     Dense="true">
+                <MudSelect Label="Sortera efter"
+                           @bind-Value="SelectedSortBy"
+                           FullWidth="true"
+                           Variant="Variant.Outlined"
+                           Dense="true">
                     @foreach (var option in sortByOptions)
                     {
-                        <MudBlazor.MudSelectItem Value="option.Key">
+                        <MudSelectItem Value="option.Key">
                             @option.Value
-                        </MudBlazor.MudSelectItem>
+                        </MudSelectItem>
                     }
-                </MudBlazor.MudSelect>
+                </MudSelect>
 
                 <!-- Sort order -->
-                <MudBlazor.MudSelect Label="Sorteringsordning"
-                                     @bind-Value="SelectedSortOrder"
-                                     FullWidth="true"
-                                     Variant="MudBlazor.Variant.Outlined"
-                                     Dense="true">
+                <MudSelect Label="Sorteringsordning"
+                           @bind-Value="SelectedSortOrder"
+                           FullWidth="true"
+                           Variant="Variant.Outlined"
+                           Dense="true">
                     @foreach (var option in sortOrderOptions)
                     {
-                        <MudBlazor.MudSelectItem Value="option.Key">
+                        <MudSelectItem Value="option.Key">
                             @option.Value
-                        </MudBlazor.MudSelectItem>
+                        </MudSelectItem>
                     }
-                </MudBlazor.MudSelect>
+                </MudSelect>
 
                 <!-- Liked -->
                 <AuthorizeView>
                     <Authorized>
-                        <MudBlazor.MudCheckBox @bind-Value="@OnlyLiked"
-                                               Label="Gillade"
-                                               Dense="true"
-                                               Ripple="false" />
+                        <MudCheckBox @bind-Value="@OnlyLiked"
+                                     Label="Gillade"
+                                     Dense="true"
+                                     Ripple="false" />
                     </Authorized>
                 </AuthorizeView>
 
@@ -105,26 +105,26 @@
                 </Microsoft.FluentUI.AspNetCore.Components.FluentAutocomplete>
 
                 <!-- Match all ingredients -->
-                <MudBlazor.MudCheckBox @bind-Value="@MatchAllIngredients"
+                <MudCheckBox @bind-Value="@MatchAllIngredients"
                                        Label="Endast recept med alla valda ingredienser"
                                        Dense="true"
                                        Ripple="false" />
 
                 <!-- Buttons -->
-                <MudBlazor.MudButton Variant="MudBlazor.Variant.Outlined"
-                                     Color="MudBlazor.Color.Error"
-                                     StartIcon="@MudBlazor.Icons.Material.Filled.Delete"
-                                     DropShadow="false"
-                                     OnClick="ClearFilters">
+                <MudButton Variant="Variant.Outlined"
+                           Color="Color.Error"
+                           StartIcon="@Icons.Material.Filled.Delete"
+                           DropShadow="false"
+                           OnClick="ClearFilters">
                     Rensa filter
-                </MudBlazor.MudButton>
-                <MudBlazor.MudButton Variant="MudBlazor.Variant.Filled"
-                                     Color="MudBlazor.Color.Primary"
-                                     DropShadow="false"
-                                     OnClick="GetRecipes">
+                </MudButton>
+                <MudButton Variant="Variant.Filled"
+                           Color="Color.Primary"
+                           DropShadow="false"
+                           OnClick="GetRecipes">
                     Sök
-                </MudBlazor.MudButton>
-            </MudBlazor.MudStack>
+                </MudButton>
+            </MudStack>
         </div>
 
         <div class="col-md-8" style="background-color:#f1ede3; padding-bottom:2rem;">

@@ -1,17 +1,17 @@
 ﻿<a href="/ViewRecipe/@Recipe.Id" style="text-decoration: none; color: inherit;">
-	<MudBlazor.MudCard Elevation="1" Outlined="false">
-		<MudBlazor.MudCardMedia Image="@Recipe?.Image?.Url" Height="280" />
-		<MudBlazor.MudCardContent>
-			<MudBlazor.MudText Typo="MudBlazor.Typo.body1">@Recipe?.Name</MudBlazor.MudText>
-			<MudBlazor.MudText Typo="MudBlazor.Typo.body2">@Recipe?.ActiveMinutes min</MudBlazor.MudText>
-			<MudBlazor.MudStack Row="true"
-								Spacing="1">
-				<MudBlazor.MudRating Color="MudBlazor.Color.Primary"
-									 Size="MudBlazor.Size.Small"
-									 SelectedValue="(int)Math.Round(Recipe?.Rating ?? 0)"
-									 ReadOnly="true" Style="pointer-events: none !important;"/>
-				<MudBlazor.MudText Typo="MudBlazor.Typo.body2">(@Recipe?.NumberOfRatings)</MudBlazor.MudText>
-			</MudBlazor.MudStack>
-		</MudBlazor.MudCardContent>
-	</MudBlazor.MudCard>
+	<MudCard Elevation="1" Outlined="false">
+		<MudCardMedia Image="@Recipe?.Image?.Url" Height="280" />
+		<MudCardContent>
+			<MudText Typo="Typo.body1">@Recipe?.Name</MudText>
+			<MudText Typo="Typo.body2">@Recipe?.ActiveMinutes min</MudText>
+			<MudStack Row="true"
+					  Spacing="1">
+				<MudRating Color="Color.Primary"
+						   Size="Size.Small"
+						   SelectedValue="(int)Math.Round(Recipe?.Rating ?? 0)"
+						   ReadOnly="true" Style="pointer-events: none !important;"/>
+				<MudText Typo="Typo.body2">(@Recipe?.NumberOfRatings)</MudText>
+			</MudStack>
+		</MudCardContent>
+	</MudCard>
 </a>

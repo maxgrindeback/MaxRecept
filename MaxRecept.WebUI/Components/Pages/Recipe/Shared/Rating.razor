@@ -7,21 +7,25 @@
 	{
 		<div class="d-flex flex-row justify-content-between align-items-start">
 			<div>
-				<MudBlazor.MudStack Row="true" AlignItems="MudBlazor.AlignItems.Center">
-					<MudBlazor.MudRating @key="@ratingKey"
+				<MudStack Row="true" AlignItems="AlignItems.Center">
+					<MudRating @key="@ratingKey"
 										 @bind-SelectedValue="RatingValueDisplay"
 										 @onclick:stopPropagation="true"
 										 @bind-SelectedValue:after="OnStarClick"
-										 Color="MudBlazor.Color.Primary" />
-					<MudBlazor.MudText Typo="MudBlazor.Typo.body2">@RecipeRating.Rating.ToString("0.0#") av 5 (@RecipeRating.NumberOfRatings betyg)</MudBlazor.MudText>
-				</MudBlazor.MudStack>
+										 Color="Color.Primary" />
+					<MudText Typo="Typo.body2">@RecipeRating.Rating.ToString("0.0#") av 5 (@RecipeRating.NumberOfRatings betyg)</MudText>
+				</MudStack>
 
 				@if (RecipeRating.UserRating > 0)
 				{
-					<MudBlazor.MudText Typo="MudBlazor.Typo.body2" Style="color:#666666">Du har gett betyget @RecipeRating.UserRating av 5</MudBlazor.MudText>
+					<MudText Typo="Typo.body2"
+							 Class="mt-1"
+							 Style="color:#666666">
+						Du har gett betyget @RecipeRating.UserRating av 5
+					</MudText>
 				}
 			</div>
-			<MudBlazor.MudIcon Icon="@MudBlazor.Icons.Material.Filled.ChevronRight" Color="MudBlazor.Color.Primary" Size="MudBlazor.Size.Small" />
+			<MudIcon Icon="@Icons.Material.Filled.ChevronRight" Color="Color.Primary" Size="Size.Small" />
 		</div>
 	}
 </div>	

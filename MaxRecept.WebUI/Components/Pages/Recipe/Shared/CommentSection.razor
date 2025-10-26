@@ -1,4 +1,4 @@
-﻿<MudBlazor.MudText Class="mb-2" Typo="MudBlazor.Typo.h4">@(Comments != null ? "Kommentarer (" + TotalCommentCount + ")" : "Kommentarer")</MudBlazor.MudText>
+﻿<MudText Class="mb-2" Typo="Typo.h4">@(Comments != null ? "Kommentarer (" + TotalCommentCount + ")" : "Kommentarer")</MudText>
 
 <div class="mb-3">
 	<CommentInput RecipeId="RecipeId" OnCommentAdded="OnCommentAdded" />
@@ -17,11 +17,11 @@
 	}
 	else
 	{
-		<MudBlazor.MudText Class="mt-4" Typo="MudBlazor.Typo.body2">Det finns inga kommentarer att visa</MudBlazor.MudText>
+		<MudText Class="mt-4" Typo="Typo.body2">Det finns inga kommentarer att visa</MudText>
 	}
 }
 else
 {
 	<!-- Loading -->
-	<MudBlazor.MudProgressCircular Color="MudBlazor.Color.Default" Indeterminate="true" />
+	<MudProgressCircular Color="Color.Default" Indeterminate="true" />
 }

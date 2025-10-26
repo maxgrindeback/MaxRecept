@@ -13,30 +13,29 @@ else
 {
     <div class="content-centered">
         <EditForm Model="@User" OnValidSubmit="OnValidSubmitAsync" FormName="profile">
-            <MudBlazor.MudText Typo="MudBlazor.Typo.h4">Profil</MudBlazor.MudText>
+            <MudText Typo="Typo.h4">Profil</MudText>
             <DataAnnotationsValidator />
             <ValidationSummary class="text-danger" role="alert" />
 
-            <MudBlazor.MudStack AlignItems="MudBlazor.AlignItems.Start">
-                <MudBlazor.MudTextField @bind-Value="User!.UserName"
-                                        Label="Användarnamn"
-                                        Variant="MudBlazor.Variant.Outlined"
-                                        Margin="MudBlazor.Margin.Dense">
-                </MudBlazor.MudTextField>
+            <MudStack AlignItems="AlignItems.Start">
+                <MudTextField @bind-Value="User!.UserName"
+                              Label="Användarnamn"
+                              Variant="Variant.Outlined"
+                              Margin="Margin.Dense" />
                 <ValidationMessage For="() => User.UserName" />
 
-                <MudBlazor.MudText Typo="MudBlazor.Typo.body1">Profilbild</MudBlazor.MudText>
+                <MudText Typo="Typo.body1">Profilbild</MudText>
 
                 @if (!string.IsNullOrEmpty(User.ProfilePictureUrl))
                 {
-                    <MudBlazor.MudButton Variant="MudBlazor.Variant.Outlined"
-                                         Size="MudBlazor.Size.Medium"
-                                         Color="MudBlazor.Color.Error"
-                                         StartIcon="@MudBlazor.Icons.Material.Filled.Delete"
-                                         DropShadow="false"
-                                         OnClick="RemoveImage">
+                    <MudButton Variant="Variant.Outlined"
+                               Size="Size.Medium"
+                               Color="Color.Error"
+                               StartIcon="@Icons.Material.Filled.Delete"
+                               DropShadow="false"
+                               OnClick="RemoveImage">
                         Ta bort bild
-                    </MudBlazor.MudButton>
+                    </MudButton>
                     <img src="@User.ProfilePictureUrl" style="max-width: 100px; max-height: 100px;" />
                 }
                 else
@@ -44,15 +43,15 @@ else
                     <ImagePicker OnImageUploaded="result => HandleImageUpload(result)" />
                 }
 
-                <MudBlazor.MudButton Variant="MudBlazor.Variant.Filled"
-                                     Size="MudBlazor.Size.Medium"
-                                     Color="MudBlazor.Color.Primary"
-                                     StartIcon="@MudBlazor.Icons.Material.Filled.Save"
-                                     DropShadow="false"
-                                     ButtonType="MudBlazor.ButtonType.Submit">
+                <MudButton Variant="Variant.Filled"
+                           Size="Size.Medium"
+                           Color="Color.Primary"
+                           StartIcon="@Icons.Material.Filled.Save"
+                           DropShadow="false"
+                           ButtonType="ButtonType.Submit">
                     Spara
-                </MudBlazor.MudButton>
-            </MudBlazor.MudStack>
+                </MudButton>
+            </MudStack>
         </EditForm>
     </div>
 }

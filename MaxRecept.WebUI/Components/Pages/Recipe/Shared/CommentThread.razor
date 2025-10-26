@@ -3,47 +3,47 @@
 {
     <div style="@Padding">
         <div class="mb-3">
-            <MudBlazor.MudStack Row="true"
-					AlignItems="MudBlazor.AlignItems.Center"
-                    Wrap="MudBlazor.Wrap.Wrap">
+            <MudStack Row="true"
+					  AlignItems="AlignItems.Center"
+                      Wrap="Wrap.Wrap">
 
                 <!-- Avatar -->
-                <MudBlazor.MudAvatar Style="background-color:#3571B6;color:#ffffff;">
+                <MudAvatar Style="background-color:#3571B6;color:#ffffff;">
                     @if (IsAnonymous)
                     {
-                        <MudBlazor.MudText Typo="MudBlazor.Typo.body2">A</MudBlazor.MudText>
+                        <MudText Typo="Typo.body2">A</MudText>
                     }
                     else if (Comment?.User?.ProfilePictureUrl != null)
                     {
-                        <MudBlazor.MudImage Src="@Comment?.User?.ProfilePictureUrl"></MudBlazor.MudImage>
+                        <MudImage Src="@Comment?.User?.ProfilePictureUrl"></MudImage>
                     }
                     else
                     {
-                        <MudBlazor.MudText Typo="MudBlazor.Typo.body2">@GetInitials(Comment?.DisplayName)</MudBlazor.MudText>
+                        <MudText Typo="Typo.body2">@GetInitials(Comment?.DisplayName)</MudText>
                     }
-                </MudBlazor.MudAvatar>
+                </MudAvatar>
                 <div>
                     <div class="d-flex gap-2">
 
                         @* User DisplayName *@
                         @if (Comment.IsDeleted || IsAnonymous)
                         {
-                            <MudBlazor.MudText Class="mt-2" Typo="MudBlazor.Typo.body2" Style="color:#5e5e5e;">
+                            <MudText Class="mt-2" Typo="Typo.body2" Style="color:#5e5e5e;">
                                 <b><i>@(Comment.IsDeleted ? "Borttagen" : "Anonym")</i></b>
-                            </MudBlazor.MudText>
+                            </MudText>
                         }
                         else
                         {
-                            <MudBlazor.MudText Typo="MudBlazor.Typo.body2">
+                            <MudText Typo="Typo.body2">
                                 <b>@Comment.DisplayName</b>
-                            </MudBlazor.MudText>
+                            </MudText>
                         }
 
                         @if (Comment.User == null && !IsAnonymous)
                         {   
-                            <MudBlazor.MudText Typo="MudBlazor.Typo.body2" Style="color:#5e5e5e;">
+                            <MudText Typo="Typo.body2" Style="color:#5e5e5e;">
                                 (gästanvändare)
-                            </MudBlazor.MudText>
+                            </MudText>
                         }
                     </div>
 
@@ -51,45 +51,45 @@
                     <div class="d-flex gap-2">
                         @if (ReplyTo != null)
                         {
-                            <MudBlazor.MudIcon Icon="@MudBlazor.Icons.Material.Filled.Reply" Color="MudBlazor.Color.Dark" Size="MudBlazor.Size.Small" />
-                            @* <MudBlazor.MudIcon Icon="@MudBlazor.Icons.Material.Filled.SubdirectoryArrowLeft" Color="MudBlazor.Color.Dark" Size="MudBlazor.Size.Small" /> *@
+                            <MudIcon Icon="@Icons.Material.Filled.Reply" Color="Color.Dark" Size="Size.Small" />
+                            @* <MudIcon Icon="@Icons.Material.Filled.SubdirectoryArrowLeft" Color="Color.Dark" Size="Size.Small" /> *@
                             @* TODO vilken ser bäst ut? *@
-                            <MudBlazor.MudText Typo="MudBlazor.Typo.body2" Style="color:#5e5e5e;">
+                            <MudText Typo="Typo.body2" Style="color:#5e5e5e;">
                                 @ReplyTo
-                            </MudBlazor.MudText>
+                            </MudText>
                         }
                     </div>
                     @* Comment date *@
-                    <MudBlazor.MudText Typo="MudBlazor.Typo.body2" Style="color:#5e5e5e;">
+                    <MudText Typo="Typo.body2" Style="color:#5e5e5e;">
                         <i>@Comment.CreatedAtUtc</i>
-                    </MudBlazor.MudText>
+                    </MudText>
                 </div>
-            </MudBlazor.MudStack>
+            </MudStack>
 
             @* Comment text *@
             @if (Comment.IsDeleted)
             {
-                <MudBlazor.MudText Typo="MudBlazor.Typo.body2" Style="color:#5e5e5e;" Class="mt-3">
+                <MudText Typo="Typo.body2" Style="color:#5e5e5e;" Class="mt-3">
                     <i>Kommentaren har tagits bort</i>
-                </MudBlazor.MudText>
+                </MudText>
             }
             else
             {
-                <MudBlazor.MudText Typo="MudBlazor.Typo.body2" Class="mt-3">
+                <MudText Typo="Typo.body2" Class="mt-3">
                     @Comment.Text
-                </MudBlazor.MudText>
+                </MudText>
             }
 
-            <MudBlazor.MudStack Row="true"
-					            AlignItems="MudBlazor.AlignItems.Center"
-                                Class="mt-2"
-                                Spacing="4">
+            <MudStack Row="true"
+                      AlignItems="AlignItems.Center"
+                      Class="mt-2"
+                      Spacing="4">
                 @* Toggle show replies *@
                 @if (Comment.Replies?.Any() ?? false)
                 {
                     <div class="text-button d-flex align-items-center gap-1" @onclick="ToggleShowReplies">
-                        <MudBlazor.MudIcon Icon="@(RepliesAreVisible ? MudBlazor.Icons.Material.Filled.KeyboardArrowUp : MudBlazor.Icons.Material.Filled.KeyboardArrowDown)"
-                                           Size="MudBlazor.Size.Small" />
+                        <MudIcon Icon="@(RepliesAreVisible ? Icons.Material.Filled.KeyboardArrowUp : Icons.Material.Filled.KeyboardArrowDown)"
+                                 Size="Size.Small" />
                         @(RepliesAreVisible ? "Dölj svar" : "Visa svar")
                     </div>
                 }
@@ -97,8 +97,8 @@
                 {
                     @* Reply button *@
                     <div class="text-button d-flex align-items-center gap-1" @onclick="ToggleReplyInput">
-                        <MudBlazor.MudIcon Icon="@(ShowReplyInput ? MudBlazor.Icons.Material.Filled.KeyboardArrowUp : MudBlazor.Icons.Material.Filled.KeyboardArrowDown)"
-                                           Size="MudBlazor.Size.Small" />
+                        <MudIcon Icon="@(ShowReplyInput ? Icons.Material.Filled.KeyboardArrowUp : Icons.Material.Filled.KeyboardArrowDown)"
+                                 Size="Size.Small" />
                         Svara
                     </div>
 
@@ -109,7 +109,7 @@
                     }
 
                 }
-            </MudBlazor.MudStack>
+            </MudStack>
 
             @if (ShowReplyInput)
             {
