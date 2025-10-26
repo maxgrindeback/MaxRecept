@@ -59,7 +59,7 @@
                 <MudButton Href="/Search" Color="Color.Inherit" Variant="Variant.Text" Class="mx-1 px-3">Alla recept</MudButton>
                 <MudButton Href="/EditRecipe" Color="Color.Inherit" Variant="Variant.Text" Class="mx-1 px-3">Skapa recept</MudButton>
             </MudStack>
-            <MudStack Row="true">
+            <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
                 <MudTextField @ref="_search"
                               @bind-Value="_query"
                               Immediate="true"
@@ -71,12 +71,23 @@
                               OnKeyDown="OnSearchKeyDown"
                               OnAdornmentClick="HandleSearch"
                               MaxLength="100"
+                              Class="me-5"
                               Style="width:320px;background:#fefefe; border-radius: 4px;" />
                 <AuthorizeView>
                     <Authorized>
+                        <MudAvatar Style="background-color:#ffaaaa;color:#ffffff;" Size="MudBlazor.Size.Medium">
+                            @if (_user?.ProfilePictureUrl != null)
+                            {
+                                <MudImage Src="@_user?.ProfilePictureUrl"></MudImage>
+                            }
+                            else
+                            {
+                                <MudText Typo="MudBlazor.Typo.body2">@GetInitials(_user?.UserName)</MudText>
+                            }
+                        </MudAvatar>
                         <MudMenu Color="Color.Inherit" Variant="Variant.Text" Label="@(_user?.UserName ?? "")" EndIcon="@Icons.Material.Filled.KeyboardArrowDown">
                             <MudMenuItem Href="/Account/Manage">Mitt konto</MudMenuItem>
-                            <MudMenuItem Href="/Liked">Mina gillade recept</MudMenuItem>
+                            <MudMenuItem Href="/Search?onlyLiked=true">Mina gillade recept</MudMenuItem>
                             <MudMenuItem Href="/Account/Logout">Logga ut</MudMenuItem>
                         </MudMenu>
                     </Authorized>
