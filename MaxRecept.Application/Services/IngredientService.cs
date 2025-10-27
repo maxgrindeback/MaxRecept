@@ -43,6 +43,7 @@ public class IngredientService(IIngredientRepository ingredientRepository) : IIn
 
     public async Task<IEnumerable<AutocompleteOptionDto>> GetIngredientAutocompleteOptionsFromIngredientIds(IEnumerable<int> ingredientIds)
     {
+        // Not in use at the moment since we're loading all the data into the search page, might be in use later if we add the search feature back
         return await _ingredientRepository.GetIngredientAutocompleteOptionsFromIngredientIds(ingredientIds);
     }
 }

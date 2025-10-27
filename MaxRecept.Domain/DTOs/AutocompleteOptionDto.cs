@@ -12,4 +12,6 @@ public class AutocompleteOptionDto
 		Label = label;
         Category = category;
     }
+
+    public override string ToString() => Label ?? string.Empty; 
 }

@@ -14,6 +14,7 @@ public class RecipeTagService(IRecipeTagRepository recipeTagRepository) : IRecip
 
     public async Task<IEnumerable<AutocompleteOptionDto>> GetRecipeTagAutocompleteOptionsFromRecipeTagIds(IEnumerable<int> recipeTagIds)
     {
+        // Not in use at the moment since we're loading all the data into the search page, might be in use later if we add the search feature back
         return await _recipeTagRepository.GetRecipeTagAutocompleteOptionsFromRecipeTagIds(recipeTagIds);
     }
     public async Task<IEnumerable<RecipeTagDto>> GetAllRecipeTagsAsync()

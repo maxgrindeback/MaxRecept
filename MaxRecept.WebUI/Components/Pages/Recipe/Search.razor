@@ -2,6 +2,8 @@
 @using MaxRecept.Domain.DTOs
 @using MaxRecept.WebUI.Components.Shared
 @using MaxRecept.WebUI.Components.Pages.Recipe.Shared
+@using MudExtensions
+
 @rendermode InteractiveServer
 @* @inject AccentBaseColor AccentBaseColor *@
 
@@ -63,46 +65,65 @@
                 </AuthorizeView>
 
                 <!-- Tags -->
-                <Microsoft.FluentUI.AspNetCore.Components.FluentAutocomplete TOption="AutocompleteOptionDto"
-                                    AutoComplete="off"
-                                    Autofocus="false"
-                                    Label="Taggar"
-                                    Width="100%"
-                                    Placeholder="Taggar"
-                                    OnOptionsSearch="@OnRecipeTagSearchAsync"
-                                    MaximumSelectedOptions="50"
-                                    OptionText="@(item => item.Label)"
-                                    OptionDisabled="@(item => item.IsGroupHeader)"
-                                    MaximumOptionsSearch="99999"
-                                    @bind-SelectedOptions="@SelectedTags" />
+                <!-- wait until tags are loaded before rendering, otherwise they won't show -->
+                @if (_tagOptions.Any())
+                {
+                    <MudComboBox T="AutocompleteOptionDto"
+                                 Editable="true"
+                                 Label="Taggar"
+                                 Variant="Variant.Outlined"
+                                 Dense="Dense.Comfort"
+                                 ChipSize="Size.Medium"
+                                 ChipCloseable="true"
+                                 InputPresenter="ValuePresenter.Chip"
+                                 MultiSelection="true"
+                                 Clearable="true"
+                                 @bind-SelectedValues="_selectedTags">
+                        <ChildContent>
+                            @foreach (var opt in _tagOptions)
+                            {
+                                <MudComboBoxItem T="AutocompleteOptionDto" Value="@opt" Text="@opt.Label">
+                                    <MudText Class="pl-4">@opt.Label</MudText>
+                                </MudComboBoxItem>
+                            }
+                        </ChildContent>
+                    </MudComboBox>
+                }
 
                 <!-- Ingredients -->
-                <Microsoft.FluentUI.AspNetCore.Components.FluentAutocomplete TOption="AutocompleteOptionDto"
-                                    AutoComplete="off"
-                                    Autofocus="false"
-                                    Label="Ingredienser"
-                                    Width="100%"
-                                    Placeholder="Ingredienser"
-                                    OnOptionsSearch="@OnIngredientSearchAsync"
-                                    MaximumSelectedOptions="50"
-                                    OptionText="@(item => item.Label)"
-                                    OptionDisabled="@(item => item.IsGroupHeader)"
-                                    MaximumOptionsSearch="99999"
-                                    @bind-SelectedOptions="@SelectedIngredients" >
-                    <OptionTemplate Context="item">
-                        @if(item.Category == null){
-                            @item.Label
-                        }
-                        else if (item.IsGroupHeader)
-                        {
-                            <span style="font-weight: bold;">@item.Category</span>
-                        }
-                        else
-                        {
-                            <span style="padding-left: 10px">@item.Label</span>
-                        }
-                    </OptionTemplate>
-                </Microsoft.FluentUI.AspNetCore.Components.FluentAutocomplete>
+                <!-- wait until tags are loaded before rendering, otherwise they won't show -->
+                @if (_ingredientOptions.Any())
+                {
+                    <MudComboBox T="AutocompleteOptionDto"
+                                 Editable="true"
+                                 Label="Ingredienser"
+                                 Variant="Variant.Outlined"
+                                 Dense="Dense.Comfort"
+                                 ChipSize="Size.Medium"
+                                 ChipCloseable="true"
+                                 InputPresenter="ValuePresenter.Chip"
+                                 MultiSelection="true"
+                                 Clearable="true"
+                                 @bind-SelectedValues="_selectedIngredients">
+                        <ChildContent>
+                            @foreach (var opt in _ingredientOptions)
+                            {
+                                if (opt.IsGroupHeader)
+                                {
+                                    <MudText Style="font-weight:600;opacity:.8; padding-left:24px; padding-top:12px;">
+                                        @opt.Category
+                                    </MudText>
+                                }
+                                else
+                                {
+                                    <MudComboBoxItem T="AutocompleteOptionDto" Value="@opt" Text="@opt.Label">
+                                        <MudText Class="pl-4">@opt.Label</MudText>
+                                    </MudComboBoxItem>
+                                }
+                            }
+                        </ChildContent>
+                    </MudComboBox>
+                }
 
                 <!-- Match all ingredients -->
                 <MudCheckBox @bind-Value="@MatchAllIngredients"

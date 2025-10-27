@@ -4,7 +4,6 @@ using MaxRecept.Domain.DTOs;
 using MaxRecept.Domain.Enums;
 using MaxRecept.WebUI.Utilities;
 using Microsoft.AspNetCore.Components;
-using Microsoft.FluentUI.AspNetCore.Components;
 
 namespace MaxRecept.WebUI.Components.Pages.Recipe;
 
@@ -45,71 +44,10 @@ public partial class Search : ComponentBase
     private SortOrderValues SelectedSortOrder { get; set; }
 
 
-    private List<AutocompleteOptionDto> _selectedIngredients = [];
-    private IEnumerable<AutocompleteOptionDto> SelectedIngredients
-    {
-        get => _selectedIngredients;
-        set
-        {
-            // figure out what the user just clicked
-            var incoming = value?.ToList() ?? new();
-
-            // find the difference between the new list and the current one
-            var newlySelected = incoming.Except(_selectedIngredients).ToList();
-            var removed = _selectedIngredients.Except(incoming).ToList();
-
-            if (newlySelected.Count == 1 && _selectedIngredients.Any(x => x.Id == newlySelected[0].Id))
-            {
-                // toggled same item: remove it
-                _selectedIngredients = _selectedIngredients
-                    .Where(i => i.Id != newlySelected[0].Id)
-                    .ToList();
-            }
-            else
-            {
-                // default behavior (add or remove as needed)
-                _selectedIngredients = incoming
-                    .Where(i => !i.IsGroupHeader)
-                    .DistinctBy(i => i.Id)
-                    .ToList();
-            }
-        }
-    }
-
-    private List<AutocompleteOptionDto> _selectedTags = [];
-    private IEnumerable<AutocompleteOptionDto> SelectedTags
-    {
-        get => _selectedTags;
-        set
-        {
-            // figure out what the user just clicked
-            var incoming = value?.ToList() ?? new();
-
-            // find the difference between the new list and the current one
-            var newlySelected = incoming.Except(_selectedTags).ToList();
-            var removed = _selectedTags.Except(incoming).ToList();
-
-            if (newlySelected.Count == 1 && _selectedTags.Any(x => x.Id == newlySelected[0].Id))
-            {
-                // toggled same item: remove it
-                _selectedTags = _selectedTags
-                    .Where(i => i.Id != newlySelected[0].Id)
-                    .ToList();
-            }
-            else
-            {
-                // default behavior (add or remove as needed)
-                _selectedTags = incoming
-                    .Where(i => !i.IsGroupHeader)
-                    .DistinctBy(i => i.Id)
-                    .ToList();
-            }
-        }
-    }
-
-
-
-
+    private IEnumerable<AutocompleteOptionDto> _selectedIngredients = [];
+    private IEnumerable<AutocompleteOptionDto> _ingredientOptions = [];
+    private IEnumerable<AutocompleteOptionDto> _selectedTags = [];
+    private IEnumerable<AutocompleteOptionDto> _tagOptions = [];
     private IEnumerable<RecipeSearchResultDto> searchResults = [];
 
     private readonly Dictionary<SortByValues, string> sortByOptions = new()
@@ -132,6 +70,17 @@ public partial class Search : ComponentBase
         Ingredients ??= string.Empty;
         List<int> recipeTagIds = [];
         List<int> ingredientIds = [];
+
+        _tagOptions = await RecipeTagService.RecipeTagAutocomplete(""); // temporary
+        _ingredientOptions = await IngredientService.IngredientAutocomplete("");
+        _ingredientOptions = _ingredientOptions
+            .GroupBy(i => i.Category)
+            .SelectMany(g =>
+            {
+                var header = new AutocompleteOptionDto("", "", g.Key) { IsGroupHeader = true };
+                return new[] { header }.Concat(g);
+            })
+            .ToList();
 
         if (Tags.Length > 0)
         {
@@ -156,11 +105,17 @@ public partial class Search : ComponentBase
 
         if (ingredientIds.Any())
         {
-            SelectedIngredients = await IngredientService.GetIngredientAutocompleteOptionsFromIngredientIds(ingredientIds);
+            var tagIdStrings = ingredientIds.Select(id => id.ToString()).ToHashSet();
+            _selectedIngredients = _ingredientOptions
+                .Where(opt => tagIdStrings.Contains(opt.Id))
+                .ToList();
         }
         if (recipeTagIds.Any())
         {
-            SelectedTags = await RecipeTagService.GetRecipeTagAutocompleteOptionsFromRecipeTagIds(recipeTagIds);
+            var tagIdStrings = recipeTagIds.Select(id => id.ToString()).ToHashSet();
+            _selectedTags = _tagOptions
+                .Where(opt => tagIdStrings.Contains(opt.Id))
+                .ToList();
         }
 
         // Don't limit to only liked recipes if user is not logged in
@@ -191,50 +146,12 @@ public partial class Search : ComponentBase
         SortOrder = SelectedSortOrder.ToString();
 
         // Build url with selected paramers and navigate to it
-        var searchUrl = UrlBuilder.BuildSearchUrl("/Search", Query, OnlyLiked, SortBy, SortOrder, SelectedTags.Select(i => i.Id), SelectedIngredients.Select(i => i.Id), MatchAllIngredients);
+        var searchUrl = UrlBuilder.BuildSearchUrl("/Search", Query, OnlyLiked, SortBy, SortOrder, _selectedTags.Select(i => i.Id), _selectedIngredients.Select(i => i.Id), MatchAllIngredients);
         NavigationManager.NavigateTo(searchUrl, true);
     }
 
     private void ClearFilters()
     {
         NavigationManager.NavigateTo($"/Search", true);
-    }
-
-    //TODO använd inte fluentui OptionsSearchEventArgs
-
-    private async Task OnIngredientSearchAsync(OptionsSearchEventArgs<AutocompleteOptionDto> e)
-    {
-        if (e.Text.Length < 1)
-        {
-            e.Items = null;
-            return;
-        }
-
-        var items = await IngredientService.IngredientAutocomplete(e.Text);
-
-        if (items.FirstOrDefault()?.Category != null)
-        {
-            // Group items by category
-            items = items
-                .GroupBy(item => item.Category)
-                .SelectMany(group =>
-                {
-                    var header = new AutocompleteOptionDto("", "", group.Key) { IsGroupHeader = true };
-                    var items = group.Select(item => item);
-                    return new[] { header }.Concat(items);
-                });
-        }
-
-        e.Items = items;
-    }
-    
-    private async Task OnRecipeTagSearchAsync(OptionsSearchEventArgs<AutocompleteOptionDto> e)
-    {
-        if (e.Text.Length < 0)
-        {
-            e.Items = null;
-            return;
-        }
-        e.Items = await RecipeTagService.RecipeTagAutocomplete(e.Text);
     }
 }
