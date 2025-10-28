@@ -3,6 +3,7 @@
 @using MaxRecept.WebUI.Components.Shared
 @using Microsoft.AspNetCore.Authorization
 @using Blazored.FluentValidation
+@using MudExtensions
 @rendermode InteractiveServer
 @attribute [Authorize]
 
@@ -81,18 +82,26 @@ else
 								 Style="background-color:#fefefe"
 								 Margin="Margin.Dense" />
 
-				<Microsoft.FluentUI.AspNetCore.Components.FluentAutocomplete TOption="AutocompleteOptionDto"
-									AutoComplete="off"
-									Autofocus="false"
-									Label="Taggar"
-									Width="100%"
-									Placeholder="Taggar"
-									OnOptionsSearch="@OnRecipeTagSearchAsync"
-									MaximumSelectedOptions="50"
-									OptionText="@(item => item.Label)"
-									OptionDisabled="@(item => item.IsGroupHeader)"
-									MaximumOptionsSearch="99999"
-									@bind-SelectedOptions="@SelectedRecipeTags" />
+					<MudComboBox T="AutocompleteOptionDto"
+                                 Editable="true"
+                                 Label="Taggar"
+                                 Variant="Variant.Outlined"
+                                 Dense="Dense.Comfort"
+                                 ChipSize="Size.Medium"
+                                 ChipCloseable="true"
+                                 InputPresenter="ValuePresenter.Chip"
+                                 MultiSelection="true"
+                                 Clearable="true"
+								 @bind-SelectedValues="SelectedRecipeTags">
+                        <ChildContent>
+                            @foreach (var opt in _tagOptions)
+                            {
+                                <MudComboBoxItem T="AutocompleteOptionDto" Value="@opt" Text="@opt.Label">
+                                    <MudText Class="pl-4">@opt.Label</MudText>
+                                </MudComboBoxItem>
+                            }
+                        </ChildContent>
+                    </MudComboBox>
 			</div>
 		</section>
 

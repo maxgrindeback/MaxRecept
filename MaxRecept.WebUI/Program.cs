@@ -7,7 +7,6 @@ using MaxRecept.Infrastructure;
 using MaxRecept.WebUI;
 using MaxRecept.WebUI.Components;
 using MaxRecept.WebUI.Mappers;
-using Microsoft.FluentUI.AspNetCore.Components;
 using MudBlazor;
 using MudBlazor.Services;
 using Serilog;
@@ -26,7 +25,6 @@ builder.Host.UseSerilog((context, configuration) =>
     configuration.ReadFrom.Configuration(context.Configuration));
 builder.Services.AddHttpClient();
 builder.Services.AddHttpContextAccessor();
-builder.Services.AddFluentUIComponents();
 builder.Services.AddBlazoredLocalStorage();
 builder.Services.AddResizeListener();
 builder.Services.AddMudServices(config =>

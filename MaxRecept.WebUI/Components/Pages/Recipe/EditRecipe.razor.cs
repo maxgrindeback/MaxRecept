@@ -4,7 +4,6 @@ using MaxRecept.Application.Services.Interfaces;
 using MaxRecept.Domain.DTOs;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Forms;
-using Microsoft.FluentUI.AspNetCore.Components;
 using MudBlazor;
 
 namespace MaxRecept.WebUI.Components.Pages.Recipe;
@@ -23,25 +22,20 @@ public partial class EditRecipe : ComponentBase
 
     public RecipeDto? Recipe { get; set; }
 
+
+    private IEnumerable<AutocompleteOptionDto> _tagOptions = [];
     private IEnumerable<AutocompleteOptionDto> SelectedRecipeTags
     {
-        get => Recipe!.RecipeTags
-            .Select(tag => new AutocompleteOptionDto(
-                tag.Id.ToString(),
-                tag.TagName ?? "",
-                null))
+        get => _tagOptions
+            .Where(o => !o.IsGroupHeader)
+            .Where(o => Recipe!.RecipeTags.Any(t => t.Id.ToString() == o.Id))
             .ToList();
 
         set
         {
             var incoming = (value ?? Enumerable.Empty<AutocompleteOptionDto>()).ToList();
 
-            var distinct = incoming
-                .Where(i => !i.IsGroupHeader)
-                .DistinctBy(i => i.Id)
-                .ToList();
-
-            Recipe!.RecipeTags = distinct
+            Recipe!.RecipeTags = incoming
                 .Select(opt => new RecipeTagDto
                 {
                     Id = int.Parse(opt.Id),
@@ -69,6 +63,8 @@ public partial class EditRecipe : ComponentBase
         {
             Recipe = await RecipeService.GetEditRecipeByIdAsync(Id.Value);
         }
+
+        _tagOptions = await RecipeTagService.RecipeTagAutocomplete(""); // temporary
 
         // Validate on field change. Needed to validate nested components
         _editContext = new EditContext(Recipe);
@@ -274,45 +270,6 @@ public partial class EditRecipe : ComponentBase
         StateHasChanged();
     }
 
-    // OnSearch
-    //TODO använd inte fluentui OptionsSearchEventArgs
-    private async Task OnIngredientSearchAsync(OptionsSearchEventArgs<AutocompleteOptionDto> e)
-    {
-        if (e.Text.Length < 1)
-        {
-            e.Items = null;
-            return;
-        }
-
-        e.Items = await IngredientService.IngredientAutocomplete(e.Text);
-    }
-    private async Task OnRecipeSearchAsync(OptionsSearchEventArgs<AutocompleteOptionDto> e)
-    {
-        if (e.Text.Length < 1)
-        {
-            e.Items = null;
-            return;
-        }
-
-        e.Items = await RecipeService.RecipeAutocomplete(e.Text);
-    }
-    private async Task OnUnitSearchAsync(OptionsSearchEventArgs<AutocompleteOptionDto> e)
-    {
-        e.Items = await UnitService.UnitAutocomplete(e.Text);
-    }
-    private Func<OptionsSearchEventArgs<AutocompleteOptionDto>, Task> GetIngredientSearchMethod(object ingredientCol)
-    {
-        if (ingredientCol is RecipeAsIngredientDto)
-        {
-            return OnRecipeSearchAsync;
-        }
-        else if (ingredientCol is IngredientAsIngredientDto)
-        {
-            return OnIngredientSearchAsync;
-        }
-        else return null;
-    }
-
     // OnSelect
 	private async Task OnSelectUnitAsync((RecipeIngredientDto unit, int id, string label) args)
     {
@@ -332,15 +289,6 @@ public partial class EditRecipe : ComponentBase
 			//TODO kolla att det är positivt när inga negativa värden finns i testdatan
 		}
 	}
-    private async Task OnRecipeTagSearchAsync(OptionsSearchEventArgs<AutocompleteOptionDto> e)
-    {
-        if (e.Text.Length < 1)
-        {
-            e.Items = null;
-            return;
-        }
-        e.Items = await RecipeTagService.RecipeTagAutocomplete(e.Text);
-    }
 
     private void HandleImageUpload((string originalFileName, string blobFileName, string url) result, ImageDto image)
     {

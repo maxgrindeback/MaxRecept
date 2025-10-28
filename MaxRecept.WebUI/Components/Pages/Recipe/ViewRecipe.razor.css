@@ -145,7 +145,6 @@
 
 #imageCarousel {
     height: auto;
-    /*border: 2px solid var(--neutral-stroke-rest);*/
     border-radius: 6px;
     overflow: hidden;
 }
@@ -214,7 +213,7 @@
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    border: 2px solid var(--accent-foreground-rest);
+    border: 2px solid var(--accent-foreground-rest); /* TODO ta bort fluentui-färg */
     color: var(--accent-foreground-rest);
     font-weight: bold;
     font-size: 14px;
