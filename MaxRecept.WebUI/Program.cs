@@ -7,8 +7,10 @@ using MaxRecept.Infrastructure;
 using MaxRecept.WebUI;
 using MaxRecept.WebUI.Components;
 using MaxRecept.WebUI.Mappers;
-using Microsoft.FluentUI.AspNetCore.Components;
+using MudBlazor;
+using MudBlazor.Services;
 using Serilog;
+using MudExtensions.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,9 +25,18 @@ builder.Host.UseSerilog((context, configuration) =>
     configuration.ReadFrom.Configuration(context.Configuration));
 builder.Services.AddHttpClient();
 builder.Services.AddHttpContextAccessor();
-builder.Services.AddFluentUIComponents();
 builder.Services.AddBlazoredLocalStorage();
 builder.Services.AddResizeListener();
+builder.Services.AddMudServices(config =>
+{
+    config.SnackbarConfiguration.PositionClass = Defaults.Classes.Position.BottomRight;
+    config.SnackbarConfiguration.PreventDuplicates = false;
+    config.SnackbarConfiguration.NewestOnTop = false;
+    config.SnackbarConfiguration.HideTransitionDuration = 300;
+    config.SnackbarConfiguration.ShowTransitionDuration = 300;
+    config.SnackbarConfiguration.SnackbarVariant = Variant.Filled;
+});
+builder.Services.AddMudExtensions();
 
 // https://github.com/dotnet/aspnetcore/issues/38842 (file input)
 builder.Services
@@ -78,5 +89,5 @@ app.MapRazorComponents<App>()
 
 // Add additional endpoints required by the Identity /Account Razor components.
 app.MapAdditionalIdentityEndpoints();
-
+app.MapStaticAssets();
 app.Run();

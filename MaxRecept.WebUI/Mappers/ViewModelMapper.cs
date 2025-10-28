@@ -1,6 +1,5 @@
 ﻿using Mapster;
 using MaxRecept.Domain.DTOs;
-using MaxRecept.WebUI.Components.ViewModels;
 using System.Collections.Generic;
 
 namespace MaxRecept.WebUI.Mappers;

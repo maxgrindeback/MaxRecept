@@ -24,7 +24,6 @@ public partial class IngredientRow : ComponentBase
 
 
     private IEnumerable<UnitDto> _availableUnits = [];
-	private string _selectedUnitId = "";
     private UnitDto _selectedUnit = default!;
     private double _selectedQuantity;
     private IngredientDisplayInfo? _lastReported;
@@ -32,12 +31,15 @@ public partial class IngredientRow : ComponentBase
     protected override async Task OnInitializedAsync()
 	{
         _selectedUnit = Ingredient.Unit!;
-        _selectedUnitId = _selectedUnit.Id.ToString();
         _selectedQuantity = Ingredient.Quantity;
 
         if (_selectedUnit.Type != UnitType.Other && _selectedUnit.ConversionFactor > 0)
         {
             _availableUnits = await UnitService.GetUnitsWithUnitType(_selectedUnit.Type);
+
+            var match = _availableUnits.FirstOrDefault(u => u.Id == _selectedUnit.Id);
+            if (match is not null)
+                _selectedUnit = match;
         }
 
         _lastReported = new IngredientDisplayInfo
@@ -48,10 +50,8 @@ public partial class IngredientRow : ComponentBase
         };
     }
 
-    private async Task OnUnitChanged(ChangeEventArgs e)
+    private async Task OnUnitChanged()
 	{
-        _selectedUnitId = e.Value?.ToString() ?? "";
-        _selectedUnit = _availableUnits.First(u => u.Id.ToString() == _selectedUnitId);
         await ComputeAndReportAsync();
     }
 

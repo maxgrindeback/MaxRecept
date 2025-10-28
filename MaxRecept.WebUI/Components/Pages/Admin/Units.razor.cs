@@ -1,22 +1,17 @@
-﻿using Mapster;
-using MaxRecept.Application.Services.Interfaces;
+﻿using MaxRecept.Application.Services.Interfaces;
 using MaxRecept.Domain.DTOs;
-using MaxRecept.WebUI.Components.ViewModels;
 using Microsoft.AspNetCore.Components;
-using Microsoft.FluentUI.AspNetCore.Components;
+using MudBlazor;
 
 namespace MaxRecept.WebUI.Components.Pages.Admin;
 
 public partial class Units : ComponentBase
 {
 	[Inject] public required IUnitService UnitService { get; set; }
-    [Inject] public required IToastService ToastService { get; set; }
     [Inject] public required IDialogService DialogService { get; set; }
+    [Inject] public required ISnackbar Snackbar { get; set; }
 
-
-    private readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
-
-    private List<AdminUnitViewModel>? UnitViewModels { get; set; }
+    private List<UnitDto>? UnitDtos { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
@@ -25,62 +20,54 @@ public partial class Units : ComponentBase
 
     private async Task RefreshData()
     {
-        var units = await UnitService.GetAllUnitsAsync();
-        UnitViewModels = units.Adapt<List<AdminUnitViewModel>>();
+        UnitDtos = (await UnitService.GetAllUnitsAsync()).ToList();
     }
 
-    private async Task SaveUnit(AdminUnitViewModel unit)
+    private async Task SaveUnit(UnitDto unit)
     {
         try
         {
             if(unit.Id > 0)
             {
-                await UnitService.UpdateUnitAsync(unit.Adapt<UnitDto>());
+                await UnitService.UpdateUnitAsync(unit);
             }
             else
             {
-                unit.Id = await UnitService.AddUnitAsync(unit.Adapt<UnitDto>());
+                unit.Id = await UnitService.AddUnitAsync(unit);
             }
-            unit.HasUnsavedChanges = false;
-            ToastService.ShowToast(
-                ToastIntent.Success,
-                "Sparat",
-                3000
-            );
+            Snackbar.Add("Sparat", Severity.Success);
         }
         catch (Exception ex)
         {
-            ToastService.ShowToast(
-                ToastIntent.Error,
-                "Kunde inte spara",
-                3000
-            );
+            Snackbar.Add("Kunde inte spara", Severity.Error);
         }
     }
 
     private void AddUnit()
     {
-        if (UnitViewModels == null)
+        if (UnitDtos == null)
             return;
 
-        AdminUnitViewModel unit = new()
+        UnitDto unit = new()
         {
             Id = 0,
             Type = Domain.Enums.UnitType.Other,
-            HasUnsavedChanges = true
         };
 
-        UnitViewModels.Insert(0, unit);
+        UnitDtos.Insert(0, unit);
     }
     
-    private async Task DeleteUnit(AdminUnitViewModel unit)
+    private async Task DeleteUnit(UnitDto unit)
     {
-        var dialog = await DialogService.ShowConfirmationAsync("Är du säker på att du vill ta bort raden? <br />Om den används i ett recept kommer det att misslyckas.", "Ja", "Nej", "Ta bort rad?");
+        var confirmed = await DialogService.ShowMessageBox(
+            title: "Ta bort",
+            message: "Är du säker på att du vill ta bort måttenheten? Om den används i ett recept kommer det inte att gå.",
+            yesText: "Ta bort",
+            cancelText: "Avbryt",
+            options: new DialogOptions { MaxWidth = MaxWidth.ExtraSmall }
+        );
 
-        if ((await dialog.Result).Cancelled)
-        {
-            return;
-        }
+        if (confirmed != true) return;
 
         try
         {
@@ -89,35 +76,18 @@ public partial class Units : ComponentBase
                 var deleted = await UnitService.DeleteUnitAsync(unit.Id);
                 if (deleted)
                 {
-                    ToastService.ShowToast(
-                        ToastIntent.Success,
-                        "Borttagen",
-                        3000
-                    );
-                    UnitViewModels!.Remove(unit);
+                    Snackbar.Add("Borttagen", Severity.Success);
+                    UnitDtos!.Remove(unit);
                 }
                 else
                 {
-                    ToastService.ShowToast(
-                        ToastIntent.Error,
-                        "Kunde inte ta bort",
-                        3000
-                    );
+                    Snackbar.Add("Kunde inte ta bort", Severity.Error);
                 }
             }
         }
         catch (Exception ex)
         {
-            ToastService.ShowToast(
-                ToastIntent.Error,
-                "Något gick fel",
-                3000
-            );
+            Snackbar.Add("Något gick fel", Severity.Error);
         }
-    }
-
-    private static void SetUnsavedChanges(AdminUnitViewModel unit)
-    {
-        unit.HasUnsavedChanges = true;
     }
 }

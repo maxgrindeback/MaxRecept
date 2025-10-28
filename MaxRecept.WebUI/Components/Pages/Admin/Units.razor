@@ -1,57 +1,70 @@
 ﻿@page "/Admin/Units"
 @using MaxRecept.Domain.DTOs
 @using MaxRecept.Domain.Enums
-@using MaxRecept.WebUI.Components.ViewModels
 @rendermode InteractiveServer
 
 <PageTitle>Måttenheter</PageTitle>
 
-<div class="content-centered">
-    <div class="d-flex flex-row align-items-center gap-2">
-        <FluentLabel Typo="Typography.PageTitle" Class="mb-3 mt-3">Måttenheter</FluentLabel>
-        <FluentButton IconEnd="@(new Icons.Filled.Size16.Add())"
-                      Appearance="Appearance.Accent"
-                      OnClick="@AddUnit" />
-    </div>
+<div class="content-centered mt-5">
+    <MudDataGrid T="UnitDto"
+                 Items="UnitDtos"
+                 Bordered="true"
+                 ShowColumnOptions="false"
+                 Dense="true"
+                 Filterable="true"
+                 FilterMode="DataGridFilterMode.ColumnFilterRow"
+                 FilterCaseSensitivity="DataGridFilterCaseSensitivity.CaseInsensitive"
+                 Outlined="true"
+                 ReadOnly="false"
+                 Hover="true"
+                 RowsPerPage="15"
+                 EditMode="DataGridEditMode.Form"
+                 EditTrigger="DataGridEditTrigger.OnRowClick"
+                 CommittedItemChanges="SaveUnit">
+        <ToolBarContent>
+            <MudText Typo="Typo.h6">Måttenheter</MudText>
+            <MudSpacer />            
+            <MudIconButton Variant="Variant.Filled"
+                           Color="Color.Primary"
+                           Size="Size.Small"
+                           DropShadow="false"
+                           Icon="@Icons.Material.Outlined.Add"
+                           OnClick="AddUnit" />
+        </ToolBarContent>
+        <Columns>
+            <!-- Name -->
+            <PropertyColumn Property="x => x.Name" Title="Namn"/>
+            
+            <!-- Type -->
+            <PropertyColumn Property="x => x.Type" Title="Typ">
+                <CellTemplate>
+                    @context.Item.Type  @* or @context.Item.Type.ToString() *@
+                </CellTemplate>
+                <EditTemplate>
+                    <MudSelect T="UnitType" @bind-Value="@context.Item.Type" Variant="Variant.Outlined" Label="Typ">
+                        @foreach (var type in Enum.GetValues<UnitType>())
+                        {
+                            <MudSelectItem T="UnitType" Value="type">@type</MudSelectItem>
+                        }
+                    </MudSelect>
+                </EditTemplate>
+            </PropertyColumn>
 
-    @* Wrapped in div & overflow-column to make select visible. https://github.com/microsoft/fluentui-blazor/issues/217#issuecomment-1919427222 *@
-    <div>
-        <FluentDataGrid TGridItem="AdminUnitViewModel"
-                        Items="UnitViewModels?.AsQueryable()"
-                        Pagination="@_pagination"
-                        GridTemplateColumns="auto auto auto 1fr"
-                        MultiLine="true"
-                        Loading="UnitViewModels == null">
-
-            <TemplateColumn Title="Namn" Context="unit" Align="Align.Start">
-                <FluentTextField @bind-Value=@unit.Name
-                                 @bind-Value:after="() => SetUnsavedChanges(unit)" />
+            <!-- ConversionFactor -->
+            <PropertyColumn Property="x => x.ConversionFactor" Title="Faktor" />
+            
+            <!-- Delete -->
+            <TemplateColumn CellStyle="width:60px;">
+                <CellTemplate>
+                    <MudIconButton Icon="@Icons.Material.Filled.Delete"
+                                   Color="Color.Error"
+                                   Size="Size.Small"
+                                   OnClick="@(() => DeleteUnit(context.Item))" />
+                </CellTemplate>
             </TemplateColumn>
-            <TemplateColumn Title="Typ" Context="unit" Align="Align.Start" Class="overflow-column">
-                <FluentSelect Items="Enum.GetValues<UnitType>()"
-                              TOption="UnitType"
-                              OptionText="@(type => type.ToString())"
-                              OptionValue="@(type => ((int)type).ToString())"
-                              @bind-Value="@unit.UnitTypeIntString"
-                              @bind-Value:after="() => SetUnsavedChanges(unit)" />
-            </TemplateColumn>
-
-            <TemplateColumn Title="Faktor" Context="unit" Align="Align.Start">
-                <FluentNumberField @bind-Value="@unit.ConversionFactor"
-                                   @bind-Value:after="() => SetUnsavedChanges(unit)" />
-            </TemplateColumn>
-
-            <TemplateColumn Context="unit" Align="Align.End">
-                @if (unit.Id > 0){
-                    <FluentButton IconEnd="@(new Icons.Regular.Size16.Delete())"
-                                  Appearance="Appearance.Outline"
-                                  OnClick="@(() => DeleteUnit(unit))" />
-                }
-                <FluentButton IconEnd="@(unit.HasUnsavedChanges ? new Icons.Filled.Size16.Save() : new Icons.Regular.Size16.Save())"
-                              Appearance="unit.HasUnsavedChanges ? Appearance.Accent : Appearance.Outline"
-                              OnClick="@(() => SaveUnit(unit))" />
-            </TemplateColumn>
-        </FluentDataGrid>
-    </div>
-    <FluentPaginator State="@_pagination" />
+        </Columns>
+        <PagerContent>
+            <MudDataGridPager T="UnitDto" PageSizeOptions="[10, 15, 20, 25, 35, 50, 100]" />
+        </PagerContent>
+    </MudDataGrid>
 </div>

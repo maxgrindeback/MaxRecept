@@ -1,14 +1,24 @@
-﻿@* <Card HeaderText="Personliga anteckningar"
-			InfoText="Här kan du spara anteckningar till senare. Om du inte är inloggad sparas dem i din webbläsare.
-								  Om du är inloggad så kopplas dem till ditt konto, då finns det ingen risk att anteckningarna blir borttagna och du kan även se dem om du loggar in på andra enheter">
-	 *@
-	 <div>
-	<FluentLabel Typo="Typography.PageTitle">Personliga anteckningar</FluentLabel>
-	<br />
-	<FluentTextArea Value="@Note"
-					@onchange="SaveNote"
-					Placeholder="Något du vill komma ihåg till nästa gång?"
-					style="width:100%"
-					Rows="6" />
-	 </div>
-@* </Card> *@
+﻿<MudText Typo="Typo.h4" Class="mb-5">Personliga anteckningar</MudText>
+
+<MudTextField @bind-Value="Note"
+			  Placeholder="Något du vill komma ihåg till nästa gång?"
+			  Counter="2000"
+			  MaxLength="2000"
+			  Immediate="true"
+			  Variant="Variant.Outlined"
+			  Style="background-color:#fefefe"
+			  FullWidth="true"
+			  Margin="Margin.Dense"
+			  Lines="6"
+			  AutoGrow="true"
+			  MaxLines="12" />
+
+<MudButton Variant="Variant.Filled"
+		   Size="Size.Small"
+		   Color="Color.Primary"
+		   StartIcon="@Icons.Material.Filled.Save"
+		   DropShadow="false"
+		   OnClick="SaveNote">
+	Spara
+</MudButton>
+@* TODO kolla att maxlength stämmer med db eller sätt ett värde där om det inte finns. kolla vad som är lagom *@

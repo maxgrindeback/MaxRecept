@@ -13,19 +13,29 @@ else
 {
     <div class="content-centered">
         <EditForm Model="@User" OnValidSubmit="OnValidSubmitAsync" FormName="profile">
-            <FluentLabel Typo="Typography.PageTitle">Profil</FluentLabel>
-
+            <MudText Typo="Typo.h4">Profil</MudText>
             <DataAnnotationsValidator />
             <ValidationSummary class="text-danger" role="alert" />
 
-            <FluentStack Orientation="Orientation.Vertical">
-                <FluentTextField Label="Användarnamn" @bind-Value="User!.UserName"></FluentTextField>
+            <MudStack AlignItems="AlignItems.Start">
+                <MudTextField @bind-Value="User!.UserName"
+                              Label="Användarnamn"
+                              Variant="Variant.Outlined"
+                              Margin="Margin.Dense" />
                 <ValidationMessage For="() => User.UserName" />
 
-                <FluentLabel Typo="Typography.Body">Profilbild</FluentLabel>
-                <FluentButton OnClick="RemoveImage">Ta bort bild</FluentButton>
+                <MudText Typo="Typo.body1">Profilbild</MudText>
+
                 @if (!string.IsNullOrEmpty(User.ProfilePictureUrl))
                 {
+                    <MudButton Variant="Variant.Outlined"
+                               Size="Size.Medium"
+                               Color="Color.Error"
+                               StartIcon="@Icons.Material.Filled.Delete"
+                               DropShadow="false"
+                               OnClick="RemoveImage">
+                        Ta bort bild
+                    </MudButton>
                     <img src="@User.ProfilePictureUrl" style="max-width: 100px; max-height: 100px;" />
                 }
                 else
@@ -33,8 +43,15 @@ else
                     <ImagePicker OnImageUploaded="result => HandleImageUpload(result)" />
                 }
 
-                <FluentButton Type="ButtonType.Submit">Spara</FluentButton>
-            </FluentStack>
+                <MudButton Variant="Variant.Filled"
+                           Size="Size.Medium"
+                           Color="Color.Primary"
+                           StartIcon="@Icons.Material.Filled.Save"
+                           DropShadow="false"
+                           ButtonType="ButtonType.Submit">
+                    Spara
+                </MudButton>
+            </MudStack>
         </EditForm>
     </div>
 }

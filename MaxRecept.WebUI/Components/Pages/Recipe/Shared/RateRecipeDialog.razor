@@ -1,19 +1,23 @@
 ﻿@using MaxRecept.Domain.DTOs
 
-@implements IDialogContentComponent<RateRecipeDialogContext>
+@inherits RateRecipeDialogBase
 
-<FluentStack Orientation="Orientation.Vertical"
-             HorizontalAlignment="HorizontalAlignment.Center"
-             VerticalGap="15" >
-    @if (Content.UserId == null){
-        <FluentMessageBar Intent="MessageIntent.Info"
-                          AllowDismiss="false"
-                          FadeIn="false" >
-            Betyget räknas – men logga gärna in så sparas det på ditt konto!
-        </FluentMessageBar>
-    }
-
-    <FluentRating Max="5"
-                  @bind-Value="Content.UserRating" />
-
-</FluentStack>
+<MudDialog Style=" width: 380px; padding:10px;">
+    <DialogContent>
+        <MudStack AlignItems="AlignItems.Center" Style="overflow:hidden">
+            @if (Content.UserId == null)
+            {
+                <MudAlert Severity="Severity.Normal"
+                          Variant="Variant.Outlined" 
+                          Dense="false">
+                    Betyget räknas – men logga gärna in så sparas det på ditt konto!
+                </MudAlert>
+            }
+            <MudRating Color="Color.Primary" @bind-SelectedValue="Content.UserRating" Size="Size.Large" />
+        </MudStack>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">Avbryt</MudButton>
+        <MudButton Color="Color.Primary" OnClick="Save">Spara</MudButton>
+    </DialogActions>
+</MudDialog>

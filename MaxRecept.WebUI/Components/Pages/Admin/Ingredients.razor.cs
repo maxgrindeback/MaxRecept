@@ -1,68 +1,70 @@
-﻿using Mapster;
-using MaxRecept.Application.Services;
-using MaxRecept.Application.Services.Interfaces;
+﻿using MaxRecept.Application.Services.Interfaces;
 using MaxRecept.Domain.DTOs;
-using MaxRecept.WebUI.Components.ViewModels;
 using Microsoft.AspNetCore.Components;
-using Microsoft.FluentUI.AspNetCore.Components;
+using MudBlazor;
 
 namespace MaxRecept.WebUI.Components.Pages.Admin;
 
 public partial class Ingredients : ComponentBase
 {
 	[Inject] public required IIngredientService IngredientService { get; set; }
-    [Inject] public required IToastService ToastService { get; set; }
     [Inject] public required IDialogService DialogService { get; set; }
+    [Inject] public required ISnackbar Snackbar { get; set; }
 
-    private readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
-
-    private List<AdminIngredientViewModel>? IngredientViewModels { get; set; }
+    private List<IngredientDto>? IngredientDtos { get; set; }
     private IEnumerable<IngredientCategoryDto>? Categories { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
-        var ingredients = await IngredientService.GetAllIngredientsAsync();
-        IngredientViewModels = ingredients.Adapt<List<AdminIngredientViewModel>>();
+        IngredientDtos = (await IngredientService.GetAllIngredientsAsync()).ToList();
         Categories = await IngredientService.GetAllIngredientCategoriesAsync();
     }
 
-    private async Task SaveIngredient(AdminIngredientViewModel ingredient)
+    private async Task SaveIngredient(IngredientDto ingredient)
     {
         try
         {
             if(ingredient.Id > 0)
             {
-                await IngredientService.UpdateIngredientAsync(ingredient.Adapt<IngredientDto>());
+                await IngredientService.UpdateIngredientAsync(ingredient);
             }
             else
             {
-                ingredient.Id = await IngredientService.AddIngredientAsync(ingredient.Adapt<IngredientDto>());
+                ingredient.Id = await IngredientService.AddIngredientAsync(ingredient);
             }
-            ingredient.HasUnsavedChanges = false;
-            ToastService.ShowToast(
-                ToastIntent.Success,
-                "Sparat",
-                3000
-            );
+            Snackbar.Add("Sparat", Severity.Success);
         }
         catch (Exception ex)
         {
-            ToastService.ShowToast(
-                ToastIntent.Error,
-                "Kunde inte spara",
-                3000
-            );
+            Snackbar.Add("Kunde inte spara", Severity.Error);
         }
     }
-    
-    private async Task DeleteIngredient(AdminIngredientViewModel ingredient)
-    {
-        var dialog = await DialogService.ShowConfirmationAsync("Är du säker på att du vill ta bort raden? <br />Om den används i ett recept kommer det att misslyckas.", "Ja", "Nej", "Ta bort rad?");
 
-        if ((await dialog.Result).Cancelled)
-        {
+    private void AddIngredient()
+    {
+        if (IngredientDtos == null)
             return;
-        }
+
+        IngredientDto ingredient = new()
+        {
+            Id = 0,
+            IngredientCategoryId = 1,
+        };
+
+        IngredientDtos.Insert(0, ingredient);
+    }
+
+    private async Task DeleteIngredient(IngredientDto ingredient)
+    {
+        var confirmed = await DialogService.ShowMessageBox(
+            title: "Ta bort",
+            message: "Är du säker på att du vill ta bort ingrediensen? Om den används i ett recept kommer det inte att gå.",
+            yesText: "Ta bort",
+            cancelText: "Avbryt",
+            options: new DialogOptions { MaxWidth = MaxWidth.ExtraSmall }
+        );
+
+        if (confirmed != true) return;
 
         try
         {
@@ -71,49 +73,18 @@ public partial class Ingredients : ComponentBase
                 var deleted = await IngredientService.DeleteIngredientAsync(ingredient.Id);
                 if (deleted)
                 {
-                    ToastService.ShowToast(
-                        ToastIntent.Success,
-                        "Borttagen",
-                        3000
-                    );
-                    IngredientViewModels!.Remove(ingredient);
+                    Snackbar.Add("Borttagen", Severity.Success);
+                    IngredientDtos!.Remove(ingredient);
                 }
                 else
                 {
-                    ToastService.ShowToast(
-                        ToastIntent.Error,
-                        "Kunde inte ta bort",
-                        3000
-                    );
+                    Snackbar.Add("Kunde inte ta bort", Severity.Error);
                 }
             }
         }
-        catch (Exception ex)
+        catch (Exception)
         {
-            ToastService.ShowToast(
-                ToastIntent.Error,
-                "Något gick fel",
-                3000
-            );
+            Snackbar.Add("Något gick fel", Severity.Error);
         }
-    }
-    private void AddIngredient()
-    {
-        if (IngredientViewModels == null)
-            return;
-
-        AdminIngredientViewModel ingredient = new()
-        {
-            Id = 0,
-            IngredientCategoryId = 1,
-            HasUnsavedChanges = true
-        };
-
-        IngredientViewModels.Insert(0, ingredient);
-    }
-
-    private static void SetUnsavedChanges(AdminIngredientViewModel ingredient)
-    {
-        ingredient.HasUnsavedChanges = true;
     }
 }

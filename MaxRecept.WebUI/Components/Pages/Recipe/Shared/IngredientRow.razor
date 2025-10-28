@@ -6,61 +6,74 @@
     @if (Ingredient is RecipeAsIngredientDto recipeIngredient)
     {
         <span class="quantity-unit">
-            <FluentLabel Typo="Typography.Subject">
-                @($"{QuantityFormatter.Format(_selectedQuantity)} ")
-                @if (EditUnitMode && Ingredient.Unit!.Type != UnitType.Other && Ingredient.Unit.ConversionFactor > 0)
-                {
-                    <FluentSelect Items="_availableUnits"
-                                  TOption="UnitDto"
-                                  OptionText="@(i => i.Name)"
-                                  OptionValue="@(i => i.Id.ToString())"
-                                  @bind-Value="_selectedUnitId"
-                                  @onchange="OnUnitChanged"
-                                  Style="display: inline-block; width: auto;" />
-                }
-                else
-                {
-                    @($"{_selectedUnit?.Name}")
-                }
-            </FluentLabel>
+            <MudText Typo="Typo.body1">
+                <MudStack Row="true">
+                    @($"{QuantityFormatter.Format(_selectedQuantity)} ")
+                    @if (EditUnitMode && Ingredient.Unit!.Type != UnitType.Other && Ingredient.Unit.ConversionFactor > 0)
+                    {
+                        <MudSelect T="UnitDto"
+                                             Dense="true"
+                                             Variant="Variant.Outlined"
+                                             @bind-Value="_selectedUnit"
+                                             @bind-Value:after="OnUnitChanged"
+                                             Style="display:inline-block;width:auto">
+                            @foreach (var u in _availableUnits)
+                            {
+                                <MudSelectItem T="UnitDto" Value="u">@u.Name</MudSelectItem>
+                            }
+                        </MudSelect>
+                    }
+                    else
+                    {
+                        @($"{_selectedUnit?.Name}")
+                    }
+                </MudStack>
+            </MudText>
         </span>
         <span class="ingredient-name">
             <a href="/ViewRecipe/@recipeIngredient.UsedRecipe?.Id" target="_blank">
-                <FluentLabel Typo="Typography.Subject">
+                <MudText Typo="Typo.body1">
                     @recipeIngredient.UsedRecipe?.Name
-                </FluentLabel>
+                </MudText>
             </a>
         </span>
     }
     else if (Ingredient is IngredientAsIngredientDto standardIngredient)
     {
         <span class="quantity-unit">
-            <FluentLabel Typo="Typography.Subject">
-                @($"{QuantityFormatter.Format(_selectedQuantity)} ")
-                @if (EditUnitMode && Ingredient.Unit!.Type != UnitType.Other && Ingredient.Unit.ConversionFactor > 0)
-                {
-                    <FluentSelect Items="_availableUnits"
-                                  TOption="UnitDto"
-                                  OptionText="@(i => i.Name)"
-                                  OptionValue="@(i => i.Id.ToString())"
-                                  @bind-Value="_selectedUnitId"
-                                  @onchange="OnUnitChanged"
-                                  Style="display: inline-block; width: auto;" />
-                }
-                else
-                {
-                    @($"{_selectedUnit?.Name}")
-                }
-            </FluentLabel>
+            <MudText Typo="Typo.body1">
+                <MudStack Row="true">
+                    @($"{QuantityFormatter.Format(_selectedQuantity)} ")
+                    @if (EditUnitMode && Ingredient.Unit!.Type != UnitType.Other && Ingredient.Unit.ConversionFactor > 0)
+                    {
+                        <MudSelect T="UnitDto"
+                                   Dense="true"
+                                   Variant="Variant.Outlined"
+                                   @bind-Value="_selectedUnit"
+                                   @bind-Value:after="OnUnitChanged"
+                                   Style="display:inline-block;width:auto">
+                            @foreach (var u in _availableUnits)
+                            {
+                                <MudSelectItem T="UnitDto" Value="u">@u.Name</MudSelectItem>
+                            }
+                        </MudSelect>
+                    }
+                    else
+                    {
+                        @($"{_selectedUnit?.Name}")
+                    }
+                </MudStack>
+            </MudText>
+
         </span>
         <span class="ingredient-name">
-            <FluentLabel Typo="Typography.Subject">
+            <MudText Typo="Typo.body1">
                 @standardIngredient.Ingredient?.Name
-            </FluentLabel>
+            </MudText>
         </span>
     }
     else
     {
-        <FluentLabel>Error</FluentLabel>
+        <MudText Typo="Typo.body1">Fel</MudText>
     }
 </div>

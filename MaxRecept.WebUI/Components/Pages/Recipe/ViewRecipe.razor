@@ -10,8 +10,9 @@
 
 @if (Recipe == null)
 {
-	<FluentProgressRing>Laddar recept</FluentProgressRing>
-	//TODO ta bort för det laddar för snabbt
+	<MudProgressCircular Color="Color.Default" Indeterminate="true" />
+
+	//TODO ta bort för det laddar för snabbt ??
 	//Kanske visa det som går innan allt har laddat
 }
 else 
@@ -23,6 +24,23 @@ else
 				<div class="responsive-left">
 					@if (Recipe.Images.Any())
 					{
+						@* TODO använd mudblazor carousel *@
+@* 						<MudCarousel TData="object"
+											   Class="mud-width-full recipe-carousel"
+											   ShowArrows="@(Recipe.Images.Count > 1)"
+											   ShowBullets="@(Recipe.Images.Count > 1)"
+											   EnableSwipeGesture="true"
+											   AutoCycle="false"
+											   Transition="@Transition.Slide">
+							@foreach (var img in Recipe.Images)
+							{
+								<MudCarouselItem>
+									<img src="@img.Url"
+										 alt="Recipe image"
+										 class="recipe-carousel-image" />
+								</MudCarouselItem>
+							}
+						</MudCarousel> *@
 						<div id="imageCarousel" class="carousel slide">
 							@if (Recipe.Images.Count > 1)
 							{
@@ -62,97 +80,110 @@ else
 					<!-- Name and description-->
 					<div class="recipe-info-row">
 						<div class="d-flex flex-row align-items-start justify-content-between">
-							<FluentLabel Typo="Typography.PageTitle">@Recipe?.Name</FluentLabel>
+							<MudText Typo="Typo.h4">@Recipe?.Name</MudText>
+
 							<AuthorizeView>
 								<Authorized>
 									@* TODO: ska kolla om det är ens eget recept *@
-									<FluentAnchor Href=@($"EditRecipe/{Id}") title="Redigera recept">Redigera</FluentAnchor>
+									<MudButton Variant="Variant.Text"
+											   Size="Size.Small"
+											   Color="Color.Primary"
+											   DropShadow="false"
+											   Href="@($"EditRecipe/{Id}")">
+										Redigera
+									</MudButton>
 								</Authorized>
 							</AuthorizeView>
 						</div>
-						<FluentLabel Typo="Typography.Body" Class="mt-3 mb-3">@Recipe?.Description</FluentLabel>
+						<MudText Typo="Typo.body2" Class="mt-3 mb-3">@Recipe?.Description</MudText>
 					</div>
 
 					<!-- Tags -->
 					@if (Recipe.RecipeTags.Any())
 					{
 						<div class="recipe-info-row">
-							<FluentStack HorizontalGap="5" VerticalGap="5" Wrap=true>
+							<MudStack Row="true"
+									  AlignItems="AlignItems.Center"
+									  Wrap="Wrap.Wrap"
+									  Spacing="0">
 
 								@foreach (var tag in Recipe.RecipeTags)
 								{
 									<a href="@("/Search?tags=" + tag.Id)" target="_blank">
-										<FluentBadge Appearance="Appearance.Accent">
-											@tag.TagName
-										</FluentBadge>
+										<MudChip T="string" Color="Color.Default" Size="Size.Medium" Label="true">@tag.TagName</MudChip>
+										@* TODO teste med/utan label och andra färger*@
 									</a>
 								}
-							</FluentStack>
+							</MudStack>
 						</div>
 					}
-					<FluentDivider Role="DividerRole.Presentation" Style="border-color:#6d6d6d;" Class="mt-3" />
+					<MudDivider Style="border-color:black" Class="mt-3"></MudDivider>
 
 					<!-- Created by user -->
 					<CreatedByUser RecipeId="Id"></CreatedByUser>
-					<FluentDivider Role="DividerRole.Presentation" Style="border-color:#6d6d6d;" Class="" />
-					
+					<MudDivider Style="border-color:black"></MudDivider>
+
 					<!-- Rating -->
 					<Rating RecipeId="Id"></Rating>
-					<FluentDivider Role="DividerRole.Presentation" Style="border-color:#6d6d6d" Class="mb-3" />
+					<MudDivider Style="border-color:black" Class="mb-3"></MudDivider>
 
 					<!-- Time to make & clickable icons -->
 					<div class="recipe-info-row">
 						<div class="d-flex flex-row justify-content-between">
 							<div style="min-width:280px; padding-right:25px; border-right: 1px solid #6d6d6d">
-								<FluentStack VerticalAlignment="VerticalAlignment.Center">
-									<FluentIcon Value="@(new Icons.Regular.Size32.Timer())" Color="Color.Accent" />
+								<MudStack Row="true"
+										  AlignItems="AlignItems.Center">
+									<MudIcon Icon="@Icons.Material.Outlined.Timer" Color="Color.Primary" Size="Size.Large" />
+
 									@if (Recipe.TotalMinutes > Recipe.ActiveMinutes)
 									{
 										<div class="d-flex flex-row gap-1">
 											<div class="d-flex flex-column gap-1">
-												<FluentLabel Color="Color.Neutral" Weight="FontWeight.Bold">Aktiv tid:</FluentLabel>
-												<FluentLabel Color="Color.Neutral" Weight="FontWeight.Bold">Total tid:</FluentLabel>
+												<MudText Typo="Typo.body2" Style="font-weight:500">Aktiv tid:</MudText>
+												<MudText Typo="Typo.body2" Style="font-weight:500">Total tid:</MudText>
 											</div>
 											<div class="d-flex flex-column gap-1">
-												<FluentLabel Color="Color.Neutral">@ActiveMinutesFormatted</FluentLabel>
-												<FluentLabel Color="Color.Neutral">@TotalMinutesFormatted</FluentLabel>
+												<MudText Typo="Typo.body2">@ActiveMinutesFormatted</MudText>
+												<MudText Typo="Typo.body2">@TotalMinutesFormatted</MudText>
 											</div>
 										</div>
 									}
 									else
 									{
-										<FluentLabel Color="Color.Neutral">@ActiveMinutesFormatted</FluentLabel>
+										<MudText Typo="Typo.body2">@ActiveMinutesFormatted</MudText>
 									}
-								</FluentStack>
+								</MudStack>
 							</div>
+							@* <MudDivider Style="border-color:black" Vertical="true" FlexItem="false"></MudDivider> *@ @* TODO använd divider istället för border på div *@
 
 							<div class="d-flex flex-row align-items-center justify-content-between" style="align-self: stretch; width: 100%; padding-left:20px; padding-right:20px">
 								<div @onmouseover="OnMouseOverLike" @onmouseout="OnMouseLeavingLike">
 									@if (_mouseOverLike || _hasLikedRecipe)
 									{
-										<FluentIcon Value="@(new Icons.Filled.Size32.Heart())" Color="Color.Error" OnClick="ToggleLike" />
+										<MudIcon Icon="@Icons.Material.Outlined.Favorite" Color="Color.Primary" Size="Size.Large" @onclick="ToggleLike" />
 									}
 									else
 									{
-										<FluentIcon Value="@(new Icons.Regular.Size32.Heart())" Color="Color.Error" />
+										<MudIcon Icon="@Icons.Material.Outlined.FavoriteBorder" Color="Color.Primary" Size="Size.Large" />
 									}
 								</div>
-								<FluentIcon Value="@(new Icons.Regular.Size32.TextBulletListSquare())" Color="Color.Accent" />
-								<FluentIcon Value="@(new Icons.Regular.Size32.Print())" Color="Color.Accent" />
+								<MudIcon Icon="@Icons.Material.Outlined.AddCircleOutline" Color="Color.Primary" Size="Size.Large" @onclick="ToggleLike" />
+								<MudIcon Icon="@Icons.Material.Outlined.Print" Color="Color.Primary" Size="Size.Large" @onclick="ToggleLike" />
 							</div>
 						</div>
 					</div>
-					<FluentDivider Role="DividerRole.Presentation" Style="border-color:#6d6d6d;" Class="mt-3 mb-3" />
+					<MudDivider Style="border-color:black" Class="mb-3 mt-3"></MudDivider>
 
 					<!-- Created & edited datetime -->
-					<FluentStack Orientation="Orientation.Horizontal">
-						<FluentLabel Typo="Typography.Body" Color="Color.Info">Skapat: @Recipe.CreatedDateUtc.ToString("yyyy-MM-dd HH:mm")</FluentLabel>
+					<MudStack Row="true">
+						<MudText Typo="Typo.body2" Style="color:#666666">Skapat: @Recipe.CreatedDateUtc.ToString("yyyy-MM-dd HH:mm")</MudText>
+
 						@if(Recipe.ModifiedDateUtc != Recipe.CreatedDateUtc)
 						{
-							<FluentLabel Typo="Typography.Body" Color="Color.Info">|</FluentLabel>
-							<FluentLabel Typo="Typography.Body" Color="Color.Info">Ändrat: @Recipe.ModifiedDateUtc.ToString("yyyy-MM-dd HH:mm")</FluentLabel>
+							<MudText Typo="Typo.body2" Style="color:#666666">|</MudText>
+							<MudText Typo="Typo.body2" Style="color:#666666">Ändrat: @Recipe.ModifiedDateUtc.ToString("yyyy-MM-dd HH:mm")</MudText>
 						}
-					</FluentStack>
+					</MudStack>
 				</div>
 			</div>
 		</div>
@@ -162,41 +193,55 @@ else
 	<section class="section-ingredients">	
 		<div class="content-centered section-ingredients-inner">
 			<div class="section-ingredients-left">
-				<div class="d-flex flex-row justify-content-between align-items-end mb-4">
-					<FluentLabel Typo="Typography.PageTitle">Ingredienser</FluentLabel>
-					<div class="d-flex flex-row gap-2 align-items-center">
-						<FluentCheckbox @bind-Value="@_editUnitMode" Label="Ändra måttenheter" />
-						<FluentSelect Items="@Enumerable.Range(1, 10).ToArray()"
-										TOption="int"
-										OptionText="@(i => i.ToString() + " portioner")"
-										OptionValue="@(i => i.ToString())"
-										SelectedOption="Recipe!.Servings"
-										Width="150px"
-										@bind-Value="SelectedServings" />
-					</div>
-				</div>
+				<MudStack Row="true"
+						  Justify="Justify.SpaceBetween"
+						  AlignItems="AlignItems.End"
+						  Class="mb-4">
+					<MudText Typo="Typo.h4">Ingredienser</MudText>
+					<MudStack Row="true"
+							  AlignItems="AlignItems.Center">
+						<MudCheckBox @bind-Value="@_editUnitMode"
+									 Label="Ändra måttenheter"
+									 Dense="true"
+									 Ripple="false"/>
 
-				<FluentStack Orientation="Orientation.Vertical">
-					<div style="min-height:134px">
+						<MudSelect T="int"
+								   @bind-Value="_selectedServings"
+								   Variant="Variant.Outlined"
+								   SelectedValues="[Recipe!.Servings]"
+								   Dense="true"
+								   Style="width:180px; background-color:#fefefe;">
+							@foreach (var type in Enumerable.Range(1, 10).ToArray())
+							{
+								<MudSelectItem T="int" Value="type">@type portioner</MudSelectItem>
+							}
+						</MudSelect>
+					</MudStack>
+				</MudStack>
+
+				<div style="min-height:134px">
+					<MudStack Spacing="3">
 						@foreach (var set in Recipe.RecipeIngredientSets!)
 						{
-							if (!string.IsNullOrEmpty(set.Title))
-							{
-								<FluentLabel Typo="Typography.Header" Weight="FontWeight.Bold" Class="mb-2">@set.Title</FluentLabel>
-							}
-							<div class="ingredients-grid">
-								@foreach (var ingredient in set.RecipeIngredients)
+							<div>
+								@if (!string.IsNullOrEmpty(set.Title))
 								{
-									<IngredientRow Ingredient="ingredient"
-												   BaseServings="Recipe.Servings"
-												   SelectedServings="_selectedServings"
-												   EditUnitMode="_editUnitMode"
-												   OnDisplayInfoChanged="HandleIngredientDisplayInfoChanged" />	
+									<MudText Typo="Typo.h6"><b>@set.Title</b></MudText>
 								}
+								<div class="ingredients-grid mt-1">
+									@foreach (var ingredient in set.RecipeIngredients)
+									{
+										<IngredientRow Ingredient="ingredient"
+													   BaseServings="Recipe.Servings"
+													   SelectedServings="_selectedServings"
+													   EditUnitMode="_editUnitMode"
+													   OnDisplayInfoChanged="HandleIngredientDisplayInfoChanged" />	
+									}
+								</div>
 							</div>
 						}
-					</div>
-				</FluentStack>
+					</MudStack>
+				</div>
 			</div>
 
 			<div class="section-ingredients-right">
@@ -208,12 +253,13 @@ else
 	<!-- Instructions -->
 	<section class="section-instructions">
 		<div class="content-centered">
-			<FluentLabel Typo="Typography.PageTitle" Class="mb-4">Instruktioner</FluentLabel>
+			<MudText Typo="Typo.h4" Class="mb-4">Instruktioner</MudText>
+
 			@foreach (var instruction in Recipe.Instructions)
 			{
 				if (!string.IsNullOrEmpty(instruction.Title))
 				{
-					<FluentLabel Typo="Typography.Header" Weight="FontWeight.Bold" Class="mb-2">@instruction.Title</FluentLabel>
+					<MudText Typo="Typo.h6" Class="mb-2"><b>@instruction.Title</b></MudText>
 				}
 				var steps = instruction.Steps.OrderBy(s => s.StepNumber);
 				var lastStepNumber = steps.Last().StepNumber;
@@ -225,7 +271,8 @@ else
 							<div class="d-flex flex-row gap-2">
 								<span class="step-number">@step.StepNumber</span>
 								<div class="d-flex flex-column">
-									<FluentLabel Class="mb-3">@step.Text</FluentLabel>
+									<MudText Typo="Typo.body2" Class="mb-2">@step.Text</MudText>
+
 									@if (step.StepRecipeIngredientIds.Any())
 									{
 										var matchingIngredients = Recipe.RecipeIngredientSets
@@ -247,13 +294,13 @@ else
 													}
 													else if (ingredient is IngredientAsIngredientDto ingredientAsIngredient)
 													{
-														<FluentLabel>
+														<MudText Typo="Typo.body2">
 															@($"{QuantityFormatter.Format(displayInfo.DisplayQuantity)} {displayInfo.DisplayUnit.Name} {ingredientAsIngredient.Ingredient?.Name}")
-														</FluentLabel>
+														</MudText>
 													}
 													else
 													{
-														<FluentLabel>Error</FluentLabel>
+														<MudText Typo="Typo.body2">Error</MudText>
 													}
 												</li>
 											}
@@ -272,7 +319,7 @@ else
 					@if (step.StepNumber < lastStepNumber)
 					{
 						<div class="step-divider-wrapper">
-							<FluentDivider Role="DividerRole.Presentation" />
+							<MudDivider Style="border-color:black" Class="mb-3 mt-3"></MudDivider>
 						</div>
 					}
 				}

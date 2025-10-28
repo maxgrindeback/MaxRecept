@@ -2,29 +2,42 @@
 {
 	<!-- User card -->
 	<div class="user-card" @onclick="OnUserCardClick">
-		<FluentStack Orientation="Orientation.Horizontal"
-					 HorizontalAlignment="HorizontalAlignment.SpaceBetween"
-					 VerticalAlignment="VerticalAlignment.Top">
-			<FluentPersona Name="@User.UserName" Image="@User.ProfilePictureUrl" ImageSize="50px">
-				<FluentLabel Color="Color.Neutral" Weight="FontWeight.Bold">@User.UserName</FluentLabel>
-				<FluentLabel Color="Color.Info">@User.NumberOfRecipes recept</FluentLabel>
-				<FluentLabel Color="Color.Info">@User.AverageRating.ToString("0.0#") av 5 (@User.NumberOfRatings röster)</FluentLabel>
-			</FluentPersona>
-			<FluentIcon Value="@(new Icons.Regular.Size16.ChevronRight())" />
-		</FluentStack>
+		<MudStack Row="true"
+				  Justify="Justify.SpaceBetween"
+				  AlignItems="AlignItems.Start">
+			<MudStack Row="true"
+					  AlignItems="AlignItems.Center">
+				<MudAvatar Style="background-color:#3571B6;color:#ffffff;" Size="Size.Large">
+					@if (User?.ProfilePictureUrl != null)
+					{
+						<MudImage Src="@User?.ProfilePictureUrl"></MudImage>
+					}
+					else
+					{
+						<MudText Typo="Typo.body2">@GetInitials(User?.UserName)</MudText>
+					}
+				</MudAvatar>
+				<MudStack Spacing="0">
+					<MudText Typo="Typo.body2" Style="font-weight:500">@User.UserName</MudText>
+					<MudText Typo="Typo.body2" Style="color:#666666">@User.NumberOfRecipes recept</MudText>
+					<MudText Typo="Typo.body2" Style="color:#666666">@User.AverageRating.ToString("0.0#") av 5 (@User.NumberOfRatings röster)</MudText>
+				</MudStack>
+			</MudStack>
+			<MudIcon Icon="@Icons.Material.Filled.ChevronRight" Color="Color.Primary" Size="Size.Small" />
+		</MudStack>
 	</div>
 }
 else
 {
 	<!-- Skeleton -->
-	<div>@* OnClick="OnUserCardClick" *@
-		<FluentStack Orientation="Orientation.Horizontal" VerticalAlignment="VerticalAlignment.Center" Style="height: 60px;">
-			<FluentSkeleton Shape="SkeletonShape.Circle" Width="50px" Height="50px" Shimmer="true"></FluentSkeleton>
-			<div class="d-flex flex-column gap-2">
-				<FluentSkeleton Height="10px;" Width="200px" Shimmer="true"></FluentSkeleton>
-				<FluentSkeleton Height="10px;" Width="200px" Shimmer="true"></FluentSkeleton>
-				<FluentSkeleton Height="10px;" Width="200px" Shimmer="true"></FluentSkeleton>
-			</div>
-		</FluentStack>
-	</div>
+	<MudStack Row="true"
+			  Style="height: 88px; padding-left:12px"
+			  AlignItems="AlignItems.Center">
+		<MudSkeleton SkeletonType="SkeletonType.Circle" Width="56px" Height="56px" />
+		<MudStack Spacing="0">
+			<MudSkeleton Width="160"/>
+			<MudSkeleton />
+			<MudSkeleton />
+		</MudStack>
+	</MudStack>
 }

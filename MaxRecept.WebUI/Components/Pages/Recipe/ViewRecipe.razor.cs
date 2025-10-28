@@ -1,11 +1,9 @@
-﻿using Mapster;
-using MaxRecept.Application.Services;
+﻿using MaxRecept.Application.Services;
 using MaxRecept.Application.Services.Interfaces;
 using MaxRecept.Domain.DTOs;
 using MaxRecept.WebUI.Components.Pages.Recipe.Shared;
-using MaxRecept.WebUI.Components.ViewModels;
 using Microsoft.AspNetCore.Components;
-using Microsoft.FluentUI.AspNetCore.Components;
+using MudBlazor;
 
 namespace MaxRecept.WebUI.Components.Pages.Recipe;
 
@@ -14,7 +12,7 @@ public partial class ViewRecipe : ComponentBase
     [Inject] public required IRecipeService RecipeService { get; set; }
     [Inject] public required ILikeService LikeService { get; set; }
     [Inject] public required IIdentityService IdentityService { get; set; }
-    [Inject] public required IToastService ToastService { get; set; }
+    [Inject] public required ISnackbar Snackbar { get; set; }
 
     [Parameter] public int Id { get; set; }
 
@@ -90,11 +88,7 @@ public partial class ViewRecipe : ComponentBase
         }
         else
         {
-            ToastService.ShowToast(
-                ToastIntent.Info,
-                "Du måste vara inloggad för att kunna gilla ett recept",
-                4000
-            );
+            Snackbar.Add("Du måste vara inloggad för att kunna gilla ett recept", Severity.Info);
         }
     }
 

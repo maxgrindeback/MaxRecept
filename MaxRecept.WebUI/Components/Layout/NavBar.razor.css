@@ -1,10 +1,10 @@
-.navbar {
+/*.navbar {
     position: sticky;
     top: 0;
     z-index: 1000;
-    background-color: #657f81;
+    background-color: #657f81;*/
     /*background-color: var(--neutral-layer-1);*/
-    height: 3.5rem;
+    /*height: 3.5rem;
     width: 100%;
     box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.05);
 }
@@ -12,9 +12,9 @@
 .navbar-brand {
     font-size: 1.1rem;
     background-color: #657f81;
-    color: var(--foreground-on-accent-rest);
+    color: var(--foreground-on-accent-rest);*/
     /*background-color: var(--neutral-layer-1);*/
-}
+/*}
 
 .nav-link {
     color: var(--foreground-on-accent-rest);
@@ -27,7 +27,7 @@
 .navbar-toggler {
     border: none;
     color: var(--neutral-foreground-hint);
-}
+}*/
 /*
 .container-fluid,   för att göra navbar content 100% hög så att knapparnas bakgrund tar hela höjden av navbaren on hover. Förstör på smal skärm
 .navbar-collapse,
@@ -40,9 +40,9 @@
     align-items: center;
 }*/
 
-.navbar-collapse {
+/*.navbar-collapse {*/
     /*background-color: var(--neutral-layer-1);*/
-    background-color: #657f81;
+    /*background-color: #657f81;
     color: var(--neutral-foreground-rest);
 }
 
@@ -58,4 +58,12 @@
 
     .login-link:hover {
         background-color: var(--neutral-fill-stealth-hover);
-    }
+    }*/
+
+
+
+/*.brand {
+    cursor: pointer;
+    user-select: none;
+}
+*/

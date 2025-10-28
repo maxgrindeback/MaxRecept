@@ -1,4 +1,5 @@
-﻿<FluentLabel Typo="Typography.PageTitle" Class="mb-2">@(Comments != null ? "Kommentarer (" + TotalCommentCount + ")" : "Kommentarer")</FluentLabel>
+﻿<MudText Class="mb-2" Typo="Typo.h4">@(Comments != null ? "Kommentarer (" + TotalCommentCount + ")" : "Kommentarer")</MudText>
+
 <div class="mb-3">
 	<CommentInput RecipeId="RecipeId" OnCommentAdded="OnCommentAdded" />
 </div>
@@ -16,11 +17,11 @@
 	}
 	else
 	{
-		<FluentLabel Class="mt-4">Det finns inga kommentarer att visa</FluentLabel>
+		<MudText Class="mt-4" Typo="Typo.body2">Det finns inga kommentarer att visa</MudText>
 	}
 }
 else
 {
 	<!-- Loading -->
-	<FluentProgressRing></FluentProgressRing>
+	<MudProgressCircular Color="Color.Default" Indeterminate="true" />
 }

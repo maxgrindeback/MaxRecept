@@ -3,90 +3,103 @@
 
 @rendermode InteractiveServer
 
-<FluentDesignTheme @bind-Mode="@Mode" @bind-OfficeColor="@OfficeColor" StorageName="theme" />
+<MudAppBar Color="Color.Primary" Elevation="1" Style="position: sticky; top: 0;">
 
-<div class="navbar navbar-expand-lg">
-    <div class="container-fluid">
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <a class="navbar-brand ms-auto" href="">Maxrecept</a>
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav mx-auto">
-                <li class="nav-item">
-                    <a class="nav-link" href="Search">Alla recept</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="EditRecipe">Skapa recept</a>
-                </li>
-            </ul>
+    <!-- MOBILE: hamburger + brand + search icon -->
+    <div class="d-flex align-center flex-grow-1 d-md-none">
+        <MudTooltip Delay="800" Text="Meny">
+            <MudMenu Color="Color.Inherit" Variant="Variant.Text">
+                <ActivatorContent>
+                    <MudIconButton Icon="@Icons.Material.Rounded.Notes"
+                                   Color="Color.Inherit"
+                                   Edge="Edge.Start" />
+                </ActivatorContent>
 
-            <div class="me-auto">
-                <div class="d-flex flex-row align-items-center gap-3">
-@*                     <FluentSelect Width="150px"
-                                  Items="themeModeNames.Keys"
-                                  @bind-SelectedOption="@Mode"
-                                  @bind-SelectedOption:after="OnThemeChanged">
-                        <OptionTemplate>
-                            @themeModeNames[context]
-                        </OptionTemplate>
-                    </FluentSelect> *@
+                <ChildContent>
+                    <MudMenuItem Href="/Search">Alla recept</MudMenuItem>
+                    <MudMenuItem Href="/EditRecipe">Skapa recept</MudMenuItem>
 
-                    <FluentSearch @bind-Value="@_query"
-                                  @bind-Value:after=HandleSearchInput
-                                  Placeholder="Sök efter recept"
-                                  AutoComplete="off"
-                                  Maxlength="100" />
                     <AuthorizeView>
                         <Authorized>
-                            <FluentProfileMenu FullName="@_user?.UserName"
-                                               Image="@(_user?.ProfilePictureUrl)"
-                                               Style="--fluent-profile-menu-hover: var(--neutral-stroke-focus); padding: 4px;">
-                                <StartTemplate>
-                                    <FluentLabel Typo="Typography.Body" Color="Color.Fill">@_user?.UserName</FluentLabel>
-                                </StartTemplate>
-                                <HeaderTemplate>
-                                    <FluentLabel Typo="@Typography.Header" Style="font-weight: bold;">@_user?.UserName</FluentLabel>
-                                </HeaderTemplate>
-                                <ChildContent>
-                                    <div style="width: 250px; height: 80px">
-                                        <div class="d-flex flex-column gap-1">
-                                            <FluentLabel>@_user?.Email</FluentLabel>
-                                            <FluentAnchor Appearance="@Appearance.Hypertext"
-                                                            Href="Account/Manage">
-                                                Mitt konto
-                                            </FluentAnchor>
-                                            <FluentAnchor Appearance="@Appearance.Hypertext"
-                                                            Href="">
-                                                Mina gillade recept
-                                            </FluentAnchor>
-                                        </div>
-                                    </div>
-                                </ChildContent>
-                                <FooterTemplate>
-                                    <FluentStack>
-                                        <FluentSpacer />
-                                        <FluentAnchor Appearance="@Appearance.Hypertext"
-                                                      Href="Account/Logout">
-                                            Logga ut
-                                        </FluentAnchor>
-                                    </FluentStack>
-                                </FooterTemplate>
-                            </FluentProfileMenu>
+                            <MudMenuItem Href="/Account/Manage">Mitt konto</MudMenuItem>
+                            <MudMenuItem Href="/Liked">Mina gillade recept</MudMenuItem>
+                            <MudMenuItem Href="/Account/Logout">Logga ut</MudMenuItem>
                         </Authorized>
                         <NotAuthorized>
-                            <a class="nav-link login-link" href="Account/Login">
-                                <FluentStack Orientation="Orientation.Horizontal"
-                                             VerticalAlignment="VerticalAlignment.Center">
-                                    <FluentLabel Typo="Typography.Body" Color="Color.Fill">Logga in</FluentLabel>
-                                    <FluentPersona Image="@(new Icons.Regular.Size48.Person().ToDataUri(size: "30px", color: "white"))"
-                                                   ImageSize="36px" />
-                                </FluentStack>
-                            </a>
+                            <MudMenuItem Href="/Account/Login">Logga in</MudMenuItem>
                         </NotAuthorized>
                     </AuthorizeView>
-                </div>
-            </div>
-        </div>
+                </ChildContent>
+            </MudMenu>
+        </MudTooltip>
+
+        <MudSpacer />
+
+        <NavLink class="d-flex align-center" href="/">
+            <MudText Color="Color.Primary" Typo="Typo.h5" Class="brand">Maxrecept</MudText>
+        </NavLink>
+
+        <MudSpacer />
+
+        <MudTooltip Delay="800" Text="Sök">
+            <MudIconButton Icon="@Icons.Material.Rounded.Search"
+                                     Color="Color.Inherit"
+                                     Edge="Edge.End"
+                                     OnClick="@(() => NavigationManager.NavigateTo("/Search"))" />
+        </MudTooltip>
     </div>
-</div>
+
+    <!-- DESKTOP: brand + links + spacer + search + auth -->
+    <div class="d-none d-md-flex align-center flex-grow-1 justify-content-between">
+        <NavLink class="d-flex align-center me-4" href="/" style="position: absolute; left: 16px; top: 50%; transform:translateY(-50%);">
+            <MudText Style="color:#ffffff" Typo="Typo.h5">Maxrecept</MudText>
+        </NavLink>
+        <MudStack Row="true" Class="content-centered" Justify="Justify.SpaceBetween">
+            <MudStack Row="true">
+                <MudButton Href="/Search" Color="Color.Inherit" Variant="Variant.Text" Class="mx-1 px-3">Alla recept</MudButton>
+                <MudButton Href="/EditRecipe" Color="Color.Inherit" Variant="Variant.Text" Class="mx-1 px-3">Skapa recept</MudButton>
+            </MudStack>
+            <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
+                <MudTextField @ref="_search"
+                              @bind-Value="_query"
+                              Immediate="true"
+                              Placeholder="Sök recept"
+                              Variant="Variant.Outlined"
+                              Margin="Margin.Dense"
+                              Adornment="Adornment.Start"
+                              AdornmentIcon="@Icons.Material.Filled.Search"
+                              OnKeyDown="OnSearchKeyDown"
+                              OnAdornmentClick="HandleSearch"
+                              MaxLength="100"
+                              Class="me-5"
+                              Style="width:320px;background:#fefefe; border-radius: 4px;" />
+                <AuthorizeView>
+                    <Authorized>
+                        <MudAvatar Style="background-color:#ffaaaa;color:#ffffff;" Size="Size.Medium">
+                            @if (_user?.ProfilePictureUrl != null)
+                            {
+                                <MudImage Src="@_user?.ProfilePictureUrl"></MudImage>
+                            }
+                            else
+                            {
+                                <MudText Typo="Typo.body2">@GetInitials(_user?.UserName)</MudText>
+                            }
+                        </MudAvatar>
+                        <MudMenu Color="Color.Inherit" Variant="Variant.Text" Label="@(_user?.UserName ?? "")" EndIcon="@Icons.Material.Filled.KeyboardArrowDown">
+                            <MudMenuItem Href="/Account/Manage">Mitt konto</MudMenuItem>
+                            <MudMenuItem Href="/Search?onlyLiked=true">Mina gillade recept</MudMenuItem>
+                            <MudMenuItem Href="/Account/Logout">Logga ut</MudMenuItem>
+                        </MudMenu>
+                    </Authorized>
+                    <NotAuthorized>
+                        <MudButton Href="/Account/Login" Color="Color.Inherit" Variant="Variant.Text" Class="">
+                            Logga in
+                            <MudIcon Icon="@Icons.Material.Filled.Person" Class="ml-1" />
+                        </MudButton>
+                    </NotAuthorized>
+                </AuthorizeView>
+            </MudStack>
+        </MudStack>
+    </div>
+
+</MudAppBar>

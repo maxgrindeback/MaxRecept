@@ -2,10 +2,9 @@
 using MaxRecept.Application.Services.Interfaces;
 using MaxRecept.Domain.DTOs;
 using MaxRecept.Infrastructure.Persistence.Entities.Identity;
-using MaxRecept.WebUI.IdentityTest;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.FluentUI.AspNetCore.Components;
+using MudBlazor;
 
 namespace MaxRecept.WebUI.Components.Pages.Account.Manage;
 
@@ -14,7 +13,7 @@ public partial class Index : ComponentBase
     [Inject] public required IUserService UserService { get; set; }
     [Inject] public required SignInManager<ApplicationUser> SignInManager { get; set; }
     [Inject] public required UserManager<ApplicationUser> UserManager { get; set; }
-    [Inject] public required IToastService ToastService { get; set; }
+    [Inject] public required ISnackbar Snackbar { get; set; }
     [Inject] public required IHttpContextAccessor HttpContextAccessor { get; set; }
 
     public EditApplicationUserDto? User { get; set; }
@@ -31,11 +30,7 @@ public partial class Index : ComponentBase
         await UserManager.UpdateAsync(existingUser);
         //await SignInManager.RefreshSignInAsync(existingUser);
 
-        ToastService.ShowToast(
-            ToastIntent.Success,
-            "Din profil är uppdaterad",
-            3000
-        );
+        Snackbar.Add("Din profil är uppdaterad", Severity.Success);
     }
 
     private void HandleImageUpload((string originalFileName, string blobFileName, string url) result)

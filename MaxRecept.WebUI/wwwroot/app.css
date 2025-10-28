@@ -11,14 +11,13 @@ body {
     font-size: var(--type-ramp-base-font-size);
     line-height: var(--type-ramp-base-line-height);
     font-weight: var(--font-weight);
-    color: var(--neutral-foreground-rest);
-    background-color: var(--neutral-layer-1);
 }
 
 .content-centered {
     position: relative;
     max-width: 1300px;
     margin: 0 auto;
+    width: 100%
 }
 .text-button {
     color: var(--neutral-foreground-rest);

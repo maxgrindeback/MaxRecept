@@ -1,27 +1,43 @@
 ﻿@if (Visible)
 {
 	<div style="padding: 10px; background-color: #f1ede3">
-		<FluentStack Orientation="Orientation.Vertical">
-			<FluentTextField Placeholder="@(commentAnonymous ? "Anonym" : "Namn")"
-							 Style="width:100%"
-							 Value="@commentName"
-							 @oninput="e => commentName = e.Value?.ToString() ?? string.Empty"
-							 Disabled="userId != null || commentAnonymous" />
+		<MudStack Spacing="1">
+			<MudTextField Placeholder="@(commentAnonymous ? "Anonym" : "Namn")"
+						  MaxLength="100"
+						  FullWidth="true"
+						  @bind-Value="commentName"
+						  Immediate="true"
+						  Variant="Variant.Outlined"
+						  Style="@((userId != null || commentAnonymous) ? "background-color:#f0f0f0" : "background-color:#fefefe")" 
+						  Disabled="userId != null || commentAnonymous"
+						  Margin="Margin.Dense" />
 
-			<FluentTextArea Placeholder="Lämna en kommentar"
-							Style="width:100%"
-							Rows="3"
-							Value="@commentText"
-							@oninput="e => commentText = e.Value?.ToString() ?? string.Empty" />
+			<MudTextField Placeholder="Lämna en kommentar"
+						  Counter="1000"
+						  MaxLength="1000"
+						  FullWidth="true"
+						  @bind-Value="commentText"
+						  Immediate="true"
+						  Variant="Variant.Outlined"
+						  Style="background-color:#fefefe"
+						  Margin="Margin.Dense"
+						  Lines="4"
+						  AutoGrow="true"
+						  MaxLines="10" />
 
-			<FluentStack VerticalAlignment="VerticalAlignment.Center">
-				<FluentButton OnClick="@SubmitComment"
-							  Disabled="@IsSubmitDisabled">
+			<MudStack Row="true">
+				<MudButton Variant="Variant.Filled"
+						   Color="Color.Primary"
+						   DropShadow="false"
+						   OnClick="SubmitComment"
+						   Disabled="@IsSubmitDisabled">
 					Skicka
-				</FluentButton>
-				<FluentCheckbox @bind-Value="CommentAnonymous"
-								Label="Anonym kommentar" />
-			</FluentStack>
-		</FluentStack>
+				</MudButton>
+				<MudCheckBox @bind-Value="CommentAnonymous"
+							 Label="Anonym kommentar"
+							 Dense="true"
+							 Ripple="false" />
+			</MudStack>
+		</MudStack>
 	</div>
 }

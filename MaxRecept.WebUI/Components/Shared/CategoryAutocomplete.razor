@@ -1,0 +1,41 @@
+﻿@using MaxRecept.Domain.DTOs
+@typeparam T
+
+
+@* TODO gå igenom denna och .cs-filen och fixa som det ska vara *@
+<div style="width:@(Width ?? "250px")">
+    <MudAutocomplete T="AutocompleteOptionDto"
+                     Value="@_value"
+                     ValueChanged="@OnValueChanged"
+                     SearchFunc="@SearchAsync"
+                     ToStringFunc="o => o?.Label ?? string.Empty"
+                     Clearable="true"
+                     CoerceText="false"
+                     Dense="true"
+                     Variant="Variant.Outlined"
+                     DebounceInterval="150"
+                     ResetValueOnEmptyText="true"
+                     Placeholder="@GetPlaceholder()">
+
+        <ItemTemplate Context="opt">
+            @if (opt?.IsGroupHeader == true)
+            {
+                <MudText Typo="Typo.body2"
+                         Class="px-2 py-1"
+                         Style="font-weight:600;opacity:.8">
+                    @opt.Category
+                </MudText>
+            }
+            else
+            {
+                <MudText Class="pl-4">@opt?.Label</MudText>
+            }
+        </ItemTemplate>
+
+        <NoItemsTemplate>
+            <MudText Typo="Typo.body2" Class="px-2 py-1">
+                Inga resultat
+            </MudText>
+        </NoItemsTemplate>
+    </MudAutocomplete>
+</div>

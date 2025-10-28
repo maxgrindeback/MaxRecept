@@ -2,95 +2,150 @@
 @using MaxRecept.Domain.DTOs
 @using MaxRecept.WebUI.Components.Shared
 @using MaxRecept.WebUI.Components.Pages.Recipe.Shared
+@using MudExtensions
+
 @rendermode InteractiveServer
-@inject AccentBaseColor AccentBaseColor
+@* @inject AccentBaseColor AccentBaseColor *@
 
 <PageTitle>Recipe</PageTitle>
 
 <div style="background:linear-gradient(to right, #fafafa 50%, #f1ede3 50%);">
     <div class="row content-centered">
         <div class="col-md-4 mb-4 mt-4" style="background-color:#fafafa; height:100%">
-            <FluentLabel Typo="Typography.PageTitle" Class="mb-3">Hitta recept</FluentLabel>
-            <FluentStack Orientation="Orientation.Vertical">
-                <FluentSearch style="width: 100%;" 
-                                @bind-Value="@Query"
-                                @bind-Value:after=GetRecipes
-                                Placeholder="Sök efter recept"
-                                AutoComplete="off"
-                                Maxlength="100" />
+            <MudText Typo="Typo.h4" Class="mb-3">Hitta recept</MudText>
 
-                <FluentSelect Width="100%"
-                                Items="sortByOptions.Keys"
-                                Label="Sortera efter"
-                                @bind-SelectedOption="SelectedSortBy">
-                    <OptionTemplate>
-                        @sortByOptions[context]
-                    </OptionTemplate>
-                </FluentSelect>
+            <MudStack Spacing="1">
 
-                <FluentSelect Width="100%"
-                                Items="sortOrderOptions.Keys"
-                                Label="Sorteringsordning"
-                                @bind-SelectedOption="SelectedSortOrder">
-                    <OptionTemplate>
-                        @sortOrderOptions[context]
-                    </OptionTemplate>
-                </FluentSelect>
+                <!-- Search text -->
+                <MudTextField @bind-Value="Query"
+                              @bind-Value:after="GetRecipes"
+                              FullWidth="true"
+                              Label="Sök efter recept"
+                              MaxLength="100"
+                              Variant="Variant.Outlined"
+                              Style="background-color:#fefefe"
+                              Margin="Margin.Normal" />
 
+                <!-- Sort by -->
+                <MudSelect Label="Sortera efter"
+                           @bind-Value="SelectedSortBy"
+                           FullWidth="true"
+                           Variant="Variant.Outlined"
+                           Dense="true">
+                    @foreach (var option in sortByOptions)
+                    {
+                        <MudSelectItem Value="option.Key">
+                            @option.Value
+                        </MudSelectItem>
+                    }
+                </MudSelect>
+
+                <!-- Sort order -->
+                <MudSelect Label="Sorteringsordning"
+                           @bind-Value="SelectedSortOrder"
+                           FullWidth="true"
+                           Variant="Variant.Outlined"
+                           Dense="true">
+                    @foreach (var option in sortOrderOptions)
+                    {
+                        <MudSelectItem Value="option.Key">
+                            @option.Value
+                        </MudSelectItem>
+                    }
+                </MudSelect>
+
+                <!-- Liked -->
                 <AuthorizeView>
                     <Authorized>
-                        <FluentCheckbox @bind-Value="@OnlyLiked" Label="Gillade" />
+                        <MudCheckBox @bind-Value="@OnlyLiked"
+                                     Label="Gillade"
+                                     Dense="true"
+                                     Ripple="false" />
                     </Authorized>
                 </AuthorizeView>
 
-                <FluentAutocomplete TOption="AutocompleteOptionDto"
-                                    AutoComplete="off"
-                                    Autofocus="false"
-                                    Label="Taggar"
-                                    Width="100%"
-                                    Placeholder="Taggar"
-                                    OnOptionsSearch="@OnRecipeTagSearchAsync"
-                                    MaximumSelectedOptions="50"
-                                    OptionText="@(item => item.Label)"
-                                    OptionDisabled="@(item => item.IsGroupHeader)"
-                                    MaximumOptionsSearch="99999"
-                                    @bind-SelectedOptions="@SelectedTags" />
+                <!-- Tags -->
+                <!-- wait until tags are loaded before rendering, otherwise they won't show -->
+                @if (_tagOptions.Any())
+                {
+                    <MudComboBox T="AutocompleteOptionDto"
+                                 Editable="true"
+                                 Label="Taggar"
+                                 Variant="Variant.Outlined"
+                                 Dense="Dense.Comfort"
+                                 ChipSize="Size.Medium"
+                                 ChipCloseable="true"
+                                 InputPresenter="ValuePresenter.Chip"
+                                 MultiSelection="true"
+                                 Clearable="true"
+                                 @bind-SelectedValues="_selectedTags">
+                        <ChildContent>
+                            @foreach (var opt in _tagOptions)
+                            {
+                                <MudComboBoxItem T="AutocompleteOptionDto" Value="@opt" Text="@opt.Label">
+                                    <MudText Class="pl-4">@opt.Label</MudText>
+                                </MudComboBoxItem>
+                            }
+                        </ChildContent>
+                    </MudComboBox>
+                }
 
-                <FluentAutocomplete TOption="AutocompleteOptionDto"
-                                    AutoComplete="off"
-                                    Autofocus="false"
-                                    Label="Ingredienser"
-                                    Width="100%"
-                                    Placeholder="Ingredienser"
-                                    OnOptionsSearch="@OnIngredientSearchAsync"
-                                    MaximumSelectedOptions="50"
-                                    OptionText="@(item => item.Label)"
-                                    OptionDisabled="@(item => item.IsGroupHeader)"
-                                    MaximumOptionsSearch="99999"
-                                    @bind-SelectedOptions="@SelectedIngredients" >
-                    <OptionTemplate Context="item">
-                        @if(item.Category == null){
-                            @item.Label
-                        }
-                        else if (item.IsGroupHeader)
-                        {
-                            <span style="font-weight: bold;">@item.Category</span>
-                        }
-                        else
-                        {
-                            <span style="padding-left: 10px">@item.Label</span>
-                        }
-                    </OptionTemplate>
-                </FluentAutocomplete>
+                <!-- Ingredients -->
+                <!-- wait until tags are loaded before rendering, otherwise they won't show -->
+                @if (_ingredientOptions.Any())
+                {
+                    <MudComboBox T="AutocompleteOptionDto"
+                                 Editable="true"
+                                 Label="Ingredienser"
+                                 Variant="Variant.Outlined"
+                                 Dense="Dense.Comfort"
+                                 ChipSize="Size.Medium"
+                                 ChipCloseable="true"
+                                 InputPresenter="ValuePresenter.Chip"
+                                 MultiSelection="true"
+                                 Clearable="true"
+                                 @bind-SelectedValues="_selectedIngredients">
+                        <ChildContent>
+                            @foreach (var opt in _ingredientOptions)
+                            {
+                                if (opt.IsGroupHeader)
+                                {
+                                    <MudText Style="font-weight:600;opacity:.8; padding-left:24px; padding-top:12px;">
+                                        @opt.Category
+                                    </MudText>
+                                }
+                                else
+                                {
+                                    <MudComboBoxItem T="AutocompleteOptionDto" Value="@opt" Text="@opt.Label">
+                                        <MudText Class="pl-4">@opt.Label</MudText>
+                                    </MudComboBoxItem>
+                                }
+                            }
+                        </ChildContent>
+                    </MudComboBox>
+                }
 
-                <FluentCheckbox @bind-Value="@MatchAllIngredients"
-                                Label="Endast recept med alla valda ingredienser"
-                                Class="mt-3" />
+                <!-- Match all ingredients -->
+                <MudCheckBox @bind-Value="@MatchAllIngredients"
+                                       Label="Endast recept med alla valda ingredienser"
+                                       Dense="true"
+                                       Ripple="false" />
 
-
-                <FluentButton OnClick="ClearFilters">Rensa filter</FluentButton>
-                <FluentButton OnClick="GetRecipes">Sök</FluentButton>
-            </FluentStack>
+                <!-- Buttons -->
+                <MudButton Variant="Variant.Outlined"
+                           Color="Color.Error"
+                           StartIcon="@Icons.Material.Filled.Delete"
+                           DropShadow="false"
+                           OnClick="ClearFilters">
+                    Rensa filter
+                </MudButton>
+                <MudButton Variant="Variant.Filled"
+                           Color="Color.Primary"
+                           DropShadow="false"
+                           OnClick="GetRecipes">
+                    Sök
+                </MudButton>
+            </MudStack>
         </div>
 
         <div class="col-md-8" style="background-color:#f1ede3; padding-bottom:2rem;">

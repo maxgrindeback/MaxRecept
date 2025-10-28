@@ -1,9 +1,0 @@
-﻿.card-outer {
-    height: fit-content;
-    background-color: var(--neutral-layer-1);
-    width: 100%;
-    padding: 20px;
-    margin-bottom: 15px;
-    border-radius: 6px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.03);
-}

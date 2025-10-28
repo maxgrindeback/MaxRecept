@@ -1,43 +1,54 @@
 ﻿@page "/Admin/RecipeTags"
 @using MaxRecept.Domain.DTOs
 @using MaxRecept.Domain.Enums
-@using MaxRecept.WebUI.Components.ViewModels
 @rendermode InteractiveServer
 
 <PageTitle>Taggar</PageTitle>
 
-<div class="content-centered">
-    <div class="d-flex flex-row align-items-center gap-2">
-        <FluentLabel Typo="Typography.PageTitle" Class="mb-3 mt-3">Taggar</FluentLabel>
-        <FluentButton IconEnd = "@(new Icons.Filled.Size16.Add())"
-                      Appearance="Appearance.Accent"
-                      OnClick="@AddTag" />
-    </div>
-    
-    @* Wrapped in div & overflow-column to make select visible. https://github.com/microsoft/fluentui-blazor/issues/217#issuecomment-1919427222 *@
-    <div>
-        <FluentDataGrid TGridItem="AdminRecipeTagViewModel"
-                        Items="TagViewModels?.AsQueryable()"
-                        Pagination="@_pagination"
-                        GridTemplateColumns="auto 1fr"
-                        MultiLine="true"
-                        Loading="TagViewModels == null">
-            <TemplateColumn Title="Namn" Context="tag" Align="Align.Start">
-                <FluentTextField @bind-Value=@tag.TagName
-                                 @bind-Value:after="() => SetUnsavedChanges(tag)" />
+<div class="content-centered mt-5">
+    <MudDataGrid T="RecipeTagDto"
+                 Items="TagDtos"
+                 Bordered="true"
+                 ShowColumnOptions="false"
+                 Dense="true"
+                 Filterable="true"
+                 FilterMode="DataGridFilterMode.ColumnFilterRow"
+                 FilterCaseSensitivity="DataGridFilterCaseSensitivity.CaseInsensitive"
+                 Outlined="true"
+                 ReadOnly="false"
+                 Hover="true"
+                 RowsPerPage="15"
+                 EditMode="DataGridEditMode.Form"
+                 EditTrigger="DataGridEditTrigger.OnRowClick"
+                 CommittedItemChanges="SaveTag">
+
+        <ToolBarContent>
+            <MudText Typo="Typo.h6">Taggar</MudText>
+            <MudSpacer />
+            <MudIconButton Variant="Variant.Filled"
+                           Color="Color.Primary"
+                           Size="Size.Small"
+                           DropShadow="false"
+                           Icon="@Icons.Material.Outlined.Add"
+                           OnClick="AddTag" />
+        </ToolBarContent>
+        <Columns>
+            <!-- Name -->
+            <PropertyColumn Property="x => x.TagName" Title="Namn" />
+
+            <!-- Delete -->
+            <TemplateColumn CellStyle="width:60px;">
+                <CellTemplate>
+                    <MudIconButton Icon="@Icons.Material.Filled.Delete"
+                                   Color="Color.Error"
+                                   Size="Size.Small"
+                                   OnClick="@(() => DeleteTag(context.Item))" />
+                </CellTemplate>
             </TemplateColumn>
-            <TemplateColumn Context="tag" Align="Align.End">
-                @if (tag.Id > 0)
-                {
-                    <FluentButton IconEnd="@(new Icons.Regular.Size16.Delete())"
-                                  Appearance="Appearance.Outline"
-                                  OnClick="@(() => DeleteTag(tag))" />
-                }
-                <FluentButton IconEnd="@(tag.HasUnsavedChanges ? new Icons.Filled.Size16.Save() : new Icons.Regular.Size16.Save())"
-                              Appearance="tag.HasUnsavedChanges ? Appearance.Accent : Appearance.Outline"
-                              OnClick="@(() => SaveTag(tag))" />
-            </TemplateColumn>
-        </FluentDataGrid>
-    </div>
-    <FluentPaginator State="@_pagination" />
+        </Columns>
+
+        <PagerContent>
+            <MudDataGridPager T="RecipeTagDto" PageSizeOptions="[10, 15, 20, 25, 35, 50, 100]" />
+        </PagerContent>
+    </MudDataGrid>
 </div>

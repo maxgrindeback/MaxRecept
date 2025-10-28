@@ -1,6 +1,15 @@
-﻿@using Microsoft.FluentUI.AspNetCore.Components
-@inherits LayoutComponentBase
+﻿@inherits LayoutComponentBase
+@using MudBlazor;
 
+@* TODO wrappa i en komponent som använder interactiveserver istället för att sätta det manuellt på alla? ex InteractiveProviders.razor *@
+
+<MudThemeProvider Theme="customTheme" @rendermode="InteractiveServer" />
+<MudPopoverProvider @rendermode="InteractiveServer" />
+<MudDialogProvider @rendermode="InteractiveServer" />
+<MudSnackbarProvider @rendermode="InteractiveServer" />
+
+<link href="_content/CodeBeam.MudBlazor.Extensions/MudExtensions.min.css" rel="stylesheet" />
+<script src="_content/CodeBeam.MudBlazor.Extensions/MudExtensions.min.js"></script>
 
 <div class="page">
     <NavBar />
@@ -18,10 +27,27 @@
     <a class="dismiss">🗙</a>
 </div>
 
-<FluentToastProvider MaxToastCount="10"
-                     Position="ToastPosition.BottomRight"
-                     @rendermode="InteractiveServer" />
-<FluentDialogProvider @rendermode="InteractiveServer" />
-<FluentTooltipProvider @rendermode="InteractiveServer" />
-<FluentMessageBarProvider />
-<FluentMenuProvider />
+
+@code {
+    // TODO fixa typsnitt här??
+    // TODO fixa färger
+    private MudTheme customTheme = new MudTheme()
+    {
+        PaletteLight = new PaletteLight
+        {
+            Primary = "#3571B6",
+            // Primary = "#2B609B",
+            // Primary = "#0A2463",
+            // Primary = "#121619",
+            // Primary = "#2688D9",
+
+            // Secondary = "#222222",
+            // Background = "#FAFAFA",
+            // AppbarBackground = "#1E88E5",
+            // AppbarText = "#FFFFFF",
+            // Surface = "#FFFFFF",
+            // TextPrimary = "#1E1E1E",
+            // TextSecondary = "#555555"
+        }
+    };
+}
