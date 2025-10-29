@@ -10,8 +10,12 @@ public class RateRecipeDialogBase : ComponentBase
     [Parameter] public RateRecipeDialogContext Content { get; set; } = new();
 
     protected void Cancel() => MudDialog.Cancel();
-
-    protected void Save() => MudDialog.Close(DialogResult.Ok(Content));
+    protected void Save()
+    {
+        if(ValidRating)
+            MudDialog.Close(DialogResult.Ok(Content));
+    }
+    protected bool ValidRating => Content.UserRating <= 5 && Content.UserRating >= 1;
 }
 
 public class RateRecipeDialogContext

@@ -89,19 +89,25 @@ public partial class Rating : ComponentBase
         {
             try
             {
+                if(data.UserRating < 1 || data.UserRating > 5)
+                {
+                    Snackbar.Add("Betyget måste vara mellan 1-5", Severity.Error);
+                    return;
+                }
+
                 RatingService.RateRecipe(RecipeId, data.UserRating, userId, RecipeRating?.UserRating);
+                await RefreshData();
+
+                if (userId == null)
+                    await LocalStorage.SetItemAsync($"recipe-rating-{RecipeId}", data.UserRating);
+
+                await SetDataFromLocalStorage();
+                Snackbar.Add("Tack för ditt betyg!", Severity.Success);
             }
             catch (Exception ex) {
+                Snackbar.Add("Något gick fel", Severity.Error);
                 Logger.LogError(ex, "Failed to rate recipe {RecipeId} by user {UserId}", RecipeId, userId);
             }
-
-            await RefreshData();
-
-            if (userId == null)
-                await LocalStorage.SetItemAsync($"recipe-rating-{RecipeId}", data.UserRating);
-
-            await SetDataFromLocalStorage();
-            Snackbar.Add("Tack för ditt betyg!", Severity.Success);
         }
     }
 
