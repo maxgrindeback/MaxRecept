@@ -24,52 +24,24 @@ else
 				<div class="responsive-left">
 					@if (Recipe.Images.Any())
 					{
-						@* TODO använd mudblazor carousel *@
-@* 						<MudCarousel TData="object"
-											   Class="mud-width-full recipe-carousel"
-											   ShowArrows="@(Recipe.Images.Count > 1)"
-											   ShowBullets="@(Recipe.Images.Count > 1)"
-											   EnableSwipeGesture="true"
-											   AutoCycle="false"
-											   Transition="@Transition.Slide">
-							@foreach (var img in Recipe.Images)
-							{
-								<MudCarouselItem>
-									<img src="@img.Url"
-										 alt="Recipe image"
-										 class="recipe-carousel-image" />
-								</MudCarouselItem>
-							}
-						</MudCarousel> *@
-						<div id="imageCarousel" class="carousel slide">
-							@if (Recipe.Images.Count > 1)
-							{
-								<div class="carousel-indicators">
-									@for (var i = 0; i < Recipe.Images.Count(); i++)
+						<div class="recipe-carousel">
+							<MudCarousel TData="object"
+										 ShowArrows="@(Recipe.Images.Count > 1)"
+										 ShowBullets="@(Recipe.Images.Count > 1)"
+										 EnableSwipeGesture="true"
+										 AutoCycle="true"
+										 Style="height:100%">
+								<ChildContent>
+									@foreach (var img in Recipe.Images)
 									{
-										<button type="button" data-bs-target="#imageCarousel" data-bs-slide-to="@i" class="@(i == 0 ? "active" : "")" aria-current="@(i == 0 ? "true" : "false" )" aria-label="Slide @i"></button>
+										<MudCarouselItem>
+											<img src="@img.Url"
+												 alt="Recipe image"
+												 class="recipe-carousel-image" />
+										</MudCarouselItem>
 									}
-								</div>
-							}
-							<div class="carousel-inner">
-								@for (var i = 0; i < Recipe.Images.Count(); i++)
-								{
-									<div class="carousel-item @(i == 0 ? "active" : "")">
-										<img src="@Recipe.Images[i].Url" alt="Recipe Image" class="carousel-image" />
-									</div>
-								}
-							</div>
-							@if (Recipe.Images.Count > 1)
-							{
-								<button class="carousel-control-prev" type="button" data-bs-target="#imageCarousel" data-bs-slide="prev">
-									<span class="carousel-control-prev-icon" aria-hidden="true"></span>
-									<span class="visually-hidden">Previous</span>
-								</button>
-								<button class="carousel-control-next" type="button" data-bs-target="#imageCarousel" data-bs-slide="next">
-									<span class="carousel-control-next-icon" aria-hidden="true"></span>
-									<span class="visually-hidden">Next</span>
-								</button>
-							}
+								</ChildContent>
+							</MudCarousel>
 						</div>
 					}
 				</div>
