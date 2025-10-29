@@ -20,28 +20,30 @@ public partial class CommentInput : ComponentBase
     [Parameter] public EventCallback OnCommentAdded { get; set; }
     [Parameter] public bool Visible { get; set; } = true;
 
-    protected string commentText = "";
-    public string commentName = "";
-    protected bool commentAnonymous = false;
-    protected string? userId;
+    private string _commentText = "";
+    private string _commentName = "";
+    private bool _commentAnonymous = false;
+    private string? _userId;
+    private string? _userName;
+    private const string AnonymousLabel = "Anonym";
 
-    protected bool CommentAnonymous
+    private bool CommentAnonymous
     {
-        get => commentAnonymous;
+        get => _commentAnonymous; 
         set
         {
-            commentAnonymous = value;
-            commentName = value ? "Anonym" : string.IsNullOrEmpty(commentName) ||commentName == "Anonym" ? "" : commentName;
+            _commentAnonymous = value;
+            _commentName = value ? AnonymousLabel : _userName ?? "";
         }
     }
 
-    protected bool IsSubmitDisabled => string.IsNullOrWhiteSpace(commentText) || string.IsNullOrWhiteSpace(commentName);
+    protected bool IsSubmitDisabled => string.IsNullOrWhiteSpace(_commentText) || string.IsNullOrWhiteSpace(_commentName);
 
     protected override async Task OnInitializedAsync()
     {
-        var userName = await IdentityService.GetUserNameAsync();
-        userId = await IdentityService.GetUserIdAsync();
-        commentName = userName ?? "";
+        _userName = await IdentityService.GetUserNameAsync();
+        _userId = await IdentityService.GetUserIdAsync();
+        _commentName = _userName ?? "";
     }
 
     protected async Task SubmitComment()
@@ -54,20 +56,20 @@ public partial class CommentInput : ComponentBase
 
         var newComment = new CommentDto
         {
-            DisplayName = commentAnonymous ? "Anonym" : commentName,
+            DisplayName = _commentName.Trim(),
             CreatedAtUtc = DateTime.UtcNow,
             IpAddress = HttpContextAccessor.HttpContext?.Connection.RemoteIpAddress?.ToString(),
             ParentId = ParentId,
-            Text = commentText,
-            User = userId == null ? null : new CommentUserDto { Id = userId }
+            Text = _commentText.Trim(),
+            User = _userId == null ? null : new CommentUserDto { Id = _userId }
         };
 
         try
         {
-            CommentService.AddCommentToRecipe(newComment, RecipeId);
+            await CommentService.AddCommentToRecipe(newComment, RecipeId);
             Snackbar.Add("Tack för din kommentar!", Severity.Success);
 
-            commentText = "";
+            _commentText = "";
 
             if (OnCommentAdded.HasDelegate)
                 await OnCommentAdded.InvokeAsync(null);

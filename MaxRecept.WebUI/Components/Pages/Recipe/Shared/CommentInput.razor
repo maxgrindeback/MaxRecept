@@ -2,21 +2,21 @@
 {
 	<div style="padding: 10px; background-color: #f1ede3">
 		<MudStack Spacing="1">
-			<MudTextField Placeholder="@(commentAnonymous ? "Anonym" : "Namn")"
+			<MudTextField Placeholder="Namn"
 						  MaxLength="100"
 						  FullWidth="true"
-						  @bind-Value="commentName"
+						  @bind-Value="_commentName"
 						  Immediate="true"
 						  Variant="Variant.Outlined"
-						  Style="@((userId != null || commentAnonymous) ? "background-color:#f0f0f0" : "background-color:#fefefe")" 
-						  Disabled="userId != null || commentAnonymous"
+						  Style="@((_userId != null || _commentAnonymous) ? "background-color:#f0f0f0" : "background-color:#fefefe")" 
+						  Disabled="_userId != null || _commentAnonymous"
 						  Margin="Margin.Dense" />
 
 			<MudTextField Placeholder="Lämna en kommentar"
 						  Counter="1000"
 						  MaxLength="1000"
 						  FullWidth="true"
-						  @bind-Value="commentText"
+						  @bind-Value="_commentText"
 						  Immediate="true"
 						  Variant="Variant.Outlined"
 						  Style="background-color:#fefefe"

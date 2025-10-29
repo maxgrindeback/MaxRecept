@@ -47,8 +47,8 @@ public class CommentService(ICommentRepository commentRepository) : ICommentServ
         return topLevelComments;
     }
 
-    public void AddCommentToRecipe(CommentDto comment, int recipeId)
+    public async Task AddCommentToRecipe(CommentDto comment, int recipeId)
     {
-        _commentRepository.AddCommentToRecipe(comment, recipeId);
+        await _commentRepository.AddCommentToRecipe(comment, recipeId);
     }
 }

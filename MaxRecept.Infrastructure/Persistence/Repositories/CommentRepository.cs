@@ -21,14 +21,14 @@ public class CommentRepository(IDbContextFactory<ApplicationDbContext> contextFa
         return commentEntities.Adapt<IEnumerable<CommentDto>>();
     }
 
-    public void AddCommentToRecipe(CommentDto comment, int recipeId)
+    public async Task AddCommentToRecipe(CommentDto comment, int recipeId)
     {
         using var context = contextFactory.CreateDbContext();
 
         var newComment = comment.Adapt<Comment>();
         newComment.RecipeId = recipeId;
-        context.Comments.Add(newComment);
+        await context.Comments.AddAsync(newComment);
 
-        context.SaveChanges();
+        await context.SaveChangesAsync();
     }
 }
