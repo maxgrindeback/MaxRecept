@@ -22,17 +22,7 @@ public partial class ViewRecipe : ComponentBase
     private bool _editUnitMode;
     private bool _isSignedIn;
     private int _selectedServings;
-    public string SelectedServings
-    {
-        get => _selectedServings.ToString();
-        set
-        {
-            if (int.TryParse(value, out var result))
-            {
-                _selectedServings = result;
-            }
-        }
-    }
+
     public string ActiveMinutesFormatted => FormatTime(Recipe?.ActiveMinutes ?? 0);
     public string TotalMinutesFormatted => FormatTime(Recipe?.TotalMinutes ?? 0);
 
