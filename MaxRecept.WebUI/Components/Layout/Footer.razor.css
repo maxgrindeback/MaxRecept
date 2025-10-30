@@ -1,4 +1,4 @@
 .footer {
-    background-color: #657f81;
+    background-color: var(--mud-palette-primary);
     padding: 1rem 2rem;
 }
