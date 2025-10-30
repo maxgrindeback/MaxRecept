@@ -6,10 +6,8 @@ namespace MaxRecept.WebUI.Components.Pages.Recipe.Shared;
 
 public partial class EditQuantity : InputBase<double>
 {
-    protected override string? FormatValueAsString(double value)
-    {
-        return QuantityFormatter.Format(value);
-    }
+    protected override string? FormatValueAsString(double value) => QuantityFormatter.Format(value);
+    private async Task HandleBlur() => await InvokeAsync(StateHasChanged);
 
     protected override bool TryParseValueFromString(string? value, [MaybeNullWhen(false)] out double result, [NotNullWhen(false)] out string? validationErrorMessage)
     {
