@@ -20,7 +20,7 @@ public partial class CommentThread : ComponentBase
     private int maxIndentLevel = 10;
     private bool IsAnonymous => !Comment.IsDeleted && (string.IsNullOrEmpty(Comment.DisplayName) || Comment.DisplayName.Equals("Anonym", StringComparison.CurrentCultureIgnoreCase));
     protected string Padding => IndentLevel > 0 && IndentLevel <= maxIndentLevel
-        ? $"padding-left: {indentPixels}px; border-left: 1px solid var(--neutral-stroke-rest);"
+        ? $"padding-left: {indentPixels}px; border-left: 1px solid var(--mud-palette-gray-light);"
         : "";
 
     protected async override Task OnAfterRenderAsync(bool firstRender)

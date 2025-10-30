@@ -5,5 +5,5 @@
 }
 
     .user-card:hover {
-        background-color: var(--neutral-fill-stealth-hover);
+        background-color: var(--mud-palette-table-hover);
     }

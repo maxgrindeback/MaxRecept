@@ -19,8 +19,8 @@
 				</MudAvatar>
 				<MudStack Spacing="0">
 					<MudText Typo="Typo.body2" Style="font-weight:500">@User.UserName</MudText>
-					<MudText Typo="Typo.body2" Style="color:#666666">@User.NumberOfRecipes recept</MudText>
-					<MudText Typo="Typo.body2" Style="color:#666666">@User.AverageRating.ToString("0.0#") av 5 (@User.NumberOfRatings röster)</MudText>
+					<MudText Typo="Typo.body2" Style="color: var(--mud-palette-text-secondary)">@User.NumberOfRecipes recept</MudText>
+					<MudText Typo="Typo.body2" Style="color: var(--mud-palette-text-secondary)">@User.AverageRating.ToString("0.0#") av 5 (@User.NumberOfRatings röster)</MudText>
 				</MudStack>
 			</MudStack>
 			<MudIcon Icon="@Icons.Material.Filled.ChevronRight" Color="Color.Primary" Size="Size.Small" />

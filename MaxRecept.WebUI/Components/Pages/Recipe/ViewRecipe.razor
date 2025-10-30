@@ -148,12 +148,12 @@ else
 
 					<!-- Created & edited datetime -->
 					<MudStack Row="true">
-						<MudText Typo="Typo.body2" Style="color:#666666">Skapat: @Recipe.CreatedDateUtc.ToString("yyyy-MM-dd HH:mm")</MudText>
+						<MudText Typo="Typo.body2" Style="color: var(--mud-palette-text-secondary)">Skapat: @Recipe.CreatedDateUtc.ToString("yyyy-MM-dd HH:mm")</MudText>
 
 						@if(Recipe.ModifiedDateUtc != Recipe.CreatedDateUtc)
 						{
-							<MudText Typo="Typo.body2" Style="color:#666666">|</MudText>
-							<MudText Typo="Typo.body2" Style="color:#666666">Ändrat: @Recipe.ModifiedDateUtc.ToString("yyyy-MM-dd HH:mm")</MudText>
+							<MudText Typo="Typo.body2" Style="color: var(--mud-palette-text-secondary)">|</MudText>
+							<MudText Typo="Typo.body2" Style="color: var(--mud-palette-text-secondary)">Ändrat: @Recipe.ModifiedDateUtc.ToString("yyyy-MM-dd HH:mm")</MudText>
 						}
 					</MudStack>
 				</div>

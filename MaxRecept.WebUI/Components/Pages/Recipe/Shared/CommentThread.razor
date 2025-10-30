@@ -28,7 +28,7 @@
                         @* User DisplayName *@
                         @if (Comment.IsDeleted || IsAnonymous)
                         {
-                            <MudText Class="mt-2" Typo="Typo.body2" Style="color:#5e5e5e;">
+                            <MudText Class="mt-2" Typo="Typo.body2" Style="color: var(--mud-palette-text-secondary)">
                                 <b><i>@(Comment.IsDeleted ? "Borttagen" : "Anonym")</i></b>
                             </MudText>
                         }
@@ -40,8 +40,8 @@
                         }
 
                         @if (Comment.User == null && !IsAnonymous)
-                        {   
-                            <MudText Typo="Typo.body2" Style="color:#5e5e5e;">
+                        {
+                            <MudText Typo="Typo.body2" Style="color: var(--mud-palette-text-secondary)">
                                 (gästanvändare)
                             </MudText>
                         }
@@ -54,13 +54,13 @@
                             <MudIcon Icon="@Icons.Material.Filled.Reply" Color="Color.Dark" Size="Size.Small" />
                             @* <MudIcon Icon="@Icons.Material.Filled.SubdirectoryArrowLeft" Color="Color.Dark" Size="Size.Small" /> *@
                             @* TODO vilken ser bäst ut? *@
-                            <MudText Typo="Typo.body2" Style="color:#5e5e5e;">
+                            <MudText Typo="Typo.body2" Style="color: var(--mud-palette-text-secondary)">
                                 @ReplyTo
                             </MudText>
                         }
                     </div>
                     @* Comment date *@
-                    <MudText Typo="Typo.body2" Style="color:#5e5e5e;">
+                    <MudText Typo="Typo.body2" Style="color: var(--mud-palette-text-secondary)">
                         <i>@Comment.CreatedAtUtc</i>
                     </MudText>
                 </div>
@@ -69,7 +69,7 @@
             @* Comment text *@
             @if (Comment.IsDeleted)
             {
-                <MudText Typo="Typo.body2" Style="color:#5e5e5e;" Class="mt-3">
+                <MudText Typo="Typo.body2" Style="color: var(--mud-palette-text-secondary)" Class="mt-3">
                     <i>Kommentaren har tagits bort</i>
                 </MudText>
             }
@@ -87,27 +87,38 @@
                 @* Toggle show replies *@
                 @if (Comment.Replies?.Any() ?? false)
                 {
-                    <div class="text-button d-flex align-items-center gap-1" @onclick="ToggleShowReplies">
-                        <MudIcon Icon="@(RepliesAreVisible ? Icons.Material.Filled.KeyboardArrowUp : Icons.Material.Filled.KeyboardArrowDown)"
-                                 Size="Size.Small" />
+                    <MudButton Variant="Variant.Text"
+                               Size="Size.Small"
+                               Color="Color.Inherit"
+                               DropShadow="false"
+                               OnClick="ToggleShowReplies"
+                               StartIcon="@(RepliesAreVisible ? Icons.Material.Filled.KeyboardArrowUp : Icons.Material.Filled.KeyboardArrowDown)">
                         @(RepliesAreVisible ? "Dölj svar" : "Visa svar")
-                    </div>
+                    </MudButton>
                 }
                 @if (!Comment.IsDeleted)
                 {
                     @* Reply button *@
-                    <div class="text-button d-flex align-items-center gap-1" @onclick="ToggleReplyInput">
-                        <MudIcon Icon="@(ShowReplyInput ? Icons.Material.Filled.KeyboardArrowUp : Icons.Material.Filled.KeyboardArrowDown)"
-                                 Size="Size.Small" />
+                    <MudButton Variant="Variant.Text"
+                               Size="Size.Small"
+                               Color="Color.Inherit"
+                               DropShadow="false"
+                               OnClick="ToggleReplyInput"
+                               StartIcon="@(ShowReplyInput ? Icons.Material.Filled.KeyboardArrowUp : Icons.Material.Filled.KeyboardArrowDown)">
                         Svara
-                    </div>
+                    </MudButton>
 
                     @* Link to profile *@
                     @if (!IsAnonymous && Comment.User != null)
                     {
-                        <span class="text-button" @onclick="OnUserCardClick">Besök profil</span>
+                        <MudButton Variant="Variant.Text"
+                                   Size="Size.Small"
+                                   Color="Color.Surface"
+                                   DropShadow="false"
+                                   OnClick="OnUserCardClick">
+                            Besök profil
+                        </MudButton>
                     }
-
                 }
             </MudStack>
 
