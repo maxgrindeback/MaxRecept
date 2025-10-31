@@ -241,7 +241,10 @@ public class RecipeRepository(IDbContextFactory<ApplicationDbContext> contextFac
                             .Any(ri => recipeFilterParams.IngredientIds.Contains(ri.IngredientId))))
             .Include(t => t.Images.OrderBy(t => t.SortOrder))
             .Include(t => t.Ratings)
-            .Include(t => t.CreatedByUser);
+            .Include(t => t.CreatedByUser)
+            .Include(t => t.RecipeRecipeTags)
+                .ThenInclude(t => t.RecipeTag)
+            .AsSplitQuery();
 
 
         // Sorting

@@ -9,4 +9,5 @@ public class RecipeSearchResultDto
     public int ActiveMinutes { get; set; }
     public double Rating { get; set; }
     public int NumberOfRatings { get; set; }
+    public List<string> RecipeTags { get; set; } = [];
 }

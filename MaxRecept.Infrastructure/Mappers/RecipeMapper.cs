@@ -49,7 +49,12 @@ public class RecipeMapper
                       ? src.Ratings.Where(r => r.Value >= 1 && r.Value <= 5).Average(r => r.Value)
                       : 0)
             .Map(dest => dest.NumberOfRatings,
-                 src => src.Ratings.Count(r => r.Value >= 1 && r.Value <= 5));
+                 src => src.Ratings.Count(r => r.Value >= 1 && r.Value <= 5))
+            .Map(dest => dest.RecipeTags,
+                src => src.RecipeRecipeTags
+                    .Where(rrt => rrt.RecipeTag != null)
+                    .Select(rrt => rrt.RecipeTag.TagName)
+                    .ToList());
 
         //TypeAdapterConfig<Infrastructure.Persistence.Entities.Recipe.Comment, Comment>.NewConfig()
         //    .Ignore(dest => dest); // We’ll handle that manually

@@ -5,33 +5,57 @@
 		<div class="recipe-media-wrapper">
 			<MudCardMedia Image="@Recipe?.Image?.Url" Height="280" />
 			<div class="recipe-user-overlay">
-				<CustomAvatar Url="@Recipe?.CreatedByUser?.ProfilePictureUrl"
-							  UserName="@Recipe?.CreatedByUser?.UserName"
-							  Size="Size.Small" />
-				<MudText Typo="Typo.body2">@Recipe?.CreatedByUser?.UserName</MudText>
+				<div class="recipe-user-pill">
+					<CustomAvatar Url="@Recipe?.CreatedByUser?.ProfilePictureUrl"
+								  UserName="@Recipe?.CreatedByUser?.UserName"
+								  Size="Size.Small" />
+					<MudText Typo="Typo.body2">@Recipe?.CreatedByUser?.UserName</MudText>
+				</div>
+				@if (Recipe?.RecipeTags is { } tags && tags.Count > 0)
+				{
+					<MudStack Spacing="1" Class="recipe-tags-overlay">
+						@foreach (var tag in tags.Take(2))
+						{
+							<MudChip T="string" Color="Color.Primary" Size="Size.Small" Style="margin:0px; width:auto">
+								@tag
+							</MudChip>
+						}
+						@if (tags.Count > 2)
+						{
+							<MudChip T="string" Color="Color.Primary" Size="Size.Small" Style="margin:0px; width:auto">
+								+@(tags.Count - 2)
+							</MudChip>
+						}
+					</MudStack>
+				}
 			</div>
 		</div>
 		<MudCardContent>
-			<MudText Typo="Typo.body1" Class="mb-1">@Recipe?.Name</MudText>
-			<MudStack Row="true"
-				Spacing="1"
-					  Justify="Justify.SpaceBetween"
-					  AlignItems="AlignItems.Center"
-					  Wrap="Wrap.WrapReverse">
+			<MudStack Spacing="1">
+
+				<MudText Typo="Typo.body1">@Recipe?.Name</MudText>
+
+
 				<MudStack Row="true"
-						  Spacing="1">
-					<MudRating Color="Color.Primary"
-							   Size="Size.Small"
-							   SelectedValue="(int)Math.Round(Recipe?.Rating ?? 0)"
-							   ReadOnly="true" Style="pointer-events: none !important;"/>
-					<MudText Typo="Typo.body2">(@Recipe?.NumberOfRatings)</MudText>
-				</MudStack>
-				<MudStack Row="true"
-						  Spacing="1">
-					<MudIcon Icon="@Icons.Material.Outlined.Timer"
-							 Color="Color.Primary"
-							 Size="Size.Small" />
-					<MudText Typo="Typo.body2">@Recipe?.ActiveMinutes min</MudText>
+					Spacing="1"
+						  Justify="Justify.SpaceBetween"
+						  AlignItems="AlignItems.Center"
+						  Wrap="Wrap.WrapReverse">
+					<MudStack Row="true"
+							  Spacing="1">
+						<MudRating Color="Color.Primary"
+								   Size="Size.Small"
+								   SelectedValue="(int)Math.Round(Recipe?.Rating ?? 0)"
+								   ReadOnly="true" Style="pointer-events: none !important;"/>
+						<MudText Typo="Typo.body2">(@Recipe?.NumberOfRatings)</MudText>
+					</MudStack>
+					<MudStack Row="true"
+							  Spacing="1">
+						<MudIcon Icon="@Icons.Material.Outlined.Timer"
+								 Color="Color.Primary"
+								 Size="Size.Small" />
+						<MudText Typo="Typo.body2">@Recipe?.ActiveMinutes min</MudText>
+					</MudStack>
 				</MudStack>
 			</MudStack>
 		</MudCardContent>
