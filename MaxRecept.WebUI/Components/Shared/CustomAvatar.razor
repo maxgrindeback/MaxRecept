@@ -1,0 +1,10 @@
+﻿<MudAvatar Style="background-color:#3571B6;color:#ffffff;" Size="Size ?? MudBlazor.Size.Medium">
+    @if (Url != null)
+    {
+        <MudImage Src="@Url"></MudImage>
+    }
+    else if(UserName != null)
+    {
+        <MudText Typo="Typo.body2">@GetInitials(UserName)</MudText>
+    }
+</MudAvatar>

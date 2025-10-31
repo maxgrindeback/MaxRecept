@@ -8,20 +8,8 @@
                       Wrap="Wrap.Wrap">
 
                 <!-- Avatar -->
-                <MudAvatar Style="background-color:#3571B6;color:#ffffff;">
-                    @if (IsAnonymous)
-                    {
-                        <MudText Typo="Typo.body2">A</MudText>
-                    }
-                    else if (Comment?.User?.ProfilePictureUrl != null)
-                    {
-                        <MudImage Src="@Comment?.User?.ProfilePictureUrl"></MudImage>
-                    }
-                    else
-                    {
-                        <MudText Typo="Typo.body2">@GetInitials(Comment?.DisplayName)</MudText>
-                    }
-                </MudAvatar>
+                <CustomAvatar Url="@Comment?.User?.ProfilePictureUrl"
+                              UserName="@Comment?.DisplayName" />
                 <div>
                     <div class="d-flex gap-2">
 

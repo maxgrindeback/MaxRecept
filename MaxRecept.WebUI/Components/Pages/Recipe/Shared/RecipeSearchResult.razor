@@ -1,16 +1,38 @@
-﻿<a href="/ViewRecipe/@Recipe.Id" style="text-decoration: none; color: inherit;">
-	<MudCard Elevation="1" Outlined="false">
-		<MudCardMedia Image="@Recipe?.Image?.Url" Height="280" />
+﻿<a href="/ViewRecipe/@Recipe.Id" style="text-decoration: none; color: inherit;" class="h-100">
+	<MudCard Elevation="1"
+			 Outlined="false"
+			 Class="h-100">
+		<div class="recipe-media-wrapper">
+			<MudCardMedia Image="@Recipe?.Image?.Url" Height="280" />
+			<div class="recipe-user-overlay">
+				<CustomAvatar Url="@Recipe?.CreatedByUser?.ProfilePictureUrl"
+							  UserName="@Recipe?.CreatedByUser?.UserName"
+							  Size="Size.Small" />
+				<MudText Typo="Typo.body2">@Recipe?.CreatedByUser?.UserName</MudText>
+			</div>
+		</div>
 		<MudCardContent>
-			<MudText Typo="Typo.body1">@Recipe?.Name</MudText>
-			<MudText Typo="Typo.body2">@Recipe?.ActiveMinutes min</MudText>
+			<MudText Typo="Typo.body1" Class="mb-1">@Recipe?.Name</MudText>
 			<MudStack Row="true"
-					  Spacing="1">
-				<MudRating Color="Color.Primary"
-						   Size="Size.Small"
-						   SelectedValue="(int)Math.Round(Recipe?.Rating ?? 0)"
-						   ReadOnly="true" Style="pointer-events: none !important;"/>
-				<MudText Typo="Typo.body2">(@Recipe?.NumberOfRatings)</MudText>
+				Spacing="1"
+					  Justify="Justify.SpaceBetween"
+					  AlignItems="AlignItems.Center"
+					  Wrap="Wrap.WrapReverse">
+				<MudStack Row="true"
+						  Spacing="1">
+					<MudRating Color="Color.Primary"
+							   Size="Size.Small"
+							   SelectedValue="(int)Math.Round(Recipe?.Rating ?? 0)"
+							   ReadOnly="true" Style="pointer-events: none !important;"/>
+					<MudText Typo="Typo.body2">(@Recipe?.NumberOfRatings)</MudText>
+				</MudStack>
+				<MudStack Row="true"
+						  Spacing="1">
+					<MudIcon Icon="@Icons.Material.Outlined.Timer"
+							 Color="Color.Primary"
+							 Size="Size.Small" />
+					<MudText Typo="Typo.body2">@Recipe?.ActiveMinutes min</MudText>
+				</MudStack>
 			</MudStack>
 		</MudCardContent>
 	</MudCard>

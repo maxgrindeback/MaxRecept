@@ -7,20 +7,13 @@
 				  AlignItems="AlignItems.Start">
 			<MudStack Row="true"
 					  AlignItems="AlignItems.Center">
-				<MudAvatar Style="background-color:#3571B6;color:#ffffff;" Size="Size.Large">
-					@if (User?.ProfilePictureUrl != null)
-					{
-						<MudImage Src="@User?.ProfilePictureUrl"></MudImage>
-					}
-					else
-					{
-						<MudText Typo="Typo.body2">@GetInitials(User?.UserName)</MudText>
-					}
-				</MudAvatar>
+				<CustomAvatar Url="@User?.ProfilePictureUrl"
+							  UserName="@User?.UserName"
+							  Size="Size.Large" />
 				<MudStack Spacing="0">
-					<MudText Typo="Typo.body2" Style="font-weight:500">@User.UserName</MudText>
-					<MudText Typo="Typo.body2" Style="color: var(--mud-palette-text-secondary)">@User.NumberOfRecipes recept</MudText>
-					<MudText Typo="Typo.body2" Style="color: var(--mud-palette-text-secondary)">@User.AverageRating.ToString("0.0#") av 5 (@User.NumberOfRatings röster)</MudText>
+					<MudText Typo="Typo.body2" Style="font-weight:500">@User?.UserName</MudText>
+					<MudText Typo="Typo.body2" Style="color: var(--mud-palette-text-secondary)">@User?.NumberOfRecipes recept</MudText>
+					<MudText Typo="Typo.body2" Style="color: var(--mud-palette-text-secondary)">@User?.AverageRating.ToString("0.0#") av 5 (@User?.NumberOfRatings röster)</MudText>
 				</MudStack>
 			</MudStack>
 			<MudIcon Icon="@Icons.Material.Filled.ChevronRight" Color="Color.Primary" Size="Size.Small" />

@@ -75,16 +75,8 @@
                               Style="width:320px;background:#fefefe; border-radius: 4px;" />
                 <AuthorizeView>
                     <Authorized>
-                        <MudAvatar Style="background-color:#ffaaaa;color: var(--mud-palette-white);" Size="Size.Medium">
-                            @if (_user?.ProfilePictureUrl != null)
-                            {
-                                <MudImage Src="@_user?.ProfilePictureUrl"></MudImage>
-                            }
-                            else
-                            {
-                                <MudText Typo="Typo.body2">@GetInitials(_user?.UserName)</MudText>
-                            }
-                        </MudAvatar>
+                        <CustomAvatar Url="@_user?.ProfilePictureUrl"
+                                      UserName="@_user?.UserName" />
                         <MudMenu Color="Color.Inherit" Variant="Variant.Text" Label="@(_user?.UserName ?? "")" EndIcon="@Icons.Material.Filled.KeyboardArrowDown">
                             <MudMenuItem Href="/Account/Manage">Mitt konto</MudMenuItem>
                             <MudMenuItem Href="/Search?onlyLiked=true">Mina gillade recept</MudMenuItem>

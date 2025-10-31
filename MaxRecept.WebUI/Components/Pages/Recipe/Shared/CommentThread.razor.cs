@@ -73,20 +73,4 @@ public partial class CommentThread : ComponentBase
         if (OnAnyCommentAdded.HasDelegate)
             await OnAnyCommentAdded.InvokeAsync(null);
     }
-
-    private static string GetInitials(string? name)
-    {
-        // TODO lägg på gemensamt ställe eftersom detta används på 2 ställen
-        if (string.IsNullOrWhiteSpace(name))
-            return "?";
-
-        // pick first two non-space letters/digits
-        var chars = name
-            .Where(ch => char.IsLetterOrDigit(ch))
-            .Take(2)
-            .ToArray();
-
-        if (chars.Length == 0) return "?";
-        return new string(chars);
-    }
 }
