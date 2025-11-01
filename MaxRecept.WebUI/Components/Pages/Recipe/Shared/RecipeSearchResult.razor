@@ -13,29 +13,38 @@
 				</div>
 				@if (Recipe?.RecipeTags is { } tags && tags.Count > 0)
 				{
-					<MudStack Spacing="1" Class="recipe-tags-overlay">
-						@foreach (var tag in tags.Take(2))
+					<div class="recipe-tags-overlay">
+						@if (tags.Count <= 3)
 						{
-							<MudChip T="string" Color="Color.Primary" Size="Size.Small" Style="margin:0px; width:auto">
-								@tag
-							</MudChip>
+							@foreach (var tag in tags)
+							{
+								<MudChip T="string" Color="Color.Primary" Size="Size.Small" Style="margin:0; width:auto">
+									@tag
+								</MudChip>
+							}
 						}
-						@if (tags.Count > 2)
+						else
 						{
-							<MudChip T="string" Color="Color.Primary" Size="Size.Small" Style="margin:0px; width:auto">
-								+@(tags.Count - 2)
-							</MudChip>
+							@foreach (var tag in tags.Take(2))
+							{
+								<MudChip T="string" Color="Color.Primary" Size="Size.Small" Style="margin:0px; width:auto">
+									@tag
+								</MudChip>
+							}
+							@if (tags.Count > 2)
+							{
+								<MudChip T="string" Color="Color.Primary" Size="Size.Small" Style="margin:0px; width:auto">
+									+@(tags.Count - 2)
+								</MudChip>
+							}
 						}
-					</MudStack>
+					</div>
 				}
 			</div>
 		</div>
 		<MudCardContent>
 			<MudStack Spacing="1">
-
 				<MudText Typo="Typo.body1">@Recipe?.Name</MudText>
-
-
 				<MudStack Row="true"
 					Spacing="1"
 						  Justify="Justify.SpaceBetween"
