@@ -30,11 +30,12 @@ else
 										 ShowBullets="@(Recipe.Images.Count > 1)"
 										 EnableSwipeGesture="true"
 										 AutoCycle="true"
+										 SelectedIndexChanged="OnSlideChanged"
 										 Style="height:100%">
 								<ChildContent>
 									@foreach (var img in Recipe.Images)
 									{
-										<MudCarouselItem>
+										<MudCarouselItem Transition="Transition.Custom" CustomTransitionEnter="@_enterClass" CustomTransitionExit="@_exitClass">
 											<img src="@img.Url"
 												 alt="Recipe image"
 												 class="recipe-carousel-image" />

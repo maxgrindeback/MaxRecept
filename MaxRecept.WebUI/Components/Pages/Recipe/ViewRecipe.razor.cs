@@ -22,7 +22,11 @@ public partial class ViewRecipe : ComponentBase
     private bool _editUnitMode;
     private bool _isSignedIn;
     private int _selectedServings;
+    private int _currentIndex = 0;
 
+    // Default to empty to prevent transition animation on page load
+    private string _enterClass = "";
+    private string _exitClass = "";
     public string ActiveMinutesFormatted => FormatTime(Recipe?.ActiveMinutes ?? 0);
     public string TotalMinutesFormatted => FormatTime(Recipe?.TotalMinutes ?? 0);
 
@@ -50,6 +54,25 @@ public partial class ViewRecipe : ComponentBase
                 DisplayUnit = ingr.Unit!
             };
         }
+
+    }
+
+    private void OnSlideChanged(int newIndex)
+    {
+        // forward
+        if (newIndex > _currentIndex)
+        {
+            _enterClass = "slideIn-right";
+            _exitClass = "slideOut-left";
+        }
+        // backward
+        else if (newIndex < _currentIndex)
+        {
+            _enterClass = "slideIn-left";
+            _exitClass = "slideOut-right";
+        }
+
+        _currentIndex = newIndex;
     }
 
     private void OnMouseOverLike()
