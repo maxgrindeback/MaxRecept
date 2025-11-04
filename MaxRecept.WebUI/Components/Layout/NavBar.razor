@@ -23,7 +23,8 @@
                         <Authorized>
                             <MudMenuItem Href="/Account/Manage">Mitt konto</MudMenuItem>
                             <MudMenuItem Href="/Liked">Mina gillade recept</MudMenuItem>
-                            <MudMenuItem Href="/Account/Logout">Logga ut</MudMenuItem>
+                            @* <MudMenuItem Href="/Account/Logout">Logga ut</MudMenuItem> *@
+                            <MudMenuItem OnClick="Logout">Mitt konto</MudMenuItem>
                         </Authorized>
                         <NotAuthorized>
                             <MudMenuItem Href="/Account/Login">Logga in</MudMenuItem>

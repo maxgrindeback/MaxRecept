@@ -25,9 +25,9 @@ public partial class Index : ComponentBase
 
     private async Task OnValidSubmitAsync()
     {
-        var existingUser = await UserAccessor.GetRequiredUserAsync(HttpContextAccessor.HttpContext!);
-        User.Adapt(existingUser);
-        await UserManager.UpdateAsync(existingUser);
+        //var existingUser = await UserAccessor.GetRequiredUserAsync(HttpContextAccessor.HttpContext!);
+        //User.Adapt(existingUser);
+        //await UserManager.UpdateAsync(existingUser);
         //await SignInManager.RefreshSignInAsync(existingUser);
 
         Snackbar.Add("Din profil är uppdaterad", Severity.Success);

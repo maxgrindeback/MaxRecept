@@ -2,7 +2,7 @@
 
 @inject UserManager<ApplicationUser> UserManager
 @inject SignInManager<ApplicationUser> SignInManager
-@inject IdentityRedirectManager RedirectManager
+@* @inject IdentityRedirectManager RedirectManager *@
 
 <PageTitle>Confirm email change</PageTitle>
 
@@ -29,8 +29,8 @@
     {
         if (UserId is null || Email is null || Code is null)
         {
-            RedirectManager.RedirectToWithStatus(
-                "Account/Login", "Error: Invalid email change confirmation link.", HttpContext);
+            // RedirectManager.RedirectToWithStatus(
+            //     "Account/Login", "Error: Invalid email change confirmation link.", HttpContext);
         }
 
         var user = await UserManager.FindByIdAsync(UserId);

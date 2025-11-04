@@ -10,11 +10,14 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddWebUI(this IServiceCollection services)
     {
-        services.AddScoped<IdentityRedirectManager>();
-        services.AddScoped<IdentityUserAccessor>();
-        services.AddScoped<IdentityNoOpEmailSender>();
+        //services.AddScoped<IdentityRedirectManager>();
+        //services.AddScoped<IdentityUserAccessor>();
+        //services.AddScoped<IdentityNoOpEmailSender>();
 
-        services.AddSingleton<IEmailSender<ApplicationUser>, IdentityNoOpEmailSender>();
+        //services.AddSingleton<IEmailSender<ApplicationUser>, IdentityNoOpEmailSender>();
+
+        services.AddScoped<IEmailSender<ApplicationUser>, IdentityNoOpEmailSender>();
+
 
         services.AddValidatorsFromAssemblyContaining<RecipeDtoValidator>();
         services.AddValidatorsFromAssemblyContaining<RecipeIngredientDtoValidator>();

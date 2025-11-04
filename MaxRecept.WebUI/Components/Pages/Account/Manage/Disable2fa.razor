@@ -1,8 +1,8 @@
 ﻿@page "/Account/Manage/Disable2fa"
 
 @inject UserManager<ApplicationUser> UserManager
-@inject IdentityUserAccessor UserAccessor
-@inject IdentityRedirectManager RedirectManager
+@* @inject IdentityUserAccessor UserAccessor
+@inject IdentityRedirectManager RedirectManager *@
 @inject ILogger<Disable2fa> Logger
 
 <PageTitle>Disable two-factor authentication (2FA)</PageTitle>
@@ -35,7 +35,7 @@
 
     protected override async Task OnInitializedAsync()
     {
-        user = await UserAccessor.GetRequiredUserAsync(HttpContext);
+        // user = await UserAccessor.GetRequiredUserAsync(HttpContext);
 
         if (HttpMethods.IsGet(HttpContext.Request.Method) && !await UserManager.GetTwoFactorEnabledAsync(user))
         {
@@ -53,9 +53,9 @@
 
         var userId = await UserManager.GetUserIdAsync(user);
         Logger.LogInformation("User with ID '{UserId}' has disabled 2fa.", userId);
-        RedirectManager.RedirectToWithStatus(
-            "Account/Manage/TwoFactorAuthentication",
-            "2fa has been disabled. You can reenable 2fa when you setup an authenticator app",
-            HttpContext);
+        // RedirectManager.RedirectToWithStatus(
+        //     "Account/Manage/TwoFactorAuthentication",
+        //     "2fa has been disabled. You can reenable 2fa when you setup an authenticator app",
+        //     HttpContext);
     }
 }

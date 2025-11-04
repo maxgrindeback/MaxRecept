@@ -1,6 +1,11 @@
 ﻿using MaxRecept.Application.Services.Interfaces;
 using MaxRecept.Domain.DTOs;
+using MaxRecept.Infrastructure.Persistence.Entities.Identity;
+using MaxRecept.WebUI.IdentityTest;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Identity;
+using System.ComponentModel.DataAnnotations;
 
 namespace MaxRecept.WebUI.Components.Pages.Recipe.Shared;
 

@@ -4,19 +4,32 @@ using Mapster;
 using MaxRecept.Application;
 using MaxRecept.Application.Mappers;
 using MaxRecept.Infrastructure;
+using MaxRecept.Infrastructure.Persistence.Entities.Identity;
 using MaxRecept.WebUI;
 using MaxRecept.WebUI.Components;
+using MaxRecept.WebUI.Components.Pages.Account;
 using MaxRecept.WebUI.Mappers;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using MudBlazor;
 using MudBlazor.Services;
-using Serilog;
 using MudExtensions.Services;
+using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+
+builder.Services.AddScoped(sp =>
+{
+    var nav = sp.GetRequiredService<NavigationManager>();
+    return new HttpClient { BaseAddress = new Uri(nav.BaseUri) };
+});
+
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddWebUI();
@@ -45,6 +58,10 @@ builder.Services
        {
            opt.DisableImplicitFromServicesParameters = true;
        });
+
+builder.Services.AddAuthorization();
+
+
 var app = builder.Build();
 
 RecipeMapper.ConfigureMappings();
@@ -84,10 +101,83 @@ else
 
 app.UseAntiforgery();
 
+app.UseAuthentication();
+app.UseAuthorization();
+
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 
 // Add additional endpoints required by the Identity /Account Razor components.
-app.MapAdditionalIdentityEndpoints();
+//app.MapAdditionalIdentityEndpoints();
+
+// LOGIN
+//app.MapPost("/auth/login", async (
+//    SignInManager<ApplicationUser> sm,
+//    HttpContext ctx,
+//    [FromForm] string email,
+//    [FromForm] string password,
+//    [FromForm] bool rememberMe) =>
+//{
+//    var result = await sm.PasswordSignInAsync(email, password, rememberMe, lockoutOnFailure: false);
+//    if (result.Succeeded) return Results.Ok();
+//    if (result.RequiresTwoFactor) return Results.StatusCode(409);
+//    if (result.IsLockedOut) return Results.StatusCode(423);
+//    return Results.BadRequest();
+//})
+//.DisableAntiforgery(); // keep it simple for now
+
+// Program.cs
+app.MapPost("/auth/login", async (
+    SignInManager<ApplicationUser> sm,
+    UserManager<ApplicationUser> um,
+    [FromForm] string email,          // label says email, but it might be username
+    [FromForm] string password,
+    [FromForm] bool rememberMe) =>
+{
+    var user =
+        await um.FindByNameAsync(email) ??
+        await um.FindByEmailAsync(email);
+
+    if (user is null)
+        return Results.BadRequest(new { error = "UserNotFound" });
+
+    var result = await sm.PasswordSignInAsync(user, password, rememberMe, lockoutOnFailure: false);
+
+    if (result.Succeeded) return Results.Ok();
+    if (result.RequiresTwoFactor) return Results.StatusCode(409);
+    if (result.IsLockedOut) return Results.StatusCode(423);
+
+    return Results.BadRequest(new { error = "InvalidCredentials" });
+}).DisableAntiforgery();
+
+
+
+// LOGOUT
+app.MapPost("/auth/logout", async (HttpContext ctx) =>
+{
+    await ctx.SignOutAsync(IdentityConstants.ApplicationScheme);
+    return Results.Ok();
+})
+.DisableAntiforgery();
+
+// OPTIONAL: clear external cookie
+app.MapPost("/auth/clear-external", async (HttpContext ctx) =>
+{
+    await ctx.SignOutAsync(IdentityConstants.ExternalScheme);
+    return Results.Ok();
+})
+.DisableAntiforgery();
+
+app.MapGet("/whoami", (HttpContext ctx) =>
+{
+    var u = ctx.User;
+    return Results.Ok(new
+    {
+        Authenticated = u.Identity?.IsAuthenticated ?? false,
+        Name = u.Identity?.Name,
+        Claims = u.Claims.Select(c => new { c.Type, c.Value })
+    });
+});
+
 app.MapStaticAssets();
 app.Run();

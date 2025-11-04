@@ -3,7 +3,7 @@
 @inject UserManager<ApplicationUser> UserManager
 @inject IEmailSender<ApplicationUser> EmailSender
 @inject NavigationManager NavigationManager
-@inject IdentityRedirectManager RedirectManager
+@* @inject IdentityRedirectManager RedirectManager *@
 
 <PageTitle>Register confirmation</PageTitle>
 
@@ -40,7 +40,7 @@ else
     {
         if (Email is null)
         {
-            RedirectManager.RedirectTo("");
+            // RedirectManager.RedirectTo("");
         }
 
         var user = await UserManager.FindByEmailAsync(Email);

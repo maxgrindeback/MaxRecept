@@ -1,6 +1,6 @@
 ﻿@page "/Account/Manage/PersonalData"
 
-@inject IdentityUserAccessor UserAccessor
+@* @inject IdentityUserAccessor UserAccessor *@
 
 <PageTitle>Personal Data</PageTitle>
 
@@ -29,6 +29,6 @@
 
     protected override async Task OnInitializedAsync()
     {
-        _ = await UserAccessor.GetRequiredUserAsync(HttpContext);
+        // _ = await UserAccessor.GetRequiredUserAsync(HttpContext);
     }
 }

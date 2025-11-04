@@ -2,8 +2,8 @@
 
 @inject UserManager<ApplicationUser> UserManager
 @inject SignInManager<ApplicationUser> SignInManager
-@inject IdentityUserAccessor UserAccessor
-@inject IdentityRedirectManager RedirectManager
+@* @inject IdentityUserAccessor UserAccessor
+@inject IdentityRedirectManager RedirectManager *@
 @inject ILogger<ResetAuthenticator> Logger
 
 <PageTitle>Reset authenticator key</PageTitle>
@@ -33,17 +33,17 @@
 
     private async Task OnSubmitAsync()
     {
-        var user = await UserAccessor.GetRequiredUserAsync(HttpContext);
-        await UserManager.SetTwoFactorEnabledAsync(user, false);
-        await UserManager.ResetAuthenticatorKeyAsync(user);
-        var userId = await UserManager.GetUserIdAsync(user);
-        Logger.LogInformation("User with ID '{UserId}' has reset their authentication app key.", userId);
+        // var user = await UserAccessor.GetRequiredUserAsync(HttpContext);
+        // await UserManager.SetTwoFactorEnabledAsync(user, false);
+        // await UserManager.ResetAuthenticatorKeyAsync(user);
+        // var userId = await UserManager.GetUserIdAsync(user);
+        // Logger.LogInformation("User with ID '{UserId}' has reset their authentication app key.", userId);
 
-        await SignInManager.RefreshSignInAsync(user);
+        // await SignInManager.RefreshSignInAsync(user);
 
-        RedirectManager.RedirectToWithStatus(
-            "Account/Manage/EnableAuthenticator",
-            "Your authenticator app key has been reset, you will need to configure your authenticator app using the new key.",
-            HttpContext);
+        // RedirectManager.RedirectToWithStatus(
+        //     "Account/Manage/EnableAuthenticator",
+        //     "Your authenticator app key has been reset, you will need to configure your authenticator app using the new key.",
+        //     HttpContext);
     }
 }

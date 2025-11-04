@@ -10,10 +10,12 @@ public partial class NavBar : ComponentBase
 {
     [Inject] public required NavigationManager NavigationManager { get; set; }
     [Inject] public required IUserService UserService { get; set; }
+    [Inject] HttpClient Http { get; set; } = default!;
 
     private MudTextField<string>? _search;
     private string _query = string.Empty;
     private ApplicationUserDto? _user;
+
 
     protected override async Task OnInitializedAsync()
     {
@@ -34,6 +36,13 @@ public partial class NavBar : ComponentBase
         // Clear input
         _query = string.Empty;
         await _search!.BlurAsync();
+    }
+
+    private async Task Logout()
+    {
+        var resp = await Http.PostAsync("/auth/logout", null);
+        if (resp.IsSuccessStatusCode)
+            NavigationManager.NavigateTo("/", forceLoad: true);
     }
 }
 
