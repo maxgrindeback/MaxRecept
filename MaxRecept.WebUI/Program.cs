@@ -127,27 +127,54 @@ app.MapRazorComponents<App>()
 //.DisableAntiforgery(); // keep it simple for now
 
 // Program.cs
+//app.MapPost("/auth/login", async (
+//    SignInManager<ApplicationUser> sm,
+//    UserManager<ApplicationUser> um,
+//    [FromForm] string email,          // label says email, but it might be username
+//    [FromForm] string password,
+//    [FromForm] bool rememberMe) =>
+//{
+//    var user =
+//        await um.FindByNameAsync(email) ??
+//        await um.FindByEmailAsync(email);
+
+//    if (user is null)
+//        return Results.BadRequest(new { error = "UserNotFound" });
+
+//    var result = await sm.PasswordSignInAsync(user, password, rememberMe, lockoutOnFailure: false);
+
+//    if (result.Succeeded) return Results.Ok();
+//    if (result.RequiresTwoFactor) return Results.StatusCode(409);
+//    if (result.IsLockedOut) return Results.StatusCode(423);
+
+//    return Results.BadRequest(new { error = "InvalidCredentials" });
+//}).DisableAntiforgery();
+
 app.MapPost("/auth/login", async (
+    ILoggerFactory lf,
     SignInManager<ApplicationUser> sm,
     UserManager<ApplicationUser> um,
-    [FromForm] string email,          // label says email, but it might be username
+    [FromForm] string email,          // can be username or email, that's fine
     [FromForm] string password,
     [FromForm] bool rememberMe) =>
 {
-    var user =
-        await um.FindByNameAsync(email) ??
-        await um.FindByEmailAsync(email);
+    var log = lf.CreateLogger("Auth");
 
+    var user = await um.FindByNameAsync(email) ?? await um.FindByEmailAsync(email);
     if (user is null)
-        return Results.BadRequest(new { error = "UserNotFound" });
+    {
+        log.LogInformation("Login failed: user not found for '{EmailOrUser}'", email);
+        return Results.Unauthorized(); // 401
+    }
 
     var result = await sm.PasswordSignInAsync(user, password, rememberMe, lockoutOnFailure: false);
 
     if (result.Succeeded) return Results.Ok();
-    if (result.RequiresTwoFactor) return Results.StatusCode(409);
-    if (result.IsLockedOut) return Results.StatusCode(423);
+    if (result.RequiresTwoFactor) return Results.StatusCode(409);   // 2FA
+    if (result.IsLockedOut) return Results.StatusCode(423);   // Locked
 
-    return Results.BadRequest(new { error = "InvalidCredentials" });
+    log.LogInformation("Login failed: bad credentials for '{UserName}'", user.UserName);
+    return Results.Unauthorized(); // 401
 }).DisableAntiforgery();
 
 

@@ -7,7 +7,7 @@
     <div class="col-md-4">
         <section>
             <StatusMessage Message="@_errorMessage" />
-            <EditForm Model="Input" method="post" OnValidSubmit="LoginUser" FormName="login">
+            <EditForm Model="Input" OnValidSubmit="LoginUser" FormName="login">
                 <DataAnnotationsValidator />
                 <MudText Typo="Typo.h4">Logga in</MudText>
                 <hr />
