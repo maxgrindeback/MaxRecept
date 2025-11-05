@@ -5,13 +5,14 @@
     <Found Context="routeData">
         <AuthorizeRouteView RouteData="routeData" DefaultLayout="typeof(Layout.MainLayout)">
             <NotAuthorized>
-                @if (!context.User.Identity.IsAuthenticated)
+                @if (context.User.Identity?.IsAuthenticated == true)
                 {
-                    NavigationManager.NavigateTo("/Account/Login");
+                    <p>Du har inte tillgång till denna sida</p>
                 }
                 else
                 {
-                    <p>You are not authorized to access this page.</p>
+                    @* { _pendingRedirect = BuildLoginRedirect(); } *@
+                    @* NavigationManager.NavigateTo("/Account/Login"); *@
                 }
             </NotAuthorized>
         </AuthorizeRouteView>
@@ -23,3 +24,30 @@
         </LayoutView>
     </NotFound>
 </Router>
+
+@* @code {
+    private string? _pendingRedirect;
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (_pendingRedirect is not null)
+        {
+            var target = _pendingRedirect;
+            _pendingRedirect = null; // prevent re-run
+            NavigationManager.NavigateTo(target, replace: true, forceLoad: true);
+        }
+    }
+
+    private string BuildLoginRedirect()
+    {
+        // Current path without domain, e.g. "Search?q=abc"
+        var rel = NavigationManager.ToBaseRelativePath(NavigationManager.Uri);
+
+        // If we're already on the login page, don't append ReturnUrl again
+        if (rel.StartsWith("Account/Login", StringComparison.OrdinalIgnoreCase))
+            return "/Account/Login";
+
+        var returnUrl = "/" + rel; // make it a proper path
+        return $"/Account/Login?ReturnUrl={Uri.EscapeDataString(returnUrl)}";
+    }
+} *@

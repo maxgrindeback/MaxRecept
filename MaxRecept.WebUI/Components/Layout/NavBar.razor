@@ -23,8 +23,7 @@
                         <Authorized>
                             <MudMenuItem Href="/Account/Manage">Mitt konto</MudMenuItem>
                             <MudMenuItem Href="/Liked">Mina gillade recept</MudMenuItem>
-                            @* <MudMenuItem Href="/Account/Logout">Logga ut</MudMenuItem> *@
-                            <MudMenuItem OnClick="Logout">Mitt konto</MudMenuItem>
+                            <MudMenuItem OnClick="Logout">Logga ut</MudMenuItem>
                         </Authorized>
                         <NotAuthorized>
                             <MudMenuItem Href="/Account/Login">Logga in</MudMenuItem>
@@ -81,11 +80,11 @@
                         <MudMenu Color="Color.Inherit" Variant="Variant.Text" Label="@(_user?.UserName ?? "")" EndIcon="@Icons.Material.Filled.KeyboardArrowDown">
                             <MudMenuItem Href="/Account/Manage">Mitt konto</MudMenuItem>
                             <MudMenuItem Href="/Search?onlyLiked=true">Mina gillade recept</MudMenuItem>
-                            <MudMenuItem Href="/Account/Logout">Logga ut</MudMenuItem>
+                            <MudMenuItem OnClick="Logout">Logga ut</MudMenuItem>
                         </MudMenu>
                     </Authorized>
                     <NotAuthorized>
-                        <MudButton Href="/Account/Login" Color="Color.Inherit" Variant="Variant.Text" Class="">
+                        <MudButton OnClick="Login" Color="Color.Inherit" Variant="Variant.Text">
                             Logga in
                             <MudIcon Icon="@Icons.Material.Filled.Person" Class="ml-1" />
                         </MudButton>

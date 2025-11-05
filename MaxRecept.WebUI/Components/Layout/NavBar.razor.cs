@@ -4,18 +4,18 @@ using MaxRecept.Application.Services.Interfaces;
 using MaxRecept.Domain.DTOs;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
+using Microsoft.JSInterop;
 using MudBlazor;
 
 public partial class NavBar : ComponentBase
 {
     [Inject] public required NavigationManager NavigationManager { get; set; }
     [Inject] public required IUserService UserService { get; set; }
-    [Inject] HttpClient Http { get; set; } = default!;
-
+    [Inject] public required IJSRuntime JS { get; set; }
     private MudTextField<string>? _search;
     private string _query = string.Empty;
     private ApplicationUserDto? _user;
-
+    private const string LoginBaseHref = "/Account/Login";
 
     protected override async Task OnInitializedAsync()
     {
@@ -38,11 +38,22 @@ public partial class NavBar : ComponentBase
         await _search!.BlurAsync();
     }
 
+    private void Login()
+    {
+        var url = NavigationManager.ToBaseRelativePath(NavigationManager.Uri);
+        var href = LoginBaseHref;
+
+        if (!string.IsNullOrEmpty(url) && !url.StartsWith(LoginBaseHref.TrimStart('/'), StringComparison.OrdinalIgnoreCase))
+            href += $"?ReturnUrl={Uri.EscapeDataString("/" + url)}";
+
+        NavigationManager.NavigateTo(href);
+    }
+
     private async Task Logout()
     {
-        var resp = await Http.PostAsync("/auth/logout", null);
-        if (resp.IsSuccessStatusCode)
-            NavigationManager.NavigateTo("/", forceLoad: true);
+        var auth = await JS.InvokeAsync<IJSObjectReference>("import", "/js/auth.js");
+        await auth.InvokeVoidAsync("logout");
+        NavigationManager.NavigateTo("/", forceLoad: true);
     }
 }
 

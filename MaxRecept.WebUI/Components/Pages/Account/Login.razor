@@ -14,7 +14,7 @@
                 <ValidationSummary class="text-danger" role="alert" />
                 <div class="form-floating mb-3">
                     <InputText @bind-Value="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
-                    <label for="email" class="form-label">Email(egentligen username)</label>
+                    <label for="email" class="form-label">Email</label>
                     <ValidationMessage For="() => Input.Email" class="text-danger" />
                 </div>
                 <div class="form-floating mb-3">
@@ -45,6 +45,7 @@
                                Size="Size.Medium"
                                Color="Color.Primary"
                                DropShadow="false"
+                               Disabled="@_isBusy"
                                ButtonType="ButtonType.Submit">
                         Logga in
                     </MudButton>
