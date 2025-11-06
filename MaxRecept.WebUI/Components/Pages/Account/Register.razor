@@ -1,34 +1,60 @@
 ﻿@page "/Account/Register"
 @rendermode InteractiveServer
 
-<PageTitle>Register</PageTitle>
+<PageTitle>Skapa ett konto</PageTitle>
 
-<h1>Register</h1>
-
-<div class="row content-centered">
-    <div class="col-md-4">
-        <StatusMessage Message="@Message" />
+<div class="content-centered" style="display: flex; justify-content: center; margin-top: 80px;">
+    <MudCard Outlined="true"  Style="padding:16px; margin:10px; width:500px;">
+        <StatusMessage Message="@Message" /> @* TODO ta bort? *@
         <EditForm Model="Input" OnValidSubmit="RegisterUser" FormName="register">
             <DataAnnotationsValidator />
-            <h2>Create a new account.</h2>
-            <hr />
-            <ValidationSummary class="text-danger" role="alert" />
-            <div class="form-floating mb-3">
-                <InputText @bind-Value="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
-                <label for="email">Email</label>
-                <ValidationMessage For="() => Input.Email" class="text-danger" />
-            </div>
-            <div class="form-floating mb-3">
-                <InputText type="password" @bind-Value="Input.Password" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
-                <label for="password">Password</label>
-                <ValidationMessage For="() => Input.Password" class="text-danger" />
-            </div>
-            <div class="form-floating mb-3">
-                <InputText type="password" @bind-Value="Input.ConfirmPassword" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
-                <label for="confirm-password">Confirm Password</label>
-                <ValidationMessage For="() => Input.ConfirmPassword" class="text-danger" />
-            </div>
-            <button type="submit" class="w-100 btn btn-lg btn-primary">Register</button>
+            <MudText Typo="Typo.h5">Skapa ett konto</MudText>
+
+            <MudStack Spacing="2">
+                <div>
+                    <MudTextField @bind-Value="Input.Email"
+                                  Label="E-postadress"
+                                  MaxLength="100"
+                                  Variant="Variant.Outlined"
+                                  Style="background-color:#fefefe" />
+                    <ValidationMessage For="() => Input.Email" />
+
+                    <MudTextField @bind-Value="Input.Password"
+                                  Label="Lösenord"
+                                  InputType="@_passwordInputType"
+                                  MaxLength="100"
+                                  Variant="Variant.Outlined"
+                                  Style="background-color:#fefefe"
+                                  Adornment="Adornment.End"
+                                  AdornmentIcon="@_passwordInputIcon"
+                                  OnAdornmentClick="ToggleShowPassword"
+                                  AdornmentAriaLabel="Visa lösenord" />
+                    <ValidationMessage For="() => Input.Password" />
+
+                    <MudTextField @bind-Value="Input.ConfirmPassword"
+                                  Label="Upprepa lösenord"
+                                  InputType="@_passwordInputType"
+                                  MaxLength="100"
+                                  Variant="Variant.Outlined"
+                                  Style="background-color:#fefefe"
+                                  Adornment="Adornment.End"
+                                  AdornmentIcon="@_passwordInputIcon"
+                                  OnAdornmentClick="ToggleShowPassword"
+                                  AdornmentAriaLabel="Visa lösenord" />
+                    <ValidationMessage For="() => Input.ConfirmPassword" />
+                </div>
+                <div>
+
+                <MudButton Variant="Variant.Filled"
+                           Size="Size.Medium"
+                           Color="Color.Primary"
+                           DropShadow="false"
+                           Disabled="@_isBusy"
+                           ButtonType="ButtonType.Submit">
+                    Skapa konto
+                </MudButton>
+                </div>
+            </MudStack>
         </EditForm>
-    </div>
+    </MudCard>
 </div>

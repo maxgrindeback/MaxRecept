@@ -3,57 +3,57 @@
 
 <PageTitle>Logga in</PageTitle>
 
-<div class="row content-centered">
-    <div class="col-md-4">
-        <StatusMessage Message="@_errorMessage" />
+<div class="content-centered" style="display: flex; justify-content: center; margin-top: 80px;">
+    <StatusMessage Message="@_errorMessage" /> @* TODO ta bort? *@
+    <MudCard Outlined="true"  Style="padding:16px; margin:10px; width:500px;">
         <EditForm Model="Input" OnValidSubmit="LoginUser" FormName="login">
             <DataAnnotationsValidator />
-            <MudText Typo="Typo.h4">Logga in</MudText>
-            <hr />
-            <ValidationSummary class="text-danger" role="alert" />
-            <div class="form-floating mb-3">
-                <InputText @bind-Value="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
-                <label for="email" class="form-label">Email</label>
-                <ValidationMessage For="() => Input.Email" class="text-danger" />
-            </div>
-            <div class="form-floating mb-3">
-                <InputText type="password" @bind-Value="Input.Password" class="form-control" autocomplete="current-password" aria-required="true" placeholder="password" />
-                <label for="password" class="form-label">Password</label>
-                <ValidationMessage For="() => Input.Password" class="text-danger" />
-            </div>
+            <MudText Typo="Typo.h5">Logga in</MudText>
 
-            @* This works *@
-            <div class="checkbox mb-3">
-                <label class="form-label">
-            @*           <InputCheckbox @bind-Value="Input.RememberMe" class="darker-border-checkbox form-check-input" />
-                    Remember me *@
-                    <MudCheckBox @bind-Value="Input.RememberMe"
-                            Label="Kom ihåg mig"
-                            Dense="true"
-                            Ripple="false" />
-                </label>
-            </div>
+            <MudStack Spacing="2">
+                <div>
+                    <MudTextField @bind-Value="Input.Email"
+                                    Label="E-postadress"
+                                    MaxLength="100"
+                                    Variant="Variant.Outlined"
+                                    Style="background-color:#fefefe" />
+                    <ValidationMessage For="() => Input.Email" />
 
-            @* This does not *@
-@*                 <MudCheckBox @bind-Checked="Input.RememberMe"
-                            Label="Kom ihåg mig"
-                            Dense="true"
-                            Ripple="false" /> *@
-            <div>
-                <MudButton Variant="Variant.Filled"
-                            Size="Size.Medium"
-                            Color="Color.Primary"
-                            DropShadow="false"
-                            Disabled="@_isBusy"
-                            ButtonType="ButtonType.Submit">
-                    Logga in
-                </MudButton>
-            </div>
-            <MudStack Style="width: 250px" AlignItems="AlignItems.Start">
-                <MudLink Href="Account/ForgotPassword" Color="Color.Inherit">Glömt ditt lösenord?</MudLink>
-                <MudLink Href="@(NavigationManager.GetUriWithQueryParameters("Account/Register", new Dictionary<string, object?> { ["ReturnUrl"] = ReturnUrl }))" Color="Color.Inherit">Skapa ett konto</MudLink>
-                <MudLink Href="Account/ResendEmailConfirmation" Color="Color.Inherit">Resend email confirmation</MudLink>
+                    <MudTextField @bind-Value="Input.Password"
+                                    Label="Lösenord"
+                                    InputType="@_passwordInputType"
+                                    MaxLength="100"
+                                    Variant="Variant.Outlined"
+                                    Style="background-color:#fefefe"
+                                    Adornment="Adornment.End"
+                                    AdornmentIcon="@_passwordInputIcon"
+                                    OnAdornmentClick="ToggleShowPassword"
+                                    AdornmentAriaLabel="Visa lösenord" />
+                    <ValidationMessage For="() => Input.Password" />
+                </div>
+
+
+                <MudCheckBox @bind-Value="Input.RememberMe"
+                                Label="Kom ihåg mig"
+                                Dense="true"
+                                Ripple="false" />
+
+                <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.End">
+                    <MudButton Variant="Variant.Filled"
+                                Size="Size.Medium"
+                                Color="Color.Primary"
+                                DropShadow="false"
+                                Disabled="@_isBusy"
+                                ButtonType="ButtonType.Submit">
+                        Logga in
+                    </MudButton>
+                    <MudLink Href="@(NavigationManager.GetUriWithQueryParameters("Account/Register", new Dictionary<string, object?> { ["ReturnUrl"] = ReturnUrl }))" Color="Color.Inherit">Skapa ett konto</MudLink>
+                </MudStack>
             </MudStack>
+@*                     <MudStack Style="width: 250px" Class="mt-2" AlignItems="AlignItems.Start">
+                <MudLink Href="Account/ForgotPassword" Color="Color.Inherit">Glömt ditt lösenord?</MudLink>
+                <MudLink Href="Account/ResendEmailConfirmation" Color="Color.Inherit">Resend email confirmation</MudLink>
+            </MudStack> *@
         </EditForm>
-    </div>
+    </MudCard>
 </div>

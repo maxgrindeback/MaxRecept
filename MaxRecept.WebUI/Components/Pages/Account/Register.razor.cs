@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.JSInterop;
+using MudBlazor;
 using System.ComponentModel.DataAnnotations;
 
 namespace MaxRecept.WebUI.Components.Pages.Account;
@@ -24,16 +25,23 @@ public partial class Register : ComponentBase
     [SupplyParameterFromQuery]
     private string? ReturnUrl { get; set; }
 
+    private bool _isBusy = false;
+    private bool _showPassword;
+    private InputType _passwordInputType = InputType.Password;
+    private string _passwordInputIcon = Icons.Material.Filled.VisibilityOff;
+
     private string? Message => identityErrors is null ? null : $"Error: {string.Join(", ", identityErrors.Select(error => error.Description))}";
 
     public async Task RegisterUser(EditContext editContext)
     {
+        _isBusy = true;
         var user = Activator.CreateInstance<ApplicationUser>();
         await UserStore.SetUserNameAsync(user, Input.Email, CancellationToken.None);
         var emailStore = (IUserEmailStore<ApplicationUser>)UserStore;
         await emailStore.SetEmailAsync(user, Input.Email, CancellationToken.None);
 
         var result = await UserManager.CreateAsync(user, Input.Password);
+        _isBusy = false;
 
         if (!result.Succeeded)
         {
@@ -41,7 +49,7 @@ public partial class Register : ComponentBase
             return;
         }
         Logger.LogInformation("User with id {userId} was created", user.Id);
-        
+
         // TODO email confirmation
 
         //var userId = await UserManager.GetUserIdAsync(user);
@@ -53,9 +61,9 @@ public partial class Register : ComponentBase
         //await EmailSender.SendConfirmationLinkAsync(user, Input.Email, HtmlEncoder.Default.Encode(callbackUrl));
         //if (UserManager.Options.SignIn.RequireConfirmedAccount)
         //{
-            // RedirectManager.RedirectTo(
-            //     "Account/RegisterConfirmation",
-            //     new() { ["email"] = Input.Email, ["returnUrl"] = ReturnUrl });
+        // RedirectManager.RedirectTo(
+        //     "Account/RegisterConfirmation",
+        //     new() { ["email"] = Input.Email, ["returnUrl"] = ReturnUrl });
         //}
 
         // Log in
@@ -67,21 +75,33 @@ public partial class Register : ComponentBase
         NavigationManager.NavigateTo(target, forceLoad: true);
     }
 
+    private void ToggleShowPassword()
+    {
+        if (_showPassword)
+        {
+            _showPassword = false;
+            _passwordInputIcon = Icons.Material.Filled.VisibilityOff;
+            _passwordInputType = InputType.Password;
+        }
+        else
+        {
+            _showPassword = true;
+            _passwordInputIcon = Icons.Material.Filled.Visibility;
+            _passwordInputType = InputType.Text;
+        }
+    }
+
     private sealed class InputModel
     {
-        [Required]
-        [EmailAddress]
-        [Display(Name = "Email")]
+        [Required(ErrorMessage = "E-postadress måste fyllas i")]
+        [EmailAddress(ErrorMessage = "Fyll i en giltlig e-postadress")]
         public string Email { get; set; } = "";
 
-        [Required]
-        [StringLength(100, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = 6)]
+        [Required(ErrorMessage = "Lösenord måste fyllas i")]
         [DataType(DataType.Password)]
-        [Display(Name = "Password")]
         public string Password { get; set; } = "";
 
         [DataType(DataType.Password)]
-        [Display(Name = "Confirm password")]
         [Compare("Password", ErrorMessage = "The password and confirmation password do not match.")]
         public string ConfirmPassword { get; set; } = "";
     }

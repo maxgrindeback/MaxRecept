@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
+using MudBlazor;
 using System.ComponentModel.DataAnnotations;
 
 namespace MaxRecept.WebUI.Components.Pages.Account;
@@ -15,6 +16,9 @@ public partial class Login : ComponentBase
 
     private string? _errorMessage;
     private bool _isBusy = false;
+    private bool _showPassword;
+    private InputType _passwordInputType = InputType.Password;
+    private string _passwordInputIcon = Icons.Material.Filled.VisibilityOff;
 
     public async Task LoginUser()
     {
@@ -47,16 +51,32 @@ public partial class Login : ComponentBase
         }
     }
 
+    private void ToggleShowPassword()
+    {
+        if(_showPassword)
+        {
+            _showPassword = false;
+            _passwordInputIcon = Icons.Material.Filled.VisibilityOff;
+            _passwordInputType = InputType.Password;
+        }
+        else
+        {
+            _showPassword = true;
+            _passwordInputIcon = Icons.Material.Filled.Visibility;
+            _passwordInputType = InputType.Text;
+        }
+    }
+
     private sealed class InputModel
     {
-        [Required]
+        [Required (ErrorMessage = "E-postadress måste fyllas i")]
+        [EmailAddress(ErrorMessage = "Fyll i en giltlig e-postadress")]
         public string Email { get; set; } = "";
 
-        [Required]
+        [Required (ErrorMessage = "Lösenord måste fyllas i")]
         [DataType(DataType.Password)]
         public string Password { get; set; } = "";
 
-        [Display(Name = "Kom ihåg mig")]
         public bool RememberMe { get; set; }
     }
 }
