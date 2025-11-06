@@ -1,11 +1,9 @@
-﻿@page "/Account/Manage/EnableAuthenticator"
+﻿@* @page "/Account/Manage/EnableAuthenticator"
 
 @using System.Globalization
 
 @inject UserManager<ApplicationUser> UserManager
-@* @inject IdentityUserAccessor UserAccessor *@
 @inject UrlEncoder UrlEncoder
-@* @inject IdentityRedirectManager RedirectManager *@
 @inject ILogger<EnableAuthenticator> Logger
 
 <PageTitle>Configure authenticator app</PageTitle>
@@ -165,3 +163,4 @@ else
         public string Code { get; set; } = "";
     }
 }
+ *@
