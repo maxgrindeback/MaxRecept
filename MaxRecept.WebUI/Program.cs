@@ -6,17 +6,27 @@ using MaxRecept.Application.Mappers;
 using MaxRecept.Infrastructure;
 using MaxRecept.WebUI;
 using MaxRecept.WebUI.Components;
+using MaxRecept.WebUI.Endpoints;
 using MaxRecept.WebUI.Mappers;
+using Microsoft.AspNetCore.Components;
 using MudBlazor;
 using MudBlazor.Services;
-using Serilog;
 using MudExtensions.Services;
+using Serilog;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+
+builder.Services.AddScoped(sp =>
+{
+    var nav = sp.GetRequiredService<NavigationManager>();
+    return new HttpClient { BaseAddress = new Uri(nav.BaseUri) };
+});
+
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddWebUI();
@@ -38,6 +48,13 @@ builder.Services.AddMudServices(config =>
 });
 builder.Services.AddMudExtensions();
 
+builder.Services.ConfigureApplicationCookie(o =>
+{
+    o.LoginPath = "/Account/Login";
+    o.ReturnUrlParameter = "ReturnUrl";
+    // TODO kolla om nåt mer ska fixas här, typ AccessDeniedPath
+});
+
 // https://github.com/dotnet/aspnetcore/issues/38842 (file input)
 builder.Services
        .AddServerSideBlazor()
@@ -45,6 +62,10 @@ builder.Services
        {
            opt.DisableImplicitFromServicesParameters = true;
        });
+
+builder.Services.AddAuthorization();
+
+
 var app = builder.Build();
 
 RecipeMapper.ConfigureMappings();
@@ -84,10 +105,13 @@ else
 
 app.UseAntiforgery();
 
+app.UseAuthentication();
+app.UseAuthorization();
+
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 
-// Add additional endpoints required by the Identity /Account Razor components.
-app.MapAdditionalIdentityEndpoints();
+app.MapAuthEndpoints();
+
 app.MapStaticAssets();
 app.Run();

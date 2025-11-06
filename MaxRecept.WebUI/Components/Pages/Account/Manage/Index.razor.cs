@@ -11,26 +11,32 @@ namespace MaxRecept.WebUI.Components.Pages.Account.Manage;
 public partial class Index : ComponentBase
 {
     [Inject] public required IUserService UserService { get; set; }
-    [Inject] public required SignInManager<ApplicationUser> SignInManager { get; set; }
     [Inject] public required UserManager<ApplicationUser> UserManager { get; set; }
     [Inject] public required ISnackbar Snackbar { get; set; }
     [Inject] public required IHttpContextAccessor HttpContextAccessor { get; set; }
-
+    [Inject] public required NavigationManager NavigationManager { get; set; }
+    [SupplyParameterFromQuery] public bool? Success { get; set; }
     public EditApplicationUserDto? User { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
         User = await UserService.GetEditUserAsync();
     }
+    protected override void OnParametersSet()
+    {
+        if (Success == true)
+            Snackbar.Add("Ditt konto är uppdaterad", Severity.Success);
+    }
 
     private async Task OnValidSubmitAsync()
     {
-        var existingUser = await UserAccessor.GetRequiredUserAsync(HttpContextAccessor.HttpContext!);
-        User.Adapt(existingUser);
-        await UserManager.UpdateAsync(existingUser);
-        //await SignInManager.RefreshSignInAsync(existingUser);
+        var user = await UserManager.GetUserAsync(HttpContextAccessor.HttpContext!.User);
+        if (user == null)
+            return;
 
-        Snackbar.Add("Din profil är uppdaterad", Severity.Success);
+        User.Adapt(user);
+        await UserManager.UpdateAsync(user);
+        NavigationManager.NavigateTo("/Account/Manage?success=true", true, true);
     }
 
     private void HandleImageUpload((string originalFileName, string blobFileName, string url) result)

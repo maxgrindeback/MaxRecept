@@ -30,7 +30,12 @@ public static class DependencyInjection
 
 	private static IServiceCollection AddDatabase(this IServiceCollection services, IConfiguration configuration)
 	{
-		services.AddDbContextFactory<ApplicationDbContext>(options =>
+		//chatgpt sa att man ska ha denna istället?
+        //services.AddDbContext<ApplicationDbContext>(options =>
+        //{
+        //    options.UseSqlServer(configuration.GetConnectionString("DefaultConnection"));
+        //});
+        services.AddDbContextFactory<ApplicationDbContext>(options =>
 		{
 			options.UseSqlServer(configuration.GetConnectionString("DefaultConnection"));
 		});
@@ -71,14 +76,23 @@ public static class DependencyInjection
 		services.AddCascadingAuthenticationState();
 		services.AddScoped<AuthenticationStateProvider, IdentityRevalidatingAuthenticationStateProvider>();
 
-		services.AddAuthentication(options =>
-		{
-			options.DefaultScheme = IdentityConstants.ApplicationScheme;
-			options.DefaultSignInScheme = IdentityConstants.ExternalScheme;
-		})
-		.AddIdentityCookies();
+        //services.AddAuthentication(options =>
+        //{
+        //	options.DefaultScheme = IdentityConstants.ApplicationScheme;
+        //	options.DefaultSignInScheme = IdentityConstants.ExternalScheme;
+        //})
+        //.AddIdentityCookies();
 
-		services.AddIdentityCore<ApplicationUser>()
+        services
+			.AddAuthentication(IdentityConstants.ApplicationScheme)
+			.AddIdentityCookies();
+
+        services.AddIdentityCore<ApplicationUser>(options =>
+			{
+				options.Password.RequireDigit = true;
+				// TODO kolla fler inställningar
+			})
+			.AddRoles<IdentityRole>()
 			.AddEntityFrameworkStores<ApplicationDbContext>()
 			.AddSignInManager()
 			.AddDefaultTokenProviders();
