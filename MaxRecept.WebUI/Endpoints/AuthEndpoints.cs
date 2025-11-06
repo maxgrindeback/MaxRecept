@@ -22,8 +22,7 @@ public static class AuthEndpoints
         {
             var log = lf.CreateLogger("Auth");
 
-            //var user = await um.FindByEmailAsync(email); // TODO borde logga in med email istället
-            var user = await um.FindByNameAsync(email);
+            var user = await um.FindByEmailAsync(email);
             if (user is null)
             {
                 log.LogInformation("Login failed: user not found for '{EmailOrUser}'", email);

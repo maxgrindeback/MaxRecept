@@ -16,27 +16,22 @@ public partial class Register : ComponentBase
     [Inject] public required IJSRuntime JS { get; set; }
     [Inject] public required ILogger<Register> Logger { get; set; }
 
+    [SupplyParameterFromForm] private InputModel Input { get; set; } = new();
+    [SupplyParameterFromQuery] private string? ReturnUrl { get; set; }
 
-    private IEnumerable<IdentityError>? identityErrors;
-
-    [SupplyParameterFromForm]
-    private InputModel Input { get; set; } = new();
-
-    [SupplyParameterFromQuery]
-    private string? ReturnUrl { get; set; }
-
+    private IEnumerable<IdentityError>? _identityErrors;
     private bool _isBusy = false;
     private bool _showPassword;
     private InputType _passwordInputType = InputType.Password;
     private string _passwordInputIcon = Icons.Material.Filled.VisibilityOff;
 
-    private string? Message => identityErrors is null ? null : $"Error: {string.Join(", ", identityErrors.Select(error => error.Description))}";
+    private string? Message => _identityErrors is null ? null : $"Error: {string.Join(", ", _identityErrors.Select(error => error.Description))}";
 
     public async Task RegisterUser(EditContext editContext)
     {
         _isBusy = true;
         var user = Activator.CreateInstance<ApplicationUser>();
-        await UserStore.SetUserNameAsync(user, Input.Email, CancellationToken.None);
+        await UserStore.SetUserNameAsync(user, Input.Username, CancellationToken.None);
         var emailStore = (IUserEmailStore<ApplicationUser>)UserStore;
         await emailStore.SetEmailAsync(user, Input.Email, CancellationToken.None);
 
@@ -45,7 +40,7 @@ public partial class Register : ComponentBase
 
         if (!result.Succeeded)
         {
-            identityErrors = result.Errors;
+            _identityErrors = result.Errors;
             return;
         }
         Logger.LogInformation("User with id {userId} was created", user.Id);
@@ -97,12 +92,15 @@ public partial class Register : ComponentBase
         [EmailAddress(ErrorMessage = "Fyll i en giltlig e-postadress")]
         public string Email { get; set; } = "";
 
+        [Required(ErrorMessage = "Användarnamn måste fyllas i")]
+        public string Username { get; set; } = "";
+
         [Required(ErrorMessage = "Lösenord måste fyllas i")]
         [DataType(DataType.Password)]
         public string Password { get; set; } = "";
 
         [DataType(DataType.Password)]
-        [Compare("Password", ErrorMessage = "The password and confirmation password do not match.")]
+        [Compare("Password", ErrorMessage = "Lösenorden matchar ej")]
         public string ConfirmPassword { get; set; } = "";
     }
 }

@@ -8,20 +8,33 @@
         <StatusMessage Message="@Message" /> @* TODO ta bort? *@
         <EditForm Model="Input" OnValidSubmit="RegisterUser" FormName="register">
             <DataAnnotationsValidator />
-            <MudText Typo="Typo.h5">Skapa ett konto</MudText>
-
             <MudStack Spacing="2">
+                <MudText Typo="Typo.h5">Skapa ett konto</MudText>
                 <div>
                     <MudTextField @bind-Value="Input.Email"
+                                  InputType="InputType.Email"
+                                  For="() => Input.Email"
                                   Label="E-postadress"
+                                  Immediate="true"
                                   MaxLength="100"
                                   Variant="Variant.Outlined"
                                   Style="background-color:#fefefe" />
-                    <ValidationMessage For="() => Input.Email" />
+
+                    <MudTextField @bind-Value="Input.Username"
+                                  For="() => Input.Username"
+                                  Label="Användarnamn"
+                                  HelperText="T.ex. 'Kent Andersson' eller 'kenta85'"
+                                  HelperTextOnFocus="true"
+                                  Immediate="true"
+                                  MaxLength="100"
+                                  Variant="Variant.Outlined"
+                                  Style="background-color:#fefefe" />
 
                     <MudTextField @bind-Value="Input.Password"
                                   Label="Lösenord"
                                   InputType="@_passwordInputType"
+                                  For="() => Input.Password"
+                                  Immediate="true"
                                   MaxLength="100"
                                   Variant="Variant.Outlined"
                                   Style="background-color:#fefefe"
@@ -29,11 +42,12 @@
                                   AdornmentIcon="@_passwordInputIcon"
                                   OnAdornmentClick="ToggleShowPassword"
                                   AdornmentAriaLabel="Visa lösenord" />
-                    <ValidationMessage For="() => Input.Password" />
 
                     <MudTextField @bind-Value="Input.ConfirmPassword"
                                   Label="Upprepa lösenord"
                                   InputType="@_passwordInputType"
+                                  For="() => Input.ConfirmPassword"
+                                  Immediate="true"
                                   MaxLength="100"
                                   Variant="Variant.Outlined"
                                   Style="background-color:#fefefe"
@@ -41,18 +55,16 @@
                                   AdornmentIcon="@_passwordInputIcon"
                                   OnAdornmentClick="ToggleShowPassword"
                                   AdornmentAriaLabel="Visa lösenord" />
-                    <ValidationMessage For="() => Input.ConfirmPassword" />
                 </div>
                 <div>
-
-                <MudButton Variant="Variant.Filled"
-                           Size="Size.Medium"
-                           Color="Color.Primary"
-                           DropShadow="false"
-                           Disabled="@_isBusy"
-                           ButtonType="ButtonType.Submit">
-                    Skapa konto
-                </MudButton>
+                    <MudButton Variant="Variant.Filled"
+                               Size="Size.Medium"
+                               Color="Color.Primary"
+                               DropShadow="false"
+                               Disabled="@_isBusy"
+                               ButtonType="ButtonType.Submit">
+                        Skapa konto
+                    </MudButton>
                 </div>
             </MudStack>
         </EditForm>
