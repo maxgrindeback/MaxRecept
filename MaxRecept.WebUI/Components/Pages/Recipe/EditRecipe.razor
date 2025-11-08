@@ -172,120 +172,121 @@ else
 		<section class="edit-section" style="background-color:#fafafa;">
 			<div class="content-centered">
 				<MudText Typo="Typo.h5" Class="mb-2">Ingredienser</MudText>
+				<MudStack>
+					@foreach (var ingredientSet in Recipe.RecipeIngredientSets)
+					{
+						<MudDataGrid T="RecipeIngredientDto"
+									 Items="ingredientSet.RecipeIngredients.AsQueryable().OrderBy(t => t.SortOrder)"
+									 Bordered="true"
+									 ShowColumnOptions="false"
+									 Dense="true"
+									 Filterable="false"
+									 Outlined="true"
+									 ReadOnly="false"
+									 Hover="true"
+									 SortMode="SortMode.None"
+									 EditMode="DataGridEditMode.Cell">
+							<ToolBarContent>
+								<MudTextField @bind-Value="ingredientSet.Title"
+											  Label="Namn"
+											  Placeholder="Om du har flera listor kan du ge dem rubriker"
+											  MaxLength="100"
+											  Variant="Variant.Outlined"
+											  Margin="Margin.Dense" />
+								<MudSpacer />
+								<MudButtonGroup Variant="Variant.Outlined" Color="Color.Primary">
+									<MudButton StartIcon="@Icons.Material.Filled.Add"
+											   OnClick="@(e => AddIngredient(ingredientSet, isRecipe: false))">
+										Lägg till ingrediens
+									</MudButton>
+									<MudButton StartIcon="@Icons.Material.Filled.Add"
+											   OnClick="@(e => AddIngredient(ingredientSet, isRecipe: true))">
+										Lägg till annat recept
+									</MudButton>
+									<MudIconButton Icon="@Icons.Material.Outlined.Delete"
+												   OnClick="@(() => RemoveIngredientSet(ingredientSet))" />
+								</MudButtonGroup>
+							</ToolBarContent>
+							<Columns>
 
-				@foreach (var ingredientSet in Recipe.RecipeIngredientSets)
-				{
-					<MudDataGrid T="RecipeIngredientDto"
-								 Items="ingredientSet.RecipeIngredients.AsQueryable().OrderBy(t => t.SortOrder)"
-								 Bordered="true"
-								 ShowColumnOptions="false"
-								 Dense="true"
-								 Filterable="false"
-								 Outlined="true"
-								 ReadOnly="false"
-								 Hover="true"
-								 SortMode="SortMode.None"
-								 EditMode="DataGridEditMode.Cell">
-						<ToolBarContent>
-							<MudTextField @bind-Value="ingredientSet.Title"
-										  Label="Namn"
-										  Placeholder="Om du har flera listor kan du ge dem rubriker"
-										  MaxLength="100"
-										  Variant="Variant.Outlined"
-										  Margin="Margin.Dense" />
-							<MudSpacer />
-							<MudButtonGroup Variant="Variant.Outlined" Color="Color.Primary">
-								<MudButton StartIcon="@Icons.Material.Filled.Add"
-										   OnClick="@(e => AddIngredient(ingredientSet, isRecipe: false))">
-									Lägg till ingrediens
-								</MudButton>
-								<MudButton StartIcon="@Icons.Material.Filled.Add"
-										   OnClick="@(e => AddIngredient(ingredientSet, isRecipe: true))">
-									Lägg till annat recept
-								</MudButton>
-								<MudIconButton Icon="@Icons.Material.Outlined.Delete"
-											   OnClick="@(() => RemoveIngredientSet(ingredientSet))" />
-							</MudButtonGroup>
-						</ToolBarContent>
-						<Columns>
+								<!-- Quantity -->
+								<PropertyColumn Property="@(x => x.Quantity)" Title="Kvantitet">
+									<EditTemplate Context="ctx">
+	@* 									@{ var itm = ctx.Item; }
+										<MudNumericField @bind-Value="ctx.Item.Quantity"
+																   For="@(() => itm.Quantity)"
+																   Max="999999"
+																   Min="1"
+																   Variant="Variant.Outlined" /> *@
+										<EditQuantity @bind-Value="ctx.Item.Quantity" />
+									</EditTemplate>
+								</PropertyColumn>
 
-							<!-- Quantity -->
-							<PropertyColumn Property="@(x => x.Quantity)" Title="Kvantitet">
-								<EditTemplate Context="ctx">
-@* 									@{ var itm = ctx.Item; }
-									<MudNumericField @bind-Value="ctx.Item.Quantity"
-															   For="@(() => itm.Quantity)"
-															   Max="999999"
-															   Min="1"
-															   Variant="Variant.Outlined" /> *@
-									<EditQuantity @bind-Value="ctx.Item.Quantity" />
-								</EditTemplate>
-							</PropertyColumn>
+								<!-- Unit -->
+								<PropertyColumn Property="@(x => x.Unit!.Name)" Title="Måttenhet"> @* TODO måste man sätte For för att valideringen ska funka på alla? *@
+									<EditTemplate Context="ctx">
+										<CategoryAutocomplete T="RecipeIngredientDto"
+															  Item="ctx.Item"
+															  OnOptionsSearch="@( (string text, CancellationToken _) => UnitService.UnitAutocomplete(text) )"
+															  Placeholders="@(new[] { "kg", "dl", "msk", "st", "paket" })"
+															  OnSelectItem="OnSelectUnitAsync"
+															  InitialSelectedLabel="@(ctx.Item.Unit?.Name)"
+															  InitialSelectedId="@(ctx.Item.Unit?.Id)"
+															  Width="106%" />
+									</EditTemplate>
+								</PropertyColumn>
 
-							<!-- Unit -->
-							<PropertyColumn Property="@(x => x.Unit!.Name)" Title="Måttenhet"> @* TODO måste man sätte For för att valideringen ska funka på alla? *@
-								<EditTemplate Context="ctx">
-									<CategoryAutocomplete T="RecipeIngredientDto"
-														  Item="ctx.Item"
-														  OnOptionsSearch="@( (string text, CancellationToken _) => UnitService.UnitAutocomplete(text) )"
-														  Placeholders="@(new[] { "kg", "dl", "msk", "st", "paket" })"
-														  OnSelectItem="OnSelectUnitAsync"
-														  InitialSelectedLabel="@(ctx.Item.Unit?.Name)"
-														  InitialSelectedId="@(ctx.Item.Unit?.Id)"
-														  Width="220px" />
-								</EditTemplate>
-							</PropertyColumn>
+								<!-- Ingredient -->
+								<PropertyColumn Title="Ingrediens"
+												Property="@(x => IngredientDisplayName(x))">
+													<EditTemplate Context="ctx">
+														<CategoryAutocomplete T="RecipeIngredientDto"
+															Item="ctx.Item"
+															OnOptionsSearch="@( (string text, CancellationToken _) =>
+                                        				ctx.Item is RecipeAsIngredientDto
+															? RecipeService.RecipeAutocomplete(text)
+															: IngredientService.IngredientAutocomplete(text))"
+													OnSelectItem="OnSelectIngredientAsync"
+													InitialSelectedLabel="@(
+														ctx.Item is RecipeAsIngredientDto r ? r.UsedRecipe?.Name
+														: ctx.Item is IngredientAsIngredientDto i ? i.Ingredient?.Name
+														: null)"
+													InitialSelectedId="@(
+														ctx.Item is RecipeAsIngredientDto r2 ? r2.UsedRecipe?.Id
+														: ctx.Item is IngredientAsIngredientDto i2 ? i2.Ingredient?.Id
+														: null)"
+													  Width="106%" />
+											   							</EditTemplate>
+											   						</PropertyColumn>
 
-							<!-- Ingredient -->
-							<PropertyColumn Title="Ingrediens"
-											Property="@(x => IngredientDisplayName(x))">
-												<EditTemplate Context="ctx">
-													<CategoryAutocomplete T="RecipeIngredientDto"
-														Item="ctx.Item"
-														OnOptionsSearch="@( (string text, CancellationToken _) =>
-                                        			ctx.Item is RecipeAsIngredientDto
-														? RecipeService.RecipeAutocomplete(text)
-														: IngredientService.IngredientAutocomplete(text))"
-												OnSelectItem="OnSelectIngredientAsync"
-												InitialSelectedLabel="@(
-													ctx.Item is RecipeAsIngredientDto r ? r.UsedRecipe?.Name
-													: ctx.Item is IngredientAsIngredientDto i ? i.Ingredient?.Name
-													: null)"
-												InitialSelectedId="@(
-													ctx.Item is RecipeAsIngredientDto r2 ? r2.UsedRecipe?.Id
-													: ctx.Item is IngredientAsIngredientDto i2 ? i2.Ingredient?.Id
-													: null)"
-											   												Width="250px" />
-											   						</EditTemplate>
-											   					</PropertyColumn>
-
-							<!-- Buttons -->
-							<TemplateColumn CellStyle="width: 150px;">
-								<EditTemplate Context="ctx">
-									<MudButtonGroup Variant="Variant.Outlined" Color="Color.Primary">
-										<MudIconButton Icon="@Icons.Material.Outlined.KeyboardArrowUp"
-																 Disabled="ctx.Item.SortOrder == 0"
- 																 OnClick="@(() => MoveIngredientUp(ingredientSet, ctx.Item))" />
-										<MudIconButton Icon="@Icons.Material.Outlined.KeyboardArrowDown"
- 																 Disabled="ctx.Item.SortOrder == ingredientSet.RecipeIngredients.Count - 1"
- 																 OnClick="@(() => MoveIngredientDown(ingredientSet, ctx.Item))" />
-										<MudIconButton Icon="@Icons.Material.Outlined.Delete"
-																 OnClick="@(() => RemoveIngredient(ingredientSet, ctx.Item))" />
-									</MudButtonGroup>
-								</EditTemplate>
-							</TemplateColumn>
-						</Columns>
-					</MudDataGrid>
-				}
-				<MudButton Variant="Variant.Outlined"
-						   Size="Size.Medium"
-						   Color="Color.Primary"
-						   StartIcon="@Icons.Material.Filled.Add"
-						   DropShadow="false"
-						   Class="mt-2"
-						   OnClick="AddIngredientSet">
-					Lägg till Ingredienslista
-				</MudButton>
+								<!-- Buttons -->
+								<TemplateColumn CellStyle="width: 150px;">
+									<EditTemplate Context="ctx">
+										<MudButtonGroup Variant="Variant.Outlined" Color="Color.Primary">
+											<MudIconButton Icon="@Icons.Material.Outlined.KeyboardArrowUp"
+																	 Disabled="ctx.Item.SortOrder == 0"
+ 																	 OnClick="@(() => MoveIngredientUp(ingredientSet, ctx.Item))" />
+											<MudIconButton Icon="@Icons.Material.Outlined.KeyboardArrowDown"
+ 																	 Disabled="ctx.Item.SortOrder == ingredientSet.RecipeIngredients.Count - 1"
+ 																	 OnClick="@(() => MoveIngredientDown(ingredientSet, ctx.Item))" />
+											<MudIconButton Icon="@Icons.Material.Outlined.Delete"
+																	 OnClick="@(() => RemoveIngredient(ingredientSet, ctx.Item))" />
+										</MudButtonGroup>
+									</EditTemplate>
+								</TemplateColumn>
+							</Columns>
+						</MudDataGrid>
+					}
+					<MudButton Variant="Variant.Outlined"
+							   Size="Size.Medium"
+							   Color="Color.Primary"
+							   StartIcon="@Icons.Material.Filled.Add"
+							   DropShadow="false"
+							   Class="mt-2"
+							   OnClick="AddIngredientSet">
+						Lägg till Ingredienslista
+					</MudButton>
+				</MudStack>
 			</div>
 		</section>
 

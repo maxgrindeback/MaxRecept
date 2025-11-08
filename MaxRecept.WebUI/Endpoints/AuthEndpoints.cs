@@ -37,7 +37,7 @@ public static class AuthEndpoints
 
             log.LogInformation("Login failed: bad credentials for '{UserName}'", user.UserName);
             return Results.Unauthorized();
-        }).DisableAntiforgery();
+        }).DisableAntiforgery(); // (vad betyder detta?)
 
 
         // Log out
